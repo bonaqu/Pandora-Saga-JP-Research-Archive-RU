@@ -16,6 +16,12 @@ for p in root.rglob('*.html'):
         target=(p.parent/unquote(u.path)).resolve()
         assert target.is_relative_to(root) and target.is_file(),(p,link)
 rows=json.loads((root/'sources.json').read_text())
-assert len(rows)==len(list((root/'pages').glob('*.html')))
+assert len(rows)+1==len(list((root/'pages').glob('*.html')))
+assert (root/'pages/172.html').is_file() and (root/'pages/165.html').is_file()
+terms=json.loads((root/'terminology-crosswalk.json').read_text(encoding='utf-8'))['rows']
+assert len(terms)>=280 and len({x['id'] for x in terms})==len(terms)
+assert next(x for x in terms if x['id']=='skill_entry.7.9')['ru']=='Пятикратный выстрел'
+assert next(x for x in terms if x['id']=='job.9')['ru']=='Стрелок'
+print('Terminology crosswalk checked:',len(terms))
 assert len({r['id'] for r in rows})==len(rows)
 print('All internal links and source IDs checked:',len(rows))
