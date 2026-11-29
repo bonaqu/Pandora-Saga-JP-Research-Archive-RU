@@ -46,3 +46,10 @@ assert (root/'credits.html').is_file()
 assert next(t for t in terms if t['id']=='equipment_category.0')['ru']=='Одноручный меч'
 assert reader['片手剣']=='Одноручный меч'
 print('Attribution records checked:',len(credits['bySource']))
+
+views=json.loads((root/'view-index.json').read_text(encoding='utf-8'))
+assert len(views)==len(rows)
+assert len(list((root/'translated').glob('*.html')))==len(rows)
+assert all(x['translatedUrls']['yandex'].startswith('https://translate.yandex.ru/translate?') for x in views if x['translatedUrls'])
+assert any(x['archiveHtmlRetrieved'] for x in views)
+print('Russian source-view routes:',len(views))

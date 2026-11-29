@@ -4,6 +4,7 @@ from official import build_official
 from fans import build_fans
 from reader import build_reader
 from media import build_media
+from viewer import write as make_russian_view
 import csv, html, json, shutil, zipfile
 from collections import Counter
 from urllib.parse import urlsplit
@@ -67,12 +68,14 @@ def main():
     fan_count=build_fans(rows,evidence,put,page,esc,ROOT,OUT)
     site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT,attribution)
     shutil.copyfile(ROOT/'site'/'library.js',OUT/'library.js')
+    view_index=[]
     cards=[]
     for r in rows:
         assert all(r[k] for k in ('id','jp','ru','url','summary','status','priority'))
+        view_index.append(make_russian_view(r,by_archive,put,page,esc))
         title=esc(r['ru'])
         status=esc(STATUS.get(r['status'],r['status']))
-        item='<p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+('<span>Исторический адрес: '+esc(r['url'])+'</span>' if r['category'] in ('Архивный поиск','Фан-сайты','Официальный сайт') or urlsplit(r['url']).hostname in ('pandorasaga.com','www.pandorasaga.com') else link(r['url']))+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
+        item='<div class="read-actions"><a class="read-primary" href="../translated/'+esc(r['id'])+'.html">Читать полный источник по-русски</a></div><details><summary>Редакционная справка — не полная страница</summary><p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p></details><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+('<span>Исторический адрес: '+esc(r['url'])+'</span>' if r['category'] in ('Архивный поиск','Фан-сайты','Официальный сайт') or urlsplit(r['url']).hostname in ('pandorasaga.com','www.pandorasaga.com') else link(r['url']))+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
         credit=attribution['bySource'].get(r['id'],{})
         item+='<p class="meta">Автор: '+esc(credit.get('author','не установлен'))+' · Историческая компания / источник авторства: '+esc(credit.get('publisher','не установлена'))+' · <a href="'+esc('../credits.html')+'">Об архиве</a></p>'
         e=by_archive.get(r['id'])
@@ -87,6 +90,7 @@ def main():
             item+='<p>Replay: HTTP '+esc(found['http'])+' · '+esc(found['bytes'])+' байт HTML · '+esc(found['title'])+' · <a href="'+esc('../replays.html')+'">Отчёт</a></p>'
         put('pages/'+r['id']+'.html',page(r['ru'],item+'<p>Исторические наблюдения не подтверждают механику OS автоматически.</p>','../'))
         cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item.replace('href="../replays.html"','href="replays.html"').replace('href="../credits.html"','href="credits.html"')+'</article>')
+    put('view-index.json',json.dumps(view_index,ensure_ascii=False,indent=2))
     archive_rows=''
     for e in evidence['results']:
         snapshot=e.get('snapshot',{})
@@ -132,7 +136,7 @@ def main():
     n_read=counts['read']
     progress='<p><label>Карточки с русским конспектом: '+str(n_read)+' из '+str(len(rows))+' ('+str(round(100*n_read/len(rows),1))+'%) <progress max="'+str(len(rows))+'" value="'+str(n_read)+'"></progress></label></p><p>Это прогресс по текущему реестру, не доля всего японского интернета и не процент полных переводов.</p>'
     stats=' · '.join(esc(STATUS.get(k,k))+': '+str(v) for k,v in sorted(counts.items()))
-    put('catalog.html',page('Pandora Saga — японский архив знаний','<p><a href="library.html"><strong>Открыть библиотеку сайтов →</strong></a></p><p>Русские конспекты японских источников; оригинальное оформление доступно по ссылкам на источники.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p>'+progress+'<p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
+    put('catalog.html',page('Pandora Saga — японский архив знаний','<p><a href="library.html"><strong>Открыть библиотеку сайтов →</strong></a></p><p>Русский просмотр полных оригинальных страниц через бесплатные веб-переводчики с сохранением исходной вёрстки там, где он поддерживается.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p>'+progress+'<p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
     cross=json.loads((ROOT/'data'/'terminology-crosswalk.json').read_text(encoding='utf-8'))
     reader_count=build_reader(cross,put,page,esc,ROOT,OUT)
     assert len({x['id'] for x in cross['rows']})==len(cross['rows'])
