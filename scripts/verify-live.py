@@ -34,6 +34,7 @@ for attempt in range(6):
         audit=json.loads(get('portal-resource-audit.json'))
         assert len(audit['notice']['assets'])==41
         assert 'Проверка ресурсов официального портала' in get('portal-audit.html')
+        assert 'Не полный перевод' in get('portal-preview/news/6729.html')
         print('Live Pages verified:',base,expected,release['localizedPages'])
         break
     except Exception as exc:

@@ -1,0 +1,82 @@
+import json,sys,tempfile,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from import_common import *
+from clean_wayback_html import clean_html,clean_css,clean_site
+from dom_translation import packet,apply,structure
+from fetch_wayback_site import ArchiveRedirect, run
+from types import SimpleNamespace
+from unittest.mock import patch
+from urllib.request import Request
+from bs4 import BeautifulSoup
+
+class ImportTests(unittest.TestCase):
+    def test_replay_query_and_scope(self):
+        stamp,u=snapshot_parts('https://web.archive.org/web/20130507123015id_/http://pandorasaga.com/top/information_detail.action?id=6729')
+        self.assertEqual(stamp,'20130507123015');self.assertTrue(u.endswith('id=6729'))
+        self.assertNotEqual(key(u),key(u[:-1]+'8'))
+        self.assertFalse(same_scope('https://wikiwiki.jp/other/x','https://wikiwiki.jp/pandoras/'))
+        self.assertEqual(original('/web/20101128000000im_/http://pandorasaga.com/x.gif','http://pandorasaga.com/a'),'http://pandorasaga.com/x.gif')
+        self.assertIsNone(original('javascript:alert(1)','http://pandorasaga.com/a'))
+    def test_encodings(self):
+        for enc in ('cp932','euc_jp'):
+            s='<html><meta charset="'+enc+'"><body>戦士と魔法</body></html>'
+            self.assertIn('戦士と魔法',decode(s.encode(enc))[0])
+    def test_clean_and_dom(self):
+        url='http://pandorasaga.com/a';image='http://pandorasaga.com/img/a.gif';other='http://pandorasaga.com/b';css='http://pandorasaga.com/a.css'
+        rec={'actual':url,'timestamp':'20101128000000','clean':'pages/a.html','charset':'cp932'}
+        records={image:{'status':'downloaded','format':'image','clean':'assets/a.gif'},other:{'status':'downloaded','format':'html','clean':'pages/b.html'},css:{'status':'downloaded','format':'css','clean':'assets/a.css'}}
+        raw='''<html lang="ja"><head><meta charset="Shift_JIS"><title>戦士</title><link rel="stylesheet" href="/a.css"><script src="wombat.js"></script></head><body><div id="wm-ipp-base">Wayback</div><!-- FILE ARCHIVED ON --><table class="game"><tr><td> 攻撃 </td><td>100</td></tr></table><img src="/web/20101128000000im_/http://pandorasaga.com/img/a.gif" alt="剣"><img src="/missing.png"><a href="/b#x">次</a><a href="https://example.org/">外部</a><form action="/login"><input type="submit" value="開始" onclick="bad()"></form></body></html>'''.encode('cp932')
+        text,_=clean_html(raw,rec,records,set())
+        soup=BeautifulSoup(text,'html.parser')
+        self.assertIsNone(soup.find(id='wm-ipp-base'));self.assertIsNone(soup.script);self.assertIsNone(soup.form)
+        self.assertEqual(soup.table['class'],['game']);self.assertEqual(len(soup.select('td')),2)
+        self.assertEqual(soup.img['src'],'../assets/a.gif');self.assertEqual(soup.find_all('img')[1]['src'],'../assets/missing.svg')
+        self.assertEqual(soup.a['href'],'b.html#x');self.assertFalse(soup.find_all('a')[1].has_attr('href'))
+        self.assertEqual(soup.link['href'],'../assets/a.css');self.assertTrue(soup.input.has_attr('disabled'))
+        with tempfile.TemporaryDirectory() as d:
+            src=Path(d)/'a.html';out=Path(d)/'ru.html';src.write_text(text,encoding='utf-8')
+            p=packet(src);self.assertGreaterEqual(len(p['entries']),6)
+            with self.assertRaises(ValueError):apply(src,p,out)
+            for e in p['entries']:e['ru']='Перевод'
+            apply(src,p,out)
+            ru=BeautifulSoup(out.read_text(encoding='utf-8'),'html.parser')
+            self.assertEqual(ru.html['lang'],'ru');self.assertEqual(structure(soup),structure(ru))
+            self.assertEqual(ru.select('td')[1].text,'100')
+            self.assertEqual(ru.img['alt'],'Перевод')
+    def test_css_and_redirect(self):
+        text=clean_css('@import "x.css"; a{background:url(img.gif)}',lambda v,k:'local/'+v)
+        self.assertIn('local/x.css',text);self.assertIn('local/img.gif',text)
+        with self.assertRaises(ValueError):ArchiveRedirect().redirect_request(Request('https://web.archive.org/web/2010/http://x.org'),None,302,'',{},'https://x.org')
+    def test_bounded_crawl_and_resume(self):
+        class Fake:
+            requests=0
+            def get(self,url):
+                self.requests+=1
+                stamp,u=snapshot_parts(url)
+                if u.endswith('/a'):
+                    raw=b'<html><body><a href="/b">B</a><img src="/a.gif"><a href="http://other.jp/x">X</a></body></html>';mime='text/html'
+                elif u.endswith('/b'):raw=b'<html><body>B</body></html>';mime='text/html'
+                elif u.endswith('/a.gif'):raw=b'GIF89aTEST';mime='image/gif'
+                else:raise AssertionError(u)
+                return raw,mime,'utf-8',url,'20101128000000',u
+        with tempfile.TemporaryDirectory() as d:
+            args=SimpleNamespace(output=d,date='20101128',max_pages=1,max_assets=5,depth=1)
+            seed='https://web.archive.org/web/20101128000000/http://test.jp/a'
+            with patch('fetch_wayback_site.seeds',return_value=[seed]):
+                first=Fake();run(args,first);self.assertEqual(first.requests,2)
+                second=Fake();run(args,second);self.assertEqual(second.requests,1)
+            records=json.loads(next(Path(d).glob('*/manifest.json')).read_text())['records']
+            self.assertEqual(len(records),3)
+            self.assertTrue(all(v['status']=='downloaded' for v in records.values()))
+    def test_manifest_inert_and_safe_path(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/'raw').mkdir();raw=b'<html><head></head><body><table><tr><td>1</td></tr></table></body></html>'
+            (root/'raw/a.bin').write_bytes(raw)
+            m={'records':{'http://a.jp/':{'status':'downloaded','actual':'http://a.jp/','timestamp':'20101128000000','format':'html','clean':'pages/a.html','raw':'raw/a.bin','sha256':digest(raw)}}}
+            (root/'manifest.json').write_text(json.dumps(m),encoding='utf-8')
+            clean_site(root)
+            self.assertTrue((root/'clean/pages/a.html').is_file())
+            self.assertEqual((root/'raw/a.bin').read_bytes(),raw)
+            with self.assertRaises(ValueError):safe_file(root,'../outside')
+if __name__=='__main__':unittest.main()
