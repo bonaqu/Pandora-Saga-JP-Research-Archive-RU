@@ -1,5 +1,4 @@
 from urllib.parse import urlsplit
-from viewer import links as translation_links
 import json
 from collections import defaultdict
 def build_official(rows, evidence, put,page,esc,root,out):
@@ -21,8 +20,7 @@ def build_official(rows, evidence, put,page,esc,root,out):
     for r in official:
         s=byid.get(r['id'],{}).get('snapshot',{})
         u=s.get('url','').replace('http://web.archive.org/','https://web.archive.org/',1)
-        tr=translation_links(u) if u and urlsplit(u).hostname=='web.archive.org' else {}
-        replay=' <a target="_blank" rel="noopener noreferrer" href="'+esc(tr['yandex'])+'">Попробовать перевод</a>' if tr else ''
+        replay=''
         section=urlsplit(r['url']).path.strip('/').split('/')[0] or 'home'
         if section not in sections:section='home'
         groups[section].append('<li><a href="translated/'+esc(r['id'])+'.html">'+esc(r['ru'])+'</a>'+replay+'<small lang="ja">'+esc(r['jp'])+'</small></li>')

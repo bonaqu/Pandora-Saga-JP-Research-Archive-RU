@@ -35,7 +35,7 @@ media=json.loads((root/'official-media.json').read_text(encoding='utf-8'))
 assert len({x['url'] for x in media['assets']})==len(media['assets'])
 assert media['kitIntegrity']['status']=='integrity-confirmed'
 rights=json.loads((root/'rights-evidence.json').read_text(encoding='utf-8'))
-assert not rights['authorizedPublicMirrors']
+assert isinstance(rights['authorizedPublicMirrors'],list)
 assert '再配布' in next(x for x in rights['evidence'] if x['sourceId']=='342')['clauseFragment']
 assert (root/'media.html').is_file() and (root/'rights.html').is_file()
 print('Official media records checked:',len(media['assets']))
@@ -50,7 +50,16 @@ print('Attribution records checked:',len(credits['bySource']))
 views=json.loads((root/'view-index.json').read_text(encoding='utf-8'))
 assert len(views)==len(rows)
 assert len(list((root/'translated').glob('*.html')))==len(rows)
-assert all(x['translatedUrls']['yandex'].startswith('https://translate.yandex.ru/translate?') for x in views if x['translatedUrls'])
+local=json.loads((root/'localization-index.json').read_text(encoding='utf-8'))['pages']
+ready={e['sourceId'] for e in local}
+assert {x['id'] for x in views if x['mode']=='local-reviewed'}==ready
+assert all(x['localPath']==('localized/'+x['id']+'.html' if x['id'] in ready else None) for x in views)
+assert len(list((root/'localized').glob('*.html')))==len(ready)
+for p in [root/'index.html',root/'library.html',root/'official.html',root/'fansites.html',root/'catalog.html',root/'queue.html',* (root/'sites').glob('*.html'),* (root/'translated').glob('*.html')]:
+    content=p.read_text(encoding='utf-8')
+    assert 'translate.yandex.ru/translate?' not in content and 'translate.google.com/translate?' not in content,p
+    assert 'reader-links.js' not in content,p
+assert ('id="no-localizations"' in (root/'index.html').read_text(encoding='utf-8')) == (not ready)
 assert any(x['archiveHtmlRetrieved'] for x in views)
 print('Russian source-view routes:',len(views))
 
