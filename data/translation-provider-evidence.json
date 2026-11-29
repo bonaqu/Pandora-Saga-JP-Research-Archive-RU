@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46308033391",
+  "note": "Browser inspection counts Cyrillic/Japanese characters only. Russian on an HTTP error page is NOT evidence of a translated article. These outcomes do not cover the user's own browser, network or every source.",
+  "probes": [
+    {
+      "source": "wiki",
+      "provider": "yandex",
+      "status": "not-confirmed-by-page",
+      "http": 200,
+      "finalHost": "translated.turbopages.org",
+      "characters": 2399,
+      "russian": 15,
+      "japanese": 1067,
+      "confirmedRu": false
+    },
+    {
+      "source": "wiki",
+      "provider": "google",
+      "status": "translation-indicated",
+      "http": 403,
+      "finalHost": "wikiwiki-jp.translate.goog",
+      "characters": 806,
+      "russian": 608,
+      "japanese": 0,
+      "confirmedRu": false
+    },
+    {
+      "source": "archive",
+      "provider": "yandex",
+      "status": "not-confirmed-by-page",
+      "http": 400,
+      "finalHost": "translated.turbopages.org",
+      "characters": 135,
+      "russian": 114,
+      "japanese": 0,
+      "confirmedRu": false
+    },
+    {
+      "source": "archive",
+      "provider": "google",
+      "status": "not-confirmed-by-page",
+      "http": 200,
+      "finalHost": "web-archive-org.translate.goog",
+      "characters": 1910,
+      "russian": 0,
+      "japanese": 1600,
+      "confirmedRu": false
+    }
+  ]
+}

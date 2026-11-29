@@ -27,7 +27,8 @@ def inspect(x):
    if urllib.parse.urlsplit(a.geturl()).hostname!='web.archive.org':raise ValueError('unexpected host')
    raw=a.read(2500001);ct=a.headers.get('Content-Type','')
   if len(raw)>2500000:raise ValueError('oversize')
-  if not raw.lstrip().startswith((b'<!doctype',b'<html',b'<HTML',b'<?xml')):raise ValueError('not html')
+  if not any(k in raw[:50000].lower() for k in (b'<html',b'<!doctype',b'<head',b'<body',b'<title')):
+   return {**out,'status':'non-html-response','prefix_hex':raw[:16].hex(),'content_type':ct,'bytes':len(raw)}
   opts=[]
   m=re.search(br'charset\s*=\s*["\']?([a-zA-Z0-9_-]+)',raw[:16000],re.I)
   for enc in dict.fromkeys([(m.group(1).decode('ascii') if m else None),'utf-8','euc_jp','cp932','shift_jis']):
