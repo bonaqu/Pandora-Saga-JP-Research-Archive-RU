@@ -1,0 +1,63 @@
+from pathlib import Path
+import csv, html, json, shutil, zipfile
+from collections import Counter
+from urllib.parse import urlsplit
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'dist'
+def read(name, extra):
+    rows=[]
+    for file in (name,extra):
+        with (ROOT/'data'/file).open(encoding='utf-8-sig',newline='') as f:
+            rows.extend(csv.DictReader(f))
+    return rows
+def esc(s): return html.escape(str(s),quote=True)
+def page(title,body,depth=''):
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+def put(path,text):
+    p=OUT/path
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(text,encoding='utf-8')
+def link(url):
+    if urlsplit(url).scheme not in ('http','https'): raise ValueError(url)
+    return '<a rel="noopener noreferrer" href="'+esc(url)+'">Японский оригинал</a>'
+STATUS={'read':'Русский конспект','partial':'Частично разобрано','found':'Найдено','archive':'Требует восстановления','linked':'Ссылка из оглавления'}
+def main():
+    if OUT.exists(): shutil.rmtree(OUT)
+    OUT.mkdir()
+    rows=read('sources.csv','sources-extra.csv')
+    terms=read('glossary.csv','glossary-extra.csv')
+    ids=[r['id'] for r in rows]
+    assert len(set(ids))==len(ids) and all(i.isdigit() for i in ids)
+    assert len(rows)>=169 and len(terms)>=92
+    cards=[]
+    for r in rows:
+        assert all(r[k] for k in ('id','jp','ru','url','summary','status','priority'))
+        title=esc(r['ru'])
+        status=esc(STATUS.get(r['status'],r['status']))
+        item='<p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+link(r['url'])+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
+        put('pages/'+r['id']+'.html',page(r['ru'],item+'<p>Исторические наблюдения не подтверждают механику OS автоматически.</p>','../'))
+        cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item+'</article>')
+    def options(values):
+        return ''.join('<option value="'+esc(x)+'">'+esc(STATUS.get(x,x))+'</option>' for x in sorted(set(values)))
+    controls='<div class="filters"><label>Поиск <input id="q" placeholder="Русский / 日本語"></label>'
+    for field in ('category','status','priority'):
+        labels={'category':'Категория','status':'Статус','priority':'Приоритет'}
+        controls+='<label>'+labels[field]+' <select id="'+field+'"><option value="">Все</option>'+options(r[field] for r in rows)+'</select></label>'
+    controls+='</div><p id="count" aria-live="polite"></p>'
+    counts=Counter(r['status'] for r in rows)
+    stats=' · '.join(esc(STATUS.get(k,k))+': '+str(v) for k,v in sorted(counts.items()))
+    put('index.html',page('Pandora Saga — японский архив знаний','<p>Русские конспекты японских источников, а не полные зеркала. Историческая версия отделена от OS.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p><p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
+    termrows=''.join('<tr>'+''.join('<td>'+esc(t[k])+'</td>' for k in ('jp','english','ru','status','note'))+'</tr>' for t in terms)
+    put('glossary.html',page('Словарь JP–EN–RU','<p>Подтверждённое название и контекстный перевод — разные статусы. Неизвестные названия сохраняются на японском до сверки.</p><div class="scroll"><table><thead><tr><th>日本語</th><th>EN</th><th>RU</th><th>Статус</th><th>Примечание</th></tr></thead><tbody>'+termrows+'</tbody></table></div>'))
+    put('research.html',page('Методика и состояние исследования','<p>Приоритет A: механики, PvP, билды, исчезнувшие сообщества; B: исторический контекст; C: вспомогательные сведения.</p><h2>План восстановления</h2><p>Проверять японские Wiki и резервные редакции, вложения, каталог кланов, архивы 2ch/5ch и Shitaraba, Megalodon, постраничные каталоги блогов. Искать старые HTTP и HTTPS адреса в Wayback. Проверять авторство, дату, игровую версию и право на публикацию.</p><h2>Запросы</h2><p lang="ja">パンドラサーガ 攻略 / 検証 / 係数 / 熟練 / 戦争 指揮 / クラン / 質問スレ 過去ログ / ファンサイト イラスト / ステ振り / 技能振り</p><h2>Ограничения</h2><p>Снимки и изображения не скачаны; опубликованы авторские русские конспекты и ссылки. Полное сравнение с Modern/Old/OS ещё не выполнено. Старые домены могут быть подменены. Не открывайте исполняемые файлы и не вводите пароли.</p><p>Для формул фиксировать уровень, патч, экипировку, освоенность и условия эксперимента. Не переносить результаты японской версии на OS без независимой проверки.</p>'))
+    for name,obj in [('sources',rows),('glossary',terms)]:
+        put(name+'.json',json.dumps(obj,ensure_ascii=False,indent=2))
+    for f in (ROOT/'data').glob('*.csv'): shutil.copyfile(f,OUT/f.name)
+    for f in ('style.css','search.js'): shutil.copyfile(ROOT/'site'/f,OUT/f)
+    assert len(list((OUT/'pages').glob('*.html')))==len(rows)
+    with zipfile.ZipFile(OUT/'archive.zip','w',zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(OUT.rglob('*')):
+            if p.is_file() and p.name!='archive.zip': z.write(p,p.relative_to(OUT))
+    with zipfile.ZipFile(OUT/'archive.zip') as z: assert z.testzip() is None
+    print(json.dumps({'sources':len(rows),'terms':len(terms),'statuses':counts},ensure_ascii=False))
+if __name__=='__main__': main()
