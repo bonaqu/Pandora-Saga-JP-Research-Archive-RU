@@ -6,7 +6,7 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 def fetch(url,cap=3000000):
     req=urllib.request.Request(url,headers={'User-Agent':'PandoraSagaResearchArchive/1.0'})
-    with urllib.request.urlopen(req,timeout=22) as r:
+    with archive_opener.open(req,timeout=22) as r:
         if urllib.parse.urlsplit(r.geturl()).hostname not in ('archive.org','web.archive.org'):raise ValueError('unexpected host')
         raw=r.read(cap+1); charset=r.headers.get_content_charset(); final=r.geturl()
     if len(raw)>cap:raise ValueError('size limit')
@@ -68,6 +68,12 @@ def snap(url,date='20101128'):
 
 
 import hashlib
+class ArchiveOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if urllib.parse.urlsplit(newurl).hostname not in ('web.archive.org','archive.org'):
+            raise ValueError('redirect outside archive')
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+archive_opener=urllib.request.build_opener(ArchiveOnlyRedirect())
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit, urljoin, unquote
 NOTICE='https://web.archive.org/web/20130507123015/http://pandorasaga.com/top/information_detail.action?id=6729'
@@ -83,15 +89,14 @@ def load_page(url):
         dest=unwrap(href,final)
         if dest:links[dest]=' '.join(label.split())[:100]
     return p,assets,links,encoding,final
-def asset_probe(a):
+def asset_probe_once(a,replay):
     url=a['url'];kind=a['kind']
     result=dict(a)
     if urlsplit(url).hostname not in ('pandorasaga.com','www.pandorasaga.com'):
         return dict(result,status='external-not-fetched')
-    replay='https://web.archive.org/web/20130507123015id_/'+url
     try:
         req=urllib.request.Request(replay,headers={'User-Agent':'PandoraSagaResearchArchive/1.0'})
-        with urllib.request.urlopen(req,timeout=12) as res:
+        with archive_opener.open(req,timeout=10) as res:
             final=res.geturl();typ=res.headers.get_content_type();raw=res.read(8000001)
             if urlsplit(final).hostname!='web.archive.org':raise ValueError('outside archive')
         stamp=re.search(r'/web/(\d{14})',final)
@@ -103,11 +108,33 @@ def asset_probe(a):
         elif raw.startswith((b'FWS',b'CWS',b'ZWS')):sig='swf'
         elif raw.startswith(b'\x00\x00\x01\x00'):sig='ico'
         elif raw.startswith(b'RIFF') and raw[8:12]==b'WEBP':sig='webp'
-        elif typ=='text/css' and b'{' in raw and b'}' in raw and b'<html' not in raw[:1024].lower():sig='css'
+        elif typ=='text/css' and b'<html' not in raw[:1024].lower() and (b'{' in raw and b'}' in raw or b'@import' in raw):sig='css'
         elif typ in ('application/javascript','text/javascript','application/x-javascript') and b'<html' not in raw[:1024].lower():sig='js'
         else:sig='unverified'
         return dict(result,status='signature-confirmed' if sig!='unverified' else 'unexpected-content',replay=final,timestamp=stamp[1],mime=typ,format=sig,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
     except Exception as e:return dict(result,status='unresolved',error=str(e))
+def asset_probe(a):
+    url=a['url'];host=urlsplit(url).hostname
+    if host not in ('pandorasaga.com','www.pandorasaga.com'):
+        reason='archive-toolbar' if host and (host=='web-static.archive.org' or host.endswith('.archive.org')) else 'third-party-tracking-or-service'
+        return dict(a,status='external-not-fetched',reason=reason)
+    if urlsplit(url).path=='/getloginimage':return dict(a,status='dynamic-login-not-fetched')
+    attempts=[]
+    for source in dict.fromkeys([url,url.replace('http://','https://',1)]):
+        replay='https://web.archive.org/web/20130507123015id_/'+source
+        x=asset_probe_once(a,replay)
+        attempts.append({'requested':replay,'status':x['status'],'error':x.get('error')})
+        if x['status']=='signature-confirmed':return dict(x,attempts=attempts)
+    try:
+        # Metadata lookup, then replay an exact historical capture if reported.
+        ss=snap(url,'20130507')
+        if ss.get('available') and '2007'<=ss['timestamp'][:4]<='2020':
+            exact='https://web.archive.org/web/'+ss['timestamp']+'id_/'+url
+            if exact not in {x['requested'] for x in attempts}:
+                x=asset_probe_once(a,exact);attempts.append({'requested':exact,'status':x['status'],'error':x.get('error')})
+                if x['status']=='signature-confirmed':return dict(x,attempts=attempts)
+    except Exception as e:attempts.append({'requested':'availability','status':'request-failed','error':str(e)})
+    return dict(x,attempts=attempts)
 def campaign():
     try:
         p,assets,links,enc,final=load_page(CAMPAIGN)
@@ -124,12 +151,12 @@ report={'notice':{'status':'unresolved'},'campaign':campaign()}
 try:
     p,assets,links,enc,final=load_page(NOTICE)
     report['notice']={'status':'retrieved','snapshot':final,'encoding':enc,'resourceCount':len(assets),'assets':[]}
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         for x in pool.map(asset_probe,assets.values()):
             report['notice']['assets'].append(x);print('ASSET '+json.dumps(x,ensure_ascii=False),flush=True)
 except Exception as e:report['notice']={'status':'unresolved','error':str(e)}
 with ThreadPoolExecutor(max_workers=3) as pool:
-    report['campaign']['candidateProbes']=list(pool.map(fan_lookup,report['campaign'].get('externalCandidates',[])[:30]))
+    report['campaign']['candidateProbes']=list(pool.map(fan_lookup,[x for x in report['campaign'].get('externalCandidates',[]) if urlsplit(x['url']).hostname not in ('help.archive.org','www.rossoindex.com','www.goldsky.com.tw')][:30]))
 print('CAMPAIGN '+json.dumps(report['campaign'],ensure_ascii=False),flush=True)
 print('NOTICE '+json.dumps({k:v for k,v in report['notice'].items() if k!='assets'},ensure_ascii=False),flush=True)
 Path('portal-resource-audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
