@@ -12,7 +12,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -70,6 +70,10 @@ def main():
         replay_rows+='<tr><td>'+esc(e['id'])+'</td><td>'+esc(e['status'])+'</td><td>'+esc(e.get('title',''))+'</td><td>'+esc(e.get('bytes',''))+'</td><td>'+href+'</td></tr>'
     put('replays.html',page('Проверка содержимого архивных страниц','<p>'+esc(replay['note'])+'</p><p><a href="'+esc(replay['run'])+'">Журнал проверки</a> · <a href="replay-evidence.json">JSON со ссылками кандидатов</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Статус</th><th>Заголовок</th><th>Байт HTML</th><th>Архив</th></tr></thead><tbody>'+replay_rows+'</tbody></table></div>'))
     shutil.copyfile(ROOT/'data'/'replay-evidence.json',OUT/'replay-evidence.json')
+    forum=json.loads((ROOT/'data'/'forum-index-evidence.json').read_text(encoding='utf-8'))
+    forum_rows=''.join('<li><a href="pages/200.html">'+esc(t['title'])+'</a> · '+esc(t['thread'])+'</li>' for t in forum['selectedTopics'])
+    put('forums.html',page('Восстановление форумов','<p>'+esc(forum['note'])+'</p><p><a href="'+esc(forum['run'])+'">Журнал</a> · <a href="forum-index-evidence.json">JSON</a></p><ul>'+forum_rows+'</ul><p><a href="pages/063.html">Ветка вопросов 2ch №16</a> · <a href="pages/199.html">Предыдущая ветка вопросов</a></p>'))
+    shutil.copyfile(ROOT/'data'/'forum-index-evidence.json',OUT/'forum-index-evidence.json')
     def options(values):
         return ''.join('<option value="'+esc(x)+'">'+esc(STATUS.get(x,x))+'</option>' for x in sorted(set(values)))
     controls='<div class="filters"><label>Поиск <input id="q" placeholder="Русский / 日本語"></label>'
@@ -78,6 +82,8 @@ def main():
         controls+='<label>'+labels[field]+' <select id="'+field+'"><option value="">Все</option>'+options(r[field] for r in rows)+'</select></label>'
     controls+='</div><p id="count" aria-live="polite"></p>'
     counts=Counter(r['status'] for r in rows)
+    n_read=counts['read']
+    progress='<p><label>Карточки с русским конспектом: '+str(n_read)+' из '+str(len(rows))+' ('+str(round(100*n_read/len(rows),1))+'%) <progress max="'+str(len(rows))+'" value="'+str(n_read)+'"></progress></label></p><p>Это прогресс по текущему реестру, не доля всего японского интернета и не процент полных переводов.</p>'
     stats=' · '.join(esc(STATUS.get(k,k))+': '+str(v) for k,v in sorted(counts.items()))
     put('index.html',page('Pandora Saga — японский архив знаний','<p>Русские конспекты японских источников, а не полные зеркала. Историческая версия отделена от OS.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p><p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
     cross=json.loads((ROOT/'data'/'terminology-crosswalk.json').read_text(encoding='utf-8'))
@@ -92,6 +98,15 @@ def main():
     exp=json.loads((ROOT/'data'/'historical-experiments.json').read_text(encoding='utf-8'))
     assert exp['sourceId'] in ids and exp['status']=='historical-player-hypothesis'
     ebody='<p><strong>Историческая гипотеза игрока, не подтверждённая формула OS.</strong></p><h2>'+esc(exp['skill']['ru'])+'</h2><p><code>'+esc(exp['formula'])+'</code></p><p>'+esc(exp['note'])+'</p><table><thead><tr><th>ИНТ</th><th>Бонус (%)</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(x)+'</td><td>'+esc(y)+'</td></tr>' for x,y in exp['intExamples'])+'</tbody></table><p><a href="pages/'+esc(exp['sourceId'])+'.html">Карточка источника</a> · <a href="historical-experiments.json">JSON</a></p>'
+    historical=json.loads((ROOT/'data'/'historical-observations.json').read_text(encoding='utf-8'))
+    ebody+='<h2>Исторические контрольные измерения</h2><p>'+esc(historical['note'])+'</p>'
+    for x in historical['observations']:
+        assert x['sourceId'] in ids
+        ebody+='<article><p>'+esc(x['date'])+' · '+esc(x['condition'])+'</p><p><code>'+esc(json.dumps(x['observed'],ensure_ascii=False))+'</code></p>'
+        if 'simulator' in x: ebody+='<p>Тогдашний симулятор: <code>'+esc(json.dumps(x['simulator'],ensure_ascii=False))+'</code></p>'
+        ebody+='<p>'+esc(x.get('note',''))+' <a href="pages/'+esc(x['sourceId'])+'.html">Источник</a></p></article>'
+    ebody+='<p><a href="historical-observations.json">Скачать JSON измерений</a></p>'
+    shutil.copyfile(ROOT/'data'/'historical-observations.json',OUT/'historical-observations.json')
     put('experiments.html',page('Исторические эксперименты',ebody))
     shutil.copyfile(ROOT/'data'/'historical-experiments.json',OUT/'historical-experiments.json')
     # Preserve the old address of the merged duplicate without counting it as a new source.

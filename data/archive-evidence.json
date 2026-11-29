@@ -71,9 +71,18 @@
       "snapshot": {
         "status": "200",
         "available": true,
-        "url": "http://web.archive.org/web/20260809164241/https://pandorasaga.com/",
-        "timestamp": "20260809164241"
-      }
+        "url": "http://web.archive.org/web/20101127085718/http://pandorasaga.com/",
+        "timestamp": "20101127085718"
+      },
+      "alternateSnapshots": [
+        {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20260809164241/https://pandorasaga.com/",
+          "timestamp": "20260809164241"
+        }
+      ],
+      "requested_date": "20101130"
     },
     {
       "id": "069",
@@ -175,6 +184,96 @@
         "url": "http://web.archive.org/web/20090218124057/http://market2.info:80/market.php?marketID=0008",
         "timestamp": "20090218124057"
       }
+    },
+    {
+      "id": "188",
+      "original": "https://pandorasaga.com/top/information_detail.action?id=3577",
+      "requested_date": "20101130",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128023209/https://pandorasaga.com/top/information_detail.action?id=3577",
+        "timestamp": "20101128023209"
+      }
+    },
+    {
+      "id": "191",
+      "original": "http://toki.2ch.net/test/read.cgi/mmo/1293601608/",
+      "status": "no-snapshot-reported",
+      "snapshot": {}
+    },
+    {
+      "id": "192",
+      "original": "http://toki.2ch.net/test/read.cgi/mmo/1223652868/",
+      "status": "no-snapshot-reported",
+      "snapshot": {}
+    },
+    {
+      "id": "193",
+      "original": "http://www.sns-park.com/pandorasaga/",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20250915180124/http://www.sns-park.com/pandorasaga/",
+        "timestamp": "20250915180124"
+      }
+    },
+    {
+      "id": "194",
+      "original": "http://www2.atpaint.jp/pandora/index.htm",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20140818184744/http://www2.atpaint.jp/pandora/index.htm",
+        "timestamp": "20140818184744"
+      }
+    },
+    {
+      "id": "195",
+      "original": "http://null.mys-web.net/pandora/old/",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20130718180503/http://null.mys-web.net:80/pandora/old/",
+        "timestamp": "20130718180503"
+      }
+    },
+    {
+      "id": "196",
+      "original": "http://crystallite.web.fc2.com/",
+      "status": "no-snapshot-reported",
+      "snapshot": {}
+    },
+    {
+      "id": "197",
+      "original": "http://pandorasaga.hp.infoseek.co.jp/Simulator.html",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20090216235333/http://pandorasaga.hp.infoseek.co.jp:80/Simulator.html",
+        "timestamp": "20090216235333"
+      }
+    },
+    {
+      "id": "198",
+      "original": "http://pansaga3.web.fc2.com/simu/",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20211018150232/http://pansaga3.web.fc2.com/simu/",
+        "timestamp": "20211018150232"
+      }
     }
+  ],
+  "runs": [
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299236820",
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299511910",
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299923764"
   ]
 }
