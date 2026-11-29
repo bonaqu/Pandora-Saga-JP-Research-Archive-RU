@@ -16,7 +16,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'fansites.html">Фан-сайты</a> · <a href="'+depth+'catalog.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'reader.html">Перевод оригиналов</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'fansites.html">Фан-сайты</a> · <a href="'+depth+'catalog.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'reader.html">Перевод оригиналов</a> · <a href="'+depth+'research.html">Методика</a> · <a href="'+depth+'rights.html">Права и медиа</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -40,6 +40,13 @@ def main():
     by_archive={e['id']:e for e in evidence['results']}
     replay=json.loads((ROOT/'data'/'replay-evidence.json').read_text(encoding='utf-8'))
     replay_by_id={e['id']:e for e in replay['results'] if e['status']=='replay-retrieved'}
+    rights=json.loads((ROOT/'data'/'rights-evidence.json').read_text(encoding='utf-8'))
+    assert all(x['sourceId'] in ids for x in rights['evidence'])
+    rights_body='<p>'+esc(rights['policy'])+'</p><p>Полных публичных зеркал с подтверждёнными правами: '+str(len(rights['authorizedPublicMirrors']))+'</p>'
+    for x in rights['evidence']:
+        rights_body+='<article><h2>'+esc(x['scope'])+'</h2><p>'+esc(x['summary'])+'</p><p><a href="pages/'+esc(x['sourceId'])+'.html">Карточка источника</a> · <a rel="noopener noreferrer" href="'+esc(x['url'])+'">Доказательство / исторический адрес</a></p></article>'
+    put('rights.html',page('Права на материалы и восстановление медиа',rights_body))
+    shutil.copyfile(ROOT/'data'/'rights-evidence.json',OUT/'rights-evidence.json')
     official_count=build_official(rows,evidence,put,page,esc,ROOT,OUT)
     fan_count=build_fans(rows,evidence,put,page,esc,ROOT,OUT)
     site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT)
