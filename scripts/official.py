@@ -1,4 +1,5 @@
 from urllib.parse import urlsplit
+from viewer import links as translation_links
 import json
 from collections import defaultdict
 def build_official(rows, evidence, put,page,esc,root,out):
@@ -20,10 +21,11 @@ def build_official(rows, evidence, put,page,esc,root,out):
     for r in official:
         s=byid.get(r['id'],{}).get('snapshot',{})
         u=s.get('url','').replace('http://web.archive.org/','https://web.archive.org/',1)
-        replay=' <a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">Снимок</a>' if u and urlsplit(u).hostname=='web.archive.org' else ''
+        tr=translation_links(u) if u and urlsplit(u).hostname=='web.archive.org' else {}
+        replay=' <a target="_blank" rel="noopener noreferrer" href="'+esc(tr['yandex'])+'">Русский просмотр</a>' if tr else ''
         section=urlsplit(r['url']).path.strip('/').split('/')[0] or 'home'
         if section not in sections:section='home'
-        groups[section].append('<li><a href="pages/'+esc(r['id'])+'.html">'+esc(r['ru'])+'</a>'+replay+'<small lang="ja">'+esc(r['jp'])+'</small></li>')
+        groups[section].append('<li><a href="translated/'+esc(r['id'])+'.html">'+esc(r['ru'])+'</a>'+replay+'<small lang="ja">'+esc(r['jp'])+'</small></li>')
     links=''.join('<details open><summary>'+esc(sections[k])+' ('+str(len(v))+')</summary><ul>'+''.join(v)+'</ul></details>' for k,v in groups.items())
     body='<div class="retro-official"><p class="notice">Неофициальная редакционная реконструкция навигации. Это не копия прежнего сайта, не действующая игра и не восстановленная Flash-анимация.</p><div class="retro-banner"><span>2008 — 2020 · 日本版</span><h2>PANDORA SAGA</h2><p>Исторический японский сайт</p></div><div class="retro-layout"><aside><h3>Разделы</h3>'+links+'</aside><section><h2>Портал игры</h2>'+metrics+'<p>Главная страница использовала Flash. На внутренних страницах архивный HTML подтвердил графическую навигацию и отдельные таблицы стилей. Ниже — самостоятельное восстановление меню по сохранившимся адресам.</p><h3>Сообщество</h3><p><a href="fansites.html"><strong>Открыть восстановленный каталог фан-сайтов →</strong></a></p><p><a href="pages/188.html">Кампания регистрации фан-сайтов</a> · <a href="pages/210.html">Правила фан-сайтов</a> · <a href="pages/211.html">Каталог фан-сайтов</a></p><h3>Игровая помощь</h3><p><a href="pages/213.html">Об игре</a> · <a href="pages/215.html">Обучение</a> · <a href="pages/216.html">Видео</a></p><h3>История и турниры</h3><p><a href="pages/217.html">Дневник разработки</a> · <a href="pages/218.html">Pandora Japan Cup</a></p><h3>Следы оригинального оформления</h3><p>Обнаружены top.swf, header.swf, main.css, other.css и графические кнопки меню. Наличие ссылки на файл не означает, что сам файл сохранился. Карта сайта 2010 года восстановлена: '+str(len(d['siteMap']))+' уникальных разделов после удаления дубликатов и якорей.</p><p><a href="official-navigation.json">Метаданные оригинального HTML (JSON)</a> · <a href="'+esc(d['run'])+'">Журнал поиска</a></p></section></div></div>'
     put('official.html',page('Официальный японский сайт — реконструкция',body))

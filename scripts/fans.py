@@ -1,4 +1,5 @@
 from urllib.parse import urlsplit
+from viewer import links as translation_links
 import json
 def build_fans(rows,evidence,put,page,esc,root,out):
     d=json.loads((root/'data/registered-fansites.json').read_text(encoding='utf-8'))
@@ -12,8 +13,11 @@ def build_fans(rows,evidence,put,page,esc,root,out):
         if 'パスワード認証' in (p.get('title') or ''):state='Закрытая страница авторизации'
         elif p.get('title')=='Wayback Machine':state='Архивная оболочка: оригинал не подтверждён'
         elif p.get('status')=='retrieved' and p.get('snapshot',{}).get('timestamp','')[:4]>'2019':state='Поздний снимок: игровой материал не подтверждён'
-        links='<a href="pages/'+esc(f['id'])+'.html">Карточка / русский разбор</a>'
-        if u and urlsplit(u).hostname=='web.archive.org':links+=' · <a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">Снимок сайта</a>'
+        links='<a href="translated/'+esc(f['id'])+'.html">Русский просмотр / способы перевода</a>'
+        if u and urlsplit(u).hostname=='web.archive.org':
+            translations=translation_links(u)
+            if translations:links='<a class="read-primary" target="_blank" rel="noopener noreferrer" href="'+esc(translations['yandex'])+'">Смотреть сайт на русском</a> · '+links
+        if u and urlsplit(u).hostname=='web.archive.org':links+=' · <details><summary>Технический снимок</summary><a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">Оригинал без перевода</a></details>'
         if f.get('retry'):
             links+=' · Повторных вариантов: '+str(len(f['retry']['attempts']))
         sources=' · '.join('<a target="_blank" rel="noopener noreferrer" href="'+esc(x['snapshot'])+'">'+esc(x['timestamp'][:4]+'-'+x['timestamp'][4:6]+'-'+x['timestamp'][6:8])+'</a>' for x in f['discovery'])
