@@ -12,7 +12,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -20,12 +20,15 @@ def put(path,text):
 def link(url):
     if urlsplit(url).scheme not in ('http','https'): raise ValueError(url)
     return '<a rel="noopener noreferrer" href="'+esc(url)+'">Японский оригинал</a>'
-STATUS={'read':'Русский конспект','partial':'Частично разобрано','found':'Найдено','archive':'Требует восстановления','linked':'Ссылка из оглавления'}
+STATUS={'read':'Русский конспект','partial':'Частично разобрано','found':'Найдено','located':'Найдено — без разбора','indexed':'Индексировано — частичный доступ','archive':'Требует восстановления','linked':'Ссылка из оглавления'}
 def main():
     if OUT.exists(): shutil.rmtree(OUT)
     OUT.mkdir()
     rows=read('sources.csv','sources-extra.csv')
     terms=read('glossary.csv','glossary-extra.csv')
+    from urllib.parse import unquote
+    assert len({unquote(r['url']).rstrip('/') for r in rows})==len(rows), 'duplicate source URL'
+    assert len({t['jp'] for t in terms})==len(terms), 'duplicate JP glossary term'
     ids=[r['id'] for r in rows]
     assert len(set(ids))==len(ids) and all(i.isdigit() for i in ids)
     assert len(rows)>=169 and len(terms)>=92
@@ -47,17 +50,25 @@ def main():
     counts=Counter(r['status'] for r in rows)
     stats=' · '.join(esc(STATUS.get(k,k))+': '+str(v) for k,v in sorted(counts.items()))
     put('index.html',page('Pandora Saga — японский архив знаний','<p>Русские конспекты японских источников, а не полные зеркала. Историческая версия отделена от OS.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p><p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
+    cross=json.loads((ROOT/'data'/'terminology-crosswalk.json').read_text(encoding='utf-8'))
+    assert len({x['id'] for x in cross['rows']})==len(cross['rows'])
+    crossrows=''.join('<tr>'+''.join('<td>'+esc(v)+'</td>' for v in (x['jp'],x['en'],x['ru'],x['id'],', '.join(map(str,x['osIds'])),', '.join(x['osLabels']),x['osMatch']))+'</tr>' for x in cross['rows'])
+    put('crosswalk.html',page('Сверка игровой терминологии по ID','<p>Источники: исходные японские названия Legacy 2.00, утверждённые русские переводы Modern и соответствия OS из Build Studio. Это соответствие названий, не доказательство равенства механик. Совпадение ID в таблице переводов отличается от сопоставления ID OS.</p><p><strong>'+str(len(cross['rows']))+' записей</strong> · <a href="terminology-crosswalk.json">JSON с версиями источников</a></p><label>Поиск <input id="termq" placeholder="JP / RU / EN / ID"></label><p id="termcount" aria-live="polite"></p><div class="scroll"><table><thead><tr><th>日本語</th><th>EN</th><th>RU</th><th>ID Modern/Old</th><th>ID OS</th><th>Подпись OS</th><th>Сопоставление</th></tr></thead><tbody id="termrows">'+crossrows+'</tbody></table></div><script src="terms.js"></script>'))
+    shutil.copyfile(ROOT/'data'/'terminology-crosswalk.json',OUT/'terminology-crosswalk.json')
+    shutil.copyfile(ROOT/'site'/'terms.js',OUT/'terms.js')
     termrows=''.join('<tr>'+''.join('<td>'+esc(t[k])+'</td>' for k in ('jp','english','ru','status','note'))+'</tr>' for t in terms)
-    put('glossary.html',page('Словарь JP–EN–RU','<p>Подтверждённое название и контекстный перевод — разные статусы. Неизвестные названия сохраняются на японском до сверки.</p><div class="scroll"><table><thead><tr><th>日本語</th><th>EN</th><th>RU</th><th>Статус</th><th>Примечание</th></tr></thead><tbody>'+termrows+'</tbody></table></div>'))
+    put('glossary.html',page('Словарь JP–EN–RU','<p>Подтверждённое название и контекстный перевод — разные статусы. Неизвестные названия сохраняются на японском до сверки. <a href="crosswalk.html">Полная таблица сверки названий по ID</a>.</p><div class="scroll"><table><thead><tr><th>日本語</th><th>EN</th><th>RU</th><th>Статус</th><th>Примечание</th></tr></thead><tbody>'+termrows+'</tbody></table></div>'))
     put('research.html',page('Методика и состояние исследования','<p>Приоритет A: механики, PvP, билды, исчезнувшие сообщества; B: исторический контекст; C: вспомогательные сведения.</p><h2>План восстановления</h2><p>Проверять японские Wiki и резервные редакции, вложения, каталог кланов, архивы 2ch/5ch и Shitaraba, Megalodon, постраничные каталоги блогов. Искать старые HTTP и HTTPS адреса в Wayback. Проверять авторство, дату, игровую версию и право на публикацию.</p><h2>Запросы</h2><p lang="ja">パンドラサーガ 攻略 / 検証 / 係数 / 熟練 / 戦争 指揮 / クラン / 質問スレ 過去ログ / ファンサイト イラスト / ステ振り / 技能振り</p><h2>Ограничения</h2><p>Снимки и изображения не скачаны; опубликованы авторские русские конспекты и ссылки. Полное сравнение с Modern/Old/OS ещё не выполнено. Старые домены могут быть подменены. Не открывайте исполняемые файлы и не вводите пароли.</p><p>Для формул фиксировать уровень, патч, экипировку, освоенность и условия эксперимента. Не переносить результаты японской версии на OS без независимой проверки.</p>'))
+    # Preserve the old address of the merged duplicate without counting it as a new source.
+    put('pages/172.html',page('Карточка объединена','<p>Источник перенесён в <a href="165.html">карточку 165</a>.</p>','../'))
     for name,obj in [('sources',rows),('glossary',terms)]:
         put(name+'.json',json.dumps(obj,ensure_ascii=False,indent=2))
     for f in (ROOT/'data').glob('*.csv'): shutil.copyfile(f,OUT/f.name)
     for f in ('style.css','search.js'): shutil.copyfile(ROOT/'site'/f,OUT/f)
-    assert len(list((OUT/'pages').glob('*.html')))==len(rows)
+    assert len(list((OUT/'pages').glob('*.html')))==len(rows)+1
     with zipfile.ZipFile(OUT/'archive.zip','w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(OUT.rglob('*')):
             if p.is_file() and p.name!='archive.zip': z.write(p,p.relative_to(OUT))
     with zipfile.ZipFile(OUT/'archive.zip') as z: assert z.testzip() is None
-    print(json.dumps({'sources':len(rows),'terms':len(terms),'statuses':counts},ensure_ascii=False))
+    print(json.dumps({'sources':len(rows),'terms':len(terms),'crosswalk':len(cross['rows']),'statuses':counts},ensure_ascii=False))
 if __name__=='__main__': main()

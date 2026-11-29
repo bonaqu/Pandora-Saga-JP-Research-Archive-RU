@@ -1,0 +1,4472 @@
+{
+  "sources": [
+    {
+      "repo": "bonaqu/Pandora-Saga-Simulator-remaked",
+      "path": "localization/game-terms.ru.json",
+      "blob": "4523c5ea0bc1a93e3801054c6d040c0775068a6e"
+    },
+    {
+      "repo": "bonaqu/Pandora-Saga-Simulator-remaked",
+      "path": "localization/approved-translations.v1.json",
+      "blob": "fe7db487424b9a1453c614df6b9610c0d6bb4ad5"
+    },
+    {
+      "repo": "bonaqu/Pandora-Saga-Build-Studio",
+      "path": "data/localization/remaked-skill-identity.v1.json",
+      "blob": "f7b4f9a2eec263ad3da1ca1a4b0e9fc53674001d"
+    },
+    {
+      "repo": "bonaqu/Pandora-Saga-Build-Studio",
+      "path": "data/os/classes.json",
+      "blob": "76e1d77a491f4df8b0a4a3026c0592b042e1b6ff"
+    },
+    {
+      "repo": "bonaqu/Pandora-Saga-Build-Studio",
+      "path": "data/os/skills.json",
+      "blob": "ee7cd260b633e471614df300570edaf85486c8ef"
+    }
+  ],
+  "method": "Exact stable term ID join; explicit 28 class IDs; OS labels by mapped skill ID. No fuzzy name inference. Not live D1 verification.",
+  "rows": [
+    {
+      "id": "job.0",
+      "category": "job",
+      "jp": "ウォーリア",
+      "en": "Warrior",
+      "ru": "Воин",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "WARRIOR"
+      ],
+      "osLabels": [
+        "Воин"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.1",
+      "category": "job",
+      "jp": "グラディエイター",
+      "en": "Gradiator",
+      "ru": "Гладиатор",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "GLADIATOR"
+      ],
+      "osLabels": [
+        "Гладиатор"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.2",
+      "category": "job",
+      "jp": "ジャガーノート",
+      "en": "Juggernaut",
+      "ru": "Джаггернаут",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "JUGGERNAUT"
+      ],
+      "osLabels": [
+        "Джаггернаут"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.3",
+      "category": "job",
+      "jp": "ドラグーン",
+      "en": "Dragoon",
+      "ru": "Всадник",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "DRAGOON"
+      ],
+      "osLabels": [
+        "Всадник"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.4",
+      "category": "job",
+      "jp": "ナイト",
+      "en": "Knight",
+      "ru": "Рыцарь",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "KNIGHT"
+      ],
+      "osLabels": [
+        "Рыцарь"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.5",
+      "category": "job",
+      "jp": "ジェネラル",
+      "en": "General",
+      "ru": "Полководец",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "GENERAL"
+      ],
+      "osLabels": [
+        "Полководец"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.6",
+      "category": "job",
+      "jp": "パラディン",
+      "en": "Paladin",
+      "ru": "Паладин",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "PALADIN"
+      ],
+      "osLabels": [
+        "Паладин"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.7",
+      "category": "job",
+      "jp": "スカウト",
+      "en": "Scout",
+      "ru": "Следопыт",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "SCOUT"
+      ],
+      "osLabels": [
+        "Следопыт"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.8",
+      "category": "job",
+      "jp": "アーチャー",
+      "en": "Archer",
+      "ru": "Лучник",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "ARCHER"
+      ],
+      "osLabels": [
+        "Лучник"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.9",
+      "category": "job",
+      "jp": "スナイパー",
+      "en": "Sniper",
+      "ru": "Стрелок",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "SNIPER"
+      ],
+      "osLabels": [
+        "Стрелок"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.10",
+      "category": "job",
+      "jp": "プレデター",
+      "en": "Hunter",
+      "ru": "Охотник",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "PREDATOR"
+      ],
+      "osLabels": [
+        "Охотник"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.11",
+      "category": "job",
+      "jp": "エージェント",
+      "en": "Provocateur",
+      "ru": "Разведчик",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "AGENT"
+      ],
+      "osLabels": [
+        "Разведчик"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.12",
+      "category": "job",
+      "jp": "アサシン",
+      "en": "Assassin",
+      "ru": "Убийца",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "ASSASSIN"
+      ],
+      "osLabels": [
+        "Убийца"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.13",
+      "category": "job",
+      "jp": "ディスターバンス",
+      "en": "Saboteur",
+      "ru": "Загонщик",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "DISTURBANCE"
+      ],
+      "osLabels": [
+        "Загонщик"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.14",
+      "category": "job",
+      "jp": "アコライト",
+      "en": "Acolyte",
+      "ru": "Адепт",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "ACOLYTE"
+      ],
+      "osLabels": [
+        "Адепт"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.15",
+      "category": "job",
+      "jp": "プリースト",
+      "en": "Priest",
+      "ru": "Священник",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "PRIEST"
+      ],
+      "osLabels": [
+        "Священник"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.16",
+      "category": "job",
+      "jp": "クレリック",
+      "en": "Cleric",
+      "ru": "Клирик",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "CLERIC"
+      ],
+      "osLabels": [
+        "Клирик"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.17",
+      "category": "job",
+      "jp": "エンチャンター",
+      "en": "Enchanter",
+      "ru": "Жрец",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "ENCHANTER"
+      ],
+      "osLabels": [
+        "Жрец"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.18",
+      "category": "job",
+      "jp": "アセティック",
+      "en": "Ascetic",
+      "ru": "Подвижник",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "ASCETIC"
+      ],
+      "osLabels": [
+        "Подвижник"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.19",
+      "category": "job",
+      "jp": "モンク",
+      "en": "Monk",
+      "ru": "Монах",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "MONK"
+      ],
+      "osLabels": [
+        "Монах"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.20",
+      "category": "job",
+      "jp": "エクソシスト",
+      "en": "Exorcist",
+      "ru": "Чудотворец",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "EXORCIST"
+      ],
+      "osLabels": [
+        "Чудотворец"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.21",
+      "category": "job",
+      "jp": "メイジ",
+      "en": "Mage",
+      "ru": "Маг",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "MAGE"
+      ],
+      "osLabels": [
+        "Маг"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.22",
+      "category": "job",
+      "jp": "ウィザード",
+      "en": "Wizard",
+      "ru": "Волшебник",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "WIZARD"
+      ],
+      "osLabels": [
+        "Волшебник"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.23",
+      "category": "job",
+      "jp": "ウォーロック",
+      "en": "Warlock",
+      "ru": "Колдун",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "WARLOCK"
+      ],
+      "osLabels": [
+        "Колдун"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.24",
+      "category": "job",
+      "jp": "コンジュラー",
+      "en": "Conjurer",
+      "ru": "Заклинатель",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "CONJURER"
+      ],
+      "osLabels": [
+        "Заклинатель"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.25",
+      "category": "job",
+      "jp": "ダークロア",
+      "en": "Sorcerer",
+      "ru": "Чернокнижник",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "DARKROAR"
+      ],
+      "osLabels": [
+        "Чернокнижник"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.26",
+      "category": "job",
+      "jp": "ジェスター",
+      "en": "Corrupter",
+      "ru": "Бард",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "JESTER"
+      ],
+      "osLabels": [
+        "Бард"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "job.27",
+      "category": "job",
+      "jp": "カラミティ",
+      "en": "Shadowblade",
+      "ru": "Мятежник",
+      "reference": "OS class ID; explicit class crosswalk",
+      "osIds": [
+        "CALAMITY"
+      ],
+      "osLabels": [
+        "Мятежник"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": null
+    },
+    {
+      "id": "race.0",
+      "category": "race",
+      "jp": "人間",
+      "en": "Human",
+      "ru": "Человек",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "race.1",
+      "category": "race",
+      "jp": "エルフ",
+      "en": "Elf",
+      "ru": "Эльф",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "race.2",
+      "category": "race",
+      "jp": "ドワーフ",
+      "en": "Dwarf",
+      "ru": "Цверг",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "race.3",
+      "category": "race",
+      "jp": "マイリーン",
+      "en": "Myrine",
+      "ru": "Мирина",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "race.4",
+      "category": "race",
+      "jp": "エンキドゥ",
+      "en": "Enkidu",
+      "ru": "Энкиду",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "race.5",
+      "category": "race",
+      "jp": "ラピン",
+      "en": "Lapin",
+      "ru": "Кролль",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.0.0",
+      "category": "racial_skill",
+      "jp": "闘争心",
+      "en": "Fighting Spirit",
+      "ru": "Бойцовский дух",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.0.1",
+      "category": "racial_skill",
+      "jp": "適応能力",
+      "en": "Adaptability",
+      "ru": "Приспособляемость",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.0.2",
+      "category": "racial_skill",
+      "jp": "薬学",
+      "en": "Alchemy",
+      "ru": "Знахарство",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.1.0",
+      "category": "racial_skill",
+      "jp": "自然との調和",
+      "en": "Harmony with Nature",
+      "ru": "Гармония",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.1.1",
+      "category": "racial_skill",
+      "jp": "遠望",
+      "en": "Eagle Eye",
+      "ru": "Зоркость",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.1.2",
+      "category": "racial_skill",
+      "jp": "乱れぬ精神",
+      "en": "Steadfastness",
+      "ru": "Стойкость разума",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.2.0",
+      "category": "racial_skill",
+      "jp": "強靭な心",
+      "en": "Stronghearted",
+      "ru": "Упрямое сердце",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.2.1",
+      "category": "racial_skill",
+      "jp": "ドワーフ魂",
+      "en": "Dwarf Spirit",
+      "ru": "Дух цверга",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.2.2",
+      "category": "racial_skill",
+      "jp": "家族愛",
+      "en": "Filial Piety",
+      "ru": "Стальная воля",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.3.0",
+      "category": "racial_skill",
+      "jp": "鋭敏な感覚",
+      "en": "Acute Senses",
+      "ru": "Охотничье чутьё",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.3.1",
+      "category": "racial_skill",
+      "jp": "怒りの回帰",
+      "en": "Calmness",
+      "ru": "Подавление гнева",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.3.2",
+      "category": "racial_skill",
+      "jp": "直感回避",
+      "en": "Sharpness",
+      "ru": "Интуиция",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.4.0",
+      "category": "racial_skill",
+      "jp": "頑丈な皮膚",
+      "en": "Stone Skin",
+      "ru": "Каменная кожа",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.4.1",
+      "category": "racial_skill",
+      "jp": "豪腕",
+      "en": "Strong Arm",
+      "ru": "Сильные руки",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.4.2",
+      "category": "racial_skill",
+      "jp": "ラピンサポート",
+      "en": "Lapin Support",
+      "ru": "Дух энкиду",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.5.0",
+      "category": "racial_skill",
+      "jp": "魔抵抗体",
+      "en": "Magic Resistance",
+      "ru": "Антимагия",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.5.1",
+      "category": "racial_skill",
+      "jp": "湧出する魔素",
+      "en": "Inner Light",
+      "ru": "Всплеск магии",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "racial_skill.5.2",
+      "category": "racial_skill",
+      "jp": "エンキドゥサポート",
+      "en": "Enkidu Support",
+      "ru": "Дух кролля",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill_entry.0.0",
+      "category": "skill_entry",
+      "jp": "プロボーク",
+      "en": "Provoke",
+      "ru": "Провокация",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100000501
+      ],
+      "osLabels": [
+        "Провокация"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.1",
+      "category": "skill_entry",
+      "jp": "回復量増加",
+      "en": "Recovery Effects increased",
+      "ru": "Улучшение лечения",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100091001
+      ],
+      "osLabels": [
+        "Улучшение лечения"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.2",
+      "category": "skill_entry",
+      "jp": "ランジ",
+      "en": "Lunge",
+      "ru": "Рывок",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100051001
+      ],
+      "osLabels": [
+        "Рывок"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.3",
+      "category": "skill_entry",
+      "jp": "ハイパワー",
+      "en": "Empower",
+      "ru": "Невероятная сила",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        910110001
+      ],
+      "osLabels": [
+        "Невероятная сила"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.4",
+      "category": "skill_entry",
+      "jp": "レッグカッティング",
+      "en": "Leg Sweep",
+      "ru": "Удар по ногам",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100103001,
+        100103050
+      ],
+      "osLabels": [
+        "Удар по ногам"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.5",
+      "category": "skill_entry",
+      "jp": "フェイス",
+      "en": "Guard",
+      "ru": "Самооборона",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        910120001
+      ],
+      "osLabels": [
+        "Самооборона"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.6",
+      "category": "skill_entry",
+      "jp": "ノーティーマーク",
+      "en": "Obscene Gesture",
+      "ru": "Безумная провокация",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100001001
+      ],
+      "osLabels": [
+        "Безумная провокация"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.7",
+      "category": "skill_entry",
+      "jp": "ウォークライ",
+      "en": "War Cry",
+      "ru": "Боевой клич",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320001001
+      ],
+      "osLabels": [
+        "Боевой клич"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.8",
+      "category": "skill_entry",
+      "jp": "プロヴィデンス",
+      "en": "Providence",
+      "ru": "Божественное благословление",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330004001,
+        330004002
+      ],
+      "osLabels": [
+        "Божественное благословление"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.9",
+      "category": "skill_entry",
+      "jp": "レイジングソウル",
+      "en": "Raging Soul",
+      "ru": "Яростная атака",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100052001
+      ],
+      "osLabels": [
+        "Яростная атака"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.10",
+      "category": "skill_entry",
+      "jp": "ディフェンダー",
+      "en": "Phalanx",
+      "ru": "Бастион",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100053001
+      ],
+      "osLabels": [
+        "Бастион"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.11",
+      "category": "skill_entry",
+      "jp": "デスペラード",
+      "en": "Desperado",
+      "ru": "Отчаянье",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100058001
+      ],
+      "osLabels": [
+        "Отчаянье"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.12",
+      "category": "skill_entry",
+      "jp": "アニメイトバースト",
+      "en": "Skill Focus",
+      "ru": "Воля к жизни",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100061001
+      ],
+      "osLabels": [
+        "Воля к жизни"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.0.13",
+      "category": "skill_entry",
+      "jp": "バインディングキャッチ",
+      "en": "Paralyzing Bond",
+      "ru": "Захват",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        350001001,
+        350001002
+      ],
+      "osLabels": [
+        "Захват"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.1.0",
+      "category": "skill_entry",
+      "jp": "スライス",
+      "en": "Slice",
+      "ru": "Двойной удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        110101001
+      ],
+      "osLabels": [
+        "Двойной удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.1.1",
+      "category": "skill_entry",
+      "jp": "ハッシュ",
+      "en": "Dice",
+      "ru": "Порез",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        110101002
+      ],
+      "osLabels": [
+        "Порез"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.1.2",
+      "category": "skill_entry",
+      "jp": "回転斬り",
+      "en": "Whirling Strike",
+      "ru": "Круговой удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        131201001
+      ],
+      "osLabels": [
+        "Круговой удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.1.3",
+      "category": "skill_entry",
+      "jp": "パリィ",
+      "en": "Parry",
+      "ru": "Парирование",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        161201001
+      ],
+      "osLabels": [
+        "Парирование"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.1.4",
+      "category": "skill_entry",
+      "jp": "コンセントレーション",
+      "en": "Concentration",
+      "ru": "Сосредоточенность",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100054001
+      ],
+      "osLabels": [
+        "Сосредоточенность"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.1.5",
+      "category": "skill_entry",
+      "jp": "シュート",
+      "en": "Brutal Strike",
+      "ru": "Громовой удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100102001
+      ],
+      "osLabels": [
+        "Громовой удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.1.6",
+      "category": "skill_entry",
+      "jp": "ソードマスタリー",
+      "en": "Sword Mastery",
+      "ru": "Мастер меча",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        110102001
+      ],
+      "osLabels": [
+        "Мастер меча"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.2.0",
+      "category": "skill_entry",
+      "jp": "キーンアサルト",
+      "en": "Equine Charge",
+      "ru": "Стремительный удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100059001,
+        100059002,
+        100059003,
+        100059004
+      ],
+      "osLabels": [
+        "Стремительный удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.2.1",
+      "category": "skill_entry",
+      "jp": "エクスチャージ",
+      "en": "Charge",
+      "ru": "Внезапный рывок",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        121704001,
+        121704002
+      ],
+      "osLabels": [
+        "Внезапный рывок"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.2.2",
+      "category": "skill_entry",
+      "jp": "エイミング",
+      "en": "Heave",
+      "ru": "Удар копьем",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        121702001
+      ],
+      "osLabels": [
+        "Удар копьем"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.2.3",
+      "category": "skill_entry",
+      "jp": "トリプルスタッブ",
+      "en": "Triple Stab",
+      "ru": "Тройной укол",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        121703001
+      ],
+      "osLabels": [
+        "Тройной укол"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.2.4",
+      "category": "skill_entry",
+      "jp": "ウェポンスタッブ",
+      "en": "Dismounting Stab",
+      "ru": "Могучий удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        121705001
+      ],
+      "osLabels": [
+        "Могучий удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.2.5",
+      "category": "skill_entry",
+      "jp": "シューティングスピア",
+      "en": "Spear Volley",
+      "ru": "Бросок",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        121701001
+      ],
+      "osLabels": [
+        "Бросок"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.2.6",
+      "category": "skill_entry",
+      "jp": "クァッドスタッブ",
+      "en": "Quadruple Stab",
+      "ru": "Четверной укол",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        121703501,
+        121703511,
+        121703512
+      ],
+      "osLabels": [
+        "Четверной укол"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.2.7",
+      "category": "skill_entry",
+      "jp": "リトート",
+      "en": "Horse Assault",
+      "ru": "Отпор",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        121707001,
+        121707002,
+        121707003
+      ],
+      "osLabels": [
+        "Отпор"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.3.0",
+      "category": "skill_entry",
+      "jp": "兜割り",
+      "en": "Clobber",
+      "ru": "Критический удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142002001
+      ],
+      "osLabels": [
+        "Критический удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.3.1",
+      "category": "skill_entry",
+      "jp": "パリィカウンター",
+      "en": "Riposte",
+      "ru": "Контратака",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        161202001
+      ],
+      "osLabels": [
+        "Контратака"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.3.2",
+      "category": "skill_entry",
+      "jp": "イエール",
+      "en": "Roar",
+      "ru": "Хладнокровие",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142051001
+      ],
+      "osLabels": [
+        "Хладнокровие"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.3.3",
+      "category": "skill_entry",
+      "jp": "スプリット",
+      "en": "Split",
+      "ru": "Раскол",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142001001
+      ],
+      "osLabels": [
+        "Раскол"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.3.4",
+      "category": "skill_entry",
+      "jp": "フェイタルクラッシュ",
+      "en": "Desperate Strike",
+      "ru": "Решающий удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142005001
+      ],
+      "osLabels": [
+        "Решающий удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.4.0",
+      "category": "skill_entry",
+      "jp": "スタンブロウ",
+      "en": "Stun",
+      "ru": "Оглушающий удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142501001
+      ],
+      "osLabels": [
+        "Оглушающий удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.4.1",
+      "category": "skill_entry",
+      "jp": "グランドショック",
+      "en": "Grand Shock",
+      "ru": "Удар в землю",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142003001
+      ],
+      "osLabels": [
+        "Удар в землю"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.4.2",
+      "category": "skill_entry",
+      "jp": "スタンハンマー",
+      "en": "Stun Hammer",
+      "ru": "Оглушающий грохот",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142501101
+      ],
+      "osLabels": [
+        "Оглушающий грохот"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.4.3",
+      "category": "skill_entry",
+      "jp": "アーマーハードヒット",
+      "en": "Shatter Armor",
+      "ru": "Удар по броне",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142502001,
+        142502050
+      ],
+      "osLabels": [
+        "Удар по броне"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.4.4",
+      "category": "skill_entry",
+      "jp": "シールドブレイク",
+      "en": "Shield Break",
+      "ru": "Удар по щиту",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142503001,
+        142503002
+      ],
+      "osLabels": [
+        "Удар по щиту"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.4.5",
+      "category": "skill_entry",
+      "jp": "カラップストライク",
+      "en": "Subvert",
+      "ru": "Энергетический удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        142504001
+      ],
+      "osLabels": [
+        "Энергетический удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.0",
+      "category": "skill_entry",
+      "jp": "グレートウォール",
+      "en": "Deflect",
+      "ru": "Великая стена",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        168001002
+      ],
+      "osLabels": [
+        "Великая стена"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.1",
+      "category": "skill_entry",
+      "jp": "フィラクテリー",
+      "en": "Strong Stance",
+      "ru": "Магический блок",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100060001
+      ],
+      "osLabels": [
+        "Магический блок"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.2",
+      "category": "skill_entry",
+      "jp": "ディフェンシブアタック",
+      "en": "Defensive Attack",
+      "ru": "Защитные маневры",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        168055001
+      ],
+      "osLabels": [
+        "Защитные маневры"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.3",
+      "category": "skill_entry",
+      "jp": "ブロッキング",
+      "en": "Blocking",
+      "ru": "Блокирование",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        168001001,
+        168001003,
+        168001004
+      ],
+      "osLabels": [
+        "Блокирование"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.4",
+      "category": "skill_entry",
+      "jp": "シールドバッシュ",
+      "en": "Shield Bash",
+      "ru": "Удар щитом",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        168003001
+      ],
+      "osLabels": [
+        "Удар щитом"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.5",
+      "category": "skill_entry",
+      "jp": "パラペット",
+      "en": "Parapet",
+      "ru": "Железная чешуя",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        168052001,
+        168052002
+      ],
+      "osLabels": [
+        "Железная чешуя"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.6",
+      "category": "skill_entry",
+      "jp": "オートガード",
+      "en": "Auto-guard",
+      "ru": "Автозащита",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        168051001,
+        168051002
+      ],
+      "osLabels": [
+        "Автозащита"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.7",
+      "category": "skill_entry",
+      "jp": "シールドタックル",
+      "en": "Shield Charge",
+      "ru": "Бой щитом",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        168005001,
+        168005050
+      ],
+      "osLabels": [
+        "Бой щитом"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.8",
+      "category": "skill_entry",
+      "jp": "ディフェンシブマーチ",
+      "en": "Defensive March",
+      "ru": "Защита в движении",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        168002001,
+        168002002,
+        168002003
+      ],
+      "osLabels": [
+        "Защита в движении"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.9",
+      "category": "skill_entry",
+      "jp": "リライアンス",
+      "en": "Guardian",
+      "ru": "Жертвенность",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100002001
+      ],
+      "osLabels": [
+        "Жертвенность"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.10",
+      "category": "skill_entry",
+      "jp": "リラブランシュ",
+      "en": "Bore Brunt",
+      "ru": "Великая жертва",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100002002
+      ],
+      "osLabels": [
+        "Великая жертва"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.5.11",
+      "category": "skill_entry",
+      "jp": "エターナルアンセム",
+      "en": "Eternal Dirge",
+      "ru": "Сковывающая песнь",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        168053001
+      ],
+      "osLabels": [
+        "Сковывающая песнь"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.6.0",
+      "category": "skill_entry",
+      "jp": "鷹の目",
+      "en": "Hawkeye",
+      "ru": "Орлиный глаз",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        920110001
+      ],
+      "osLabels": [
+        "Орлиный глаз"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.6.1",
+      "category": "skill_entry",
+      "jp": "クイックステップ",
+      "en": "Quick Step",
+      "ru": "Быстрое уклонение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260005001
+      ],
+      "osLabels": [
+        "Быстрое уклонение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.6.2",
+      "category": "skill_entry",
+      "jp": "ムーブアシスト",
+      "en": "Accelerate",
+      "ru": "Благословение ветра",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320004001,
+        320004002,
+        320004051
+      ],
+      "osLabels": [
+        "Благословение ветра"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.6.3",
+      "category": "skill_entry",
+      "jp": "マインドサイト",
+      "en": "Third Eye",
+      "ru": "Массовая сосредоточенность",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        100055001,
+        100055002
+      ],
+      "osLabels": [
+        "Массовая сосредоточенность"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.6.4",
+      "category": "skill_entry",
+      "jp": "ステルスワーク",
+      "en": "Treachery",
+      "ru": "Тайная ловушка",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        230002003
+      ],
+      "osLabels": [
+        "Тайная ловушка"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.7.0",
+      "category": "skill_entry",
+      "jp": "ラピッドスタンス",
+      "en": "Rapid Fire",
+      "ru": "Стремительная стрела",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213702001
+      ],
+      "osLabels": [
+        "Стремительная стрела"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.1",
+      "category": "skill_entry",
+      "jp": "スナイプモード",
+      "en": "Sniper Nest",
+      "ru": "Точная стрельба",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213605001
+      ],
+      "osLabels": [
+        "Точная стрельба"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.2",
+      "category": "skill_entry",
+      "jp": "キンドルアロー",
+      "en": "Kindling Arrow",
+      "ru": "Пламенная стрела",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213608001,
+        213608002
+      ],
+      "osLabels": [
+        "Пламенная стрела"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.3",
+      "category": "skill_entry",
+      "jp": "トレースアイ",
+      "en": "Watchful Eye",
+      "ru": "Слежка",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213606001
+      ],
+      "osLabels": [
+        "Слежка"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.4",
+      "category": "skill_entry",
+      "jp": "アローフューゼレイド",
+      "en": "Arrow Fusillade",
+      "ru": "Двойной выстрел",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213703001
+      ],
+      "osLabels": [
+        "Двойной выстрел"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.5",
+      "category": "skill_entry",
+      "jp": "フレーミングアロー",
+      "en": "Flaming Arrow",
+      "ru": "Пылающая стрела",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213601001
+      ],
+      "osLabels": [
+        "Пылающая стрела"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.6",
+      "category": "skill_entry",
+      "jp": "ポイズンショット",
+      "en": "Cobra Arrow",
+      "ru": "Ядовитая стрела",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213602001
+      ],
+      "osLabels": [
+        "Ядовитая стрела"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.7",
+      "category": "skill_entry",
+      "jp": "アングルショット",
+      "en": "Arrow Rain",
+      "ru": "Дождь стрел",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213603001
+      ],
+      "osLabels": [
+        "Дождь стрел"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.8",
+      "category": "skill_entry",
+      "jp": "アローストーム",
+      "en": "Arrow Storm",
+      "ru": "Ураган",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213603002,
+        213603003
+      ],
+      "osLabels": [
+        "Ураган"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.9",
+      "category": "skill_entry",
+      "jp": "マルチショット",
+      "en": "Multi Shot",
+      "ru": "Пятикратный выстрел",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213701001
+      ],
+      "osLabels": [
+        "Пятикратный выстрел"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.10",
+      "category": "skill_entry",
+      "jp": "チャージショット",
+      "en": "Charge Shot",
+      "ru": "Внезапный выстрел",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213700501,
+        213700550
+      ],
+      "osLabels": [
+        "Внезапный выстрел"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.11",
+      "category": "skill_entry",
+      "jp": "シャットキャスティング",
+      "en": "Silence Arrow",
+      "ru": "Печать тишины",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213603501,
+        213603511,
+        213603521
+      ],
+      "osLabels": [
+        "Печать тишины"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.7.12",
+      "category": "skill_entry",
+      "jp": "シャドースナッチ",
+      "en": "Pinning Arrow",
+      "ru": "Неясная тень",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        213607001,
+        213607002
+      ],
+      "osLabels": [
+        "Неясная тень"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.8.0",
+      "category": "skill_entry",
+      "jp": "クリエイトポイズン",
+      "en": "Poison Making",
+      "ru": "Создание яда",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        220002001
+      ],
+      "osLabels": [
+        "Создание яда"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.8.1",
+      "category": "skill_entry",
+      "jp": "フォックスグローブ",
+      "en": "Toxify",
+      "ru": "Яд",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        220001001,
+        220001003
+      ],
+      "osLabels": [
+        "Яд"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.8.2",
+      "category": "skill_entry",
+      "jp": "シーラム",
+      "en": "Serum",
+      "ru": "Создание противоядия",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        220003001
+      ],
+      "osLabels": [
+        "Создание противоядия"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.8.3",
+      "category": "skill_entry",
+      "jp": "ベーシックフュージョン",
+      "en": "Potion Crafting",
+      "ru": "Составление зелий",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        220004001
+      ],
+      "osLabels": [
+        "Составление зелий"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.8.4",
+      "category": "skill_entry",
+      "jp": "エピデミックコラプト",
+      "en": "Befuddle",
+      "ru": "Скороговорка",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        220006001,
+        220006002
+      ],
+      "osLabels": [
+        "Скороговорка"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.8.5",
+      "category": "skill_entry",
+      "jp": "ビルトキシン",
+      "en": "Toxic Aura",
+      "ru": "Усиление яда",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        220001002
+      ],
+      "osLabels": [
+        "Усиление яда"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.8.6",
+      "category": "skill_entry",
+      "jp": "クリアヴィジョン",
+      "en": "Surveillance",
+      "ru": "Соколиный глаз",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        220007001
+      ],
+      "osLabels": [
+        "Соколиный глаз"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.0",
+      "category": "skill_entry",
+      "jp": "ハイディング",
+      "en": "Hide",
+      "ru": "Невидимость",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        230001001,
+        230001002
+      ],
+      "osLabels": [
+        "Невидимость"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.1",
+      "category": "skill_entry",
+      "jp": "クローキング",
+      "en": "Cloak",
+      "ru": "Маскировка",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        230002001,
+        230002004,
+        230002005
+      ],
+      "osLabels": [
+        "Маскировка"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.2",
+      "category": "skill_entry",
+      "jp": "オスモシスボディ",
+      "en": "Furtive Steps",
+      "ru": "Легкий шаг",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        230002002
+      ],
+      "osLabels": [
+        "Легкий шаг"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.3",
+      "category": "skill_entry",
+      "jp": "ヴェラッシングチャンス",
+      "en": "Counterpunch",
+      "ru": "Волна",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        233200101
+      ],
+      "osLabels": [
+        "Волна"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.4",
+      "category": "skill_entry",
+      "jp": "バックスタブ",
+      "en": "Backstab",
+      "ru": "Удар в спину",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        233003001
+      ],
+      "osLabels": [
+        "Удар в спину"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.5",
+      "category": "skill_entry",
+      "jp": "ダガースロー",
+      "en": "Dagger Throw",
+      "ru": "Метание кинжала",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        233101001
+      ],
+      "osLabels": [
+        "Метание кинжала"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.6",
+      "category": "skill_entry",
+      "jp": "ラッシュ",
+      "en": "Rush",
+      "ru": "Беспощадная атака",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        233151001
+      ],
+      "osLabels": [
+        "Беспощадная атака"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.7",
+      "category": "skill_entry",
+      "jp": "サプライズアタック",
+      "en": "Blindside",
+      "ru": "Внезапная атака",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        233001001
+      ],
+      "osLabels": [
+        "Внезапная атака"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.8",
+      "category": "skill_entry",
+      "jp": "鎧通し",
+      "en": "Pierce Armor",
+      "ru": "Точный укол",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        233002001
+      ],
+      "osLabels": [
+        "Точный укол"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.9.9",
+      "category": "skill_entry",
+      "jp": "リシディバイト",
+      "en": "Double-Cross",
+      "ru": "Стремительная смерть",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        233005001,
+        233005002
+      ],
+      "osLabels": [
+        "Стремительная смерть"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.10.0",
+      "category": "skill_entry",
+      "jp": "リムーブトラップ",
+      "en": "Disarm",
+      "ru": "Обезвреживание ловушек",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        240003001,
+        240003002
+      ],
+      "osLabels": [
+        "Обезвреживание ловушек"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.10.1",
+      "category": "skill_entry",
+      "jp": "グルーキャッチ",
+      "en": "Tangled Legs",
+      "ru": "Капкан",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        240001001,
+        240001050
+      ],
+      "osLabels": [
+        "Капкан"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.10.2",
+      "category": "skill_entry",
+      "jp": "エクスマイン",
+      "en": "Plant Mine",
+      "ru": "Взрывающаяся ловушка",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        240002001,
+        240002002,
+        240002050,
+        240002051
+      ],
+      "osLabels": [
+        "Взрывающаяся ловушка"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.10.3",
+      "category": "skill_entry",
+      "jp": "ワームボム",
+      "en": "Worm Bomb",
+      "ru": "Ползучая ловушка",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        240005001,
+        240005002,
+        240005003
+      ],
+      "osLabels": [
+        "Ползучая ловушка"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.10.4",
+      "category": "skill_entry",
+      "jp": "カームスポット",
+      "en": "Safe Zone",
+      "ru": "Глаз урагана",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        240006001
+      ],
+      "osLabels": [
+        "Глаз урагана"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.10.5",
+      "category": "skill_entry",
+      "jp": "インピッドモノリス",
+      "en": "Stone Prison",
+      "ru": "Вольер",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        240010001,
+        240010002
+      ],
+      "osLabels": [
+        "Вольер"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.10.6",
+      "category": "skill_entry",
+      "jp": "メルトマインド",
+      "en": "Mind Warp",
+      "ru": "Растворение сознания",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        240008001,
+        240008002
+      ],
+      "osLabels": [
+        "Растворение сознания"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.11.0",
+      "category": "skill_entry",
+      "jp": "アナバシス",
+      "en": "Invigorate",
+      "ru": "Легкость",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260002001
+      ],
+      "osLabels": [
+        "Легкость"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.11.1",
+      "category": "skill_entry",
+      "jp": "バックステップ",
+      "en": "Backstep",
+      "ru": "Быстрый отход",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260001001
+      ],
+      "osLabels": [
+        "Быстрый отход"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.11.2",
+      "category": "skill_entry",
+      "jp": "ダッシュ",
+      "en": "Dash",
+      "ru": "Порыв",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260003001,
+        260003002
+      ],
+      "osLabels": [
+        "Порыв"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.11.3",
+      "category": "skill_entry",
+      "jp": "ファストアボイド",
+      "en": "Quick Step",
+      "ru": "Быстрое уклонение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260005001
+      ],
+      "osLabels": [
+        "Быстрое уклонение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.11.4",
+      "category": "skill_entry",
+      "jp": "タングルハンド",
+      "en": "Tangled Fingers",
+      "ru": "Путающая рука",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260004001
+      ],
+      "osLabels": [
+        "Путающая рука"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.11.5",
+      "category": "skill_entry",
+      "jp": "ラムセンス",
+      "en": "Reinforce",
+      "ru": "Устойчивость",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260007001
+      ],
+      "osLabels": [
+        "Устойчивость"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.11.6",
+      "category": "skill_entry",
+      "jp": "アボイダンス",
+      "en": "Avoidance",
+      "ru": "Ускользание",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260008001
+      ],
+      "osLabels": [
+        "Ускользание"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.11.7",
+      "category": "skill_entry",
+      "jp": "インスレイトセンス",
+      "en": "Intuition",
+      "ru": "Ограждение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260009001
+      ],
+      "osLabels": [
+        "Ограждение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.11.8",
+      "category": "skill_entry",
+      "jp": "フェアウィンド",
+      "en": "Bolster",
+      "ru": "Вольный ветер",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260010001
+      ],
+      "osLabels": [
+        "Вольный ветер"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.12.0",
+      "category": "skill_entry",
+      "jp": "メディテーション",
+      "en": "Meditation",
+      "ru": "Медитация",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320091001
+      ],
+      "osLabels": [
+        "Медитация"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.12.1",
+      "category": "skill_entry",
+      "jp": "インスピレーション",
+      "en": "Inspiration",
+      "ru": "Вдохновение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        930110001
+      ],
+      "osLabels": [
+        "Вдохновение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.12.2",
+      "category": "skill_entry",
+      "jp": "ホーリーディバイン",
+      "en": "Blessed Garments",
+      "ru": "Святость",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        930120001
+      ],
+      "osLabels": [
+        "Святость"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.13.0",
+      "category": "skill_entry",
+      "jp": "ヒール",
+      "en": "Heal",
+      "ru": "Лечение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310004001,
+        310004002,
+        310004003
+      ],
+      "osLabels": [
+        "Лечение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.1",
+      "category": "skill_entry",
+      "jp": "レイズデッド",
+      "en": "Revive",
+      "ru": "Воскрешение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310003001
+      ],
+      "osLabels": [
+        "Воскрешение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.2",
+      "category": "skill_entry",
+      "jp": "テンプルム",
+      "en": "Sanctuary",
+      "ru": "Храм",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310023001,
+        310023002
+      ],
+      "osLabels": [
+        "Храм"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.3",
+      "category": "skill_entry",
+      "jp": "マグナウェリタス",
+      "en": "Merciful Blessing",
+      "ru": "Великодушие",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        300003001
+      ],
+      "osLabels": [
+        "Великодушие"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.4",
+      "category": "skill_entry",
+      "jp": "ウァリエタース",
+      "en": "Karmic Aura",
+      "ru": "Распространение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320013001
+      ],
+      "osLabels": [
+        "Распространение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.5",
+      "category": "skill_entry",
+      "jp": "ファーストエイド",
+      "en": "First Aid",
+      "ru": "Первая помощь",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310001001,
+        310001002,
+        310001003
+      ],
+      "osLabels": [
+        "Первая помощь"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.6",
+      "category": "skill_entry",
+      "jp": "ミスリデート",
+      "en": "Cleanse",
+      "ru": "Лечение отравления",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310011001,
+        310011002
+      ],
+      "osLabels": [
+        "Лечение отравления"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.7",
+      "category": "skill_entry",
+      "jp": "リクライム",
+      "en": "Regenerate",
+      "ru": "Регенерация",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310002001,
+        310002002
+      ],
+      "osLabels": [
+        "Регенерация"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.8",
+      "category": "skill_entry",
+      "jp": "アウェイクン",
+      "en": "Vivify",
+      "ru": "Пробуждение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310012001,
+        310012002
+      ],
+      "osLabels": [
+        "Пробуждение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.9",
+      "category": "skill_entry",
+      "jp": "リストレーション",
+      "en": "Restoration",
+      "ru": "Восстановление",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310022001
+      ],
+      "osLabels": [
+        "Восстановление"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.10",
+      "category": "skill_entry",
+      "jp": "ヒールスウェル",
+      "en": "Healing Aura",
+      "ru": "Массовое исцеление",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310021001,
+        310021002
+      ],
+      "osLabels": [
+        "Массовое исцеление"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.13.11",
+      "category": "skill_entry",
+      "jp": "コンプリートセラピー",
+      "en": "Purify",
+      "ru": "Полное исцеление",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        310014001,
+        310014002
+      ],
+      "osLabels": [
+        "Полное исцеление"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.0",
+      "category": "skill_entry",
+      "jp": "ギブンリポーズ",
+      "en": "Tranquil Mind",
+      "ru": "Благословенный покой",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320002001
+      ],
+      "osLabels": [
+        "Благословенный покой"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.1",
+      "category": "skill_entry",
+      "jp": "ディバインエイド",
+      "en": "Divine Aid",
+      "ru": "Знак жизни",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320005001,
+        320005051
+      ],
+      "osLabels": [
+        "Знак жизни"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.2",
+      "category": "skill_entry",
+      "jp": "エンハンスエンチャント",
+      "en": "Enchantment",
+      "ru": "Чары усиления",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320011001
+      ],
+      "osLabels": [
+        "Чары усиления"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.3",
+      "category": "skill_entry",
+      "jp": "グラーティア",
+      "en": "Velox",
+      "ru": "Знак атаки",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320007001
+      ],
+      "osLabels": [
+        "Знак атаки"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.4",
+      "category": "skill_entry",
+      "jp": "ラピスメディオ",
+      "en": "Lapis Medio",
+      "ru": "Знак защиты",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320008001
+      ],
+      "osLabels": [
+        "Знак защиты"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.5",
+      "category": "skill_entry",
+      "jp": "インペディメンタ",
+      "en": "Impedimenta",
+      "ru": "Задержка",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320009001
+      ],
+      "osLabels": [
+        "Задержка"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.6",
+      "category": "skill_entry",
+      "jp": "ウィンクルム",
+      "en": "Group Barrier",
+      "ru": "Божественная защита",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320003001,
+        320003002
+      ],
+      "osLabels": [
+        "Божественная защита"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.7",
+      "category": "skill_entry",
+      "jp": "アクアエリムス",
+      "en": "Aqua Elymus",
+      "ru": "Освящение воды",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320010001
+      ],
+      "osLabels": [
+        "Освящение воды"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.8",
+      "category": "skill_entry",
+      "jp": "サルタティオ",
+      "en": "Saltio",
+      "ru": "Воодушевление",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320006001,
+        320006002,
+        320006051
+      ],
+      "osLabels": [
+        "Воодушевление"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.14.9",
+      "category": "skill_entry",
+      "jp": "プロエリウム",
+      "en": "Battle Prayer",
+      "ru": "Ободрение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320012001
+      ],
+      "osLabels": [
+        "Ободрение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.0",
+      "category": "skill_entry",
+      "jp": "レックスナチュラリス",
+      "en": "Mana Restore",
+      "ru": "Природное восстановление",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330005001,
+        330005002
+      ],
+      "osLabels": [
+        "Природное восстановление"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.1",
+      "category": "skill_entry",
+      "jp": "ウィンドアシスト",
+      "en": "Speedy Gale",
+      "ru": "Помощь ветра",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        260006001,
+        260006002
+      ],
+      "osLabels": [
+        "Помощь ветра"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.2",
+      "category": "skill_entry",
+      "jp": "プロジェニー",
+      "en": "Sound Mind",
+      "ru": "Врачевание",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        320092001
+      ],
+      "osLabels": [
+        "Врачевание"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.3",
+      "category": "skill_entry",
+      "jp": "スワップマナ",
+      "en": "Mana Swap",
+      "ru": "Обмен маной",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330071001
+      ],
+      "osLabels": [
+        "Обмен маной"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.4",
+      "category": "skill_entry",
+      "jp": "スワップソウル",
+      "en": "Soul Swap",
+      "ru": "Обмен душами",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330072001
+      ],
+      "osLabels": [
+        "Обмен душами"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.5",
+      "category": "skill_entry",
+      "jp": "リビティウム",
+      "en": "Mental Aid",
+      "ru": "Очищение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        300004001,
+        300004002,
+        300004003,
+        300004004
+      ],
+      "osLabels": [
+        "Очищение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.15.6",
+      "category": "skill_entry",
+      "jp": "チャスタイズ",
+      "en": "Pure Arrow",
+      "ru": "Святая стрела",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330001001
+      ],
+      "osLabels": [
+        "Святая стрела"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.7",
+      "category": "skill_entry",
+      "jp": "スワロウエレメント",
+      "en": "Elemental Absorption",
+      "ru": "Поглощение стихий",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330002001,
+        330002002
+      ],
+      "osLabels": [
+        "Поглощение стихий"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.8",
+      "category": "skill_entry",
+      "jp": "ホーリーウェポン",
+      "en": "Bless Weapon",
+      "ru": "Священное оружие",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330051001
+      ],
+      "osLabels": [
+        "Священное оружие"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.9",
+      "category": "skill_entry",
+      "jp": "レメディウム",
+      "en": "Remedium",
+      "ru": "Освобождение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330003001,
+        330003002
+      ],
+      "osLabels": [
+        "Освобождение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.10",
+      "category": "skill_entry",
+      "jp": "デシプリンサークル",
+      "en": "Holy Rays",
+      "ru": "Круг света",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330061001,
+        330061002
+      ],
+      "osLabels": [
+        "Круг света"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.11",
+      "category": "skill_entry",
+      "jp": "アンサモン",
+      "en": "Banish",
+      "ru": "Изгнание",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330081001,
+        330081002
+      ],
+      "osLabels": [
+        "Изгнание"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.12",
+      "category": "skill_entry",
+      "jp": "ディヴォーション",
+      "en": "Devotions",
+      "ru": "Преданность",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330101001
+      ],
+      "osLabels": [
+        "Преданность"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.15.13",
+      "category": "skill_entry",
+      "jp": "クワイエティズム",
+      "en": "Silent Void",
+      "ru": "Затишье",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        330091001,
+        330091002
+      ],
+      "osLabels": [
+        "Затишье"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.16.0",
+      "category": "skill_entry",
+      "jp": "詩人の歌",
+      "en": "Minstrel's Song",
+      "ru": "Песнь поэта",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        340001001,
+        340001002,
+        340001003,
+        340001004,
+        340001005,
+        340001006
+      ],
+      "osLabels": [
+        "Песнь поэта"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.16.1",
+      "category": "skill_entry",
+      "jp": "ルミナスチャント",
+      "en": "Luminous Chant",
+      "ru": "Песнь света",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        340002001
+      ],
+      "osLabels": [
+        "Песнь света"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.16.2",
+      "category": "skill_entry",
+      "jp": "平和の歌",
+      "en": "Peaceful Hymn",
+      "ru": "Песнь мира",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        340003001,
+        340003002,
+        340003003
+      ],
+      "osLabels": [
+        "Песнь мира"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.16.3",
+      "category": "skill_entry",
+      "jp": "魔力の歌",
+      "en": "Sage's Song",
+      "ru": "Песнь чар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        340004001,
+        340004002,
+        340004003
+      ],
+      "osLabels": [
+        "Песнь чар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.17.0",
+      "category": "skill_entry",
+      "jp": "魔力上昇",
+      "en": "Scholar",
+      "ru": "Магические знания",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        940110001
+      ],
+      "osLabels": [
+        "Магические знания"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.17.1",
+      "category": "skill_entry",
+      "jp": "ダークバインド",
+      "en": "Shadow Garments",
+      "ru": "Темная защита",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        940120001
+      ],
+      "osLabels": [
+        "Темная защита"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "branchShift"
+    },
+    {
+      "id": "skill_entry.18.0",
+      "category": "skill_entry",
+      "jp": "ファイアボルト",
+      "en": "Fire Bolt",
+      "ru": "Огненная стрела",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410001001
+      ],
+      "osLabels": [
+        "Огненная стрела"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.1",
+      "category": "skill_entry",
+      "jp": "フラッシュ",
+      "en": "Shock",
+      "ru": "Удар молнии",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410021001,
+        410021002
+      ],
+      "osLabels": [
+        "Удар молнии"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.2",
+      "category": "skill_entry",
+      "jp": "サンダークラッシュ",
+      "en": "Thunder Crash",
+      "ru": "Громовой разряд",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410023001
+      ],
+      "osLabels": [
+        "Громовой разряд"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.3",
+      "category": "skill_entry",
+      "jp": "セントラライズ",
+      "en": "Magical Aid",
+      "ru": "Сосредоточенность",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410000101
+      ],
+      "osLabels": [
+        "Сосредоточенность"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.4",
+      "category": "skill_entry",
+      "jp": "ヘイルストーン",
+      "en": "Hailstone",
+      "ru": "Ледяные осколки",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410011001
+      ],
+      "osLabels": [
+        "Ледяные осколки"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.5",
+      "category": "skill_entry",
+      "jp": "サンダーボール",
+      "en": "Thunder Ball",
+      "ru": "Шаровая молния",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410022001,
+        410022050
+      ],
+      "osLabels": [
+        "Шаровая молния"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.6",
+      "category": "skill_entry",
+      "jp": "アイススピア",
+      "en": "Ice Spear",
+      "ru": "Ледяное копье",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410012000,
+        410012001
+      ],
+      "osLabels": [
+        "Ледяное копье"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.7",
+      "category": "skill_entry",
+      "jp": "ファイアストーム",
+      "en": "Fire Storm",
+      "ru": "Огненная буря",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410002001
+      ],
+      "osLabels": [
+        "Огненная буря"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.8",
+      "category": "skill_entry",
+      "jp": "レジストファイア",
+      "en": "Resist Fire",
+      "ru": "Сопр. огню",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410003001
+      ],
+      "osLabels": [
+        "Сопротивляемость огню"
+      ],
+      "osMatch": "review-label",
+      "identityStatus": "abbreviated"
+    },
+    {
+      "id": "skill_entry.18.9",
+      "category": "skill_entry",
+      "jp": "レジストアイス",
+      "en": "Resist Cold",
+      "ru": "Сопр. льду",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410015001
+      ],
+      "osLabels": [
+        "Сопротивляемость льду"
+      ],
+      "osMatch": "review-label",
+      "identityStatus": "abbreviated"
+    },
+    {
+      "id": "skill_entry.18.10",
+      "category": "skill_entry",
+      "jp": "レジストサンダー",
+      "en": "Resist Lightning",
+      "ru": "Сопр. молниям",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410025001
+      ],
+      "osLabels": [
+        "Сопротивляемость молниям"
+      ],
+      "osMatch": "review-label",
+      "identityStatus": "abbreviated"
+    },
+    {
+      "id": "skill_entry.18.11",
+      "category": "skill_entry",
+      "jp": "アイスゾーン",
+      "en": "Ice Storm",
+      "ru": "Ледяной вихрь",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410014001,
+        410014002
+      ],
+      "osLabels": [
+        "Ледяной вихрь"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.12",
+      "category": "skill_entry",
+      "jp": "アイステンペスト",
+      "en": "Ice Tempest",
+      "ru": "Ледяная буря",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410014003,
+        410014004
+      ],
+      "osLabels": [
+        "Ледяная буря"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.13",
+      "category": "skill_entry",
+      "jp": "ディレイドボム",
+      "en": "Time Bomb",
+      "ru": "Неотвратимый взрыв",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410004001
+      ],
+      "osLabels": [
+        "Неотвратимый взрыв"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.14",
+      "category": "skill_entry",
+      "jp": "サンダーストーム",
+      "en": "Thunder Storm",
+      "ru": "Гроза",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410024001,
+        410026001,
+        410026002,
+        410026003,
+        410026004
+      ],
+      "osLabels": [
+        "Гроза"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.18.15",
+      "category": "skill_entry",
+      "jp": "メテオストーム",
+      "en": "Meteor Shower",
+      "ru": "Метеорит",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410005001,
+        410005002,
+        410005003
+      ],
+      "osLabels": [
+        "Метеорит"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.0",
+      "category": "skill_entry",
+      "jp": "メモライズ",
+      "en": "Memorize",
+      "ru": "Двойной портал",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410000301
+      ],
+      "osLabels": [
+        "Двойной портал"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.1",
+      "category": "skill_entry",
+      "jp": "トランスポート",
+      "en": "Teleport",
+      "ru": "Телепорт",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410000201,
+        410000202,
+        410000203
+      ],
+      "osLabels": [
+        "Телепорт"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.2",
+      "category": "skill_entry",
+      "jp": "インテレット",
+      "en": "Intelletto",
+      "ru": "Множественные порталы",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410000401
+      ],
+      "osLabels": [
+        "Множественные порталы"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.3",
+      "category": "skill_entry",
+      "jp": "マインドスプリーム",
+      "en": "Supreme Mind",
+      "ru": "Сияние разума",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        420008001
+      ],
+      "osLabels": [
+        "Сияние разума"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.4",
+      "category": "skill_entry",
+      "jp": "ソウルブライト",
+      "en": "Soul Blight",
+      "ru": "Озарение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        420001001,
+        420001002,
+        420001003
+      ],
+      "osLabels": [
+        "Озарение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.5",
+      "category": "skill_entry",
+      "jp": "マナシールド",
+      "en": "Mana Shield",
+      "ru": "Магический щит",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        420002001,
+        420002002
+      ],
+      "osLabels": [
+        "Магический щит"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.6",
+      "category": "skill_entry",
+      "jp": "フォローウィンド",
+      "en": "Clear Mind",
+      "ru": "По следам ветра",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        420004001,
+        420004002
+      ],
+      "osLabels": [
+        "По следам ветра"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.7",
+      "category": "skill_entry",
+      "jp": "フライングエッジ",
+      "en": "Psychic Blade",
+      "ru": "Летящее лезвие",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        420005001,
+        420005002,
+        420005003,
+        420005004
+      ],
+      "osLabels": [
+        "Летящее лезвие"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.8",
+      "category": "skill_entry",
+      "jp": "ペインシェントウォール",
+      "en": "Blockade",
+      "ru": "Непреодолимая стена",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        420006001,
+        420006002
+      ],
+      "osLabels": [
+        "Непреодолимая стена"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.9",
+      "category": "skill_entry",
+      "jp": "コールサンドマン",
+      "en": "Summon Sandman",
+      "ru": "Песчаная буря",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        420007001,
+        420007002
+      ],
+      "osLabels": [
+        "Песчаная буря"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.19.10",
+      "category": "skill_entry",
+      "jp": "イーヴルプラント",
+      "en": "Malevolent Plant",
+      "ru": "Темное растение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        420009001
+      ],
+      "osLabels": [
+        "Темное растение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.0",
+      "category": "skill_entry",
+      "jp": "ダークフィッテスト",
+      "en": "Dark Shield",
+      "ru": "Темный рикошет",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430055001
+      ],
+      "osLabels": [
+        "Темный рикошет"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.1",
+      "category": "skill_entry",
+      "jp": "ステルストリップ",
+      "en": "Conceal",
+      "ru": "Массовая невидимость",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430059001
+      ],
+      "osLabels": [
+        "Массовая невидимость"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.2",
+      "category": "skill_entry",
+      "jp": "ポイズンシェル",
+      "en": "Infect",
+      "ru": "Ядовитый удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430052001,
+        430052002,
+        430052003
+      ],
+      "osLabels": [
+        "Ядовитый удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.3",
+      "category": "skill_entry",
+      "jp": "グルーミーエフェクト",
+      "en": "Gloom",
+      "ru": "Темная аура",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430051001
+      ],
+      "osLabels": [
+        "Темная аура"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.4",
+      "category": "skill_entry",
+      "jp": "ブラッドドレイン",
+      "en": "Blood Drain",
+      "ru": "Кража жизни",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430001001,
+        430001002,
+        430001003,
+        430001004
+      ],
+      "osLabels": [
+        "Кража жизни"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.5",
+      "category": "skill_entry",
+      "jp": "ベノムコロージョン",
+      "en": "Mind Venom",
+      "ru": "Гниение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430053001,
+        430053002,
+        430053003,
+        430053004,
+        430053005
+      ],
+      "osLabels": [
+        "Гниение"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.6",
+      "category": "skill_entry",
+      "jp": "ディスペル",
+      "en": "Dispel",
+      "ru": "Рассеивание",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440002001,
+        440002002,
+        440002003
+      ],
+      "osLabels": [
+        "Рассеивание"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.7",
+      "category": "skill_entry",
+      "jp": "レジストマリス",
+      "en": "Resist Malice",
+      "ru": "Сопр. тьме",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430054001
+      ],
+      "osLabels": [
+        "Сопротивляемость магии тьмы"
+      ],
+      "osMatch": "review-label",
+      "identityStatus": "abbreviated"
+    },
+    {
+      "id": "skill_entry.20.8",
+      "category": "skill_entry",
+      "jp": "エーテルフレア",
+      "en": "Undermine",
+      "ru": "Эфирная вспышка",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440004001,
+        440004002,
+        440004003,
+        440004004
+      ],
+      "osLabels": [
+        "Эфирная вспышка"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.9",
+      "category": "skill_entry",
+      "jp": "ヘイトリッドペスト",
+      "en": "Pestilence",
+      "ru": "Ненависть",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430056001,
+        430056002
+      ],
+      "osLabels": [
+        "Ненависть"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.10",
+      "category": "skill_entry",
+      "jp": "ストリップフォース",
+      "en": "Equalize",
+      "ru": "Срыв",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430057001,
+        430057002
+      ],
+      "osLabels": [
+        "Срыв"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.20.11",
+      "category": "skill_entry",
+      "jp": "ダークフレンジー",
+      "en": "Dark Frenzy",
+      "ru": "Темная грань",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        430058001,
+        430058002,
+        430058003
+      ],
+      "osLabels": [
+        "Темная грань"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.0",
+      "category": "skill_entry",
+      "jp": "タイムステイシス",
+      "en": "Stasis",
+      "ru": "Остановка времени",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440006001,
+        440006002
+      ],
+      "osLabels": [
+        "Остановка времени"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.1",
+      "category": "skill_entry",
+      "jp": "ホリッドミラージュ",
+      "en": "Leaden Hooves",
+      "ru": "Мираж",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440010001
+      ],
+      "osLabels": [
+        "Мираж"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.2",
+      "category": "skill_entry",
+      "jp": "フィーブル",
+      "en": "Enfeeble",
+      "ru": "Немощь",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440001001
+      ],
+      "osLabels": [
+        "Немощь"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.3",
+      "category": "skill_entry",
+      "jp": "サンドマントルネード",
+      "en": "Sandstorm",
+      "ru": "Песчаный вихрь",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        420003001
+      ],
+      "osLabels": [
+        "Песчаный вихрь"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.4",
+      "category": "skill_entry",
+      "jp": "サイオニックブラスト",
+      "en": "Psionic Blast",
+      "ru": "Мысленный удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440005001
+      ],
+      "osLabels": [
+        "Мысленный удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.5",
+      "category": "skill_entry",
+      "jp": "ウィークネス",
+      "en": "Weaken",
+      "ru": "Слабость",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440007001,
+        440007002
+      ],
+      "osLabels": [
+        "Слабость"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.6",
+      "category": "skill_entry",
+      "jp": "スロウイベイド",
+      "en": "Impede",
+      "ru": "Обуздание",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440008001
+      ],
+      "osLabels": [
+        "Обуздание"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.7",
+      "category": "skill_entry",
+      "jp": "レジストチャーム",
+      "en": "Resist Charm",
+      "ru": "Сопр. чарам",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440005501
+      ],
+      "osLabels": [
+        "Сопротивляемость чарам"
+      ],
+      "osMatch": "review-label",
+      "identityStatus": "abbreviated"
+    },
+    {
+      "id": "skill_entry.21.8",
+      "category": "skill_entry",
+      "jp": "チルストライク",
+      "en": "Icy Strike",
+      "ru": "Морозный удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        410013001
+      ],
+      "osLabels": [
+        "Морозный удар"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.9",
+      "category": "skill_entry",
+      "jp": "ベノムスワンプ",
+      "en": "Wasteland",
+      "ru": "Ядовитая топь",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440003001,
+        440003002,
+        440003003
+      ],
+      "osLabels": [
+        "Ядовитая топь"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.10",
+      "category": "skill_entry",
+      "jp": "サイレンストーム",
+      "en": "Siren Storm",
+      "ru": "Немая буря",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440009001,
+        440009002
+      ],
+      "osLabels": [
+        "Немая буря"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.21.11",
+      "category": "skill_entry",
+      "jp": "プレイグカース",
+      "en": "Cursed Bolt",
+      "ru": "Чума",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        440011001,
+        440011002
+      ],
+      "osLabels": [
+        "Чума"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.24.0",
+      "category": "skill_entry",
+      "jp": "メレーライディング",
+      "en": "Jousting",
+      "ru": "Конный бой",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        520001001
+      ],
+      "osLabels": [
+        "Конный бой"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.24.1",
+      "category": "skill_entry",
+      "jp": "メレーライディング",
+      "en": "Jousting",
+      "ru": "Конный бой",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        520001001
+      ],
+      "osLabels": [
+        "Конный бой"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.24.2",
+      "category": "skill_entry",
+      "jp": "ヤブサメライディング",
+      "en": "Horse Archer",
+      "ru": "Конная стрельба",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        520002001
+      ],
+      "osLabels": [
+        "Конная стрельба"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.24.3",
+      "category": "skill_entry",
+      "jp": "メディアライディング",
+      "en": "Median Riding",
+      "ru": "Конная магия",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        520003001
+      ],
+      "osLabels": [
+        "Конная магия"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.24.4",
+      "category": "skill_entry",
+      "jp": "サモンヴィークル",
+      "en": "Summon Vehicle",
+      "ru": "Вызов коня",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        520000001
+      ],
+      "osLabels": [
+        "Вызов коня"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill_entry.24.5",
+      "category": "skill_entry",
+      "jp": "ホースプロテクション",
+      "en": "Horse Guardian",
+      "ru": "Защита коня",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [
+        520004001
+      ],
+      "osLabels": [
+        "Защита коня"
+      ],
+      "osMatch": "same-label",
+      "identityStatus": "sameBranch"
+    },
+    {
+      "id": "skill.0",
+      "category": "skill",
+      "jp": "近接",
+      "en": "Melee",
+      "ru": "Ближний бой",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.1",
+      "category": "skill",
+      "jp": "斬る",
+      "en": "Slash",
+      "ru": "Секущий удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.2",
+      "category": "skill",
+      "jp": "突く",
+      "en": "Thrust",
+      "ru": "Колющий удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.3",
+      "category": "skill",
+      "jp": "払う",
+      "en": "Cleave",
+      "ru": "Рубящий удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.4",
+      "category": "skill",
+      "jp": "打撃",
+      "en": "Bash",
+      "ru": "Тяжелый удар",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.5",
+      "category": "skill",
+      "jp": "防御",
+      "en": "Defend",
+      "ru": "Оборона",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.6",
+      "category": "skill",
+      "jp": "技巧",
+      "en": "Technique",
+      "ru": "Тактика",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.7",
+      "category": "skill",
+      "jp": "射撃",
+      "en": "Shot",
+      "ru": "Стрельба",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.8",
+      "category": "skill",
+      "jp": "調合",
+      "en": "Alchemy",
+      "ru": "Ремесло",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.9",
+      "category": "skill",
+      "jp": "暗殺",
+      "en": "Assassination",
+      "ru": "Убийства",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.10",
+      "category": "skill",
+      "jp": "仕掛",
+      "en": "Trapping",
+      "ru": "Ловушки",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.11",
+      "category": "skill",
+      "jp": "回避",
+      "en": "Dodge",
+      "ru": "Уклонение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.12",
+      "category": "skill",
+      "jp": "祈祷",
+      "en": "Grace",
+      "ru": "Молитва",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.13",
+      "category": "skill",
+      "jp": "慈愛",
+      "en": "Banevolence",
+      "ru": "Исцеление",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.14",
+      "category": "skill",
+      "jp": "祝福",
+      "en": "Blessing",
+      "ru": "Благословение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.15",
+      "category": "skill",
+      "jp": "祓魔",
+      "en": "Exorcism",
+      "ru": "Экзорцизм",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.16",
+      "category": "skill",
+      "jp": "聖歌",
+      "en": "Hymn",
+      "ru": "Песнопения",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.17",
+      "category": "skill",
+      "jp": "魔術",
+      "en": "Magic",
+      "ru": "Магия",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.18",
+      "category": "skill",
+      "jp": "元素",
+      "en": "Elemental",
+      "ru": "Магия стихий",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.19",
+      "category": "skill",
+      "jp": "具現",
+      "en": "Invocation",
+      "ru": "Воплощение",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.20",
+      "category": "skill",
+      "jp": "暗黒",
+      "en": "Darkness",
+      "ru": "Магия тьмы",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.21",
+      "category": "skill",
+      "jp": "惑乱",
+      "en": "Confusion",
+      "ru": "Чары",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.22",
+      "category": "skill",
+      "jp": "特殊",
+      "en": "Special",
+      "ru": "Особые",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.23",
+      "category": "skill",
+      "jp": "種族",
+      "en": "Racial",
+      "ru": "Расовые",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    },
+    {
+      "id": "skill.24",
+      "category": "skill",
+      "jp": "騎乗",
+      "en": "Horsemanship",
+      "ru": "Верховая езда",
+      "reference": "Legacy 2.00 source + approved RU by identical term ID",
+      "osIds": [],
+      "osLabels": [],
+      "osMatch": "not-mapped",
+      "identityStatus": null
+    }
+  ]
+}
