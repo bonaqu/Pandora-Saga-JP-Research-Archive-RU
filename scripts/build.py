@@ -75,6 +75,16 @@ def main():
     dated_rows=''.join('<tr><td>'+esc(x['id'])+'</td><td>'+esc(x.get('title',''))+'</td><td>'+esc(x['status'])+'</td><td>'+esc(x.get('post_count',''))+'</td></tr>' for x in dated)
     topic_rows=''.join('<li><a href="pages/'+id+'.html">'+esc(title)+'</a></li>' for id,title in [('200','Лук, следопыт и лучник'),('201','Вопросы новичков'),('202','Маги и оглушение'),('203','Характеристики и навыки')])
     dated_html='<h2>Ранние темы и проверка сообщений</h2><ul>'+topic_rows+'</ul><p><a href="'+esc(forum['datedRun'])+'">Датированный отчёт CI</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Заголовок</th><th>Статус</th><th>Блоки сообщений</th></tr></thead><tbody>'+dated_rows+'</tbody></table></div>'
+    editorial=json.loads((ROOT/'data'/'forum-editorial.json').read_text(encoding='utf-8'))
+    editorial_html='<h2>Русские конспекты конкретных сообщений</h2><p>'+esc(editorial['note'])+'</p><p><a href="'+esc(editorial['run'])+'">Отчёт редакционной выборки</a> · <a href="forum-editorial.json">JSON</a></p>'
+    for thread in editorial['threads']:
+        editorial_html+='<h3><a href="pages/'+esc(thread['id'])+'.html">'+esc(thread['title'])+'</a></h3><p><a href="'+esc(thread['snapshot'])+'">Архив темы</a></p><ol>'
+        for post in thread['posts']:
+            editorial_html+='<li><strong>№'+esc(post['post'])+' — '+esc(post['kind'])+'</strong><p>'+esc(post['summary'])+'</p></li>'
+        editorial_html+='</ol>'
+    editorial_html+='<p>Тема 201: 368 структурных блоков, кодировка требует восстановления. Тема 203: один блок, редактура не выполнена. Тема 202: снимок по проверенному запросу не найден.</p>'
+    dated_html+=editorial_html
+    shutil.copyfile(ROOT/'data'/'forum-editorial.json',OUT/'forum-editorial.json')
     forum_rows=''.join('<li><a href="pages/200.html">'+esc(t['title'])+'</a> · '+esc(t['thread'])+'</li>' for t in forum['selectedTopics'])
     put('forums.html',page('Восстановление форумов','<p>'+esc(forum['note'])+'</p><p><a href="'+esc(forum['run'])+'">Журнал</a> · <a href="forum-index-evidence.json">JSON</a></p><ul>'+forum_rows+'</ul><p><a href="pages/063.html">Ветка вопросов 2ch №16</a> · <a href="pages/199.html">Предыдущая ветка вопросов</a></p>'+dated_html))
     shutil.copyfile(ROOT/'data'/'forum-index-evidence.json',OUT/'forum-index-evidence.json')

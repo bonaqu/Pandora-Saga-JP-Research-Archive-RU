@@ -297,12 +297,44 @@
       "status": "no-snapshot-reported",
       "snapshot": {},
       "requested_date": "20110101"
+    },
+    {
+      "id": "201",
+      "original": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1199082745/",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20090330012946/http://jbbs.livedoor.jp:80/bbs/read.cgi/game/40362/1199082745",
+        "timestamp": "20090330012946"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46300427715"
+    },
+    {
+      "id": "202",
+      "original": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1198349609/",
+      "status": "no-snapshot-reported",
+      "snapshot": {},
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46300427715"
+    },
+    {
+      "id": "203",
+      "original": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20090303100707/http://jbbs.livedoor.jp:80/bbs/read.cgi/game/40362/1201691144/",
+        "timestamp": "20090303100707"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46300427715"
     }
   ],
   "runs": [
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299236820",
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299511910",
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299923764",
-    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46300202827"
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46300202827",
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46300427715"
   ]
 }
