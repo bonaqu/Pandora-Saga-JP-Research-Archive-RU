@@ -75,7 +75,7 @@ def publish(root,out,ready,rows,put,page,esc):
                 if e.get(field):
                     u=urlsplit(e[field])
                     assert u.scheme=='https' and u.hostname and not u.username and not u.password
-                    credits+=' · <a target="_blank" rel="noopener noreferrer" href="'+esc(e[field])+'">'+label+'</a>'
+                    credits+=' · '+label+': <span class="source-url">'+esc(e[field])+'</span>'
             body='<p>'+esc(name)+' · '+menu+'</p><iframe class="local-edition" title="'+esc(r['ru'])+'" sandbox="allow-same-origin allow-top-navigation-by-user-activation" src="../local-content/'+esc(e['file'])+'"></iframe><p class="meta">Неофициальная русская редакция · Источник: '+esc(e['originalUrl'])+credits+'</p>'
             put('localized/'+rid+'.html',page(r['ru'],body,'../'))
     put('localization-index.json',json.dumps({'version':1,'pages':list(ready.values())},ensure_ascii=False,indent=2))

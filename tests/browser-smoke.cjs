@@ -36,7 +36,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    assert.equal(await wiki.locator('[data-race]').count(),6);
    await wiki.locator('.contents a[href="#pvp"]').click();
    assert.equal(await wiki.locator('#pvp').evaluate(el=>el.ownerDocument.location.hash),'#pvp');
-   assert.equal(await page.locator('a[href*="creativecommons.org/licenses/by-sa/4.0"]').count(),1);
+   assert.equal(await page.locator('a[href*="creativecommons.org/licenses/by-sa/4.0"]').count(),0);assert(await page.locator('.source-url').filter({hasText:'creativecommons.org/licenses/by-sa/4.0'}).count()>0);
    await page.setViewportSize({width:390,height:844});
    assert(await wiki.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    await page.setViewportSize({width:1366,height:768});
@@ -53,6 +53,12 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
      await page.waitForURL('**/localized/428.html');
    }
  }
+ await page.goto(base+'/portal-preview/index.html');assert.equal(await page.locator('.portal-section').count(),6);
+ await page.locator('.portal-section[href="races.html"]').click();assert.equal(await page.locator('.portal-entry').count(),6);
+ await page.locator('.portal-related a').click();await page.waitForURL('**/localized/428.html#races');
+ await page.frameLocator('iframe.local-edition').locator('#races').waitFor();
+ assert.equal(await page.frameLocator('iframe.local-edition').locator('#races').evaluate(el=>el.ownerDocument.location.hash),'#races');
+ await page.setViewportSize({width:390,height:844});await page.goto(base+'/portal-preview/classes.html');assert.equal(await page.locator('.portal-entry').count(),4);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));await page.setViewportSize({width:1366,height:768});
  await page.goto(base+'/fourth-jobs.html');assert.equal(await page.locator('#termrows tr').count(),32);await page.locator('#termq').fill('Gunslinger');assert.equal(await page.locator('#termrows tr:visible').count(),1);await page.goto(base+'/rights.html');assert(await page.getByText('Запросы подготовлены, не отправлены.',{exact:false}).count()>0);await page.goto(base+'/media.html');assert.equal(requests,0);assert(await page.locator('.load-media').count()>=19);await page.locator('.load-media').first().click();await page.locator('.media-slot img:visible').first().waitFor();assert.equal(requests,1);await page.locator('.load-media').first().click();assert.equal(await page.locator('.media-slot img').count(),0);
  await page.setViewportSize({width:390,height:844});await page.goto(base+'/index.html');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
  await page.goto(base+'/sites/other-daijiten-dip-jp.html');assert(await page.getByText('Дочерние адреса',{exact:false}).count()>0);assert.equal(await page.locator('a[href*="translate.yandex.ru"]').count(),0);

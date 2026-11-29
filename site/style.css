@@ -17,3 +17,5 @@ nav{gap:8px 18px;font-size:.95rem}nav>a,nav summary{font-weight:600;text-decorat
 
 /* Give local site editions more of the window, while keeping their own CSS isolated. */
 main:has(>.local-edition){max-width:1600px;padding-top:10px}main:has(>.local-edition)>h1{font-size:clamp(1.25rem,3vw,1.8rem);margin:.4em 0}.local-edition{height:80vh;border-radius:4px}
+
+.nav-unavailable{font-size:.86rem;color:var(--muted);padding:6px 10px;display:block}.source-url{overflow-wrap:anywhere;word-break:break-word}header nav{padding-top:8px;padding-bottom:8px}header .nav-menu summary{font-size:.91rem;white-space:nowrap}header .nav-menu{min-width:0} @media(max-width:600px){header .nav-menu summary{white-space:normal}}

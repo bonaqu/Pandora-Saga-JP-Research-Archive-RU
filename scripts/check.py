@@ -210,3 +210,22 @@ assert 'Полных локальных страниц об игре: '+str(sum(
 assert 'Связанных исторических статей: '+str(sum(x.get('topic')=='publisher-history' for x in local)) in home
 assert 'id="research-tools"' in (root/'queue.html').read_text(encoding='utf-8')
 print('Game-first reader navigation and separate context counter checked')
+
+# The portal preview is never counted as a complete localized edition.
+preview=json.loads((root/'portal-preview/index.json').read_text(encoding='utf-8'))
+assert preview['status']=='navigation-preview-not-localized'
+assert len(preview['sections'])==7
+assert all(x['localPath'] is None or x['sourceId'] in ready for x in preview['records'])
+for key in preview['sections']:
+    p=root/'portal-preview'/ (key+'.html')
+    text=p.read_text(encoding='utf-8')
+    assert 'МАКЕТ' in text and 'crest.svg' in text and 'style.css' in text
+    parser=Links();parser.feed(text)
+    assert all(not urlsplit(x).scheme and not urlsplit(x).netloc for x in parser.links),p
+for p in (root/'localized').glob('*.html'):
+    parser=Links();parser.feed(p.read_text(encoding='utf-8'))
+    assert all(not urlsplit(x).scheme and not urlsplit(x).netloc for x in parser.links),p
+for p in (root/'local-content/wikipedia').glob('*.html'):
+    parser=Links();parser.feed(p.read_text(encoding='utf-8'))
+    assert all('/pages/' not in x for x in parser.links),p
+print('Seven local portal preview routes, static CSS/SVG and local-only reader links checked')
