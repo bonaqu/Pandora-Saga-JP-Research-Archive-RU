@@ -152,7 +152,13 @@
         }
       ],
       "id": "226",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "226",
+        "original": "http://tazdaxer.blog.ocn.ne.jp/blog/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101128"
+      }
     },
     {
       "url": "http://kiye08.blog77.fc2.com/",
@@ -164,7 +170,13 @@
         }
       ],
       "id": "227",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "227",
+        "original": "http://kiye08.blog77.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101128"
+      }
     },
     {
       "url": "http://xcirnox.blog86.fc2.com/",
@@ -176,7 +188,13 @@
         }
       ],
       "id": "228",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "228",
+        "original": "http://xcirnox.blog86.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101128"
+      }
     },
     {
       "url": "http://www2.tbb.t-com.ne.jp/bloodymary/index.html",
@@ -188,7 +206,13 @@
         }
       ],
       "id": "229",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "229",
+        "original": "http://www2.tbb.t-com.ne.jp/bloodymary/index.html",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101128"
+      }
     },
     {
       "url": "http://tsukivoice.blog66.fc2.com/",
@@ -200,7 +224,22 @@
         }
       ],
       "id": "230",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "230",
+        "original": "http://tsukivoice.blog66.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20121116150618/http://tsukivoice.blog66.fc2.com:80/",
+          "timestamp": "20121116150618"
+        },
+        "title": "【静月】夢幻の月のつぶやきblog ",
+        "encoding": "utf-8",
+        "asset_count": 25,
+        "error": null
+      }
     },
     {
       "url": "http://tendoublog.blog121.fc2.com/",
@@ -212,7 +251,13 @@
         }
       ],
       "id": "231",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "231",
+        "original": "http://tendoublog.blog121.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101128"
+      }
     },
     {
       "url": "http://jin666666.blog24.fc2.com/",
@@ -224,7 +269,13 @@
         }
       ],
       "id": "232",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "232",
+        "original": "http://jin666666.blog24.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101128"
+      }
     },
     {
       "url": "http://koume528.blog29.fc2.com/",
@@ -236,7 +287,13 @@
         }
       ],
       "id": "233",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "233",
+        "original": "http://koume528.blog29.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101128"
+      }
     },
     {
       "url": "http://ameblo.jp/mazka-klein",
@@ -248,7 +305,22 @@
         }
       ],
       "id": "234",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "234",
+        "original": "http://ameblo.jp/mazka-klein",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20201031095626/https://ameblo.jp/mazka-klein",
+          "timestamp": "20201031095626"
+        },
+        "title": "ちびマツカのブログ",
+        "encoding": "utf-8",
+        "asset_count": 68,
+        "error": null
+      }
     },
     {
       "url": "http://hakurei1224.blog31.fc2.com/",
@@ -260,7 +332,13 @@
         }
       ],
       "id": "235",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "235",
+        "original": "http://hakurei1224.blog31.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101128"
+      }
     },
     {
       "url": "http://www2.hp-ez.com/hp/glowmoon/page1",
@@ -272,7 +350,13 @@
         }
       ],
       "id": "236",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "236",
+        "original": "http://www2.hp-ez.com/hp/glowmoon/page1",
+        "status": "no-snapshot-reported",
+        "requested_date": "20090505"
+      }
     },
     {
       "url": "http://panfal.blog49.fc2.com/",
@@ -284,7 +368,22 @@
         }
       ],
       "id": "237",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "237",
+        "original": "http://panfal.blog49.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20090910085944/http://panfal.blog49.fc2.com:80/",
+          "timestamp": "20090910085944"
+        },
+        "title": "戦争なのよね〜",
+        "encoding": "euc-jp",
+        "asset_count": 28,
+        "error": null
+      }
     },
     {
       "url": "http://www12.ocn.ne.jp/~p_marian/",
@@ -301,7 +400,22 @@
         }
       ],
       "id": "238",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "238",
+        "original": "http://www12.ocn.ne.jp/~p_marian/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20110608050243/http://www12.ocn.ne.jp/~p_marian/",
+          "timestamp": "20110608050243"
+        },
+        "title": "パンドラサーガ 〓月の光〓 web site",
+        "encoding": "cp932",
+        "asset_count": 19,
+        "error": null
+      }
     },
     {
       "url": "http://sassimasen.blog43.fc2.com/",
@@ -313,7 +427,22 @@
         }
       ],
       "id": "239",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "239",
+        "original": "http://sassimasen.blog43.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20081218131116/http://sassimasen.blog43.fc2.com:80/",
+          "timestamp": "20081218131116"
+        },
+        "title": "殺氏の戦地",
+        "encoding": "euc-jp",
+        "asset_count": 24,
+        "error": null
+      }
     },
     {
       "url": "http://runpa712.blog38.fc2.com/",
@@ -325,7 +454,13 @@
         }
       ],
       "id": "240",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "240",
+        "original": "http://runpa712.blog38.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20090505"
+      }
     },
     {
       "url": "http://1st.geocities.jp/hp_peacemaker/",
@@ -337,7 +472,22 @@
         }
       ],
       "id": "241",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "241",
+        "original": "http://1st.geocities.jp/hp_peacemaker/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20090413104422/http://1st.geocities.jp:80/hp_peacemaker/",
+          "timestamp": "20090413104422"
+        },
+        "title": "パンドラサーガ　ピースメーカー",
+        "encoding": "euc_jp",
+        "asset_count": 17,
+        "error": null
+      }
     },
     {
       "url": "http://chorissu.blog23.fc2.com/",
@@ -349,7 +499,13 @@
         }
       ],
       "id": "242",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "242",
+        "original": "http://chorissu.blog23.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20090505"
+      }
     },
     {
       "url": "http://mxrx.blog56.fc2.com/",
@@ -361,7 +517,22 @@
         }
       ],
       "id": "243",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "243",
+        "original": "http://mxrx.blog56.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20190516160618/http://mxrx.blog56.fc2.com/",
+          "timestamp": "20190516160618"
+        },
+        "title": "MIRIPO＠ゲーセン放浪記 - FC2 BLOG パスワード認証",
+        "encoding": "utf-8",
+        "asset_count": 10,
+        "error": null
+      }
     },
     {
       "url": "http://perlpink.blog121.fc2.com/",
@@ -373,7 +544,22 @@
         }
       ],
       "id": "244",
-      "status": "registered-link"
+      "status": "failed",
+      "probe": {
+        "id": "244",
+        "original": "http://perlpink.blog121.fc2.com/",
+        "status": "failed",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20090304231033/http://perlpink.blog121.fc2.com:80/",
+          "timestamp": "20090304231033"
+        },
+        "title": null,
+        "encoding": null,
+        "asset_count": null,
+        "error": "unable to decode without replacement"
+      }
     },
     {
       "url": "http://highlander.sokushinbutsu.com/",
@@ -385,7 +571,22 @@
         }
       ],
       "id": "245",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "245",
+        "original": "http://highlander.sokushinbutsu.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20090416050133/http://highlander.sokushinbutsu.com:80/",
+          "timestamp": "20090416050133"
+        },
+        "title": "Highlander／PANDORA SAGA",
+        "encoding": "cp932",
+        "asset_count": 12,
+        "error": null
+      }
     },
     {
       "url": "http://peacemaker33.blog.fc2.com/",
@@ -397,7 +598,22 @@
         }
       ],
       "id": "246",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "246",
+        "original": "http://peacemaker33.blog.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20140804041045/http://peacemaker33.blog.fc2.com/",
+          "timestamp": "20140804041045"
+        },
+        "title": "狩りとPKと戦争と ... ",
+        "encoding": "utf-8",
+        "asset_count": 37,
+        "error": null
+      }
     },
     {
       "url": "http://feireng.blog.fc2.com/",
@@ -409,7 +625,22 @@
         }
       ],
       "id": "247",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "247",
+        "original": "http://feireng.blog.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20140804015849/http://feireng.blog.fc2.com/",
+          "timestamp": "20140804015849"
+        },
+        "title": "菲仁備忘録",
+        "encoding": "utf-8",
+        "asset_count": 26,
+        "error": null
+      }
     },
     {
       "url": "http://iktusn0124.web.fc2.com/",
@@ -421,7 +652,22 @@
         }
       ],
       "id": "248",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "248",
+        "original": "http://iktusn0124.web.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20140804012205/http://iktusn0124.web.fc2.com/",
+          "timestamp": "20140804012205"
+        },
+        "title": "☆一騎当千☆のホームページ",
+        "encoding": "cp932",
+        "asset_count": 34,
+        "error": null
+      }
     },
     {
       "url": "http://glorydays.me/reichskreis/",
@@ -433,7 +679,13 @@
         }
       ],
       "id": "249",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "249",
+        "original": "http://glorydays.me/reichskreis/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20130626"
+      }
     },
     {
       "url": "http://mmosansaku.blog.fc2.com/",
@@ -822,5 +1074,8 @@
       "id": "279",
       "status": "registered-link"
     }
+  ],
+  "probeRuns": [
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46301963645"
   ]
 }

@@ -1,0 +1,1 @@
+'use strict';chrome.action.onClicked.addListener(async tab=>{if(!tab.id||!/^https?:\/\//i.test(tab.url||''))return;try{await chrome.scripting.executeScript({target:{tabId:tab.id},files:['terms.js','core.js','reader.js']})}catch(e){console.warn('Pandora reader:',e?.message||e)}});

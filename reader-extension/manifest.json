@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Pandora Saga — японский читатель",
+  "version": "0.1.0",
+  "description": "Локальный словарь игровых названий и опциональный перевод видимого текста. Без внешнего API.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Pandora Saga JP → RU"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

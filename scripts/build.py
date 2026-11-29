@@ -2,6 +2,7 @@ from pathlib import Path
 from library import build_library
 from official import build_official
 from fans import build_fans
+from reader import build_reader
 import csv, html, json, shutil, zipfile
 from collections import Counter
 from urllib.parse import urlsplit
@@ -15,7 +16,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'fansites.html">Фан-сайты</a> · <a href="'+depth+'catalog.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'fansites.html">Фан-сайты</a> · <a href="'+depth+'catalog.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'reader.html">Перевод оригиналов</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -108,6 +109,7 @@ def main():
     stats=' · '.join(esc(STATUS.get(k,k))+': '+str(v) for k,v in sorted(counts.items()))
     put('catalog.html',page('Pandora Saga — японский архив знаний','<p><a href="library.html"><strong>Открыть библиотеку сайтов →</strong></a></p><p>Русские конспекты японских источников; оригинальное оформление доступно по ссылкам на источники.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p>'+progress+'<p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
     cross=json.loads((ROOT/'data'/'terminology-crosswalk.json').read_text(encoding='utf-8'))
+    reader_count=build_reader(cross,put,page,esc,ROOT,OUT)
     assert len({x['id'] for x in cross['rows']})==len(cross['rows'])
     crossrows=''.join('<tr>'+''.join('<td>'+esc(v)+'</td>' for v in (x['jp'],x['en'],x['ru'],x['id'],', '.join(map(str,x['osIds'])),', '.join(x['osLabels']),x['osMatch']))+'</tr>' for x in cross['rows'])
     put('crosswalk.html',page('Сверка игровой терминологии по ID','<p>Источники: исходные японские названия Legacy 2.00, утверждённые русские переводы Modern и соответствия OS из Build Studio. Это соответствие названий, не доказательство равенства механик. Совпадение ID в таблице переводов отличается от сопоставления ID OS.</p><p><strong>'+str(len(cross['rows']))+' записей</strong> · <a href="terminology-crosswalk.json">JSON с версиями источников</a></p><label>Поиск <input id="termq" placeholder="JP / RU / EN / ID"></label><p id="termcount" aria-live="polite"></p><div class="scroll"><table><thead><tr><th>日本語</th><th>EN</th><th>RU</th><th>ID Modern/Old</th><th>ID OS</th><th>Подпись OS</th><th>Сопоставление</th></tr></thead><tbody id="termrows">'+crossrows+'</tbody></table></div><script src="terms.js"></script>'))
@@ -141,5 +143,5 @@ def main():
         for p in sorted(OUT.rglob('*')):
             if p.is_file() and p.name!='archive.zip': z.write(p,p.relative_to(OUT))
     with zipfile.ZipFile(OUT/'archive.zip') as z: assert z.testzip() is None
-    print(json.dumps({'sites':site_count,'official':official_count,'registered_fansites':fan_count,'sources':len(rows),'terms':len(terms),'crosswalk':len(cross['rows']),'statuses':counts},ensure_ascii=False))
+    print(json.dumps({'sites':site_count,'official':official_count,'registered_fansites':fan_count,'sources':len(rows),'terms':len(terms),'crosswalk':len(cross['rows']),'reader_terms':reader_count,'statuses':counts},ensure_ascii=False))
 if __name__=='__main__': main()
