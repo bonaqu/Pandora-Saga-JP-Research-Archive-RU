@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Pandora Saga — японский читатель",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Локальный словарь игровых названий и опциональный перевод видимого текста. Без внешнего API.",
   "permissions": [
     "activeTab",
@@ -12,5 +12,28 @@
   },
   "background": {
     "service_worker": "background.js"
-  }
+  },
+  "host_permissions": [
+    "https://web.archive.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.archive.org/web/*"
+      ],
+      "js": [
+        "auto-bridge.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://bonaqu.github.io/Pandora-Saga-JP-Research-Archive-RU/*"
+      ],
+      "js": [
+        "site-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
 }

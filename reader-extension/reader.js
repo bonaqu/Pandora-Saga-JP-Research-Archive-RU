@@ -56,4 +56,11 @@ const undo=button('Вернуть оригинал',()=>{let n=0;for(const [node
 const close=button('Скрыть',()=>{host.hidden=true});
 function toggle(){preview.disabled=glossary.disabled=translate.disabled=undo.disabled=busy;stop.disabled=!busy}
 toggle();
+if(location.hash==='#psru=1'){
+ if(typeof globalThis.Translator?.create==='function')translate.click();
+ else{
+  glossary.click();
+  status.textContent='Игровые названия подставлены. Локальная модель японский → русский недоступна: включите встроенный перевод страницы браузера.';
+ }
+}
 })();
