@@ -1,5 +1,6 @@
 from pathlib import Path
 from library import build_library
+from official import build_official
 import csv, html, json, shutil, zipfile
 from collections import Counter
 from urllib.parse import urlsplit
@@ -13,7 +14,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -37,6 +38,7 @@ def main():
     by_archive={e['id']:e for e in evidence['results']}
     replay=json.loads((ROOT/'data'/'replay-evidence.json').read_text(encoding='utf-8'))
     replay_by_id={e['id']:e for e in replay['results'] if e['status']=='replay-retrieved'}
+    official_count=build_official(rows,evidence,put,page,esc,ROOT,OUT)
     site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT)
     shutil.copyfile(ROOT/'site'/'library.js',OUT/'library.js')
     cards=[]
@@ -137,5 +139,5 @@ def main():
         for p in sorted(OUT.rglob('*')):
             if p.is_file() and p.name!='archive.zip': z.write(p,p.relative_to(OUT))
     with zipfile.ZipFile(OUT/'archive.zip') as z: assert z.testzip() is None
-    print(json.dumps({'sites':site_count,'sources':len(rows),'terms':len(terms),'crosswalk':len(cross['rows']),'statuses':counts},ensure_ascii=False))
+    print(json.dumps({'sites':site_count,'official':official_count,'sources':len(rows),'terms':len(terms),'crosswalk':len(cross['rows']),'statuses':counts},ensure_ascii=False))
 if __name__=='__main__': main()
