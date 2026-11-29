@@ -63,69 +63,75 @@ def run(args,fetcher):
         if not '2007'<=stamp[:4]<='2020':continue
         groups.setdefault(site_name(url),[]).append((url,stamp))
     stop=None
-    for name,group in groups.items():
-        folder=output/name;folder.mkdir(exist_ok=True);(folder/'raw').mkdir(exist_ok=True)
-        p=folder/'manifest.json'
-        m=json.loads(p.read_text(encoding='utf-8')) if p.exists() else {'version':1,'scope':scope(group[0][0]),'records':{}}
-        q=deque((u,'page',0,stamp) for u,stamp in group);seen=set();pages=assets=0
-        try:
-            while q:
-                url,kind,depth,stamp=q.popleft()
-                if url in seen or excluded(url) or not same_scope(url,group[0][0]):continue
-                seen.add(url)
-                rec=m['records'].get(url,{})
-                if rec.get('status')!='downloaded':
-                    if kind=='page':
-                        if pages>=args.max_pages:continue
-                        pages+=1
-                    else:
-                        if assets>=args.max_assets:continue
-                        assets+=1
-                if rec.get('status')=='downloaded':
-                    raw=safe_file(folder,rec['raw']).read_bytes()
-                    if digest(raw)!=rec['sha256']:raise ValueError('cached file hash mismatch '+url)
-                    fmt=rec['format'];actual=rec['actual'];date=rec['timestamp'];charset=rec.get('charset')
-                else:
-                    try:
-                        replay='https://web.archive.org/web/'+stamp+'id_/'+quote(url,safe=":/?&=;%+,$!~*'()@[]")
-                        raw,mime,charset,final,date,actual=fetcher.get(replay)
-                        if not same_scope(actual,group[0][0]):raise ValueError('redirect to another site')
-                        fmt,ext=classify(raw,mime,url,kind)
-                        if not ext:raise ValueError(fmt)
-                        rel='raw/'+key(url)+'.bin';safe_file(folder,rel).write_bytes(raw)
-                        clean=('pages/' if fmt=='html' else 'assets/')+key(url)+ext if fmt in ('html','css','image','font') else None
-                        rec={'status':'downloaded','requested':url,'actual':actual,'timestamp':date,'replay':final,'mime':mime,'charset':charset,'format':fmt,'raw':rel,'clean':clean,'bytes':len(raw),'sha256':digest(raw)}
-                        m['records'][url]=rec
-                        print(f'{name}: {kind} {fmt} {url}',flush=True)
-                    except StopImport:raise
-                    except Exception as e:
-                        m['records'][url]={'status':'unresolved','error':str(e)}
-                        print('Unavailable:',url,str(e),flush=True);continue
-                try:
-                    if fmt=='html':
-                        soup,enc=parse(raw,charset)
-                        rec['encoding']=enc
-                        for u,k in links(soup,actual):
-                            if k=='asset' or depth<args.depth:q.append((u,k,depth+(k=='page'),date))
-                    elif fmt=='css':
-                        css,enc=decode(raw,charset);rec['encoding']=enc
-                        for v in css_refs(css):
-                            u=original(v,actual)
-                            if not excluded(u):q.append((u,'asset',depth,date))
-                except (UnicodeError,ValueError) as e:
-                    rec['parseError']=str(e)
-                    print('Manual review required:',url,str(e),flush=True)
-                save_manifest(folder,m)
-        except StopImport as e:
-            stop=str(e)
-        finally:save_manifest(folder,m)
-        if stop:break
+    # Visit seed pages across all sites before spending the budget on child pages.
+    phases=[True,False] if getattr(args,'root_first',False) else [False]
+    for roots_only in phases:
+      if stop:break
+      for name,group in groups.items():
+          folder=output/name;folder.mkdir(exist_ok=True);(folder/'raw').mkdir(exist_ok=True)
+          p=folder/'manifest.json'
+          m=json.loads(p.read_text(encoding='utf-8')) if p.exists() else {'version':1,'scope':scope(group[0][0]),'records':{}}
+          q=deque((u,'page',0,stamp) for u,stamp in group);seen=set();pages=assets=0
+          try:
+              while q:
+                  url,kind,depth,stamp=q.popleft()
+                  if url in seen or excluded(url) or not same_scope(url,group[0][0]):continue
+                  seen.add(url)
+                  rec=m['records'].get(url,{})
+                  if getattr(args,'skip_known_404',False) and rec.get('status')=='unresolved' and ('HTTP Error 404' in rec.get('error','') or 'nonhistorical replay' in rec.get('error','')):continue
+                  if rec.get('status')!='downloaded':
+                      if kind=='page':
+                          if pages>=args.max_pages:continue
+                          pages+=1
+                      else:
+                          if assets>=args.max_assets:continue
+                          assets+=1
+                  if rec.get('status')=='downloaded':
+                      raw=safe_file(folder,rec['raw']).read_bytes()
+                      if digest(raw)!=rec['sha256']:raise ValueError('cached file hash mismatch '+url)
+                      fmt=rec['format'];actual=rec['actual'];date=rec['timestamp'];charset=rec.get('charset')
+                  else:
+                      try:
+                          replay='https://web.archive.org/web/'+stamp+'id_/'+quote(url,safe=":/?&=;%+,$!~*'()@[]")
+                          raw,mime,charset,final,date,actual=fetcher.get(replay)
+                          if not same_scope(actual,group[0][0]):raise ValueError('redirect to another site')
+                          fmt,ext=classify(raw,mime,url,kind)
+                          if not ext:raise ValueError(fmt)
+                          rel='raw/'+key(url)+'.bin';safe_file(folder,rel).write_bytes(raw)
+                          clean=('pages/' if fmt=='html' else 'assets/')+key(url)+ext if fmt in ('html','css','image','font') else None
+                          rec={'status':'downloaded','requested':url,'actual':actual,'timestamp':date,'replay':final,'mime':mime,'charset':charset,'format':fmt,'raw':rel,'clean':clean,'bytes':len(raw),'sha256':digest(raw)}
+                          m['records'][url]=rec
+                          print(f'{name}: {kind} {fmt} {url}',flush=True)
+                      except StopImport:raise
+                      except Exception as e:
+                          m['records'][url]={'status':'unresolved','error':str(e)}
+                          print('Unavailable:',url,str(e),flush=True);continue
+                  try:
+                      if fmt=='html':
+                          soup,enc=parse(raw,charset)
+                          rec['encoding']=enc
+                          for u,k in links(soup,actual):
+                              if not roots_only and (k=='asset' or depth<args.depth):q.append((u,k,depth+(k=='page'),date))
+                      elif fmt=='css':
+                          css,enc=decode(raw,charset);rec['encoding']=enc
+                          for v in css_refs(css):
+                              u=original(v,actual)
+                              if not roots_only and not excluded(u):q.append((u,'asset',depth,date))
+                  except (UnicodeError,ValueError) as e:
+                      rec['parseError']=str(e)
+                      print('Manual review required:',url,str(e),flush=True)
+                  save_manifest(folder,m)
+          except StopImport as e:
+              stop=str(e)
+          finally:save_manifest(folder,m)
+          if stop:break
     print('Requests:',fetcher.requests,'Output:',output,flush=True)
     if stop:print('Stopped safely:',stop,flush=True)
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('urls',nargs='*');p.add_argument('--id',dest='ids',action='append',default=[])
     p.add_argument('--fans',action='store_true');p.add_argument('--registry',action='store_true')
+    p.add_argument('--skip-known-404',action='store_true');p.add_argument('--root-first',action='store_true')
     p.add_argument('--date',default='20101128');p.add_argument('--output',default=str(ROOT/'raw_import'))
     p.add_argument('--depth',type=int,default=2);p.add_argument('--max-pages',type=int,default=25)
     p.add_argument('--max-assets',type=int,default=100);p.add_argument('--max-requests',type=int,default=150)

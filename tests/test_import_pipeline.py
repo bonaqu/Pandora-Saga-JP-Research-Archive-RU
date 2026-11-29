@@ -3,6 +3,8 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from import_common import *
 from clean_wayback_html import clean_html,clean_css,clean_site
+from import_wayback import recover
+import zipfile
 from dom_translation import packet,apply,structure
 from fetch_wayback_site import ArchiveRedirect, run
 from types import SimpleNamespace
@@ -69,6 +71,24 @@ class ImportTests(unittest.TestCase):
             records=json.loads(next(Path(d).glob('*/manifest.json')).read_text())['records']
             self.assertEqual(len(records),3)
             self.assertTrue(all(v['status']=='downloaded' for v in records.values()))
+    def test_recovery_when_windows_directory_is_locked(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/'raw_import';folder=root/'site';(folder/'raw').mkdir(parents=True)
+            raw=b'<html><body>test</body></html>';(folder/'raw/a.bin').write_bytes(raw)
+            rec={'status':'downloaded','actual':'http://a.jp/','timestamp':'20101128000000','format':'html','clean':'pages/a.html','raw':'raw/a.bin','sha256':digest(raw)}
+            (folder/'manifest.json').write_text(json.dumps({'records':{'http://a.jp/':rec}}),encoding='utf-8')
+            (folder/'clean').mkdir()
+            (folder/'clean/old.txt').write_text('keep')
+            with patch('clean_wayback_html.shutil.copyfile',side_effect=PermissionError('WinError 5')),patch('clean_wayback_html.time.sleep'):
+                archive=Path(d)/'recovered.zip';report=recover(root,archive)
+            self.assertEqual(report[0]['status'],'cleaned')
+            self.assertTrue(report[0]['generation'].startswith('clean-stage-'))
+            self.assertEqual((folder/'clean/old.txt').read_text(),'keep')
+            with zipfile.ZipFile(archive) as z:
+                self.assertIsNone(z.testzip())
+                self.assertIn('raw_import/site/clean/pages/a.html',z.namelist())
+                self.assertIn('raw_import/site/clean/translation-packets/a.json',z.namelist())
+                self.assertEqual(z.read('raw_import/site/raw/a.bin'),raw)
     def test_manifest_inert_and_safe_path(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);(root/'raw').mkdir();raw=b'<html><head></head><body><table><tr><td>1</td></tr></table></body></html>'

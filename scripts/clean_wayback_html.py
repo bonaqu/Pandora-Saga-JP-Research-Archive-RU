@@ -1,5 +1,5 @@
 """Clean a local import without altering its raw originals. Static, offline preview only."""
-import argparse, json, os, shutil
+import argparse, json, os, shutil, tempfile, time
 from pathlib import Path
 from bs4 import Comment
 from import_common import *
@@ -92,9 +92,11 @@ def clean_html(raw,rec,records,missing):
     return str(soup),enc
 def clean_site(folder):
     m=json.loads((folder/'manifest.json').read_text(encoding='utf-8'));records=m['records']
-    out=folder/'clean';tmp=folder/'clean-next'
-    if tmp.exists():shutil.rmtree(tmp)
-    tmp.mkdir();(tmp/'assets').mkdir()
+    out=folder/'clean'
+    # Never remove the previous clean directory before a replacement is ready.
+    # Windows Explorer, antivirus, or an open browser may lock directories.
+    tmp=Path(tempfile.mkdtemp(prefix='clean-stage-',dir=folder))
+    (tmp/'assets').mkdir()
     (tmp/'assets/missing.svg').write_text(PLACEHOLDER,encoding='utf-8')
     results=[]
     for url,rec in records.items():
@@ -109,13 +111,47 @@ def clean_site(folder):
         else:dest.write_bytes(raw)
         results.append({'url':url,'path':rec['clean'],'sha256':digest(dest.read_bytes()),'unresolvedLinks':sorted(missing)})
     (tmp/'clean-manifest.json').write_text(json.dumps({'version':1,'status':'cleaned-not-translated','files':results},ensure_ascii=False,indent=2),encoding='utf-8')
-    if out.exists():shutil.rmtree(out)
-    tmp.rename(out)
+    # Keep translation packets independent of directory swaps. If an old
+    # clean directory is locked, use the completed staging directory directly.
+    # ZIP packaging maps it back to the canonical clean/ path.
+    selected=tmp
+    if not out.exists():
+        for attempt in range(3):
+            try:
+                tmp.rename(out);selected=out;break
+            except PermissionError:
+                time.sleep(0.3*(attempt+1))
+    else:
+        # Update existing clean without renaming/deleting its directory.
+        # Manifest is written last; a partially locked update is never selected.
+        try:
+            files=sorted(p for p in tmp.rglob('*') if p.is_file() and p.name!='clean-manifest.json')
+            files.append(tmp/'clean-manifest.json')
+            for src in files:
+                dest=out/src.relative_to(tmp);dest.parent.mkdir(parents=True,exist_ok=True)
+                for attempt in range(3):
+                    try:
+                        if dest.is_file() and digest(src.read_bytes())==digest(dest.read_bytes()):break
+                        shutil.copyfile(src,dest);break
+                    except PermissionError:
+                        if attempt==2:raise
+                        time.sleep(0.3*(attempt+1))
+            selected=out
+            try:shutil.rmtree(tmp)
+            except OSError:pass
+        except OSError as e:
+            print(folder.name,'clean directory locked; complete alternate output retained:',tmp.name,str(e),flush=True)
     print(folder.name,'cleaned',len(results),'files; not translated')
+    return selected
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('folder',nargs='?',default='raw_import');a=p.parse_args()
     root=Path(a.folder).resolve()
     folders=[root] if (root/'manifest.json').is_file() else sorted(x.parent for x in root.glob('*/manifest.json'))
     if not folders:raise SystemExit('No import manifest found')
-    for folder in folders:clean_site(folder)
+    failed=0
+    for folder in folders:
+        try:clean_site(folder)
+        except Exception as e:
+            failed+=1;print(folder.name,'cleanup failed; raw files preserved:',e,flush=True)
+    if failed:print('Partial cleanup:',failed,'site(s) require review')
 if __name__=='__main__':main()

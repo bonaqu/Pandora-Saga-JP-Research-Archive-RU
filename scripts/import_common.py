@@ -72,7 +72,7 @@ def css_refs(text):
     for m in CSS_URL.finditer(text):yield next(x for x in m.groups() if x is not None).strip()
     for m in CSS_IMPORT.finditer(text):yield m[3]
 def excluded(url):
-    return not url or urlsplit(url).path.lower()=='/getloginimage' or bool(BLOCK.search(urlsplit(url).path))
+    return not url or urlsplit(url).path.lower()=='/getloginimage' or bool(BLOCK.search(urlsplit(url).path)) or bool(re.search(r'(?:^|[&;])(?:admin|xml|google|overture|trackback|comment)(?:=|[&;]|$)',urlsplit(url).query,re.I))
 def links(soup,base):
     for t in soup.find_all(True):
         if t.get('id') in ARCHIVE_IDS or t.find_parent(id=lambda x:x in ARCHIVE_IDS) or t.find_parent('form'):continue

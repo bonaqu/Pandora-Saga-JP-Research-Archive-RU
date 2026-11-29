@@ -1,3 +1,7 @@
+## PR #37 — Windows import recovery
+
+- Recover existing raw cache without Wayback requests; preserve raw files and package alternate clean generation after WinError 5; isolate failures per site. Root-first fan/registry requests, skip repeated known 404 and nonhistorical replays.
+
 ## PR #36 — local import pipeline
 
 - Bounded Wayback fetch, offline cleanup, node-based editorial translation packets, Windows launcher, optional private-only upload. Raw imports ignored and excluded from Pages.
