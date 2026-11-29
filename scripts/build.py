@@ -120,12 +120,13 @@ def main():
         cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item.replace('href="../replays.html"','href="replays.html"').replace('href="../credits.html"','href="credits.html"').replace('href="../translated/','href="translated/')+'</article>')
     put('view-index.json',json.dumps(view_index,ensure_ascii=False,indent=2))
     archive_rows=''
+    followups=''.join(' · <a href="'+esc(u)+'">Дополнительная проверка</a>' for u in evidence.get('followupRuns',[]))
     for e in evidence['results']:
         snapshot=e.get('snapshot',{})
         url=snapshot.get('url','').replace('http://web.archive.org/','https://web.archive.org/',1)
         href=('<a rel="noopener noreferrer" href="'+esc(url)+'">'+esc(snapshot['timestamp'])+'</a>') if url and urlsplit(url).hostname=='web.archive.org' else '—'
         archive_rows+='<tr><td><a href="pages/'+esc(e['id'])+'.html">'+esc(e['id'])+'</a></td><td>'+esc(e['original'])+'</td><td>'+esc(e['status'])+'</td><td>'+href+'</td></tr>'
-    put('archives.html',page('Архивные снимки: подтверждённые метаданные','<p>'+esc(evidence['note'])+'</p><p><a href="'+esc(evidence['run'])+'">Журнал проверки</a> · <a href="archive-evidence.json">JSON</a> · <a href="replays.html">Проверка содержимого</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Исходный URL</th><th>Результат</th><th>Снимок</th></tr></thead><tbody>'+archive_rows+'</tbody></table></div>'))
+    put('archives.html',page('Архивные снимки: подтверждённые метаданные','<p>'+esc(evidence['note'])+'</p><p><a href="'+esc(evidence['run'])+'">Журнал проверки</a>'+followups+' · <a href="archive-evidence.json">JSON</a> · <a href="replays.html">Проверка содержимого</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Исходный URL</th><th>Результат</th><th>Снимок</th></tr></thead><tbody>'+archive_rows+'</tbody></table></div>'))
     shutil.copyfile(ROOT/'data'/'archive-evidence.json',OUT/'archive-evidence.json')
     shutil.copyfile(ROOT/'data'/'fan-child-navigation.json',OUT/'fan-child-navigation.json')
     replay_rows=''

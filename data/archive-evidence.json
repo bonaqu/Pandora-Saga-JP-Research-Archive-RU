@@ -2483,6 +2483,82 @@
       "htmlRetrieved": false,
       "title": null,
       "encoding": null
+    },
+    {
+      "id": "442",
+      "original": "http://pandorasaga.com/top/information_detail.action?id=6886",
+      "requested_date": "20130704",
+      "status": "no-snapshot-reported",
+      "attempts": [
+        {
+          "requested": "http://pandorasaga.com/top/information_detail.action?id=6886",
+          "status": "no-snapshot-reported"
+        },
+        {
+          "requested": "https://pandorasaga.com/top/information_detail.action?id=6886",
+          "status": "no-snapshot-reported"
+        },
+        {
+          "requested": "http://www.pandorasaga.com/top/information_detail.action?id=6886",
+          "status": "no-snapshot-reported"
+        }
+      ],
+      "htmlRetrieved": false,
+      "snapshot": {},
+      "probeRun": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46313755234"
+    },
+    {
+      "id": "443",
+      "original": "http://pandorasaga.com/top/information_detail.action?id=6887",
+      "requested_date": "20130704",
+      "status": "no-snapshot-reported",
+      "attempts": [
+        {
+          "requested": "http://pandorasaga.com/top/information_detail.action?id=6887",
+          "status": "no-snapshot-reported"
+        },
+        {
+          "requested": "https://pandorasaga.com/top/information_detail.action?id=6887",
+          "status": "no-snapshot-reported"
+        },
+        {
+          "requested": "http://www.pandorasaga.com/top/information_detail.action?id=6887",
+          "status": "no-snapshot-reported"
+        }
+      ],
+      "htmlRetrieved": false,
+      "snapshot": {},
+      "probeRun": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46313755234"
+    },
+    {
+      "id": "444",
+      "original": "http://pandorasaga.com/top/information_detail.action?id=6729",
+      "requested_date": "20130426",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20130507123015/http://pandorasaga.com/top/information_detail.action?id=6729",
+        "timestamp": "20130507123015"
+      },
+      "title": "話題のオンラインゲーム「パンドラサーガ」公式サイト",
+      "encoding": "utf-8",
+      "asset_count": 41,
+      "attempts": [
+        {
+          "requested": "http://pandorasaga.com/top/information_detail.action?id=6729",
+          "snapshot": {
+            "status": "200",
+            "available": true,
+            "url": "http://web.archive.org/web/20130507123015/http://pandorasaga.com/top/information_detail.action?id=6729",
+            "timestamp": "20130507123015"
+          },
+          "status": "retrieved",
+          "error": null
+        }
+      ],
+      "htmlRetrieved": true,
+      "probeRun": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46313755234"
     }
   ],
   "runs": [
@@ -2498,5 +2574,8 @@
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682",
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46306189706"
+  ],
+  "followupRuns": [
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46313755234"
   ]
 }
