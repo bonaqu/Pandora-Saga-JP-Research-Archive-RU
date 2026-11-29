@@ -17,7 +17,13 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'fansites.html">Фан-сайты</a> · <a href="'+depth+'catalog.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'reader.html">Перевод оригиналов</a> · <a href="'+depth+'research.html">Методика</a> · <a href="'+depth+'rights.html">Права</a> · <a href="'+depth+'media.html">Медиа</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a></p></footer></body></html>'
+    def navlink(path,label):
+        return '<a href="'+depth+path+'">'+esc(label)+'</a>'
+    def menu(label,items):
+        return '<details class="nav-menu"><summary>'+esc(label)+'</summary><div class="nav-links">'+''.join(navlink(path,name) for path,name in items)+'</div></details>'
+    nav='<nav aria-label="Основная навигация">'+navlink('library.html','Сайты')+navlink('official.html','Официальный портал')+navlink('fansites.html','Фан-сайты')+navlink('media.html','Медиа')+menu('База знаний',[('catalog.html','Каталог материалов'),('forums.html','Форумы'),('experiments.html','Эксперименты'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID')])+menu('Архив и перевод',[('archives.html','Снимки'),('reader.html','Перевод оригиналов'),('research.html','Методика'),('credits.html','Авторы и источники'),('rights.html','Условия использования')])+'</nav>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header>'+nav+'</header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a></p></footer><script src="'+depth+'nav.js"></script></body></html>'
+
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -59,7 +65,7 @@ def main():
     put('credits.html',page('О проекте и источниках','<p>Некоммерческий русскоязычный фан-архив японской Pandora Saga. Исторические издатели игры: Gonzo Rosso, Rosso Index, Willoo Entertainment; конкретные подписи и авторы указываются по источникам. Неизвестное авторство не выдумывается.</p><p>'+esc(attribution['note'])+'</p><p><a href="source-attribution.json">Реестр авторства (JSON)</a> · <a href="rights.html">Исторические условия использования</a></p>'))
     official_count=build_official(rows,evidence,put,page,esc,ROOT,OUT)
     fan_count=build_fans(rows,evidence,put,page,esc,ROOT,OUT)
-    site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT)
+    site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT,attribution)
     shutil.copyfile(ROOT/'site'/'library.js',OUT/'library.js')
     cards=[]
     for r in rows:
@@ -156,7 +162,7 @@ def main():
     for name,obj in [('sources',rows),('glossary',terms)]:
         put(name+'.json',json.dumps(obj,ensure_ascii=False,indent=2))
     for f in (ROOT/'data').glob('*.csv'): shutil.copyfile(f,OUT/f.name)
-    for f in ('style.css','search.js'): shutil.copyfile(ROOT/'site'/f,OUT/f)
+    for f in ('style.css','search.js','nav.js','media.js'): shutil.copyfile(ROOT/'site'/f,OUT/f)
     assert len(list((OUT/'pages').glob('*.html')))==len(rows)+1
     with zipfile.ZipFile(OUT/'archive.zip','w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(OUT.rglob('*')):
