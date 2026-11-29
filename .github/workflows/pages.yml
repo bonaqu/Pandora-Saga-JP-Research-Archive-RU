@@ -39,3 +39,6 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+      - uses: actions/checkout@v4
+      - name: Verify live Pages release and Russian editions
+        run: python3 scripts/verify-live.py '${{ steps.deployment.outputs.page_url }}'

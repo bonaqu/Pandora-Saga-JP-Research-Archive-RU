@@ -152,3 +152,23 @@ for rid,filename,sections,rev in [('429','willoo.html',{'history','works','mmorp
     assert '../../localized/428.html' in content and 'target="_top"' in content
     assert 'CC BY-SA 4.0' in content
 print('Linked Japanese publisher history pages checked')
+
+# Historic observations: arithmetic and source identities; never assert OS parity.
+analysis=json.loads((root/'measurement-analysis.json').read_text(encoding='utf-8'))
+series=analysis['series']
+assert len(series)==6
+assert all(s['status']=='historical-player-observation' and s['sourceId'] in ids for s in series)
+assert all(len(row)==len(s['columns']) for s in series for row in s['rows'])
+assert {s['sourceId'] for s in series}=={'431','432','433','147'}
+base=series[0]['rows'][0][4+1]
+assert sum(row[1] for row in series[0]['rows'])==100
+for bonus,n,total,lo,hi,mean,change,expected,residual in series[0]['rows']:
+    assert lo<=mean<=hi and abs(total/n-mean)<0.011
+    assert abs(change-(mean/base-1)*100)<0.011
+    assert abs(expected-base*(1+bonus/100))<0.011
+    assert abs(residual-(mean-base*(1+bonus/100)))<0.011
+for level,lo,hi,final_lo,final_hi,delta_lo,delta_hi in series[4]['rows']:
+    assert (final_lo,final_hi)==(31+lo,31+hi)
+    assert (delta_lo,delta_hi)==(lo-8,hi-20)
+assert 'Полных публичных зеркал с подтверждёнными правами:' not in (root/'rights.html').read_text(encoding='utf-8')
+print('Historical analysis: six independent series, arithmetic and evidence links checked')

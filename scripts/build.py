@@ -65,7 +65,7 @@ def main():
     shutil.copyfile(ROOT/'data'/'source-attribution.json',OUT/'source-attribution.json')
     rights=json.loads((ROOT/'data'/'rights-evidence.json').read_text(encoding='utf-8'))
     assert all(x['sourceId'] in ids for x in rights['evidence'])
-    rights_body='<p>'+esc(rights['policy'])+'</p><p>Полных публичных зеркал с подтверждёнными правами: '+str(len(rights['authorizedPublicMirrors']))+'</p>'
+    rights_body='<p>'+esc(rights['policy'])+'</p><p>Разрешённых локальных редакций отдельных материалов: '+str(len(rights['authorizedPublicMirrors']))+'</p>'
     for x in rights['evidence']:
         rights_body+='<article><h2>'+esc(x['scope'])+'</h2><p>'+esc(x['summary'])+'</p><p><a href="pages/'+esc(x['sourceId'])+'.html">Карточка источника</a> · <a rel="noopener noreferrer" href="'+esc(x['url'])+'">Доказательство / исторический адрес</a></p></article>'
         if x.get('clauseFragment'):
@@ -182,6 +182,17 @@ def main():
         ebody+='<p>'+esc(x.get('note',''))+' <a href="pages/'+esc(x['sourceId'])+'.html">Источник</a></p></article>'
     ebody+='<p><a href="historical-observations.json">Скачать JSON измерений</a></p>'
     shutil.copyfile(ROOT/'data'/'historical-observations.json',OUT/'historical-observations.json')
+    analysis=json.loads((ROOT/'data'/'measurement-analysis.json').read_text(encoding='utf-8'))
+    ebody+='<h2>Анализ дополнительных исторических измерений</h2><p>'+esc(analysis['note'])+'</p>'
+    for s in analysis['series']:
+        assert s['sourceId'] in ids and s['status']=='historical-player-observation'
+        ebody+='<article><h3>'+esc(s['title'])+'</h3><p>'+esc(s['date'])+' · '+esc(s['condition'])+'</p><div class="scroll"><table><thead><tr>'+''.join('<th scope="col">'+esc(c)+'</th>' for c in s['columns'])+'</tr></thead><tbody>'
+        for row in s['rows']:
+            assert len(row)==len(s['columns'])
+            ebody+='<tr>'+''.join('<td>'+esc(c)+'</td>' for c in row)+'</tr>'
+        ebody+='</tbody></table></div><p>'+esc(s['note'])+' <a href="pages/'+esc(s['sourceId'])+'.html">Источник</a></p></article>'
+    ebody+='<p><a href="measurement-analysis.json">Скачать сводку анализа (JSON)</a></p>'
+    shutil.copyfile(ROOT/'data'/'measurement-analysis.json',OUT/'measurement-analysis.json')
     put('experiments.html',page('Исторические эксперименты',ebody))
     shutil.copyfile(ROOT/'data'/'historical-experiments.json',OUT/'historical-experiments.json')
     # Preserve the old address of the merged duplicate without counting it as a new source.
@@ -191,6 +202,8 @@ def main():
     for f in (ROOT/'data').glob('*.csv'): shutil.copyfile(f,OUT/f.name)
     for f in ('style.css','search.js','nav.js','media.js','reader-links.js'): shutil.copyfile(ROOT/'site'/f,OUT/f)
     assert len(list((OUT/'pages').glob('*.html')))==len(rows)+1
+    import os
+    put('release.json',json.dumps({'commit':os.environ.get('GITHUB_SHA','local-build'),'localizedPages':len(ready)},ensure_ascii=False))
     with zipfile.ZipFile(OUT/'archive.zip','w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(OUT.rglob('*')):
             if p.is_file() and p.name!='archive.zip': z.write(p,p.relative_to(OUT))
