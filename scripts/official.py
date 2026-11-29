@@ -9,7 +9,11 @@ def build_official(rows, evidence, put,page,esc,root,out):
     sections={'beginner':'Новичкам','gamedata':'Игровая энциклопедия','community':'Сообщество и медиа','support':'Помощь и правила','shop':'Исторический магазин','mypage':'Исторический личный кабинет','sp':'Турниры и специальные сайты','top':'Новости и разработка','home':'Главная'}
     survey=d.get('survey',[])
     good=sum(x['status']=='retrieved' for x in survey)
+    follow=d.get('followup',[])
+    recovered={x['id'] for x in survey+follow if x['status']=='retrieved'}
+    unique_targets={x['id'] for x in survey+follow}
     metrics='<p>Публичные разделы последнего прохода: '+str(good)+' / '+str(len(survey))+' HTML получено<br><progress max="'+str(len(survey))+'" value="'+str(good)+'"></progress></p><p><a href="media.html">Реестр оригинальных медиа →</a> · <a href="'+esc(d['surveyRun'])+'">Журнал проверки</a></p>'
+    metrics+='<p>После повторной проверки: '+str(len(recovered))+' / '+str(len(unique_targets))+' уникальных адресов получено в двух проходах. <a href="'+esc(d['followupRun'])+'">Отчёт повторной проверки</a>.</p>'
     links=''
     for r in official:
         s=byid.get(r['id'],{}).get('snapshot',{})

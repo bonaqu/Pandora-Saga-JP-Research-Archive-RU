@@ -30,3 +30,12 @@ reader=json.loads((root/'reader-extension'/'terms.json').read_text(encoding='utf
 assert reader['マルチショット']=='Пятикратный выстрел' and reader['スナイパー']=='Стрелок'
 assert (root/'reader-extension.zip').is_file() and (root/'reader.html').is_file()
 print('Reader terminology checked:',len(reader))
+
+media=json.loads((root/'official-media.json').read_text(encoding='utf-8'))
+assert len({x['url'] for x in media['assets']})==len(media['assets'])
+assert media['kitIntegrity']['status']=='integrity-confirmed'
+rights=json.loads((root/'rights-evidence.json').read_text(encoding='utf-8'))
+assert not rights['authorizedPublicMirrors']
+assert '再配布' in next(x for x in rights['evidence'] if x['sourceId']=='342')['clauseFragment']
+assert (root/'media.html').is_file() and (root/'rights.html').is_file()
+print('Official media records checked:',len(media['assets']))

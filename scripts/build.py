@@ -46,6 +46,8 @@ def main():
     rights_body='<p>'+esc(rights['policy'])+'</p><p>Полных публичных зеркал с подтверждёнными правами: '+str(len(rights['authorizedPublicMirrors']))+'</p>'
     for x in rights['evidence']:
         rights_body+='<article><h2>'+esc(x['scope'])+'</h2><p>'+esc(x['summary'])+'</p><p><a href="pages/'+esc(x['sourceId'])+'.html">Карточка источника</a> · <a rel="noopener noreferrer" href="'+esc(x['url'])+'">Доказательство / исторический адрес</a></p></article>'
+        if x.get('clauseFragment'):
+            rights_body+='<p lang="ja">Краткий оригинальный фрагмент: '+esc(x['clauseFragment'])+'</p><p><a href="'+esc(x['clauseRun'])+'">Журнал проверки формулировки</a></p>'
     if rights.get('kitReview'):
         rights_body+='<p><a href="'+esc(rights['kitReview']['run'])+'">Журнал проверки ZIP и прав</a> · '+esc(rights['kitReview']['note'])+'</p>'
     put('rights.html',page('Права на материалы и восстановление медиа',rights_body))
