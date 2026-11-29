@@ -1,0 +1,23 @@
+name: Portal resource and fan campaign audit
+on:
+  pull_request:
+    paths:
+      - scripts/audit_portal_resources.py
+      - .github/workflows/portal-resources.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_portal_resources.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portal-resource-audit
+          path: portal-resource-audit.json
