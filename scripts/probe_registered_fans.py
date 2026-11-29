@@ -73,7 +73,7 @@ def lookup(f):
         x=inspect(id,ss['url'].replace('http://web.archive.org/','https://web.archive.org/',1))
         return {'id':id,'original':url,'status':x['status'],'snapshot':ss,'title':x.get('title'),'encoding':x.get('encoding'),'asset_count':x.get('asset_count'),'error':x.get('error')}
     except Exception as e:return {'id':id,'original':url,'status':'request-failed','error':str(e)}
-targets=data['sites'][:24]
+targets=[f for f in data['sites'] if not f.get('probe')]
 out=[]
 with ThreadPoolExecutor(max_workers=4) as pool:
     for x in pool.map(lookup,targets):

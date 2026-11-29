@@ -25,3 +25,8 @@ assert next(x for x in terms if x['id']=='job.9')['ru']=='Стрелок'
 print('Terminology crosswalk checked:',len(terms))
 assert len({r['id'] for r in rows})==len(rows)
 print('All internal links and source IDs checked:',len(rows))
+
+reader=json.loads((root/'reader-extension'/'terms.json').read_text(encoding='utf-8'))
+assert reader['マルチショット']=='Пятикратный выстрел' and reader['スナイパー']=='Стрелок'
+assert (root/'reader-extension.zip').is_file() and (root/'reader.html').is_file()
+print('Reader terminology checked:',len(reader))

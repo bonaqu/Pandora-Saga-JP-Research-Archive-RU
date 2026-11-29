@@ -17,6 +17,7 @@ jobs:
           python-version: '3.12'
       - run: python scripts/build.py
       - run: python scripts/check.py
+      - run: node --check reader-extension/background.js && node --check reader-extension/reader.js && node --test tests/reader.test.cjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
