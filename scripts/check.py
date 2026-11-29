@@ -135,3 +135,6 @@ if '428' in ready:
             assert escape_html(t['ru']) in html,t['jp']
     assert html.count('class="provisional"')==32
     print('Wikipedia: all 60 professions, 6 races, sections and attribution checked')
+    for place in edition['terminologyEvidence']['placeMappings']:
+        # In running Russian text the location may be inflected.
+        assert place['ru'].lower() in html.lower() or (place['id']=='1001004' and 'Астира' in html) or (place['id']=='2004001' and 'пустыне Химурарту' in html) or (place['id']=='2003001' and 'Долине Нельштадт' in html),place

@@ -1,6 +1,6 @@
 ## First complete local Russian article
 
-- Japanese Wikipedia, pinned revision 110690313, CC BY-SA 4.0: all article sections translated; preserved headings, class hierarchy, dates, numeric values and notes. Local CSS, no machine translator. Confirmed 28 profession names and six races; 32 tier-four names explicitly provisional.
+- Japanese Wikipedia, pinned revision 110690313, CC BY-SA 4.0: all article sections translated; preserved headings, class hierarchy, dates, numeric values and notes. Local CSS, no machine translator. Confirmed 28 profession names and six races; 32 tier-four names explicitly provisional; seven place labels aligned to matched game IDs.
 
 ## Local-first correction
 
