@@ -17,7 +17,10 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const local=JSON.parse(await fs.readFile(path.join(root,'localization-index.json'),'utf8')).pages;
  assert.equal(await page.locator('#no-localizations').count(),local.length?0:1);
  assert.equal(await page.locator('a[href*="translate.yandex.ru"],a[href*="translate.google.com"],a[href="reader.html"]').count(),0);
- await page.locator('summary').filter({hasText:'Исследование'}).click();assert.equal(await page.locator('.nav-menu[open]').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('.nav-menu[open]').count(),0);
+ assert.equal(await page.locator('header a[href="queue.html"],header a[href="catalog.html"]').count(),0);
+ if(local.length){await page.locator('header .nav-menu summary').first().click();assert.equal(await page.locator('.nav-menu[open]').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('.nav-menu[open]').count(),0);}
+ await page.locator('footer a[href="queue.html"]').click();
+ await page.locator('#research-tools summary').click();assert.equal(await page.locator('#research-tools a[href="catalog.html"]:visible').count(),1);
  await page.goto(base+'/queue.html');const total=await page.locator('.site-tile').count();assert(total>100);
  await page.locator('#siteq').fill('DeathKnight');let visible=await page.locator('.site-tile:visible').count();assert(visible>0&&visible<total);
  await page.locator('#siteq').fill('not-a-real-site-xyz');assert.equal(await page.locator('.site-tile:visible').count(),0);

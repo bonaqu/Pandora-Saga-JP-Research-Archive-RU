@@ -54,15 +54,24 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution,ready):
             attrs=' data-group="'+str(g)+'" data-read="'+str(rcount)+'" data-captures="'+str(captures)+'" data-search="'+esc(name+' '+' '.join(r['ru']+' '+r['jp']+' '+r['url'] for r in items))+'"'
             cards.append('<article class="site-tile"'+attrs+'><h3><a href="sites/'+s+'.html">'+esc(name)+'</a></h3><p>'+str(len(done))+' локальных переводов / '+str(len(items))+' записей · '+str(captures)+' снимков</p></article>')
             if done:
-                available.append('<article class="site-tile"><h3>'+esc(name)+'</h3><ul>'+''.join('<li><a href="localized/'+esc(r['id'])+'.html">'+esc(r['ru'])+'</a>'+(' <small>(история оператора)</small>' if ready[r['id']].get('topic')=='publisher-history' else '')+'</li>' for r in done)+'</ul></article>')
+                primary=[r for r in done if ready[r['id']].get('topic')!='publisher-history']
+                related=[r for r in done if ready[r['id']].get('topic')=='publisher-history']
+                def entries(items):
+                    return '<ul>'+''.join('<li><a href="localized/'+esc(r['id'])+'.html">'+esc(r['ru'])+'</a></li>' for r in items)+'</ul>'
+                available.append('<article class="site-tile"><h3>'+esc(name)+'</h3>'+(entries(primary) if primary else '')+('<details><summary>Связанные исторические статьи ('+str(len(related))+')</summary>'+entries(related)+'</details>' if related else '')+'</article>')
         if cards:sections.append('<section class="site-group"><h2>'+esc(group)+'</h2><div class="site-grid">'+''.join(cards)+'</div></section>')
         if available:published.append('<section><h2>'+esc(group)+'</h2><div class="site-grid">'+''.join(available)+'</div></section>')
     choices=''.join('<option value="'+str(i)+'">'+esc(g)+'</option>' for i,g in enumerate(GROUPS))
     controls='<label>Поиск сайта <input id="siteq"></label><p id="sitecount" aria-live="polite"></p><div class="filters"><label>Тип сайта <select id="sitegroup"><option value="">Все</option>'+choices+'</select></label><label>Материалы <select id="siteavailability"><option value="">Все</option><option value="read">Есть редакционная справка</option><option value="capture">Есть архивный снимок</option><option value="pending">Без справки и снимка</option></select></label></div>'
-    put('queue.html',page('Очередь восстановления японских сайтов','<p>Обнаружено '+str(total)+' групп сайтов и '+str(len(rows))+' записей. Это исследовательский реестр, не готовые переводы.</p>'+controls+''.join(sections)+'<script src="library.js"></script>'))
-    body='<p>Русские версии японских сайтов Pandora Saga. Все опубликованные страницы открываются здесь, без внешнего переводчика.</p><p><strong id="localization-count">'+str(len(ready))+' / '+str(len(rows))+' известных записей локализовано</strong></p><progress value="'+str(len(ready))+'" max="'+str(len(rows))+'"></progress>'
+    tools=[('official.html','Реконструкция официального портала'),('fansites.html','Фан-сайты'),('catalog.html','Прежние карточки'),('forums.html','Форумы'),('media.html','Медиа'),('experiments.html','Измерения'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID'),('fourth-jobs.html','Профессии IV ступени'),('archives.html','Снимки'),('research.html','Методика'),('rights.html','Условия использования')]
+    tools_html='<details id="research-tools"><summary>Служебные материалы (не локализованные сайты)</summary><ul>'+''.join('<li><a href="'+esc(url)+'">'+esc(label)+'</a></li>' for url,label in tools)+'</ul></details>'
+    put('queue.html',page('Очередь восстановления японских сайтов','<p>Обнаружено '+str(total)+' групп сайтов и '+str(len(rows))+' записей. Это исследовательский реестр, не готовые переводы.</p>'+tools_html+controls+''.join(sections)+'<script src="library.js"></script>'))
+    game_count=sum(e.get('topic')!='publisher-history' for e in ready.values())
+    context_count=len(ready)-game_count
+    body='<p>Русские версии японских сайтов Pandora Saga. Все опубликованные страницы открываются здесь, без внешнего переводчика.</p><p><strong id="localization-count">Полных локальных страниц об игре: '+str(game_count)+'</strong> · <span id="context-count">Связанных исторических статей: '+str(context_count)+'</span></p>'
+    body+='<p class="meta">Известных записей в очереди: '+str(len(rows))+'. Это не число восстановленных сайтов.</p>'
     if not published:body+='<p class="notice" id="no-localizations">Готовых полных русских страниц пока нет. Найденные адреса, архивные снимки и конспекты не выдаются за переводы.</p>'
-    body+=''.join(published)+'<p><a href="queue.html">Очередь восстановления ('+str(total)+' групп сайтов)</a> · <a href="official.html">Реконструкция навигации официального сайта</a></p>'
+    body+=''.join(published)
     home=page('Русские сайты Pandora Saga',body)
     put('library.html',home);put('index.html',home)
     return total

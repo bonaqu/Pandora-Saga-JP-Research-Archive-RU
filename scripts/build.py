@@ -24,8 +24,8 @@ def page(title,body,depth=''):
         return '<a href="'+depth+path+'">'+esc(label)+'</a>'
     def menu(label,items):
         return '<details class="nav-menu"><summary>'+esc(label)+'</summary><div class="nav-links">'+''.join(navlink(path,name) for path,name in items)+'</div></details>'
-    nav='<nav aria-label="Основная навигация">'+navlink('library.html','Русские сайты')+navlink('queue.html','Все найденные сайты (очередь)')+''.join(menu(label,items) for label,items in READY_MENU)+menu('Исследование',[('queue.html','Очередь сайтов'),('official.html','Реконструкция официального портала'),('fansites.html','Фан-сайты'),('catalog.html','Каталог материалов'),('forums.html','Форумы'),('media.html','Медиа'),('experiments.html','Эксперименты'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID'),('fourth-jobs.html','Профессии IV ступени (2013)'),('archives.html','Снимки'),('research.html','Методика'),('credits.html','Авторы и источники'),('rights.html','Условия использования')])+'</nav>'
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header>'+nav+'</header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a></p></footer><script src="'+depth+'nav.js"></script></body></html>'
+    nav='<nav aria-label="Основная навигация">'+navlink('library.html','Русские сайты')+''.join(menu(label,items) for label,items in READY_MENU)+'</nav>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header>'+nav+'</header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a> · <a href="'+depth+'queue.html">Служебная очередь восстановления</a></p></footer><script src="'+depth+'nav.js"></script></body></html>'
 
 def put(path,text):
     p=OUT/path
