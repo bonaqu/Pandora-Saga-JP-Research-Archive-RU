@@ -17,7 +17,7 @@ def build_fans(rows,evidence,put,page,esc,root,out):
         if u and urlsplit(u).hostname=='web.archive.org':
             translations=translation_links(u)
             if translations:links='<a class="read-primary" target="_blank" rel="noopener noreferrer" href="'+esc(translations['yandex'])+'">Смотреть сайт на русском</a> · '+links
-        if u and urlsplit(u).hostname=='web.archive.org':links+=' · <details><summary>Технический снимок</summary><a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">Оригинал без перевода</a></details>''
+        if u and urlsplit(u).hostname=='web.archive.org':links+=' · <details><summary>Технический снимок</summary><a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">Оригинал без перевода</a></details>'
         if f.get('retry'):
             links+=' · Повторных вариантов: '+str(len(f['retry']['attempts']))
         sources=' · '.join('<a target="_blank" rel="noopener noreferrer" href="'+esc(x['snapshot'])+'">'+esc(x['timestamp'][:4]+'-'+x['timestamp'][4:6]+'-'+x['timestamp'][6:8])+'</a>' for x in f['discovery'])
