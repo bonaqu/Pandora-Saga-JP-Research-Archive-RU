@@ -53,7 +53,7 @@ def main():
             found=replay_by_id[r['id']]
             item+='<p>Replay: HTTP '+esc(found['http'])+' · '+esc(found['bytes'])+' байт HTML · '+esc(found['title'])+' · <a href="'+esc('../replays.html')+'">Отчёт</a></p>'
         put('pages/'+r['id']+'.html',page(r['ru'],item+'<p>Исторические наблюдения не подтверждают механику OS автоматически.</p>','../'))
-        cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item+'</article>')
+        cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item.replace('href="../replays.html"','href="replays.html"')+'</article>')
     archive_rows=''
     for e in evidence['results']:
         snapshot=e.get('snapshot',{})
