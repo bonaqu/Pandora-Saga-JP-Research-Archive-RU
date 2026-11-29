@@ -34,12 +34,14 @@ def main():
     assert len(rows)>=169 and len(terms)>=92
     evidence=json.loads((ROOT/'data'/'archive-evidence.json').read_text(encoding='utf-8'))
     by_archive={e['id']:e for e in evidence['results']}
+    replay=json.loads((ROOT/'data'/'replay-evidence.json').read_text(encoding='utf-8'))
+    replay_by_id={e['id']:e for e in replay['results'] if e['status']=='replay-retrieved'}
     cards=[]
     for r in rows:
         assert all(r[k] for k in ('id','jp','ru','url','summary','status','priority'))
         title=esc(r['ru'])
         status=esc(STATUS.get(r['status'],r['status']))
-        item='<p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+('<span>Исторический адрес: '+esc(r['url'])+'</span>' if r['status']=='archive' else link(r['url']))+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
+        item='<p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+('<span>Исторический адрес: '+esc(r['url'])+'</span>' if r['category']=='Архивный поиск' else link(r['url']))+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
         e=by_archive.get(r['id'])
         if e and e['status']=='snapshot-reported':
             snap=e['snapshot']
@@ -47,6 +49,9 @@ def main():
             assert urlsplit(archive_url).hostname=='web.archive.org'
             stamp=snap['timestamp']
             item+='<p><a rel="noopener noreferrer" href="'+esc(archive_url)+'">Снимок Wayback '+esc(stamp[:4]+'-'+stamp[4:6]+'-'+stamp[6:8])+'</a> · метаданные подтверждены, содержимое нет.</p>'
+        if r['id'] in replay_by_id:
+            found=replay_by_id[r['id']]
+            item+='<p>Replay: HTTP '+esc(found['http'])+' · '+esc(found['bytes'])+' байт HTML · '+esc(found['title'])+' · <a href="'+esc('../replays.html')+'">Отчёт</a></p>'
         put('pages/'+r['id']+'.html',page(r['ru'],item+'<p>Исторические наблюдения не подтверждают механику OS автоматически.</p>','../'))
         cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item+'</article>')
     archive_rows=''
@@ -55,8 +60,16 @@ def main():
         url=snapshot.get('url','').replace('http://web.archive.org/','https://web.archive.org/',1)
         href=('<a rel="noopener noreferrer" href="'+esc(url)+'">'+esc(snapshot['timestamp'])+'</a>') if url and urlsplit(url).hostname=='web.archive.org' else '—'
         archive_rows+='<tr><td><a href="pages/'+esc(e['id'])+'.html">'+esc(e['id'])+'</a></td><td>'+esc(e['original'])+'</td><td>'+esc(e['status'])+'</td><td>'+href+'</td></tr>'
-    put('archives.html',page('Архивные снимки: подтверждённые метаданные','<p>'+esc(evidence['note'])+'</p><p><a href="'+esc(evidence['run'])+'">Журнал проверки</a> · <a href="archive-evidence.json">JSON</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Исходный URL</th><th>Результат</th><th>Снимок</th></tr></thead><tbody>'+archive_rows+'</tbody></table></div>'))
+    put('archives.html',page('Архивные снимки: подтверждённые метаданные','<p>'+esc(evidence['note'])+'</p><p><a href="'+esc(evidence['run'])+'">Журнал проверки</a> · <a href="archive-evidence.json">JSON</a> · <a href="replays.html">Проверка содержимого</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Исходный URL</th><th>Результат</th><th>Снимок</th></tr></thead><tbody>'+archive_rows+'</tbody></table></div>'))
     shutil.copyfile(ROOT/'data'/'archive-evidence.json',OUT/'archive-evidence.json')
+    replay_rows=''
+    for e in replay['results']:
+        snapshot=e.get('snapshot',{})
+        url=e.get('url',snapshot.get('url','')).replace('http://web.archive.org/','https://web.archive.org/',1)
+        href=('<a rel="noopener noreferrer" href="'+esc(url)+'">Wayback</a>') if url and urlsplit(url).hostname=='web.archive.org' else '—'
+        replay_rows+='<tr><td>'+esc(e['id'])+'</td><td>'+esc(e['status'])+'</td><td>'+esc(e.get('title',''))+'</td><td>'+esc(e.get('bytes',''))+'</td><td>'+href+'</td></tr>'
+    put('replays.html',page('Проверка содержимого архивных страниц','<p>'+esc(replay['note'])+'</p><p><a href="'+esc(replay['run'])+'">Журнал проверки</a> · <a href="replay-evidence.json">JSON со ссылками кандидатов</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Статус</th><th>Заголовок</th><th>Байт HTML</th><th>Архив</th></tr></thead><tbody>'+replay_rows+'</tbody></table></div>'))
+    shutil.copyfile(ROOT/'data'/'replay-evidence.json',OUT/'replay-evidence.json')
     def options(values):
         return ''.join('<option value="'+esc(x)+'">'+esc(STATUS.get(x,x))+'</option>' for x in sorted(set(values)))
     controls='<div class="filters"><label>Поиск <input id="q" placeholder="Русский / 日本語"></label>'
