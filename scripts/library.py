@@ -44,13 +44,21 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution):
                 credit=credit_map.get(r['id'],{})
                 details.append('<article><h2>'+esc(r['ru'])+'</h2><div class="read-actions">'+primary+' <a href="../translated/'+esc(r['id'])+'.html">Способы перевода</a></div><p class="meta">'+esc(r['period'])+' · '+('Получен исторический HTML' if kind=='archive-html' else 'Наличие оригинала не подтверждено')+' · Автор: '+esc(credit.get('author','не установлен'))+'</p><details><summary>Сведения и редакционная справка</summary><p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p>Источник: '+esc(r['url'])+'</p></details></article>')
 
-            grandchildren=[]
+            grandchildren=[];pending=[]
             for item in items:
                 for ch in child_by_id.get(item['id'],{}).get('pages',[]):
-                    translate=translation_links(ch['url'])['yandex']
-                    grandchildren.append('<li><a target="_blank" rel="noopener noreferrer" href="'+esc(translate)+'">'+esc(ch['ru'])+'</a><small lang="ja">'+esc(ch['originalLabel'])+'</small></li>')
-            if grandchildren:
-                details.append('<article><h2>Дочерние разделы исходного сайта ('+str(len(grandchildren))+')</h2><p>Оригинальные ссылки восстановлены из навигации японского сайта. Возможность открыть каждую дочернюю страницу пока проверяется. Переход идёт в русскоязычный переводчик.</p><ul class="child-links">'+''.join(grandchildren)+'</ul></article>')
+                    jp='<small lang="ja">'+esc(ch['originalLabel'])+'</small>'
+                    snap=ch.get('capture',{})
+                    if ch['status']=='snapshot-reported' and snap.get('available'):
+                        u=snap['url'].replace('http://web.archive.org/','https://web.archive.org/',1)
+                        tr=translation_links(u)['yandex']
+                        grandchildren.append('<li><a target="_blank" rel="noopener noreferrer" href="'+esc(tr)+'">'+esc(ch['ru'])+' · '+esc(snap['timestamp'][:4])+'</a>'+jp+'</li>')
+                    else:pending.append('<li>'+esc(ch['ru'])+' '+jp+'<small>Ожидает подтверждения архивного HTML</small></li>')
+            if grandchildren or pending:
+                sub='<article><h2>Дочерние разделы исходного сайта</h2>'
+                if grandchildren:sub+='<p>Исторических снимков найдено: '+str(len(grandchildren))+'. Перейти к русскому переводу:</p><ul class="child-links">'+''.join(grandchildren)+'</ul>'
+                if pending:sub+='<details><summary>Непроверенные или поздние ссылки ('+str(len(pending))+')</summary><ul class="child-links">'+''.join(pending)+'</ul></details>'
+                details.append(sub+'</article>')
             style='official' if g==0 else 'wiki' if g==1 else 'forum' if g==2 else 'blog' if g==3 else 'media'
             content='<div class="reconstruction '+style+'"><p class="notice">Основное действие — открыть полный исходный сайт через русский перевод. Справки свёрнуты; загрузка архива и качество перевода зависят от внешних сервисов.</p><div class="source-heading"><span lang="ja">PANDORA SAGA / 日本語資料</span><h2>'+esc(name)+'</h2><p>'+str(len(items))+' карточек · '+str(rcount)+' русских конспектов</p></div><div class="source-layout"><aside><strong>Содержание</strong><ul>'+''.join('<li><a href="#s'+esc(r['id'])+'">'+esc(r['ru'])+'</a></li>' for r in items)+'</ul></aside><section>'+''.join('<div id="s'+esc(r['id'])+'">'+d+'</div>' for r,d in zip(items,details))+'</section></div>'+(details[-1] if grandchildren else '')+'</div>'
             put('sites/'+slug+'.html',page(name,content,'../'))
