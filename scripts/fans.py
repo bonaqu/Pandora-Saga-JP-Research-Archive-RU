@@ -16,7 +16,7 @@ def build_fans(rows,evidence,put,page,esc,root,out):
         links='<a href="translated/'+esc(f['id'])+'.html">Русский просмотр / способы перевода</a>'
         if u and urlsplit(u).hostname=='web.archive.org':
             translations=translation_links(u)
-            if translations:links='<a class="read-primary" target="_blank" rel="noopener noreferrer" href="'+esc(translations['yandex'])+'">Смотреть сайт на русском</a> · '+links
+            if translations:links='<a class="read-primary" target="_blank" rel="noopener noreferrer" href="'+esc(translations['yandex'])+'">Проверить русский перевод</a> · '+links
         if u and urlsplit(u).hostname=='web.archive.org':links+=' · <details><summary>Технический снимок</summary><a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">Оригинал без перевода</a></details>'
         if f.get('retry'):
             links+=' · Повторных вариантов: '+str(len(f['retry']['attempts']))

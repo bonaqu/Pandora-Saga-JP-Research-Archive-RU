@@ -66,3 +66,8 @@ assert nav['probeCounts']['checked']==90
 assert nav['probeCounts']['inPeriod']==19
 assert sum(p.get('status')=='snapshot-reported' for x in nav['sites'] for p in x['pages'])==19
 print('Dated fan child snapshots:',nav['probeCounts']['inPeriod'])
+
+probes=json.loads((root/'translation-provider-evidence.json').read_text(encoding='utf-8'))
+assert len(probes['probes'])==4 and not any(x['confirmedRu'] for x in probes['probes'])
+assert (root/'translation-status.html').is_file()
+print('Translation provider probes checked:',len(probes['probes']))

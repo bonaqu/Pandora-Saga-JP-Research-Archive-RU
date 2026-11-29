@@ -22,7 +22,7 @@ def page(title,body,depth=''):
         return '<a href="'+depth+path+'">'+esc(label)+'</a>'
     def menu(label,items):
         return '<details class="nav-menu"><summary>'+esc(label)+'</summary><div class="nav-links">'+''.join(navlink(path,name) for path,name in items)+'</div></details>'
-    nav='<nav aria-label="Основная навигация">'+navlink('library.html','Сайты')+navlink('official.html','Официальный портал')+navlink('fansites.html','Фан-сайты')+navlink('media.html','Медиа')+menu('База знаний',[('catalog.html','Каталог материалов'),('forums.html','Форумы'),('experiments.html','Эксперименты'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID')])+menu('Архив и перевод',[('archives.html','Снимки'),('reader.html','Перевод оригиналов'),('research.html','Методика'),('credits.html','Авторы и источники'),('rights.html','Условия использования')])+'</nav>'
+    nav='<nav aria-label="Основная навигация">'+navlink('library.html','Сайты')+navlink('official.html','Официальный портал')+navlink('fansites.html','Фан-сайты')+navlink('media.html','Медиа')+menu('База знаний',[('catalog.html','Каталог материалов'),('forums.html','Форумы'),('experiments.html','Эксперименты'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID')])+menu('Архив и перевод',[('archives.html','Снимки'),('reader.html','Перевод оригиналов'),('translation-status.html','Проверка перевода'),('research.html','Методика'),('credits.html','Авторы и источники'),('rights.html','Условия использования')])+'</nav>'
     return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header>'+nav+'</header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a></p></footer><script src="'+depth+'nav.js"></script></body></html>'
 
 def put(path,text):
@@ -69,6 +69,11 @@ def main():
     site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT,attribution)
     shutil.copyfile(ROOT/'site'/'library.js',OUT/'library.js')
     view_index=[]
+    checks=json.loads((ROOT/'data'/'translation-provider-evidence.json').read_text(encoding='utf-8'))
+    assert len(checks['probes'])==4
+    body='<p>Тестировано '+str(len(checks['probes']))+' сценария, подтверждён русский перевод: '+str(sum(x['confirmedRu'] for x in checks['probes']))+'.</p><p>Экспериментальные веб-сервисы могут вернуть японскую страницу или ошибку: не считать ссылку готовой локализацией.</p><table><thead><tr><th>Источник</th><th>Переводчик</th><th>HTTP</th><th>Проверка</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(x['source'])+'</td><td>'+esc(x['provider'])+'</td><td>'+esc(x['http'])+'</td><td>'+('Подтверждён' if x['confirmedRu'] else 'Не подтверждён')+'</td></tr>' for x in checks['probes'])+'</tbody></table><p><a href="'+esc(checks['run'])+'">Журнал проверки</a> · <a href="reader.html">Локальный читатель / альтернативы</a></p>'
+    put('translation-status.html',page('Проверка полного русского перевода',body))
+    shutil.copyfile(ROOT/'data'/'translation-provider-evidence.json',OUT/'translation-provider-evidence.json')
     cards=[]
     for r in rows:
         assert all(r[k] for k in ('id','jp','ru','url','summary','status','priority'))
