@@ -20,6 +20,10 @@ for attempt in range(6):
             content=get('local-content/wikipedia/'+slug+'.html')
             assert 'iframe' in wrapper and 'lang="ru"' in content and 'CC BY-SA 4.0' in content
         assert 'Русские сайты' in home
+        assert 'Полных локальных страниц об игре:' in home and 'Связанных исторических статей:' in home
+        nav=home.split('<nav aria-label="Основная навигация">',1)[1].split('</nav>',1)[0]
+        assert 'Исследование' not in nav and 'queue.html' not in nav
+        assert 'id="research-tools"' in get('queue.html')
         assert 'Анализ дополнительных исторических измерений' in get('experiments.html')
         assert len(json.loads(get('measurement-analysis.json'))['series'])==6
         assert len(json.loads(get('historical-fourth-jobs.json'))['rows'])==32

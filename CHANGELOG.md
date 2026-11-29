@@ -1,3 +1,9 @@
+## PR #34 — восстановление игровых сайтов вместо конспектов
+
+- Зафиксирован приоритет владельца: полные статические русские игровые сайты, дизайн, навигация, разрешённые медиа. Конспекты больше не являются самостоятельной целью.
+- Основная шапка содержит только библиотеку и переключатели готовых локальных сайтов. Существующие служебные страницы доступны из очереди, но не мешают чтению.
+- Связанные статьи о компаниях отделены от игровых страниц в статистике и на главной. Новых полных игровых копий в этом изменении нет.
+
 ## Linked historical publisher articles and rights audit
 
 - Full Russian local editions of two fixed CC BY-SA Japanese Wikipedia articles (Willoo Entertainment and Rosso Index), linked to the Pandora Saga article and one another. Historical corporate claims and source contradictions labelled. Six priority Wiki rights reviews recorded, eight source entries added.
