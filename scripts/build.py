@@ -71,8 +71,12 @@ def main():
     put('replays.html',page('Проверка содержимого архивных страниц','<p>'+esc(replay['note'])+'</p><p><a href="'+esc(replay['run'])+'">Журнал проверки</a> · <a href="replay-evidence.json">JSON со ссылками кандидатов</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Статус</th><th>Заголовок</th><th>Байт HTML</th><th>Архив</th></tr></thead><tbody>'+replay_rows+'</tbody></table></div>'))
     shutil.copyfile(ROOT/'data'/'replay-evidence.json',OUT/'replay-evidence.json')
     forum=json.loads((ROOT/'data'/'forum-index-evidence.json').read_text(encoding='utf-8'))
+    dated=forum.get('datedReport',[])
+    dated_rows=''.join('<tr><td>'+esc(x['id'])+'</td><td>'+esc(x.get('title',''))+'</td><td>'+esc(x['status'])+'</td><td>'+esc(x.get('post_count',''))+'</td></tr>' for x in dated)
+    topic_rows=''.join('<li><a href="pages/'+id+'.html">'+esc(title)+'</a></li>' for id,title in [('200','Лук, следопыт и лучник'),('201','Вопросы новичков'),('202','Маги и оглушение'),('203','Характеристики и навыки')])
+    dated_html='<h2>Ранние темы и проверка сообщений</h2><ul>'+topic_rows+'</ul><p><a href="'+esc(forum['datedRun'])+'">Датированный отчёт CI</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Заголовок</th><th>Статус</th><th>Блоки сообщений</th></tr></thead><tbody>'+dated_rows+'</tbody></table></div>'
     forum_rows=''.join('<li><a href="pages/200.html">'+esc(t['title'])+'</a> · '+esc(t['thread'])+'</li>' for t in forum['selectedTopics'])
-    put('forums.html',page('Восстановление форумов','<p>'+esc(forum['note'])+'</p><p><a href="'+esc(forum['run'])+'">Журнал</a> · <a href="forum-index-evidence.json">JSON</a></p><ul>'+forum_rows+'</ul><p><a href="pages/063.html">Ветка вопросов 2ch №16</a> · <a href="pages/199.html">Предыдущая ветка вопросов</a></p>'))
+    put('forums.html',page('Восстановление форумов','<p>'+esc(forum['note'])+'</p><p><a href="'+esc(forum['run'])+'">Журнал</a> · <a href="forum-index-evidence.json">JSON</a></p><ul>'+forum_rows+'</ul><p><a href="pages/063.html">Ветка вопросов 2ch №16</a> · <a href="pages/199.html">Предыдущая ветка вопросов</a></p>'+dated_html))
     shutil.copyfile(ROOT/'data'/'forum-index-evidence.json',OUT/'forum-index-evidence.json')
     def options(values):
         return ''.join('<option value="'+esc(x)+'">'+esc(STATUS.get(x,x))+'</option>' for x in sorted(set(values)))
