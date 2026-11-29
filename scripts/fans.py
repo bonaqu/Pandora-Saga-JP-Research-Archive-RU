@@ -14,6 +14,8 @@ def build_fans(rows,evidence,put,page,esc,root,out):
         elif p.get('status')=='retrieved' and p.get('snapshot',{}).get('timestamp','')[:4]>'2019':state='Поздний снимок: игровой материал не подтверждён'
         links='<a href="pages/'+esc(f['id'])+'.html">Карточка / русский разбор</a>'
         if u and urlsplit(u).hostname=='web.archive.org':links+=' · <a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">Снимок сайта</a>'
+        if f.get('retry'):
+            links+=' · Повторных вариантов: '+str(len(f['retry']['attempts']))
         sources=' · '.join('<a target="_blank" rel="noopener noreferrer" href="'+esc(x['snapshot'])+'">'+esc(x['timestamp'][:4]+'-'+x['timestamp'][4:6]+'-'+x['timestamp'][6:8])+'</a>' for x in f['discovery'])
         cards.append('<article class="site-tile" data-search="'+esc(r['ru']+' '+f['url'])+'"><h3>'+esc(r['ru'])+'</h3><p class="meta">'+esc(f['url'])+'</p><p>'+esc(state)+'</p><p>'+links+'</p><p>Регистрация подтверждена каталогом: '+sources+'</p></article>')
     archive_links=[]
@@ -24,6 +26,7 @@ def build_fans(rows,evidence,put,page,esc,root,out):
     checked=sum(bool(f.get('probe')) for f in d['sites'])
     n=len(d['sites']); snapshots=sum(bool(f.get('probe',{}).get('snapshot',{}).get('available')) for f in d['sites']); html=sum(f.get('probe',{}).get('status')=='retrieved' for f in d['sites'])
     metrics=''.join('<p>'+label+' · '+str(value)+' / '+str(n)+'<br><progress value="'+str(value)+'" max="'+str(n)+'"></progress></p>' for label,value in [('Адреса проверены',checked),('Снимок заявлен',snapshots),('HTML получен (включая заглушки)',html)])
+    metrics+='<p>Повторные проверки вариантов адресов: '+str(sum(bool(f.get('retry')) for f in d['sites']))+'; <a href="'+esc(d['retryRuns'][-1])+'">журнал</a>.</p>'
     body=metrics+'<p class="notice">'+esc(d['note'])+'</p><p><strong>'+str(len(d['sites']))+' зарегистрированных адресов</strong> · '+str(checked)+' проверено · <a href="'+esc(d['run'])+'">Журнал обнаружения</a> · <a href="registered-fansites.json">JSON</a></p><details><summary>Исторические страницы официального каталога</summary><ul>'+''.join(archive_links)+'</ul></details><label>Поиск <input id="siteq" placeholder="Домен или название"></label><p id="sitecount" aria-live="polite"></p><section class="site-group"><div class="site-grid">'+''.join(cards)+'</div></section><script src="library.js"></script>'
     put('fansites.html',page('Официальный каталог японских фан-сайтов',body))
     (out/'registered-fansites.json').write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf-8')
