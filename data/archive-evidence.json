@@ -10,9 +10,18 @@
       "snapshot": {
         "status": "200",
         "available": true,
-        "url": "http://web.archive.org/web/20130216010629/http://jbbs.livedoor.jp/game/40362/",
-        "timestamp": "20130216010629"
-      }
+        "url": "http://web.archive.org/web/20080921122559/http://jbbs.livedoor.jp:80/game/40362/",
+        "timestamp": "20080921122559"
+      },
+      "alternateSnapshots": [
+        {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20130216010629/http://jbbs.livedoor.jp/game/40362/",
+          "timestamp": "20130216010629"
+        }
+      ],
+      "requested_date": "20081001"
     },
     {
       "id": "063",
@@ -269,11 +278,31 @@
         "url": "http://web.archive.org/web/20211018150232/http://pansaga3.web.fc2.com/simu/",
         "timestamp": "20211018150232"
       }
+    },
+    {
+      "id": "200",
+      "original": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1198347213/",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20080303220358/http://jbbs.livedoor.jp:80/bbs/read.cgi/game/40362/1198347213/",
+        "timestamp": "20080303220358"
+      },
+      "requested_date": "20090101"
+    },
+    {
+      "id": "199",
+      "original": "http://yuzuru.2ch.net/test/read.cgi/mmoqa/1289993769/",
+      "status": "no-snapshot-reported",
+      "snapshot": {},
+      "requested_date": "20110101"
     }
   ],
   "runs": [
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299236820",
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299511910",
-    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299923764"
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46299923764",
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46300202827"
   ]
 }
