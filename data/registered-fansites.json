@@ -697,7 +697,22 @@
         }
       ],
       "id": "250",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "250",
+        "original": "http://mmosansaku.blog.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20130602155805/http://mmosansaku.blog.fc2.com/",
+          "timestamp": "20130602155805"
+        },
+        "title": "花音のMMO散策日記",
+        "encoding": "utf-8",
+        "asset_count": 39,
+        "error": null
+      }
     },
     {
       "url": "http://zenosan.blog9.fc2.com/",
@@ -709,7 +724,22 @@
         }
       ],
       "id": "251",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "251",
+        "original": "http://zenosan.blog9.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20140804012153/http://zenosan.blog9.fc2.com/",
+          "timestamp": "20140804012153"
+        },
+        "title": "それ行け！ぜーちゃんねる！",
+        "encoding": "utf-8",
+        "asset_count": 33,
+        "error": null
+      }
     },
     {
       "url": "http://ma2dairake.web.fc2.com/",
@@ -721,7 +751,22 @@
         }
       ],
       "id": "252",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "252",
+        "original": "http://ma2dairake.web.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20130616213622/http://ma2dairake.web.fc2.com/",
+          "timestamp": "20130616213622"
+        },
+        "title": "パンドラサーガ ファル鯖 帝国クラン『松平家』ホムペ",
+        "encoding": "euc_jp",
+        "asset_count": 23,
+        "error": null
+      }
     },
     {
       "url": "http://bosansai.blog.fc2.com/blog-category-1.html",
@@ -733,7 +778,22 @@
         }
       ],
       "id": "253",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "253",
+        "original": "http://bosansai.blog.fc2.com/blog-category-1.html",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20140804034840/http://bosansai.blog.fc2.com/blog-category-1.html",
+          "timestamp": "20140804034840"
+        },
+        "title": "盆栽のぶらりモンク旅　\nパンドラサーガ",
+        "encoding": "utf-8",
+        "asset_count": 65,
+        "error": null
+      }
     },
     {
       "url": "http://ameblo.jp/pi-ling/",
@@ -745,7 +805,22 @@
         }
       ],
       "id": "254",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "254",
+        "original": "http://ameblo.jp/pi-ling/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20250601175208/https://ameblo.jp/pi-ling/",
+          "timestamp": "20250601175208"
+        },
+        "title": "今日もまったりでしこ",
+        "encoding": "utf-8",
+        "asset_count": 59,
+        "error": null
+      }
     },
     {
       "url": "http://maria942.blog129.fc2.com/",
@@ -757,7 +832,13 @@
         }
       ],
       "id": "255",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "255",
+        "original": "http://maria942.blog129.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20130626"
+      }
     },
     {
       "url": "http://ifwwwwwum.blog41.fc2.com/",
@@ -769,7 +850,13 @@
         }
       ],
       "id": "256",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "256",
+        "original": "http://ifwwwwwum.blog41.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://virginia6.blog41.fc2.com/",
@@ -781,7 +868,13 @@
         }
       ],
       "id": "257",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "257",
+        "original": "http://virginia6.blog41.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://pansagakal.blog62.fc2.com/",
@@ -793,7 +886,22 @@
         }
       ],
       "id": "258",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "258",
+        "original": "http://pansagakal.blog62.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20100306033841/http://pansagakal.blog62.fc2.com:80/",
+          "timestamp": "20100306033841"
+        },
+        "title": "パンドラサーガの日記",
+        "encoding": "euc-jp",
+        "asset_count": 28,
+        "error": null
+      }
     },
     {
       "url": "http://www16.atpages.jp/pandoraitem/",
@@ -805,7 +913,22 @@
         }
       ],
       "id": "072",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "072",
+        "original": "http://www16.atpages.jp/pandoraitem/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20100125164902/http://www16.atpages.jp:80/pandoraitem/",
+          "timestamp": "20100125164902"
+        },
+        "title": "",
+        "encoding": "cp932",
+        "asset_count": 20,
+        "error": null
+      }
     },
     {
       "url": "http://snkkkkk.blog15.fc2.com/",
@@ -817,7 +940,22 @@
         }
       ],
       "id": "259",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "259",
+        "original": "http://snkkkkk.blog15.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20190605204323/http://snkkkkk.blog15.fc2.com/",
+          "timestamp": "20190605204323"
+        },
+        "title": "残金尽きるまで私は＾ｐ＾ ",
+        "encoding": "utf-8",
+        "asset_count": 28,
+        "error": null
+      }
     },
     {
       "url": "http://yukanaka.blog61.fc2.com/",
@@ -829,7 +967,13 @@
         }
       ],
       "id": "260",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "260",
+        "original": "http://yukanaka.blog61.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://minebajoy.blog15.fc2.com/",
@@ -841,7 +985,13 @@
         }
       ],
       "id": "261",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "261",
+        "original": "http://minebajoy.blog15.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://daijiten.dip.jp/pandorasaga/",
@@ -853,7 +1003,22 @@
         }
       ],
       "id": "262",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "262",
+        "original": "http://daijiten.dip.jp/pandorasaga/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20110430112217/http://daijiten.dip.jp:80/pandorasaga/?",
+          "timestamp": "20110430112217"
+        },
+        "title": "パンドラサーガ用語大辞典 - みんなでつくる用語辞典!!",
+        "encoding": "utf-8",
+        "asset_count": 23,
+        "error": null
+      }
     },
     {
       "url": "http://teatimeno.blog12.fc2.com/",
@@ -865,7 +1030,13 @@
         }
       ],
       "id": "263",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "263",
+        "original": "http://teatimeno.blog12.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://hachisu.blog.shinobi.jp/",
@@ -877,7 +1048,13 @@
         }
       ],
       "id": "264",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "264",
+        "original": "http://hachisu.blog.shinobi.jp/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://pandra.at.webry.info/",
@@ -889,7 +1066,13 @@
         }
       ],
       "id": "265",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "265",
+        "original": "http://pandra.at.webry.info/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://blog.goo.ne.jp/toumakdk",
@@ -901,7 +1084,22 @@
         }
       ],
       "id": "266",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "266",
+        "original": "http://blog.goo.ne.jp/toumakdk",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20110606214909/http://blog.goo.ne.jp/toumakdk",
+          "timestamp": "20110606214909"
+        },
+        "title": "辞められません、勝つまでは！",
+        "encoding": "euc_jp",
+        "asset_count": 47,
+        "error": null
+      }
     },
     {
       "url": "http://yuzuyuzumitu.blog61.fc2.com/",
@@ -913,7 +1111,13 @@
         }
       ],
       "id": "267",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "267",
+        "original": "http://yuzuyuzumitu.blog61.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://gccs7051.blog49.fc2.com/",
@@ -925,7 +1129,22 @@
         }
       ],
       "id": "268",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "268",
+        "original": "http://gccs7051.blog49.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20130413235407/http://gccs7051.blog49.fc2.com:80/",
+          "timestamp": "20130413235407"
+        },
+        "title": "セニョ～る♪のパンドラ冒険記",
+        "encoding": "utf-8",
+        "asset_count": 28,
+        "error": null
+      }
     },
     {
       "url": "http://redknights77.blog66.fc2.com/",
@@ -937,7 +1156,13 @@
         }
       ],
       "id": "269",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "269",
+        "original": "http://redknights77.blog66.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://www11.atpages.jp/pleasure/",
@@ -949,7 +1174,13 @@
         }
       ],
       "id": "270",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "270",
+        "original": "http://www11.atpages.jp/pleasure/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/",
@@ -961,7 +1192,22 @@
         }
       ],
       "id": "271",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "271",
+        "original": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20090819084723/http://dwarfdwarfdwarfdwarf.blog91.fc2.com:80/",
+          "timestamp": "20090819084723"
+        },
+        "title": "家族愛",
+        "encoding": "euc-jp",
+        "asset_count": 23,
+        "error": null
+      }
     },
     {
       "url": "http://wiki.livedoor.jp/bandaidyu/",
@@ -973,7 +1219,22 @@
         }
       ],
       "id": "272",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "272",
+        "original": "http://wiki.livedoor.jp/bandaidyu/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101016061846/http://wiki.livedoor.jp:80/bandaidyu/",
+          "timestamp": "20101016061846"
+        },
+        "title": "ここ掘れ☆アン！アン！ - livedoor Wiki（ウィキ）",
+        "encoding": "euc-jp",
+        "asset_count": 40,
+        "error": null
+      }
     },
     {
       "url": "http://carori.blog66.fc2.com/",
@@ -985,7 +1246,22 @@
         }
       ],
       "id": "273",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "273",
+        "original": "http://carori.blog66.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20091001051700/http://carori.blog66.fc2.com:80/",
+          "timestamp": "20091001051700"
+        },
+        "title": "夢から醒めた夢 ",
+        "encoding": "euc-jp",
+        "asset_count": 35,
+        "error": null
+      }
     },
     {
       "url": "http://mosshari.blog78.fc2.com/",
@@ -997,7 +1273,13 @@
         }
       ],
       "id": "274",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "274",
+        "original": "http://mosshari.blog78.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://ameblo.jp/ougonnoyoakedan/",
@@ -1009,7 +1291,22 @@
         }
       ],
       "id": "275",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "275",
+        "original": "http://ameblo.jp/ougonnoyoakedan/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20100126124521/http://ameblo.jp:80/ougonnoyoakedan",
+          "timestamp": "20100126124521"
+        },
+        "title": "夜明けのあしあと",
+        "encoding": "utf-8",
+        "asset_count": 47,
+        "error": null
+      }
     },
     {
       "url": "http://eritto.blog25.fc2.com/",
@@ -1021,7 +1318,22 @@
         }
       ],
       "id": "276",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "276",
+        "original": "http://eritto.blog25.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20100218005756/http://eritto.blog25.fc2.com:80/",
+          "timestamp": "20100218005756"
+        },
+        "title": "まったりいこ〜よMMO＠パンドラサーガ",
+        "encoding": "euc-jp",
+        "asset_count": 35,
+        "error": null
+      }
     },
     {
       "url": "http://www.pandora-saga.net/",
@@ -1038,7 +1350,22 @@
         }
       ],
       "id": "277",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "277",
+        "original": "http://www.pandora-saga.net/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101230182741/http://pandora-saga.net/",
+          "timestamp": "20101230182741"
+        },
+        "title": "Wayback Machine",
+        "encoding": "utf-8",
+        "asset_count": 7,
+        "error": null
+      }
     },
     {
       "url": "http://mmmonaka.blog63.fc2.com/",
@@ -1055,7 +1382,13 @@
         }
       ],
       "id": "278",
-      "status": "registered-link"
+      "status": "no-snapshot-reported",
+      "probe": {
+        "id": "278",
+        "original": "http://mmmonaka.blog63.fc2.com/",
+        "status": "no-snapshot-reported",
+        "requested_date": "20101127"
+      }
     },
     {
       "url": "http://gahdis.blog8.fc2.com/",
@@ -1072,10 +1405,26 @@
         }
       ],
       "id": "279",
-      "status": "registered-link"
+      "status": "retrieved",
+      "probe": {
+        "id": "279",
+        "original": "http://gahdis.blog8.fc2.com/",
+        "status": "retrieved",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20090707210049/http://gahdis.blog8.fc2.com:80/",
+          "timestamp": "20090707210049"
+        },
+        "title": " - 狼でパンドラサーガやろうぜ",
+        "encoding": "euc-jp",
+        "asset_count": 24,
+        "error": null
+      }
     }
   ],
   "probeRuns": [
-    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46301963645"
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46301963645",
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46302304376"
   ]
 }
