@@ -18,6 +18,8 @@ def classify(r):
     return 6,'other-'+h,h
 def build_library(rows,evidence,put,page,esc,root,out,attribution):
     groups=defaultdict(list); by_id={x['id']:x for x in evidence['results']}
+    child_data=json.loads((root/'data'/'fan-child-navigation.json').read_text(encoding='utf-8'))
+    child_by_id={v['id']:v for v in child_data['sites']}
     for r in rows:
         g,key,name=classify(r); groups[(g,key,name)].append(r)
     sections=[]; total=0
@@ -42,8 +44,15 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution):
                 credit=credit_map.get(r['id'],{})
                 details.append('<article><h2>'+esc(r['ru'])+'</h2><div class="read-actions">'+primary+' <a href="../translated/'+esc(r['id'])+'.html">Способы перевода</a></div><p class="meta">'+esc(r['period'])+' · '+('Получен исторический HTML' if kind=='archive-html' else 'Наличие оригинала не подтверждено')+' · Автор: '+esc(credit.get('author','не установлен'))+'</p><details><summary>Сведения и редакционная справка</summary><p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p>Источник: '+esc(r['url'])+'</p></details></article>')
 
+            grandchildren=[]
+            for item in items:
+                for ch in child_by_id.get(item['id'],{}).get('pages',[]):
+                    translate=translation_links(ch['url'])['yandex']
+                    grandchildren.append('<li><a target="_blank" rel="noopener noreferrer" href="'+esc(translate)+'">'+esc(ch['ru'])+'</a><small lang="ja">'+esc(ch['originalLabel'])+'</small></li>')
+            if grandchildren:
+                details.append('<article><h2>Дочерние разделы исходного сайта ('+str(len(grandchildren))+')</h2><p>Оригинальные ссылки восстановлены из навигации японского сайта. Возможность открыть каждую дочернюю страницу пока проверяется. Переход идёт в русскоязычный переводчик.</p><ul class="child-links">'+''.join(grandchildren)+'</ul></article>')
             style='official' if g==0 else 'wiki' if g==1 else 'forum' if g==2 else 'blog' if g==3 else 'media'
-            content='<div class="reconstruction '+style+'"><p class="notice">Основное действие — открыть полный исходный сайт через русский перевод. Справки свёрнуты; загрузка архива и качество перевода зависят от внешних сервисов.</p><div class="source-heading"><span lang="ja">PANDORA SAGA / 日本語資料</span><h2>'+esc(name)+'</h2><p>'+str(len(items))+' карточек · '+str(rcount)+' русских конспектов</p></div><div class="source-layout"><aside><strong>Содержание</strong><ul>'+''.join('<li><a href="#s'+esc(r['id'])+'">'+esc(r['ru'])+'</a></li>' for r in items)+'</ul></aside><section>'+''.join('<div id="s'+esc(r['id'])+'">'+d+'</div>' for r,d in zip(items,details))+'</section></div></div>'
+            content='<div class="reconstruction '+style+'"><p class="notice">Основное действие — открыть полный исходный сайт через русский перевод. Справки свёрнуты; загрузка архива и качество перевода зависят от внешних сервисов.</p><div class="source-heading"><span lang="ja">PANDORA SAGA / 日本語資料</span><h2>'+esc(name)+'</h2><p>'+str(len(items))+' карточек · '+str(rcount)+' русских конспектов</p></div><div class="source-layout"><aside><strong>Содержание</strong><ul>'+''.join('<li><a href="#s'+esc(r['id'])+'">'+esc(r['ru'])+'</a></li>' for r in items)+'</ul></aside><section>'+''.join('<div id="s'+esc(r['id'])+'">'+d+'</div>' for r,d in zip(items,details))+'</section></div>'+(details[-1] if grandchildren else '')+'</div>'
             put('sites/'+slug+'.html',page(name,content,'../'))
             cards.append('<article class="site-tile" data-group="'+str(g)+'" data-read="'+str(rcount)+'" data-captures="'+str(captures)+'" data-search="'+esc(name+' '+ ' '.join(r['ru']+' '+r['jp']+' '+r['url'] for r in items))+'"><h3><a href="sites/'+slug+'.html">'+esc(name)+'</a></h3><p>'+str(len(items))+' страниц в реестре · '+str(rcount)+' конспектов · '+str(captures)+' снимков</p><p>'+esc(items[0]['ru'])+'</p></article>')
         if cards: sections.append('<section class="site-group"><h2>'+esc(group)+'</h2><div class="site-grid">'+''.join(cards)+'</div></section>')

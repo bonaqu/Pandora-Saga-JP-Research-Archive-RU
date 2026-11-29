@@ -23,6 +23,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.goto(base+'/translated/262.html');assert((await page.locator('.read-primary').first().getAttribute('href')).includes('translate.yandex.ru'));
  await page.goto(base+'/media.html');assert.equal(requests,0);assert(await page.locator('.load-media').count()>=19);await page.locator('.load-media').first().click();await page.locator('.media-slot img:visible').first().waitFor();assert.equal(requests,1);await page.locator('.load-media').first().click();assert.equal(await page.locator('.media-slot img').count(),0);
  await page.setViewportSize({width:390,height:844});await page.goto(base+'/index.html');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+ await page.goto(base+'/sites/blog-gccs7051-blog49-fc2-com.html');assert(await page.locator('.child-links a').count()>5);const childLink=await page.locator('.child-links a').first().getAttribute('href');assert(childLink.startsWith('https://translate.yandex.ru/translate?'));
  await page.goto(base+'/catalog.html');await page.locator('#q').fill('DeathKnight');assert(await page.locator('#cards article:visible').count()>0);
  await page.goto(base+'/fansites.html');await page.locator('#siteq').fill('Highlander');assert(await page.locator('.site-tile:visible').count()>0);
  await page.goto(base+'/official.html');assert(await page.locator('.retro-layout a').count()>100);
