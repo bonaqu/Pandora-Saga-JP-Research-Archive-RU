@@ -156,11 +156,12 @@ print('Linked Japanese publisher history pages checked')
 # Historic observations: arithmetic and source identities; never assert OS parity.
 analysis=json.loads((root/'measurement-analysis.json').read_text(encoding='utf-8'))
 series=analysis['series']
+ids={r['id'] for r in rows}
 assert len(series)==6
 assert all(s['status']=='historical-player-observation' and s['sourceId'] in ids for s in series)
 assert all(len(row)==len(s['columns']) for s in series for row in s['rows'])
 assert {s['sourceId'] for s in series}=={'431','432','433','147'}
-base=series[0]['rows'][0][4+1]
+base=series[0]['rows'][0][5]
 assert sum(row[1] for row in series[0]['rows'])==100
 for bonus,n,total,lo,hi,mean,change,expected,residual in series[0]['rows']:
     assert lo<=mean<=hi and abs(total/n-mean)<0.011
