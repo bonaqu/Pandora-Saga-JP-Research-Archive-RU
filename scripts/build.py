@@ -3,6 +3,7 @@ from library import build_library
 from official import build_official
 from fans import build_fans
 from reader import build_reader
+from media import build_media
 import csv, html, json, shutil, zipfile
 from collections import Counter
 from urllib.parse import urlsplit
@@ -16,7 +17,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'fansites.html">Фан-сайты</a> · <a href="'+depth+'catalog.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'reader.html">Перевод оригиналов</a> · <a href="'+depth+'research.html">Методика</a> · <a href="'+depth+'rights.html">Права и медиа</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'fansites.html">Фан-сайты</a> · <a href="'+depth+'catalog.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'reader.html">Перевод оригиналов</a> · <a href="'+depth+'research.html">Методика</a> · <a href="'+depth+'rights.html">Права</a> · <a href="'+depth+'media.html">Медиа</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -47,6 +48,7 @@ def main():
         rights_body+='<article><h2>'+esc(x['scope'])+'</h2><p>'+esc(x['summary'])+'</p><p><a href="pages/'+esc(x['sourceId'])+'.html">Карточка источника</a> · <a rel="noopener noreferrer" href="'+esc(x['url'])+'">Доказательство / исторический адрес</a></p></article>'
     put('rights.html',page('Права на материалы и восстановление медиа',rights_body))
     shutil.copyfile(ROOT/'data'/'rights-evidence.json',OUT/'rights-evidence.json')
+    media_count=build_media(put,page,esc,ROOT,OUT,rows)
     official_count=build_official(rows,evidence,put,page,esc,ROOT,OUT)
     fan_count=build_fans(rows,evidence,put,page,esc,ROOT,OUT)
     site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT)
@@ -63,7 +65,7 @@ def main():
             archive_url=snap['url'].replace('http://web.archive.org/','https://web.archive.org/',1)
             assert urlsplit(archive_url).hostname=='web.archive.org'
             stamp=snap['timestamp']
-            item+='<p><a rel="noopener noreferrer" href="'+esc(archive_url)+'">Снимок Wayback '+esc(stamp[:4]+'-'+stamp[4:6]+'-'+stamp[6:8])+'</a> · метаданные подтверждены, содержимое нет.</p>'
+            item+='<p><a rel="noopener noreferrer" href="'+esc(archive_url)+'">Снимок Wayback '+esc(stamp[:4]+'-'+stamp[4:6]+'-'+stamp[6:8])+'</a> · '+('HTML получен; полный перевод не подтверждён.' if e.get('htmlRetrieved') else 'Метаданные подтверждены, содержимое не проверено.')+'</p>'
         if r['id'] in replay_by_id:
             found=replay_by_id[r['id']]
             item+='<p>Replay: HTTP '+esc(found['http'])+' · '+esc(found['bytes'])+' байт HTML · '+esc(found['title'])+' · <a href="'+esc('../replays.html')+'">Отчёт</a></p>'
@@ -150,5 +152,5 @@ def main():
         for p in sorted(OUT.rglob('*')):
             if p.is_file() and p.name!='archive.zip': z.write(p,p.relative_to(OUT))
     with zipfile.ZipFile(OUT/'archive.zip') as z: assert z.testzip() is None
-    print(json.dumps({'sites':site_count,'official':official_count,'registered_fansites':fan_count,'sources':len(rows),'terms':len(terms),'crosswalk':len(cross['rows']),'reader_terms':reader_count,'statuses':counts},ensure_ascii=False))
+    print(json.dumps({'sites':site_count,'official':official_count,'media_links':media_count,'registered_fansites':fan_count,'sources':len(rows),'terms':len(terms),'crosswalk':len(cross['rows']),'reader_terms':reader_count,'statuses':counts},ensure_ascii=False))
 if __name__=='__main__': main()
