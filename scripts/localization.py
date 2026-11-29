@@ -66,6 +66,12 @@ def publish(root,out,ready,rows,put,page,esc):
         for r in members:
             rid=r['id'];e=ready[rid]
             menu=' · '.join('<a href="'+esc(x['id'])+'.html">'+esc(x['ru'])+'</a>' for x in members)
-            body='<p>'+esc(name)+' · '+menu+'</p><iframe class="local-edition" title="'+esc(r['ru'])+'" sandbox="allow-same-origin" src="../local-content/'+esc(e['file'])+'"></iframe><p class="meta">Неофициальная русская редакция · Источник: '+esc(e['originalUrl'])+'</p>'
+            credits=''
+            for field,label in [('revisionUrl','Редакция источника'),('historyUrl','Авторы и история'),('licenseUrl','Лицензия')]:
+                if e.get(field):
+                    u=urlsplit(e[field])
+                    assert u.scheme=='https' and u.hostname and not u.username and not u.password
+                    credits+=' · <a target="_blank" rel="noopener noreferrer" href="'+esc(e[field])+'">'+label+'</a>'
+            body='<p>'+esc(name)+' · '+menu+'</p><iframe class="local-edition" title="'+esc(r['ru'])+'" sandbox="allow-same-origin" src="../local-content/'+esc(e['file'])+'"></iframe><p class="meta">Неофициальная русская редакция · Источник: '+esc(e['originalUrl'])+credits+'</p>'
             put('localized/'+rid+'.html',page(r['ru'],body,'../'))
     put('localization-index.json',json.dumps({'version':1,'pages':list(ready.values())},ensure_ascii=False,indent=2))

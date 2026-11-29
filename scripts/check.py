@@ -110,3 +110,28 @@ with TemporaryDirectory() as tmp:
         except AssertionError:pass
         else:raise AssertionError('Invalid local edition accepted')
 print('Synthetic local-edition acceptance and rejection checked')
+
+# The first real local edition preserves the article's hierarchy and terminology.
+if '428' in ready:
+    p=root/'local-content/wikipedia/pandora.html'
+    class WikiChecks(HTMLParser):
+        def __init__(self):super().__init__();self.jobs=[];self.races=[];self.ids=set()
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if 'data-job' in a:self.jobs.append(a['data-job'])
+            if 'data-race' in a:self.races.append(a['data-race'])
+            if 'id' in a:self.ids.add(a['id'])
+    parser=WikiChecks();parser.feed(p.read_text(encoding='utf-8'))
+    assert len(parser.jobs)==len(set(parser.jobs))==60
+    assert len(parser.races)==len(set(parser.races))==6
+    assert {'overview','history','races','jobs','nations','pvp','incident','references','wars','practice','areas','ref1','ref2','ref3'}<=parser.ids
+    edition=next(x for x in local if x['sourceId']=='428')
+    assert edition['revisionId']==110690313 and edition['license']=='CC BY-SA 4.0'
+    assert any(x['sourceId']=='428' for x in rights['authorizedPublicMirrors'])
+    html=p.read_text(encoding='utf-8')
+    from html import escape as escape_html
+    for t in terms:
+        if t['category'] in ('race','job'):
+            assert escape_html(t['ru']) in html,t['jp']
+    assert html.count('class="provisional"')==32
+    print('Wikipedia: all 60 professions, 6 races, sections and attribution checked')

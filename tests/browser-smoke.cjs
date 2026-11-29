@@ -26,6 +26,18 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.goto(base+'/translated/262.html');assert.equal(await page.locator('a[href*="translate.yandex.ru"],a[href*="translate.google.com"]').count(),0);
  if(!local.some(x=>x.sourceId==='262'))assert(await page.getByText('Полная русская страница ещё не опубликована.',{exact:false}).count()>0);
  for(const entry of local){await page.goto(base+'/localized/'+entry.sourceId+'.html');assert.equal(await page.locator('iframe.local-edition').count(),1);assert.equal(await page.frameLocator('iframe.local-edition').locator('html').getAttribute('lang'),'ru');}
+ if(local.some(x=>x.sourceId==='428')){
+   await page.goto(base+'/index.html');await page.locator('main a[href="localized/428.html"]').click();
+   const wiki=page.frameLocator('iframe.local-edition');
+   assert.equal(await wiki.locator('[data-job]').count(),60);
+   assert.equal(await wiki.locator('[data-race]').count(),6);
+   await wiki.locator('.contents a[href="#pvp"]').click();
+   assert.equal(await wiki.locator('#pvp').evaluate(el=>el.ownerDocument.location.hash),'#pvp');
+   assert.equal(await page.locator('a[href*="creativecommons.org/licenses/by-sa/4.0"]').count(),1);
+   await page.setViewportSize({width:390,height:844});
+   assert(await wiki.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   await page.setViewportSize({width:1366,height:768});
+ }
  await page.goto(base+'/media.html');assert.equal(requests,0);assert(await page.locator('.load-media').count()>=19);await page.locator('.load-media').first().click();await page.locator('.media-slot img:visible').first().waitFor();assert.equal(requests,1);await page.locator('.load-media').first().click();assert.equal(await page.locator('.media-slot img').count(),0);
  await page.setViewportSize({width:390,height:844});await page.goto(base+'/index.html');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
  await page.goto(base+'/sites/other-daijiten-dip-jp.html');assert(await page.getByText('Дочерние адреса',{exact:false}).count()>0);assert.equal(await page.locator('a[href*="translate.yandex.ru"]').count(),0);

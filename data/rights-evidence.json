@@ -28,9 +28,24 @@
       "url": "https://wikiwiki.jp/dowa/:Footer",
       "scope": "Клановая Wiki",
       "summary": "Подвал прямо запрещает повторное распространение материалов. Не зеркалировать."
+    },
+    {
+      "sourceId": "428",
+      "url": "https://ja.wikipedia.org/w/index.php?title=パンドラサーガ&oldid=110690313",
+      "scope": "Текст японской Википедии, редакция 110690313",
+      "summary": "Текст доступен по CC BY-SA 4.0. Русский перевод той же лицензии, авторство через историю редакций; самостоятельная вёрстка, без копирования логотипа или чужих файлов. Лицензия не распространяется автоматически на ссылки на сторонние сайты."
     }
   ],
-  "authorizedPublicMirrors": [],
+  "authorizedPublicMirrors": [
+    {
+      "sourceId": "428",
+      "scope": "article-text",
+      "license": "CC BY-SA 4.0",
+      "url": "https://ja.wikipedia.org/w/index.php?title=パンドラサーガ&oldid=110690313",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "historyUrl": "https://ja.wikipedia.org/w/index.php?title=パンドラサーガ&action=history"
+    }
+  ],
   "kitReview": {
     "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303985027",
     "results": [

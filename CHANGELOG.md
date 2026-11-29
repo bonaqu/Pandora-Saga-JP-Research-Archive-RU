@@ -1,3 +1,7 @@
+## First complete local Russian article
+
+- Japanese Wikipedia, pinned revision 110690313, CC BY-SA 4.0: all article sections translated; preserved headings, class hierarchy, dates, numeric values and notes. Local CSS, no machine translator. Confirmed 28 profession names and six races; 32 tier-four names explicitly provisional.
+
 ## Local-first correction
 
 - Главная и шапка ориентированы на готовые локальные русские страницы; исследовательский реестр вынесен в queue.html.
