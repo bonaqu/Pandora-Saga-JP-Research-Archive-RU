@@ -12,7 +12,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -37,7 +37,7 @@ def main():
         assert all(r[k] for k in ('id','jp','ru','url','summary','status','priority'))
         title=esc(r['ru'])
         status=esc(STATUS.get(r['status'],r['status']))
-        item='<p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+link(r['url'])+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
+        item='<p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+('<span>Исторический адрес: '+esc(r['url'])+'</span>' if r['status']=='archive' else link(r['url']))+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
         put('pages/'+r['id']+'.html',page(r['ru'],item+'<p>Исторические наблюдения не подтверждают механику OS автоматически.</p>','../'))
         cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item+'</article>')
     def options(values):
@@ -59,6 +59,11 @@ def main():
     termrows=''.join('<tr>'+''.join('<td>'+esc(t[k])+'</td>' for k in ('jp','english','ru','status','note'))+'</tr>' for t in terms)
     put('glossary.html',page('Словарь JP–EN–RU','<p>Подтверждённое название и контекстный перевод — разные статусы. Неизвестные названия сохраняются на японском до сверки. <a href="crosswalk.html">Полная таблица сверки названий по ID</a>.</p><div class="scroll"><table><thead><tr><th>日本語</th><th>EN</th><th>RU</th><th>Статус</th><th>Примечание</th></tr></thead><tbody>'+termrows+'</tbody></table></div>'))
     put('research.html',page('Методика и состояние исследования','<p>Приоритет A: механики, PvP, билды, исчезнувшие сообщества; B: исторический контекст; C: вспомогательные сведения.</p><h2>План восстановления</h2><p>Проверять японские Wiki и резервные редакции, вложения, каталог кланов, архивы 2ch/5ch и Shitaraba, Megalodon, постраничные каталоги блогов. Искать старые HTTP и HTTPS адреса в Wayback. Проверять авторство, дату, игровую версию и право на публикацию.</p><h2>Запросы</h2><p lang="ja">パンドラサーガ 攻略 / 検証 / 係数 / 熟練 / 戦争 指揮 / クラン / 質問スレ 過去ログ / ファンサイト イラスト / ステ振り / 技能振り</p><h2>Ограничения</h2><p>Снимки и изображения не скачаны; опубликованы авторские русские конспекты и ссылки. Полное сравнение с Modern/Old/OS ещё не выполнено. Старые домены могут быть подменены. Не открывайте исполняемые файлы и не вводите пароли.</p><p>Для формул фиксировать уровень, патч, экипировку, освоенность и условия эксперимента. Не переносить результаты японской версии на OS без независимой проверки.</p>'))
+    exp=json.loads((ROOT/'data'/'historical-experiments.json').read_text(encoding='utf-8'))
+    assert exp['sourceId'] in ids and exp['status']=='historical-player-hypothesis'
+    ebody='<p><strong>Историческая гипотеза игрока, не подтверждённая формула OS.</strong></p><h2>'+esc(exp['skill']['ru'])+'</h2><p><code>'+esc(exp['formula'])+'</code></p><p>'+esc(exp['note'])+'</p><table><thead><tr><th>ИНТ</th><th>Бонус (%)</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(x)+'</td><td>'+esc(y)+'</td></tr>' for x,y in exp['intExamples'])+'</tbody></table><p><a href="pages/'+esc(exp['sourceId'])+'.html">Карточка источника</a> · <a href="historical-experiments.json">JSON</a></p>'
+    put('experiments.html',page('Исторические эксперименты',ebody))
+    shutil.copyfile(ROOT/'data'/'historical-experiments.json',OUT/'historical-experiments.json')
     # Preserve the old address of the merged duplicate without counting it as a new source.
     put('pages/172.html',page('Карточка объединена','<p>Источник перенесён в <a href="165.html">карточку 165</a>.</p>','../'))
     for name,obj in [('sources',rows),('glossary',terms)]:
