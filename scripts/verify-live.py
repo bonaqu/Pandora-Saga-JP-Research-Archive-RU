@@ -22,6 +22,9 @@ for attempt in range(6):
         assert 'Русские сайты' in home
         assert 'Анализ дополнительных исторических измерений' in get('experiments.html')
         assert len(json.loads(get('measurement-analysis.json'))['series'])==6
+        assert len(json.loads(get('historical-fourth-jobs.json'))['rows'])==32
+        assert 'Исторические профессии IV ступени' in get('fourth-jobs.html')
+        assert 'НЕ отправлены' in get('permission-requests.md')
         print('Live Pages verified:',base,expected,release['localizedPages'])
         break
     except Exception as exc:

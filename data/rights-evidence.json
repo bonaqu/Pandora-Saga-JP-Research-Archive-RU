@@ -66,6 +66,12 @@
       "summary": "В конце выпуска от 5 июля 2012 года явно запрещено неразрешённое повторное использование и перепечатка опубликованного содержания. Это относится к выпуску, а не автоматически ко всем авторским страницам Wiki.",
       "clauseFragment": "掲載内容の無断転用、転載はお断りいたします。",
       "clauseRun": "https://wikiwiki.jp/pandoras/ぱんさが通信/160.5"
+    },
+    {
+      "sourceId": "439",
+      "url": "https://headlock.jp/company/history/",
+      "scope": "Разработчик и возможный маршрут запроса прав",
+      "summary": "Официальная хронология подтверждает разработку Pandora Saga. Текущая контактная форма найдена; права на бывший портал и игровые материалы не установлены."
     }
   ],
   "authorizedPublicMirrors": [
@@ -180,6 +186,26 @@
       "url": "https://wikiwiki.jp/dowa/:Footer",
       "status": "restricted",
       "detail": "Подвал прямо ограничивает повторное использование."
+    }
+  ],
+  "permissionContacts": [
+    {
+      "id": "wikiwiki",
+      "recipient": "WIKIWIKI / 株式会社ウキウキ",
+      "url": "https://wikiwiki.jp/pp/inquiry",
+      "evidenceUrl": "https://wikiwiki.jp/pp/policies",
+      "availability": "form-link-confirmed; direct fetch 403",
+      "status": "draft-not-sent",
+      "scope": "Запрос сублицензии ст. 8.3 на конкретные пользовательские материалы пяти Wiki; отдельно согласовать сторонние игровые материалы. Оператор не автоматически владеет всеми правами."
+    },
+    {
+      "id": "headlock",
+      "recipient": "HEADLOCK INC.",
+      "url": "https://headlock.jp/contact/",
+      "evidenceUrl": "https://headlock.jp/company/history/",
+      "availability": "public-form-confirmed",
+      "status": "draft-not-sent",
+      "scope": "Уточнить нынешнего правообладателя и возможное разрешение на некоммерческое архивирование. Форма исключает вопросы о содержании и механиках игры; ответ по правам не гарантирован."
     }
   ]
 }
