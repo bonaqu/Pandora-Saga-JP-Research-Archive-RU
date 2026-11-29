@@ -1,5 +1,6 @@
 from pathlib import Path
-from library import build_library
+from library import build_library,site_groups, GROUPS
+from localization import load as load_localizations,publish as publish_localizations
 from official import build_official
 from fans import build_fans
 from reader import build_reader
@@ -10,6 +11,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
+READY_MENU=[]
 def read(name, extra):
     rows=[]
     for file in (name,extra):
@@ -22,8 +24,8 @@ def page(title,body,depth=''):
         return '<a href="'+depth+path+'">'+esc(label)+'</a>'
     def menu(label,items):
         return '<details class="nav-menu"><summary>'+esc(label)+'</summary><div class="nav-links">'+''.join(navlink(path,name) for path,name in items)+'</div></details>'
-    nav='<nav aria-label="Основная навигация">'+navlink('library.html','Сайты')+navlink('official.html','Официальный портал')+navlink('fansites.html','Фан-сайты')+navlink('media.html','Медиа')+menu('База знаний',[('catalog.html','Каталог материалов'),('forums.html','Форумы'),('experiments.html','Эксперименты'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID')])+menu('Архив и перевод',[('archives.html','Снимки'),('reader.html','Перевод оригиналов'),('translation-status.html','Проверка перевода'),('research.html','Методика'),('credits.html','Авторы и источники'),('rights.html','Условия использования')])+'</nav>'
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header>'+nav+'</header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a></p></footer><script src="'+depth+'nav.js"></script><script src="'+depth+'reader-links.js"></script></body></html>'
+    nav='<nav aria-label="Основная навигация">'+navlink('library.html','Русские сайты')+''.join(menu(label,items) for label,items in READY_MENU)+menu('Исследование',[('queue.html','Очередь сайтов'),('official.html','Реконструкция официального портала'),('fansites.html','Фан-сайты'),('catalog.html','Каталог материалов'),('forums.html','Форумы'),('media.html','Медиа'),('experiments.html','Эксперименты'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID'),('archives.html','Снимки'),('research.html','Методика'),('credits.html','Авторы и источники'),('rights.html','Условия использования')])+'</nav>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header>'+nav+'</header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a></p></footer><script src="'+depth+'nav.js"></script></body></html>'
 
 def put(path,text):
     p=OUT/path
@@ -38,6 +40,16 @@ def main():
     OUT.mkdir()
     rows=read('sources.csv','sources-extra.csv')
     terms=read('glossary.csv','glossary-extra.csv')
+    ready=load_localizations(ROOT,rows)
+    READY_MENU.clear()
+    for g,label in enumerate(GROUPS):
+        items=[]
+        for (k,key,name),members in sorted(site_groups(rows).items()):
+            if k==g:
+                done=[r for r in members if r['id'] in ready]
+                if done:items.append(('localized/'+done[0]['id']+'.html',name))
+        if items:READY_MENU.append((label,items))
+    publish_localizations(ROOT,OUT,ready,rows,put,page,esc)
     from urllib.parse import unquote
     assert len({unquote(r['url']).rstrip('/') for r in rows})==len(rows), 'duplicate source URL'
     assert len({t['jp'] for t in terms})==len(terms), 'duplicate JP glossary term'
@@ -66,21 +78,21 @@ def main():
     put('credits.html',page('О проекте и источниках','<p>Некоммерческий русскоязычный фан-архив японской Pandora Saga. Исторические издатели игры: Gonzo Rosso, Rosso Index, Willoo Entertainment; конкретные подписи и авторы указываются по источникам. Неизвестное авторство не выдумывается.</p><p>'+esc(attribution['note'])+'</p><p><a href="source-attribution.json">Реестр авторства (JSON)</a> · <a href="rights.html">Исторические условия использования</a></p>'))
     official_count=build_official(rows,evidence,put,page,esc,ROOT,OUT)
     fan_count=build_fans(rows,evidence,put,page,esc,ROOT,OUT)
-    site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT,attribution)
+    site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT,attribution,ready)
     shutil.copyfile(ROOT/'site'/'library.js',OUT/'library.js')
     view_index=[]
     checks=json.loads((ROOT/'data'/'translation-provider-evidence.json').read_text(encoding='utf-8'))
     assert len(checks['probes'])==4
-    body='<p>Тестировано '+str(len(checks['probes']))+' сценария, подтверждён русский перевод: '+str(sum(x['confirmedRu'] for x in checks['probes']))+'.</p><p>Экспериментальные веб-сервисы могут вернуть японскую страницу или ошибку: не считать ссылку готовой локализацией.</p><table><thead><tr><th>Источник</th><th>Переводчик</th><th>HTTP</th><th>Проверка</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(x['source'])+'</td><td>'+esc(x['provider'])+'</td><td>'+esc(x['http'])+'</td><td>'+('Подтверждён' if x['confirmedRu'] else 'Не подтверждён')+'</td></tr>' for x in checks['probes'])+'</tbody></table><p><a href="'+esc(checks['run'])+'">Журнал проверки</a> · <a href="reader.html">Локальный читатель / альтернативы</a></p>'
+    body='<p>Тестировано '+str(len(checks['probes']))+' сценария, подтверждён русский перевод: '+str(sum(x['confirmedRu'] for x in checks['probes']))+'.</p><p>Экспериментальные веб-сервисы могут вернуть японскую страницу или ошибку: не считать ссылку готовой локализацией.</p><table><thead><tr><th>Источник</th><th>Переводчик</th><th>HTTP</th><th>Проверка</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(x['source'])+'</td><td>'+esc(x['provider'])+'</td><td>'+esc(x['http'])+'</td><td>'+('Подтверждён' if x['confirmedRu'] else 'Не подтверждён')+'</td></tr>' for x in checks['probes'])+'</tbody></table><p><a href="'+esc(checks['run'])+'">Журнал проверки</a> · <a href="queue.html">Очередь локализации</a></p>'
     put('translation-status.html',page('Проверка полного русского перевода',body))
     shutil.copyfile(ROOT/'data'/'translation-provider-evidence.json',OUT/'translation-provider-evidence.json')
     cards=[]
     for r in rows:
         assert all(r[k] for k in ('id','jp','ru','url','summary','status','priority'))
-        view_index.append(make_russian_view(r,by_archive,put,page,esc))
+        view_index.append(make_russian_view(r,by_archive,put,page,esc,ready))
         title=esc(r['ru'])
         status=esc(STATUS.get(r['status'],r['status']))
-        item='<div class="read-actions"><a class="read-primary" href="../translated/'+esc(r['id'])+'.html">Читать полный источник по-русски</a></div><details><summary>Редакционная справка — не полная страница</summary><p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p></details><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+('<span>Исторический адрес: '+esc(r['url'])+'</span>' if r['category'] in ('Архивный поиск','Фан-сайты','Официальный сайт') or urlsplit(r['url']).hostname in ('pandorasaga.com','www.pandorasaga.com') else link(r['url']))+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
+        item='<div class="read-actions"><a class="read-primary" href="../translated/'+esc(r['id'])+'.html">Состояние локальной русской страницы</a></div><details><summary>Редакционная справка — не полная страница</summary><p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p></details><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+('<span>Исторический адрес: '+esc(r['url'])+'</span>' if r['category'] in ('Архивный поиск','Фан-сайты','Официальный сайт') or urlsplit(r['url']).hostname in ('pandorasaga.com','www.pandorasaga.com') else link(r['url']))+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
         credit=attribution['bySource'].get(r['id'],{})
         item+='<p class="meta">Автор: '+esc(credit.get('author','не установлен'))+' · Историческая компания / источник авторства: '+esc(credit.get('publisher','не установлена'))+' · <a href="'+esc('../credits.html')+'">Об архиве</a></p>'
         e=by_archive.get(r['id'])
@@ -142,7 +154,7 @@ def main():
     n_read=counts['read']
     progress='<p><label>Карточки с русским конспектом: '+str(n_read)+' из '+str(len(rows))+' ('+str(round(100*n_read/len(rows),1))+'%) <progress max="'+str(len(rows))+'" value="'+str(n_read)+'"></progress></label></p><p>Это прогресс по текущему реестру, не доля всего японского интернета и не процент полных переводов.</p>'
     stats=' · '.join(esc(STATUS.get(k,k))+': '+str(v) for k,v in sorted(counts.items()))
-    put('catalog.html',page('Pandora Saga — японский архив знаний','<p><a href="library.html"><strong>Открыть библиотеку сайтов →</strong></a></p><p>Русский просмотр полных оригинальных страниц через бесплатные веб-переводчики с сохранением исходной вёрстки там, где он поддерживается.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p>'+progress+'<p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
+    put('catalog.html',page('Pandora Saga — японский архив знаний','<p><a href="library.html"><strong>Открыть библиотеку сайтов →</strong></a></p><p>Исследовательские карточки и справки. Полные русские страницы публикуются отдельно в библиотеке.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p>'+progress+'<p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
     cross=json.loads((ROOT/'data'/'terminology-crosswalk.json').read_text(encoding='utf-8'))
     reader_count=build_reader(cross,put,page,esc,ROOT,OUT)
     assert len({x['id'] for x in cross['rows']})==len(cross['rows'])

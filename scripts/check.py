@@ -26,16 +26,16 @@ print('Terminology crosswalk checked:',len(terms))
 assert len({r['id'] for r in rows})==len(rows)
 print('All internal links and source IDs checked:',len(rows))
 
-reader=json.loads((root/'reader-extension'/'terms.json').read_text(encoding='utf-8'))
+reader=json.loads((root/'reader-terms.json').read_text(encoding='utf-8'))
 assert reader['マルチショット']=='Пятикратный выстрел' and reader['スナイパー']=='Стрелок'
-assert (root/'reader-extension.zip').is_file() and (root/'reader.html').is_file()
+assert not (root/'reader-extension.zip').exists() and (root/'reader.html').is_file()
 print('Reader terminology checked:',len(reader))
 
 media=json.loads((root/'official-media.json').read_text(encoding='utf-8'))
 assert len({x['url'] for x in media['assets']})==len(media['assets'])
 assert media['kitIntegrity']['status']=='integrity-confirmed'
 rights=json.loads((root/'rights-evidence.json').read_text(encoding='utf-8'))
-assert not rights['authorizedPublicMirrors']
+assert isinstance(rights['authorizedPublicMirrors'],list)
 assert '再配布' in next(x for x in rights['evidence'] if x['sourceId']=='342')['clauseFragment']
 assert (root/'media.html').is_file() and (root/'rights.html').is_file()
 print('Official media records checked:',len(media['assets']))
@@ -50,7 +50,16 @@ print('Attribution records checked:',len(credits['bySource']))
 views=json.loads((root/'view-index.json').read_text(encoding='utf-8'))
 assert len(views)==len(rows)
 assert len(list((root/'translated').glob('*.html')))==len(rows)
-assert all(x['translatedUrls']['yandex'].startswith('https://translate.yandex.ru/translate?') for x in views if x['translatedUrls'])
+local=json.loads((root/'localization-index.json').read_text(encoding='utf-8'))['pages']
+ready={e['sourceId'] for e in local}
+assert {x['id'] for x in views if x['mode']=='local-reviewed'}==ready
+assert all(x['localPath']==('localized/'+x['id']+'.html' if x['id'] in ready else None) for x in views)
+assert len(list((root/'localized').glob('*.html')))==len(ready)
+for p in [root/'index.html',root/'library.html',root/'official.html',root/'fansites.html',root/'catalog.html',root/'queue.html',* (root/'sites').glob('*.html'),* (root/'translated').glob('*.html')]:
+    content=p.read_text(encoding='utf-8')
+    assert 'translate.yandex.ru/translate?' not in content and 'translate.google.com/translate?' not in content,p
+    assert 'reader-links.js' not in content,p
+assert ('id="no-localizations"' in (root/'index.html').read_text(encoding='utf-8')) == (not ready)
 assert any(x['archiveHtmlRetrieved'] for x in views)
 print('Russian source-view routes:',len(views))
 
@@ -71,3 +80,33 @@ probes=json.loads((root/'translation-provider-evidence.json').read_text(encoding
 assert len(probes['probes'])==4 and not any(x['confirmedRu'] for x in probes['probes'])
 assert (root/'translation-status.html').is_file()
 print('Translation provider probes checked:',len(probes['probes']))
+
+# Exercise the nonempty local-edition path with original synthetic test content.
+# Fixtures are temporary, never part of the production localization counter.
+from tempfile import TemporaryDirectory
+from localization import load, publish
+from html import escape
+with TemporaryDirectory() as tmp:
+    base=Path(tmp);(base/'data').mkdir();(base/'localized-content'/'test').mkdir(parents=True)
+    target=base/'out';target.mkdir()
+    source={'id':'1','url':'https://example.jp/test','category':'Симуляторы','ru':'Тест'}
+    e={'sourceId':'1','originalUrl':source['url'],'review':'full-ru-reviewed','translationMethod':'editorial','permissionEvidence':'Original synthetic fixture written for this test','file':'test/index.html','assets':['test/style.css']}
+    manifest=base/'data'/'localized-pages.json'
+    manifest.write_text(json.dumps({'version':1,'pages':[e]}),encoding='utf-8')
+    content=base/'localized-content'/'test'/'index.html'
+    valid='<!doctype html><html lang="ru"><head><link rel="stylesheet" href="style.css"></head><body><h1>Проверочная русская страница</h1></body></html>'
+    content.write_text(valid,encoding='utf-8')
+    (content.parent/'style.css').write_text('body { color: black }',encoding='utf-8')
+    def put_test(path,body):
+        dest=target/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(body,encoding='utf-8')
+    result=load(base,[source])
+    publish(base,target,result,[source],put_test,lambda title,body,depth:body,escape)
+    assert 'sandbox="allow-same-origin"' in (target/'localized'/'1.html').read_text(encoding='utf-8')
+    assert (target/'local-content'/'test'/'style.css').is_file()
+    assert 'Content-Security-Policy' in (target/'local-content'/'test'/'index.html').read_text(encoding='utf-8')
+    for invalid in [valid.replace('lang="ru"','lang="ja"'),valid.replace('style.css','https://example.jp/style.css'),valid.replace('</body>','<script>alert(1)</script></body>')]:
+        content.write_text(invalid,encoding='utf-8')
+        try:load(base,[source])
+        except AssertionError:pass
+        else:raise AssertionError('Invalid local edition accepted')
+print('Synthetic local-edition acceptance and rejection checked')
