@@ -12,7 +12,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -32,14 +32,31 @@ def main():
     ids=[r['id'] for r in rows]
     assert len(set(ids))==len(ids) and all(i.isdigit() for i in ids)
     assert len(rows)>=169 and len(terms)>=92
+    evidence=json.loads((ROOT/'data'/'archive-evidence.json').read_text(encoding='utf-8'))
+    by_archive={e['id']:e for e in evidence['results']}
     cards=[]
     for r in rows:
         assert all(r[k] for k in ('id','jp','ru','url','summary','status','priority'))
         title=esc(r['ru'])
         status=esc(STATUS.get(r['status'],r['status']))
         item='<p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+('<span>Исторический адрес: '+esc(r['url'])+'</span>' if r['status']=='archive' else link(r['url']))+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
+        e=by_archive.get(r['id'])
+        if e and e['status']=='snapshot-reported':
+            snap=e['snapshot']
+            archive_url=snap['url'].replace('http://web.archive.org/','https://web.archive.org/',1)
+            assert urlsplit(archive_url).hostname=='web.archive.org'
+            stamp=snap['timestamp']
+            item+='<p><a rel="noopener noreferrer" href="'+esc(archive_url)+'">Снимок Wayback '+esc(stamp[:4]+'-'+stamp[4:6]+'-'+stamp[6:8])+'</a> · метаданные подтверждены, содержимое нет.</p>'
         put('pages/'+r['id']+'.html',page(r['ru'],item+'<p>Исторические наблюдения не подтверждают механику OS автоматически.</p>','../'))
         cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item+'</article>')
+    archive_rows=''
+    for e in evidence['results']:
+        snapshot=e.get('snapshot',{})
+        url=snapshot.get('url','').replace('http://web.archive.org/','https://web.archive.org/',1)
+        href=('<a rel="noopener noreferrer" href="'+esc(url)+'">'+esc(snapshot['timestamp'])+'</a>') if url and urlsplit(url).hostname=='web.archive.org' else '—'
+        archive_rows+='<tr><td><a href="pages/'+esc(e['id'])+'.html">'+esc(e['id'])+'</a></td><td>'+esc(e['original'])+'</td><td>'+esc(e['status'])+'</td><td>'+href+'</td></tr>'
+    put('archives.html',page('Архивные снимки: подтверждённые метаданные','<p>'+esc(evidence['note'])+'</p><p><a href="'+esc(evidence['run'])+'">Журнал проверки</a> · <a href="archive-evidence.json">JSON</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Исходный URL</th><th>Результат</th><th>Снимок</th></tr></thead><tbody>'+archive_rows+'</tbody></table></div>'))
+    shutil.copyfile(ROOT/'data'/'archive-evidence.json',OUT/'archive-evidence.json')
     def options(values):
         return ''.join('<option value="'+esc(x)+'">'+esc(STATUS.get(x,x))+'</option>' for x in sorted(set(values)))
     controls='<div class="filters"><label>Поиск <input id="q" placeholder="Русский / 日本語"></label>'
