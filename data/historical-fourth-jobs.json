@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "scope": "32 профессии IV ступени японского релиза 2013 года. JP/EN и родительские ветви взяты из интервью с продюсером; ID относятся только к известным родительским профессиям III ступени. Русские названия IV ступени — предварительные; ID новых профессий не установлены.",
+  "announcementDate": "2013-04-18",
+  "launchDate": "2013-04-25",
+  "sources": [
+    "394",
+    "395",
+    "396"
+  ],
+  "rows": [
+    {
+      "jp": "ベルセルク",
+      "en": "BERSERK",
+      "ruProvisional": "Берсерк",
+      "parent": {
+        "jp": "ジャガーノート",
+        "ru": "Джаггернаут",
+        "crosswalkId": "job.2",
+        "osParentId": "JUGGERNAUT"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "マローダー",
+      "en": "Marauder",
+      "ruProvisional": "Мародёр",
+      "parent": {
+        "jp": "ジャガーノート",
+        "ru": "Джаггернаут",
+        "crosswalkId": "job.2",
+        "osParentId": "JUGGERNAUT"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "トルーパー",
+      "en": "Trooper",
+      "ruProvisional": "Трупер",
+      "parent": {
+        "jp": "ドラグーン",
+        "ru": "Всадник",
+        "crosswalkId": "job.3",
+        "osParentId": "DRAGOON"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "チャリオット",
+      "en": "Chariot",
+      "ruProvisional": "Чариот",
+      "parent": {
+        "jp": "ドラグーン",
+        "ru": "Всадник",
+        "crosswalkId": "job.3",
+        "osParentId": "DRAGOON"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "マーシャル",
+      "en": "Marshal",
+      "ruProvisional": "Маршал",
+      "parent": {
+        "jp": "ジェネラル",
+        "ru": "Полководец",
+        "crosswalkId": "job.5",
+        "osParentId": "GENERAL"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "イモータル",
+      "en": "Immortal",
+      "ruProvisional": "Иммортал",
+      "parent": {
+        "jp": "ジェネラル",
+        "ru": "Полководец",
+        "crosswalkId": "job.5",
+        "osParentId": "GENERAL"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "スティグマータ",
+      "en": "Stigmata",
+      "ruProvisional": "Стигмата",
+      "parent": {
+        "jp": "パラディン",
+        "ru": "Паладин",
+        "crosswalkId": "job.6",
+        "osParentId": "PALADIN"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "グランドクロス",
+      "en": "Grand Cross",
+      "ruProvisional": "Гранд Кросс",
+      "parent": {
+        "jp": "パラディン",
+        "ru": "Паладин",
+        "crosswalkId": "job.6",
+        "osParentId": "PALADIN"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ガンスリンガー",
+      "en": "Gunslinger",
+      "ruProvisional": "Ганслингер",
+      "parent": {
+        "jp": "スナイパー",
+        "ru": "Стрелок",
+        "crosswalkId": "job.9",
+        "osParentId": "SNIPER"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "スコーピオン",
+      "en": "Scorpion",
+      "ruProvisional": "Скорпион",
+      "parent": {
+        "jp": "スナイパー",
+        "ru": "Стрелок",
+        "crosswalkId": "job.9",
+        "osParentId": "SNIPER"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ストーカー",
+      "en": "Stalker",
+      "ruProvisional": "Сталкер",
+      "parent": {
+        "jp": "プレデター",
+        "ru": "Охотник",
+        "crosswalkId": "job.10",
+        "osParentId": "PREDATOR"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "リーバー",
+      "en": "Reaver",
+      "ruProvisional": "Ривер",
+      "parent": {
+        "jp": "プレデター",
+        "ru": "Охотник",
+        "crosswalkId": "job.10",
+        "osParentId": "PREDATOR"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ガロウズ",
+      "en": "Gallows",
+      "ruProvisional": "Галлоуз",
+      "parent": {
+        "jp": "アサシン",
+        "ru": "Убийца",
+        "crosswalkId": "job.12",
+        "osParentId": "ASSASSIN"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "エクスクルード",
+      "en": "Exclude",
+      "ruProvisional": "Эксклюд",
+      "parent": {
+        "jp": "アサシン",
+        "ru": "Убийца",
+        "crosswalkId": "job.12",
+        "osParentId": "ASSASSIN"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ミミック",
+      "en": "Mimic",
+      "ruProvisional": "Мимик",
+      "parent": {
+        "jp": "ディスターバンス",
+        "ru": "Загонщик",
+        "crosswalkId": "job.13",
+        "osParentId": "DISTURBANCE"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "アジテーター",
+      "en": "Agitator",
+      "ruProvisional": "Агитатор",
+      "parent": {
+        "jp": "ディスターバンス",
+        "ru": "Загонщик",
+        "crosswalkId": "job.13",
+        "osParentId": "DISTURBANCE"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "カーディナル",
+      "en": "Cardinal",
+      "ruProvisional": "Кардинал",
+      "parent": {
+        "jp": "クレリック",
+        "ru": "Клирик",
+        "crosswalkId": "job.16",
+        "osParentId": "CLERIC"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ビショップ",
+      "en": "Bishop",
+      "ruProvisional": "Бишоп",
+      "parent": {
+        "jp": "クレリック",
+        "ru": "Клирик",
+        "crosswalkId": "job.16",
+        "osParentId": "CLERIC"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "シーカー",
+      "en": "Seeker",
+      "ruProvisional": "Сикер",
+      "parent": {
+        "jp": "エンチャンター",
+        "ru": "Жрец",
+        "crosswalkId": "job.17",
+        "osParentId": "ENCHANTER"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "エピック",
+      "en": "Epic",
+      "ruProvisional": "Эпик",
+      "parent": {
+        "jp": "エンチャンター",
+        "ru": "Жрец",
+        "crosswalkId": "job.17",
+        "osParentId": "ENCHANTER"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "クルセイダー",
+      "en": "Crusader",
+      "ruProvisional": "Крестоносец",
+      "parent": {
+        "jp": "モンク",
+        "ru": "Монах",
+        "crosswalkId": "job.19",
+        "osParentId": "MONK"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ファナティック",
+      "en": "Fanatic",
+      "ruProvisional": "Фанатик",
+      "parent": {
+        "jp": "モンク",
+        "ru": "Монах",
+        "crosswalkId": "job.19",
+        "osParentId": "MONK"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "シャーマン",
+      "en": "Shaman",
+      "ruProvisional": "Шаман",
+      "parent": {
+        "jp": "エクソシスト",
+        "ru": "Чудотворец",
+        "crosswalkId": "job.20",
+        "osParentId": "EXORCIST"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "アドヴェント",
+      "en": "Advent",
+      "ruProvisional": "Адвент",
+      "parent": {
+        "jp": "エクソシスト",
+        "ru": "Чудотворец",
+        "crosswalkId": "job.20",
+        "osParentId": "EXORCIST"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "セージ",
+      "en": "Sage",
+      "ruProvisional": "Сейдж",
+      "parent": {
+        "jp": "ウォーロック",
+        "ru": "Колдун",
+        "crosswalkId": "job.23",
+        "osParentId": "WARLOCK"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "メイガス",
+      "en": "Magus",
+      "ruProvisional": "Магус",
+      "parent": {
+        "jp": "ウォーロック",
+        "ru": "Колдун",
+        "crosswalkId": "job.23",
+        "osParentId": "WARLOCK"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ワーデン",
+      "en": "Warden",
+      "ruProvisional": "Варден",
+      "parent": {
+        "jp": "コンジュラー",
+        "ru": "Заклинатель",
+        "crosswalkId": "job.24",
+        "osParentId": "CONJURER"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ワンダラー",
+      "en": "Wanderer",
+      "ruProvisional": "Странник",
+      "parent": {
+        "jp": "コンジュラー",
+        "ru": "Заклинатель",
+        "crosswalkId": "job.24",
+        "osParentId": "CONJURER"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ケイオス",
+      "en": "Chaos",
+      "ruProvisional": "Хаос",
+      "parent": {
+        "jp": "カラミティ",
+        "ru": "Мятежник",
+        "crosswalkId": "job.27",
+        "osParentId": "CALAMITY"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ディアボロス",
+      "en": "Diabolos",
+      "ruProvisional": "Диаболос",
+      "parent": {
+        "jp": "カラミティ",
+        "ru": "Мятежник",
+        "crosswalkId": "job.27",
+        "osParentId": "CALAMITY"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "ディザスター",
+      "en": "Disaster",
+      "ruProvisional": "Дизастер",
+      "parent": {
+        "jp": "ジェスター",
+        "ru": "Бард",
+        "crosswalkId": "job.26",
+        "osParentId": "JESTER"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    },
+    {
+      "jp": "リッチ",
+      "en": "Lich",
+      "ruProvisional": "Лич",
+      "parent": {
+        "jp": "ジェスター",
+        "ru": "Бард",
+        "crosswalkId": "job.26",
+        "osParentId": "JESTER"
+      },
+      "evidenceSourceId": "394",
+      "jpEnStatus": "confirmed-in-2013-publisher-interview",
+      "ruStatus": "provisional",
+      "osIds": []
+    }
+  ]
+}

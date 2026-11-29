@@ -173,3 +173,22 @@ for level,lo,hi,final_lo,final_hi,delta_lo,delta_hi in series[4]['rows']:
     assert (delta_lo,delta_hi)==(lo-8,hi-20)
 assert 'Полных публичных зеркал с подтверждёнными правами:' not in (root/'rights.html').read_text(encoding='utf-8')
 print('Historical analysis: six independent series, arithmetic and evidence links checked')
+
+# 2013 historical class names, deliberately not promoted to confirmed OS/RU IDs.
+import collections
+fourth=json.loads((root/'historical-fourth-jobs.json').read_text(encoding='utf-8'))
+jobs=fourth['rows']
+assert len(jobs)==len({x['jp'] for x in jobs})==len({x['en'] for x in jobs})==32
+assert len(collections.Counter(x['parent']['crosswalkId'] for x in jobs))==16
+assert set(collections.Counter(x['parent']['crosswalkId'] for x in jobs).values())=={2}
+termmap={x['id']:x for x in terms}
+wiki=(root/'local-content/wikipedia/pandora.html').read_text(encoding='utf-8')
+for x in jobs:
+    p=termmap[x['parent']['crosswalkId']]
+    assert p['category']=='job' and p['jp']==x['parent']['jp'] and p['ru']==x['parent']['ru'] and x['parent']['osParentId'] in p['osIds']
+    assert x['jpEnStatus']=='confirmed-in-2013-publisher-interview' and x['ruStatus']=='provisional' and not x['osIds']
+    assert x['evidenceSourceId']=='394' and ('data-original-en="'+x['en']+'"') in wiki
+assert len(rights['permissionContacts'])==2 and all(x['status']=='draft-not-sent' for x in rights['permissionContacts'])
+assert 'НЕ отправлены' in (root/'permission-requests.md').read_text(encoding='utf-8')
+assert (root/'fourth-jobs.html').is_file()
+print('32 historical JP/EN class labels; 16 parents; no invented fourth-tier IDs; permission drafts unsent')
