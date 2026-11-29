@@ -7,6 +7,7 @@ GROUPS=['Официальный сайт','Японские Wiki и гайды',
 def classify(r):
     u=urlsplit(r['url']); h=u.hostname or ''; p=unquote(u.path)
     if h in ('pandorasaga.com','www.pandorasaga.com'):return 0,'official','Официальный сайт Pandora Saga'
+    if h=='seesaawiki.jp':return 3,'clan-'+p.strip('/').split('/')[1], 'Клан Chokotto-ne'
     if h=='wikiwiki.jp' and p.strip('/').split('/')[0]=='dowa':return 3,'clan-dowa','Клан DOWADOWA-DAN'
     if 'wikiwiki.jp'==h:return 1,'wiki-'+p.strip('/').split('/')[0], 'Wiki · '+p.strip('/').split('/')[0]
     if any(x in h for x in ('2ch.net','5ch.','shitaraba','jbbs.','kyodemo')):return 2,'forum-'+h,h
@@ -31,9 +32,10 @@ def build_library(rows,evidence,put,page,esc,root,out):
                 e=by_id.get(r['id'],{}); snap=e.get('snapshot',{})
                 u=snap.get('url','').replace('http://web.archive.org/','https://web.archive.org/',1)
                 archive=u if u and urlsplit(u).hostname=='web.archive.org' else ''
-                live=r['url'] if r['category']!='Архивный поиск' and urlsplit(r['url']).scheme in ('http','https') else ''
+                live=r['url'] if r['status'] not in ('archive','linked','located') and r['category'] not in ('Архивный поиск','Фан-сайты','Официальный сайт') and g!=0 and urlsplit(r['url']).scheme in ('http','https') else ''
                 original=archive or live
                 links='<a href="../pages/'+esc(r['id'])+'.html">Русский конспект / статус</a>'
+                if not original: original='https://web.archive.org/web/*/'+r['url']
                 if original: links+=' · <a target="_blank" rel="noopener noreferrer" href="'+esc(original)+'">Открыть источник в новой вкладке</a>'
                 details.append('<article><h2>'+esc(r['ru'])+'</h2><p class="jp" lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p class="meta">'+esc(r['period'])+' · '+('Конспект' if r['status']=='read' else 'Неполная редактура')+'</p><p>'+links+'</p></article>')
             style='official' if g==0 else 'wiki' if g==1 else 'forum' if g==2 else 'blog' if g==3 else 'media'
@@ -41,6 +43,8 @@ def build_library(rows,evidence,put,page,esc,root,out):
             put('sites/'+slug+'.html',page(name,content,'../'))
             cards.append('<article class="site-tile" data-search="'+esc(name+' '+ ' '.join(r['ru']+' '+r['jp'] for r in items))+'"><h3><a href="sites/'+slug+'.html">'+esc(name)+'</a></h3><p>'+str(len(items))+' страниц в реестре · '+str(rcount)+' конспектов</p><p>'+esc(items[0]['ru'])+'</p></article>')
         if cards: sections.append('<section class="site-group"><h2>'+esc(group)+'</h2><div class="site-grid">'+''.join(cards)+'</div></section>')
-    intro='<p><a href="official.html"><strong>Вход на восстановленный официальный портал →</strong></a></p><p>Выберите японский сайт или сообщество. Каждый раздел собирает относящиеся к нему страницы; доступные оригиналы открываются отдельно, чтобы сохранить их собственное оформление и медиа.</p><p class="notice">Перевод исходного сайта: в Яндекс Браузере или другом браузере с функцией перевода выберите русский язык. Доступность внешних снимков и медиа не гарантирована. Локальные страницы — самостоятельные русские конспекты и навигация, а не зеркало чужого текста.</p><label>Поиск сайта и материалов <input id="siteq" placeholder="Например, DeathKnight / 2ch / Wiki"></label><p id="sitecount" aria-live="polite"></p>'
-    put('library.html',page('Библиотека японских сайтов',intro+''.join(sections)+'<script src="library.js"></script>'))
+    intro='<p><a href="fansites.html"><strong>Официально зарегистрированные фан-сайты →</strong></a></p><p><a href="official.html"><strong>Вход на восстановленный официальный портал →</strong></a></p><p>Выберите японский сайт или сообщество. Каждый раздел собирает относящиеся к нему страницы; доступные оригиналы открываются отдельно, чтобы сохранить их собственное оформление и медиа.</p><p class="notice">Перевод исходного сайта: в Яндекс Браузере или другом браузере с функцией перевода выберите русский язык. Доступность внешних снимков и медиа не гарантирована. Локальные страницы — самостоятельные русские конспекты и навигация, а не зеркало чужого текста.</p><label>Поиск сайта и материалов <input id="siteq" placeholder="Например, DeathKnight / 2ch / Wiki"></label><p id="sitecount" aria-live="polite"></p>'
+    home=page('Библиотека японских сайтов',intro+''.join(sections)+'<script src="library.js"></script>')
+    put('library.html',home)
+    put('index.html',home)
     return total
