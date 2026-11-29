@@ -53,3 +53,10 @@ assert len(list((root/'translated').glob('*.html')))==len(rows)
 assert all(x['translatedUrls']['yandex'].startswith('https://translate.yandex.ru/translate?') for x in views if x['translatedUrls'])
 assert any(x['archiveHtmlRetrieved'] for x in views)
 print('Russian source-view routes:',len(views))
+
+nav=json.loads((root/'fan-child-navigation.json').read_text(encoding='utf-8'))
+assert nav['sites'] and len({x['id'] for x in nav['sites']})==len(nav['sites'])
+assert sum(len(x['pages']) for x in nav['sites'])>=100
+assert all(len({p['url'] for p in s['pages']})==len(s['pages']) for s in nav['sites'])
+assert sum(x.get('integrity',{}).get('status')=='integrity-confirmed' for x in media['assets'])>=20
+print('Fan child links:',sum(len(x['pages']) for x in nav['sites']))

@@ -22,10 +22,14 @@ def build_media(put,page,esc,root,out,rows):
             raw=re.sub(r'/web/(\d{4,14})[a-z_]*/',r'/web/\1id_/',capture,count=1)
             label=p.rsplit('/',1)[-1]
             previews.append('<article class="media-preview"><h3>'+esc(label)+'</h3><p class="meta">'+esc(sections[k])+' · '+esc(snap['timestamp'][:4]+'-'+snap['timestamp'][4:6]+'-'+snap['timestamp'][6:8])+'</p><button type="button" class="load-media" data-src="'+esc(raw)+'" data-label="'+esc(label)+'">Показать оригинал</button><div class="media-slot" aria-live="polite"></div><p><a target="_blank" rel="noopener noreferrer" href="'+esc(capture)+'">Открыть архивный файл</a></p></article>')
+        integrity=x.get('integrity',{})
+        if integrity.get('status')=='integrity-confirmed':
+            status='Файл целиком проверен · '+str(integrity['width'])+'×'+str(integrity['height'])+' · '+str(integrity['bytes'])+' байт'
         sources=' · '.join('<a href="pages/'+esc(i)+'.html">'+esc(reg[i]['ru'])+'</a>' for i in x['sourceIds'])
         buckets[k].append('<tr><td>'+a+'</td><td>'+esc(x['type'])+'</td><td>'+sources+'</td><td>'+esc(status)+'</td></tr>')
-    tested=sum(bool(x.get('probe')) for x in data['assets']);confirmed=sum(x.get('status')=='signature-confirmed' for x in data['assets'])
-    body='<p>Проверено '+str(tested)+' из '+str(len(data['assets']))+' адресов; сигнатура подтверждена: '+str(confirmed)+'<br><progress max="'+str(len(data['assets']))+'" value="'+str(confirmed)+'"></progress></p><p><a href="'+esc(data['probeRuns'][-1])+'">Журнал проверки файлов</a></p><p class="notice">'+esc(data['note'])+'</p><p><strong>'+str(len(data['assets']))+' уникальных адресов</strong> · <a href="rights.html">Условия использования</a> · <a href="'+esc(data['run'])+'">Журнал обнаружения</a> · <a href="official-media.json">JSON</a></p>'
+    tested=sum(bool(x.get('probe')) for x in data['assets']);confirmed=sum(x.get('probe',{}).get('status')=='signature-confirmed' for x in data['assets'])
+    intact=sum(x.get('integrity',{}).get('status')=='integrity-confirmed' for x in data['assets'])
+    body='<p>Целостность файлов: '+str(intact)+' / '+str(len(data['assets']))+'<br><progress max="'+str(len(data['assets']))+'" value="'+str(intact)+'"></progress></p><p><a href="'+esc(data['imageIntegrityRun'])+'">Протокол полной проверки</a></p><p>Проверено '+str(tested)+' из '+str(len(data['assets']))+' адресов; сигнатура подтверждена: '+str(confirmed)+'<br><progress max="'+str(len(data['assets']))+'" value="'+str(confirmed)+'"></progress></p><p><a href="'+esc(data['probeRuns'][-1])+'">Журнал проверки файлов</a></p><p class="notice">'+esc(data['note'])+'</p><p><strong>'+str(len(data['assets']))+' уникальных адресов</strong> · <a href="rights.html">Условия использования</a> · <a href="'+esc(data['run'])+'">Журнал обнаружения</a> · <a href="official-media.json">JSON</a></p>'
     body+='<h2>Просмотр найденных изображений</h2><p>Оригинал загружается из Wayback только по нажатию. При недоступности можно открыть историческую ссылку отдельно.</p><div class="media-grid">'+''.join(previews)+'</div><script src="media.js"></script>'
     kit=data.get('kitIntegrity')
     if kit:
