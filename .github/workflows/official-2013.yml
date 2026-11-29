@@ -1,0 +1,23 @@
+name: Official 2013 notice recovery
+on:
+  pull_request:
+    paths:
+      - scripts/probe_official_2013.py
+      - .github/workflows/official-2013.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/probe_official_2013.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-2013-report
+          path: official-2013-report.json
