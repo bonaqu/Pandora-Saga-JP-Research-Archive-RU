@@ -1,0 +1,50 @@
+"""Extract a translation packet; apply only reviewed, exact-node replacements."""
+import argparse,json,re
+from pathlib import Path
+from bs4 import BeautifulSoup, NavigableString, Comment, Doctype
+from import_common import digest,JP
+ATTRS=('title','alt','aria-label','placeholder','label')
+def nodes(soup):
+    out=[]
+    for t in soup.find_all(string=True):
+        if isinstance(t,(Comment,Doctype)) or t.parent.name in ('style','script') or t.find_parent(attrs={'data-archive-credit':'true'}):continue
+        if str(t).strip() and JP.search(str(t)):out.append(('text',t,None,str(t)))
+    for t in soup.find_all(True):
+        for k in (*ATTRS,*(['value'] if t.name=='input' and t.get('type','').lower() in ('button','submit','reset') else [])):
+            v=t.get(k)
+            if isinstance(v,str) and JP.search(v):out.append(('attr',t,k,v))
+    return out
+def structure(soup):
+    return [(t.name,tuple(sorted((k,str(v)) for k,v in t.attrs.items() if k not in ATTRS and not (k=='value' and t.name=='input') and not (k=='lang' and t.name=='html')))) for t in soup.find_all(True)]
+def packet(path):
+    raw=path.read_bytes();soup=BeautifulSoup(raw.decode('utf-8'),'html.parser')
+    return {'version':1,'sha256':digest(raw),'entries':[{'id':i,'kind':k,'attribute':a,'source':v,'ru':None} for i,(k,t,a,v) in enumerate(nodes(soup))]}
+def apply(path,pack,out):
+    raw=path.read_bytes()
+    if pack['version']!=1 or pack['sha256']!=digest(raw):raise ValueError('source changed')
+    soup=BeautifulSoup(raw.decode('utf-8'),'html.parser');before=structure(soup);ns=nodes(soup)
+    entries=pack['entries']
+    if len(ns)!=len(entries):raise ValueError('node count mismatch')
+    for i,((k,t,a,v),e) in enumerate(zip(ns,entries)):
+        ru=e.get('ru')
+        if (e['id'],e['kind'],e['attribute'],e['source'])!=(i,k,a,v) or not isinstance(ru,str) or not ru.strip():raise ValueError('missing or mismatched translation '+str(i))
+        # Japanese names deliberately retained require explicit reviewer flag.
+        if JP.search(ru) and not e.get('retainJapanese'):raise ValueError('Japanese residue '+str(i))
+        if k=='text':
+            left=v[:len(v)-len(v.lstrip())];right=v[len(v.rstrip()):]
+            t.replace_with(NavigableString(left+ru.strip()+right))
+        else:t[a]=ru
+    if soup.html:soup.html['lang']='ru'
+    credit=soup.find(attrs={'data-archive-credit':'true'})
+    if credit and credit.string:credit.string=str(credit.string).replace('локальный исходник, не перевод.','русская редакция; требуется проверка перед публикацией.')
+    assert structure(soup)==before,'DOM changed outside translation fields'
+    if path.resolve()==out.resolve():raise ValueError('refusing to overwrite original')
+    out.parent.mkdir(parents=True,exist_ok=True);out.write_text(str(soup),encoding='utf-8')
+def main():
+    p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='mode',required=True)
+    e=sub.add_parser('extract');e.add_argument('html',type=Path);e.add_argument('json',type=Path)
+    a=sub.add_parser('apply');a.add_argument('html',type=Path);a.add_argument('json',type=Path);a.add_argument('output',type=Path)
+    args=p.parse_args()
+    if args.mode=='extract':args.json.write_text(json.dumps(packet(args.html),ensure_ascii=False,indent=2),encoding='utf-8')
+    else:apply(args.html,json.loads(args.json.read_text(encoding='utf-8')),args.output)
+if __name__=='__main__':main()

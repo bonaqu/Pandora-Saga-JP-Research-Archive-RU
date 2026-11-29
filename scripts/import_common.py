@@ -1,0 +1,118 @@
+"""Shared URL, encoding and path handling for private local archive imports."""
+import hashlib, re
+from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit, urljoin, urldefrag, quote
+from bs4 import BeautifulSoup, UnicodeDammit
+
+ARCHIVE = 'web.archive.org'
+REPLAY = re.compile(r'^/web/(\d{4,14})(?:[a-z_]+)?/(https?://.+)$', re.I)
+JP = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]')
+CSS_URL = re.compile(r'''url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*?))\s*\)''', re.I)
+CSS_IMPORT = re.compile(r'''(@import\s+)(["'])(.*?)\2''', re.I)
+ARCHIVE_IDS = {'wm-ipp','wm-ipp-base','wm-ipp-print','wm-ipp-inside','wm-capinfo','wm-ipp-depot'}
+ARCHIVE_SCRIPT = re.compile(r'(?:wombat|bundle-playback|analytics|athena|ruffle|archive_analytics|wayback-toolbar)', re.I)
+BLOCK = re.compile(r'(?:^|[/_.?&=-])(?:login|logout|register|regist|payment|purchase|delete|passwd|password|serial_input|update|inquiry|contact|captcha|download)(?:$|[/_.?&=-])', re.I)
+IMAGE_SUFFIXES = {'.png','.jpg','.jpeg','.gif','.ico','.webp','.avif'}
+ASSET_SUFFIXES = IMAGE_SUFFIXES | {'.css','.js','.woff','.woff2','.ttf','.svg'}
+def web_url(url):
+    u=urlsplit(url)
+    if u.scheme not in ('http','https') or not u.hostname or u.username or u.password:return None
+    if u.port not in (None,80,443):return None
+    host=u.hostname.lower()
+    return urlunsplit((u.scheme.lower(),host,u.path or '/',u.query,''))
+def original(url,base=None):
+    if not url:return None
+    v=url.strip()
+    if v.startswith('//web.archive.org/'):v='https:'+v
+    if v.startswith('/web/'):v='https://web.archive.org'+v
+    if v.startswith('http://web.archive.org/') or v.startswith('https://web.archive.org/'):
+        m=REPLAY.match(urlsplit(v).path+('?' + urlsplit(v).query if urlsplit(v).query else ''))
+        return web_url(m[2]) if m else None
+    if base:v=urljoin(base,v)
+    return web_url(v)
+def snapshot_parts(url):
+    u=urlsplit(url)
+    if u.hostname==ARCHIVE:
+        m=REPLAY.match(u.path+('?' + u.query if u.query else ''))
+        if m:return m[1],web_url(m[2])
+    return None,original(url)
+def scope(url):
+    u=urlsplit(url); host=u.hostname.removeprefix('www.')
+    first=u.path.strip('/').split('/')[0]
+    # Shared-host sites must not crawl into unrelated accounts.
+    return host+('/'+first if first and host in {'wikiwiki.jp','ameblo.jp','blog.livedoor.jp','seesaawiki.jp','blog.goo.ne.jp','jbbs.shitaraba.net','jbbs.livedoor.jp'} else '')
+def same_scope(url,seed):
+    return scope(url)==scope(seed)
+def site_name(url):
+    s=scope(url)
+    return re.sub(r'[^a-zA-Z0-9._-]+','-',s)[:90]+'-'+hashlib.sha256(s.encode()).hexdigest()[:8]
+def digest(raw):return hashlib.sha256(raw).hexdigest()
+def key(url):return digest(url.encode())[:24]
+def decode(raw,charset=None):
+    head=raw[:8192].decode('ascii','ignore')
+    m=re.search(r'''charset\s*=\s*["']?\s*([a-zA-Z0-9_-]+)''',head,re.I)
+    declared=m[1] if m else None
+    aliases={'shift_jis':'cp932','shift-jis':'cp932','sjis':'cp932','windows-31j':'cp932','x-sjis':'cp932','euc-jp':'euc_jp'}
+    for enc in dict.fromkeys(['utf-8-sig',declared,charset]):
+        if not enc:continue
+        try:return raw.decode(aliases.get(enc.lower(),enc)),enc
+        except (UnicodeError,LookupError):pass
+    d=UnicodeDammit(raw, is_html=True)
+    if d.unicode_markup is None or d.contains_replacement_characters:
+        raise UnicodeError('encoding could not be decoded losslessly; manual review required')
+    return d.unicode_markup,d.original_encoding
+def parse(raw,charset=None):
+    text,enc=decode(raw,charset)
+    return BeautifulSoup(text,'html.parser'),enc
+def css_refs(text):
+    for m in CSS_URL.finditer(text):yield next(x for x in m.groups() if x is not None).strip()
+    for m in CSS_IMPORT.finditer(text):yield m[3]
+def excluded(url):
+    return not url or bool(BLOCK.search(urlsplit(url).path))
+def links(soup,base):
+    for t in soup.find_all(True):
+        if t.get('id') in ARCHIVE_IDS or t.find_parent(id=lambda x:x in ARCHIVE_IDS):continue
+        for attr in ('href','src','poster','background'):
+            v=t.get(attr)
+            if not isinstance(v,str) or v.startswith('#'):continue
+            u=original(v,base)
+            if excluded(u):continue
+            if t.name=='a' and attr=='href':yield u,'page'
+            elif t.name=='link' and attr=='href' and not set(t.get('rel',[])) & {'stylesheet','icon','shortcut','apple-touch-icon'}:continue
+            elif t.name=='script' and ARCHIVE_SCRIPT.search(v):continue
+            else:yield u,'asset'
+        if t.has_attr('style'):
+            for v in css_refs(t['style']):
+                u=original(v,base)
+                if not excluded(u):yield u,'asset'
+        if t.name=='style':
+            for v in css_refs(t.get_text()):
+                u=original(v,base)
+                if not excluded(u):yield u,'asset'
+        if t.has_attr('srcset'):
+            for part in t['srcset'].split(','):
+                fields=part.split()
+                if fields:
+                    u=original(fields[0],base)
+                    if not excluded(u):yield u,'asset'
+def safe_file(root,rel):
+    p=(root/rel).resolve()
+    if not p.is_relative_to(root.resolve()):raise ValueError('path outside import')
+    return p
+def classify(raw,mime,url,kind):
+    mime=mime.lower(); suffix=Path(urlsplit(url).path).suffix.lower()
+    head=raw[:1024].lower()
+    if mime in ('text/html','application/xhtml+xml') or re.search(br'<(?:!doctype\s+html|html|head|body)\b',head):
+        return ('html','.html') if kind=='page' else ('unexpected-html',None)
+    if raw.startswith(b'\x89PNG\r\n\x1a\n'):return 'image','.png'
+    if raw.startswith(b'\xff\xd8\xff'):return 'image','.jpg'
+    if raw.startswith((b'GIF87a',b'GIF89a')):return 'image','.gif'
+    if raw.startswith(b'\x00\x00\x01\x00'):return 'image','.ico'
+    if raw.startswith(b'RIFF') and raw[8:12]==b'WEBP':return 'image','.webp'
+    if raw.startswith(b'wOFF'):return 'font','.woff'
+    if raw.startswith(b'wOF2'):return 'font','.woff2'
+    if mime=='text/css' or suffix=='.css':return 'css','.css'
+    if mime in ('text/javascript','application/javascript','application/x-javascript') or suffix=='.js':return 'script','.js'
+    if mime=='image/svg+xml' or suffix=='.svg':return 'svg-inert','.svg'
+    if kind=='page' and mime.startswith('text/'):return 'unexpected-text',None
+    return 'unsupported',None

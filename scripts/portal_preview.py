@@ -15,7 +15,7 @@ def build_portal_preview(root,out,rows,ready,put,page,esc):
     evidence=json.loads((root/'data/archive-evidence.json').read_text(encoding='utf-8'))
     snapshots={x['id']:x for x in evidence['results']}
     base='portal-preview/'
-    for name in ('style.css','crest.svg'):
+    for name in ('style.css','crest.svg','sword-placeholder.svg'):
         target=out/base/name;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(root/'portal-preview'/name,target)
     records=[]
@@ -32,8 +32,11 @@ def build_portal_preview(root,out,rows,ready,put,page,esc):
                 cards.append('<div class="portal-entry"><h3>'+esc(r['ru'])+'</h3><span class="portal-status">'+esc(state)+'</span>'+('<a href="../localized/'+rid+'.html">Читать</a>' if rid in ready else '<span class="portal-pending">Текст оригинала не опубликован здесь</span>')+'</div>')
                 records.append({'sourceId':rid,'section':key,'snapshot':stamp or None,'localPath':'localized/'+rid+'.html' if rid in ready else None})
             content='<h2>'+esc(title)+'</h2><div class="portal-entries">'+''.join(cards)+'</div>'
+            if key=='news':content+='<p><a href="news/6729.html">Парное оружие — страница по предоставленным данным</a></p>'
             if wiki_anchor and '428' in ready:content+='<div class="portal-related"><h3>Доступный русский материал</h3><p>Полный соответствующий раздел японской Википедии, не перевод официального портала.</p><a href="../localized/428.html#'+wiki_anchor+'">Открыть раздел русской статьи</a></div>'
         credits=''.join('<li>'+esc(byid[rid]['ru'])+': <span>'+esc(byid[rid]['url'])+'</span></li>' for rid in ids)
         body='<div class="portal-preview"><div class="portal-mast"><img src="crest.svg" width="72" height="72" alt="Авторская эмблема реконструкции"><div><div class="portal-brand">PANDORA SAGA</div><small>日本版 · исторический портал</small></div></div><nav class="portal-menu" aria-label="Разделы реконструкции">'+menu+'</nav><div class="portal-note">МАКЕТ · самостоятельная реконструкция дизайна. Не оригинальный HTML и не полный перевод.</div><div class="portal-frame"><aside><h3>Разделы</h3>'+menu+'</aside><section>'+content+'</section></div><footer class="portal-credits"><p>Исторический источник: pandorasaga.com. Gonzo Rosso / Rosso Index / Willoo Entertainment — исторические операторы. Графика и оформление макета созданы заново.</p>'+(('<details><summary>Адреса первоисточников</summary><ul>'+credits+'</ul></details>') if credits else '')+'</footer></div>'
         put(base+key+'.html',page('Официальный портал — '+title,body,'../','style.css'))
+    body=(root/'portal-preview/news/6729-body.html').read_text(encoding='utf-8')
+    put(base+'news/6729.html',page('Парное оружие — 25.04.2013', '<div class="portal-preview">'+body+'</div>','../../','../style.css'))
     put(base+'index.json',json.dumps({'status':'navigation-preview-not-localized','sections':[x[0] for x in SECTIONS],'records':records},ensure_ascii=False,indent=2))

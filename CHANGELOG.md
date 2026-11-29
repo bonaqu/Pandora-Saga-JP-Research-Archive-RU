@@ -1,3 +1,8 @@
+## PR #36 — local import pipeline
+
+- Bounded Wayback fetch, offline cleanup, node-based editorial translation packets, Windows launcher, optional private-only upload. Raw imports ignored and excluded from Pages.
+- No new full Japanese page claimed without actual supplied source.
+
 ## PR #35 — официальная оболочка и проверка ресурсов
 
 - Семь связанных страниц оригинального макета японского портала, собственная эмблема и ретро-CSS; отдельно от полной локализации.
