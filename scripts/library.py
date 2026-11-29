@@ -6,6 +6,7 @@ from pathlib import Path
 GROUPS=['Официальный сайт','Японские Wiki и гайды','Форумы и сообщества','Кланы и блоги','Игровые медиа','Симуляторы','Фан-арт и другие архивы']
 def classify(r):
     u=urlsplit(r['url']); h=u.hostname or ''; p=unquote(u.path)
+    if h=='ja.wikipedia.org':return 1,'wikipedia-ja','Японская Википедия'
     if h in ('pandorasaga.com','www.pandorasaga.com'):return 0,'official','Официальный сайт Pandora Saga'
     if h=='seesaawiki.jp':return 3,'clan-'+p.strip('/').split('/')[1], 'Клан Chokotto-ne'
     if h=='wikiwiki.jp' and p.strip('/').split('/')[0]=='dowa':return 3,'clan-dowa','Клан DOWADOWA-DAN'
