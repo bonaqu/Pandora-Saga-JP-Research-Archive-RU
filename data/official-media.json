@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-11-29",
   "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682",
-  "note": "Это адреса ресурсов в полученном HTML, а не сохранённые изображения. Образцы ограничены парсером; оригинальный CSS, JS и Flash не выполняются локально. Права на публикацию и фактическая сохранность проверяются отдельно.",
+  "note": "Реестр ссылок из архивного HTML. Для части адресов проверены первые байты ответа, а не весь файл. Файлы не копируются в Pages; прямые архивные ссылки открываются по действию пользователя.",
   "assets": [
     {
       "url": "https://pandorasaga.com/favicon.ico",
@@ -497,7 +497,18 @@
         "351",
         "352"
       ],
-      "status": "link-observed"
+      "status": "request-failed",
+      "probe": {
+        "url": "https://pandorasaga.com/header.swf",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127094024/https://pandorasaga.com/header.swf",
+          "timestamp": "20101127094024"
+        },
+        "status": "request-failed",
+        "error": "<urlopen error [Errno 111] Connection refused>"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/index/regist.gif",
@@ -2375,7 +2386,20 @@
       "sourceIds": [
         "317"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/gamedata/skill_img/s101.gif",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127230416/https://pandorasaga.com/img/gamedata/skill_img/s101.gif",
+          "timestamp": "20101127230416"
+        },
+        "status": "signature-confirmed",
+        "kind": "gif",
+        "content_type": "image/gif",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s102.gif",
@@ -2384,7 +2408,20 @@
       "sourceIds": [
         "317"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/gamedata/skill_img/s102.gif",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127230759/https://pandorasaga.com/img/gamedata/skill_img/s102.gif",
+          "timestamp": "20101127230759"
+        },
+        "status": "signature-confirmed",
+        "kind": "gif",
+        "content_type": "image/gif",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s103.gif",
@@ -2393,7 +2430,20 @@
       "sourceIds": [
         "317"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/gamedata/skill_img/s103.gif",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127231128/https://pandorasaga.com/img/gamedata/skill_img/s103.gif",
+          "timestamp": "20101127231128"
+        },
+        "status": "signature-confirmed",
+        "kind": "gif",
+        "content_type": "image/gif",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s104.gif",
@@ -2402,7 +2452,20 @@
       "sourceIds": [
         "317"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/gamedata/skill_img/s104.gif",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127231244/https://pandorasaga.com/img/gamedata/skill_img/s104.gif",
+          "timestamp": "20101127231244"
+        },
+        "status": "signature-confirmed",
+        "kind": "gif",
+        "content_type": "image/gif",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s105.gif",
@@ -2411,7 +2474,20 @@
       "sourceIds": [
         "317"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/gamedata/skill_img/s105.gif",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127230158/https://pandorasaga.com/img/gamedata/skill_img/s105.gif",
+          "timestamp": "20101127230158"
+        },
+        "status": "signature-confirmed",
+        "kind": "gif",
+        "content_type": "image/gif",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s106.gif",
@@ -2420,7 +2496,20 @@
       "sourceIds": [
         "317"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/gamedata/skill_img/s106.gif",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127230604/https://pandorasaga.com/img/gamedata/skill_img/s106.gif",
+          "timestamp": "20101127230604"
+        },
+        "status": "signature-confirmed",
+        "kind": "gif",
+        "content_type": "image/gif",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s107.gif",
@@ -2429,7 +2518,20 @@
       "sourceIds": [
         "317"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/gamedata/skill_img/s107.gif",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127230524/https://pandorasaga.com/img/gamedata/skill_img/s107.gif",
+          "timestamp": "20101127230524"
+        },
+        "status": "signature-confirmed",
+        "kind": "gif",
+        "content_type": "image/gif",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s108.gif",
@@ -2438,7 +2540,18 @@
       "sourceIds": [
         "317"
       ],
-      "status": "link-observed"
+      "status": "request-failed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/gamedata/skill_img/s108.gif",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127230127/https://pandorasaga.com/img/gamedata/skill_img/s108.gif",
+          "timestamp": "20101127230127"
+        },
+        "status": "request-failed",
+        "error": "<urlopen error [Errno 111] Connection refused>"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s109.gif",
@@ -3395,7 +3508,20 @@
       "sourceIds": [
         "340"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/screen_shot_img/113.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127142442/https://pandorasaga.com/img/screen_shot_img/113.jpg",
+          "timestamp": "20101127142442"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/screen_shot_img/112.jpg",
@@ -3404,7 +3530,20 @@
       "sourceIds": [
         "340"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/screen_shot_img/112.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127142709/https://pandorasaga.com/img/screen_shot_img/112.jpg",
+          "timestamp": "20101127142709"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/screen_shot_img/110.jpg",
@@ -3413,7 +3552,20 @@
       "sourceIds": [
         "340"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/screen_shot_img/110.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127143235/https://pandorasaga.com/img/screen_shot_img/110.jpg",
+          "timestamp": "20101127143235"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/screen_shot_img/109.jpg",
@@ -3422,7 +3574,20 @@
       "sourceIds": [
         "340"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/screen_shot_img/109.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127142850/https://pandorasaga.com/img/screen_shot_img/109.jpg",
+          "timestamp": "20101127142850"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/screen_shot_img/108.jpg",
@@ -3431,7 +3596,20 @@
       "sourceIds": [
         "340"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/screen_shot_img/108.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101128001932/https://pandorasaga.com/img/screen_shot_img/108.jpg",
+          "timestamp": "20101128001932"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/screen_shot_img/107.jpg",
@@ -3440,7 +3618,20 @@
       "sourceIds": [
         "340"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/screen_shot_img/107.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101128001802/https://pandorasaga.com/img/screen_shot_img/107.jpg",
+          "timestamp": "20101128001802"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/screen_shot_img/101.jpg",
@@ -3602,7 +3793,20 @@
       "sourceIds": [
         "342"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/community/pandora_fansitekit.zip",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101128040431/http://pandorasaga.com/img/community/pandora_fansitekit.zip",
+          "timestamp": "20101128040431"
+        },
+        "status": "signature-confirmed",
+        "kind": "zip",
+        "content_type": "application/zip",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/community/concept/art_chara_01s.jpg",
@@ -3665,7 +3869,20 @@
       "sourceIds": [
         "343"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/community/concept/art_chara_01.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101128040836/http://pandorasaga.com/img/community/concept/art_chara_01.jpg",
+          "timestamp": "20101128040836"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/community/concept/art_chara_02.jpg",
@@ -3674,7 +3891,20 @@
       "sourceIds": [
         "343"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/community/concept/art_chara_02.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101128040556/http://pandorasaga.com/img/community/concept/art_chara_02.jpg",
+          "timestamp": "20101128040556"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/community/concept/art_chara_03.jpg",
@@ -3683,7 +3913,20 @@
       "sourceIds": [
         "343"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/community/concept/art_chara_03.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101128041604/http://pandorasaga.com/img/community/concept/art_chara_03.jpg",
+          "timestamp": "20101128041604"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/community/concept/art_chara_04.jpg",
@@ -3692,7 +3935,20 @@
       "sourceIds": [
         "343"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/community/concept/art_chara_04.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101128041017/http://pandorasaga.com/img/community/concept/art_chara_04.jpg",
+          "timestamp": "20101128041017"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/community/concept/art_chara_05.jpg",
@@ -3701,7 +3957,20 @@
       "sourceIds": [
         "343"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/community/concept/art_chara_05.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101128041043/http://pandorasaga.com/img/community/concept/art_chara_05.jpg",
+          "timestamp": "20101128041043"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/community/concept/art_chara_06.jpg",
@@ -3710,7 +3979,20 @@
       "sourceIds": [
         "343"
       ],
-      "status": "link-observed"
+      "status": "signature-confirmed",
+      "probe": {
+        "url": "https://pandorasaga.com/img/community/concept/art_chara_06.jpg",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101128041545/http://pandorasaga.com/img/community/concept/art_chara_06.jpg",
+          "timestamp": "20101128041545"
+        },
+        "status": "signature-confirmed",
+        "kind": "jpeg",
+        "content_type": "image/jpeg",
+        "response_length": "64"
+      }
     },
     {
       "url": "https://pandorasaga.com/img/community/ranking/ber_ranking.jpg",
@@ -3917,7 +4199,18 @@
       "sourceIds": [
         "345"
       ],
-      "status": "link-observed"
+      "status": "request-failed",
+      "probe": {
+        "url": "http://pandorasaga.com/header.swf",
+        "snapshot": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20101127094024/https://pandorasaga.com/header.swf",
+          "timestamp": "20101127094024"
+        },
+        "status": "request-failed",
+        "error": "<urlopen error [Errno 111] Connection refused>"
+      }
     },
     {
       "url": "http://pandorasaga.com/img/index/touroku.jpg",
@@ -4135,5 +4428,8 @@
       ],
       "status": "link-observed"
     }
+  ],
+  "probeRuns": [
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303768421"
   ]
 }

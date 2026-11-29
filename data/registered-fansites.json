@@ -158,6 +158,20 @@
         "original": "http://tazdaxer.blog.ocn.ne.jp/blog/",
         "status": "no-snapshot-reported",
         "requested_date": "20101128"
+      },
+      "retry": {
+        "id": "226",
+        "original": "http://tazdaxer.blog.ocn.ne.jp/blog/",
+        "attempts": [
+          {
+            "url": "https://tazdaxer.blog.ocn.ne.jp/blog/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://tazdaxer.blog.ocn.ne.jp/blog",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -176,6 +190,20 @@
         "original": "http://kiye08.blog77.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101128"
+      },
+      "retry": {
+        "id": "227",
+        "original": "http://kiye08.blog77.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://kiye08.blog77.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://kiye08.blog77.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -194,6 +222,20 @@
         "original": "http://xcirnox.blog86.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101128"
+      },
+      "retry": {
+        "id": "228",
+        "original": "http://xcirnox.blog86.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://xcirnox.blog86.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://xcirnox.blog86.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -212,6 +254,20 @@
         "original": "http://www2.tbb.t-com.ne.jp/bloodymary/index.html",
         "status": "no-snapshot-reported",
         "requested_date": "20101128"
+      },
+      "retry": {
+        "id": "229",
+        "original": "http://www2.tbb.t-com.ne.jp/bloodymary/index.html",
+        "attempts": [
+          {
+            "url": "https://www2.tbb.t-com.ne.jp/bloodymary/index.html",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://www2.tbb.t-com.ne.jp/bloodymary/index.html/index.html",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -257,6 +313,20 @@
         "original": "http://tendoublog.blog121.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101128"
+      },
+      "retry": {
+        "id": "231",
+        "original": "http://tendoublog.blog121.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://tendoublog.blog121.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://tendoublog.blog121.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -275,6 +345,20 @@
         "original": "http://jin666666.blog24.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101128"
+      },
+      "retry": {
+        "id": "232",
+        "original": "http://jin666666.blog24.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://jin666666.blog24.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://jin666666.blog24.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -293,6 +377,20 @@
         "original": "http://koume528.blog29.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101128"
+      },
+      "retry": {
+        "id": "233",
+        "original": "http://koume528.blog29.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://koume528.blog29.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://koume528.blog29.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -320,6 +418,25 @@
         "encoding": "utf-8",
         "asset_count": 68,
         "error": null
+      },
+      "retry": {
+        "id": "234",
+        "original": "http://ameblo.jp/mazka-klein",
+        "attempts": [
+          {
+            "url": "https://ameblo.jp/mazka-klein",
+            "status": "retrieved",
+            "snapshot": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20201031095626/https://ameblo.jp/mazka-klein",
+              "timestamp": "20201031095626"
+            },
+            "title": "ちびマツカのブログ",
+            "encoding": "utf-8",
+            "error": null
+          }
+        ]
       }
     },
     {
@@ -338,6 +455,20 @@
         "original": "http://hakurei1224.blog31.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101128"
+      },
+      "retry": {
+        "id": "235",
+        "original": "http://hakurei1224.blog31.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://hakurei1224.blog31.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://hakurei1224.blog31.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -356,6 +487,20 @@
         "original": "http://www2.hp-ez.com/hp/glowmoon/page1",
         "status": "no-snapshot-reported",
         "requested_date": "20090505"
+      },
+      "retry": {
+        "id": "236",
+        "original": "http://www2.hp-ez.com/hp/glowmoon/page1",
+        "attempts": [
+          {
+            "url": "https://www2.hp-ez.com/hp/glowmoon/page1",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://www2.hp-ez.com/hp/glowmoon/page1/index.html",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -460,6 +605,20 @@
         "original": "http://runpa712.blog38.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20090505"
+      },
+      "retry": {
+        "id": "240",
+        "original": "http://runpa712.blog38.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://runpa712.blog38.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://runpa712.blog38.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -505,6 +664,20 @@
         "original": "http://chorissu.blog23.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20090505"
+      },
+      "retry": {
+        "id": "242",
+        "original": "http://chorissu.blog23.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://chorissu.blog23.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://chorissu.blog23.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -532,6 +705,38 @@
         "encoding": "utf-8",
         "asset_count": 10,
         "error": null
+      },
+      "retry": {
+        "id": "243",
+        "original": "http://mxrx.blog56.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://mxrx.blog56.fc2.com/",
+            "status": "restricted-or-wrapper",
+            "snapshot": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20190516160618/http://mxrx.blog56.fc2.com/",
+              "timestamp": "20190516160618"
+            },
+            "title": "MIRIPO＠ゲーセン放浪記 - FC2 BLOG パスワード認証",
+            "encoding": "utf-8",
+            "error": null
+          },
+          {
+            "url": "http://mxrx.blog56.fc2.com",
+            "status": "restricted-or-wrapper",
+            "snapshot": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20190516160618/http://mxrx.blog56.fc2.com/",
+              "timestamp": "20190516160618"
+            },
+            "title": "MIRIPO＠ゲーセン放浪記 - FC2 BLOG パスワード認証",
+            "encoding": "utf-8",
+            "error": null
+          }
+        ]
       }
     },
     {
@@ -559,6 +764,38 @@
         "encoding": null,
         "asset_count": null,
         "error": "unable to decode without replacement"
+      },
+      "retry": {
+        "id": "244",
+        "original": "http://perlpink.blog121.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://perlpink.blog121.fc2.com/",
+            "status": "failed",
+            "snapshot": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20090304231033/http://perlpink.blog121.fc2.com:80/",
+              "timestamp": "20090304231033"
+            },
+            "title": null,
+            "encoding": null,
+            "error": "unable to decode without replacement"
+          },
+          {
+            "url": "http://perlpink.blog121.fc2.com",
+            "status": "failed",
+            "snapshot": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20090304231033/http://perlpink.blog121.fc2.com:80/",
+              "timestamp": "20090304231033"
+            },
+            "title": null,
+            "encoding": null,
+            "error": "unable to decode without replacement"
+          }
+        ]
       }
     },
     {
@@ -685,6 +922,20 @@
         "original": "http://glorydays.me/reichskreis/",
         "status": "no-snapshot-reported",
         "requested_date": "20130626"
+      },
+      "retry": {
+        "id": "249",
+        "original": "http://glorydays.me/reichskreis/",
+        "attempts": [
+          {
+            "url": "https://glorydays.me/reichskreis/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://glorydays.me/reichskreis",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -820,6 +1071,32 @@
         "encoding": "utf-8",
         "asset_count": 59,
         "error": null
+      },
+      "retry": {
+        "id": "254",
+        "original": "http://ameblo.jp/pi-ling/",
+        "attempts": [
+          {
+            "url": "https://ameblo.jp/pi-ling/",
+            "status": "outside-period",
+            "snapshot": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20250601175208/https://ameblo.jp/pi-ling/",
+              "timestamp": "20250601175208"
+            }
+          },
+          {
+            "url": "http://ameblo.jp/pi-ling",
+            "status": "outside-period",
+            "snapshot": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20250601175208/https://ameblo.jp/pi-ling/",
+              "timestamp": "20250601175208"
+            }
+          }
+        ]
       }
     },
     {
@@ -838,6 +1115,20 @@
         "original": "http://maria942.blog129.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20130626"
+      },
+      "retry": {
+        "id": "255",
+        "original": "http://maria942.blog129.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://maria942.blog129.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://maria942.blog129.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -856,6 +1147,20 @@
         "original": "http://ifwwwwwum.blog41.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "256",
+        "original": "http://ifwwwwwum.blog41.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://ifwwwwwum.blog41.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://ifwwwwwum.blog41.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -874,6 +1179,20 @@
         "original": "http://virginia6.blog41.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "257",
+        "original": "http://virginia6.blog41.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://virginia6.blog41.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://virginia6.blog41.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -973,6 +1292,20 @@
         "original": "http://yukanaka.blog61.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "260",
+        "original": "http://yukanaka.blog61.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://yukanaka.blog61.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://yukanaka.blog61.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -991,6 +1324,20 @@
         "original": "http://minebajoy.blog15.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "261",
+        "original": "http://minebajoy.blog15.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://minebajoy.blog15.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://minebajoy.blog15.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -1036,6 +1383,20 @@
         "original": "http://teatimeno.blog12.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "263",
+        "original": "http://teatimeno.blog12.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://teatimeno.blog12.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://teatimeno.blog12.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -1054,6 +1415,20 @@
         "original": "http://hachisu.blog.shinobi.jp/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "264",
+        "original": "http://hachisu.blog.shinobi.jp/",
+        "attempts": [
+          {
+            "url": "https://hachisu.blog.shinobi.jp/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://hachisu.blog.shinobi.jp",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -1072,6 +1447,20 @@
         "original": "http://pandra.at.webry.info/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "265",
+        "original": "http://pandra.at.webry.info/",
+        "attempts": [
+          {
+            "url": "https://pandra.at.webry.info/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://pandra.at.webry.info",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -1117,6 +1506,20 @@
         "original": "http://yuzuyuzumitu.blog61.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "267",
+        "original": "http://yuzuyuzumitu.blog61.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://yuzuyuzumitu.blog61.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://yuzuyuzumitu.blog61.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -1162,6 +1565,20 @@
         "original": "http://redknights77.blog66.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "269",
+        "original": "http://redknights77.blog66.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://redknights77.blog66.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://redknights77.blog66.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -1180,6 +1597,20 @@
         "original": "http://www11.atpages.jp/pleasure/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "270",
+        "original": "http://www11.atpages.jp/pleasure/",
+        "attempts": [
+          {
+            "url": "https://www11.atpages.jp/pleasure/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://www11.atpages.jp/pleasure",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -1279,6 +1710,20 @@
         "original": "http://mosshari.blog78.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "274",
+        "original": "http://mosshari.blog78.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://mosshari.blog78.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://mosshari.blog78.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -1365,6 +1810,38 @@
         "encoding": "utf-8",
         "asset_count": 7,
         "error": null
+      },
+      "retry": {
+        "id": "277",
+        "original": "http://www.pandora-saga.net/",
+        "attempts": [
+          {
+            "url": "https://www.pandora-saga.net/",
+            "status": "failed",
+            "snapshot": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20101230182741/http://pandora-saga.net/",
+              "timestamp": "20101230182741"
+            },
+            "title": null,
+            "encoding": null,
+            "error": "<urlopen error timed out>"
+          },
+          {
+            "url": "http://www.pandora-saga.net",
+            "status": "failed",
+            "snapshot": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20101230182741/http://pandora-saga.net/",
+              "timestamp": "20101230182741"
+            },
+            "title": null,
+            "encoding": null,
+            "error": "<urlopen error timed out>"
+          }
+        ]
       }
     },
     {
@@ -1388,6 +1865,20 @@
         "original": "http://mmmonaka.blog63.fc2.com/",
         "status": "no-snapshot-reported",
         "requested_date": "20101127"
+      },
+      "retry": {
+        "id": "278",
+        "original": "http://mmmonaka.blog63.fc2.com/",
+        "attempts": [
+          {
+            "url": "https://mmmonaka.blog63.fc2.com/",
+            "status": "no-snapshot-reported"
+          },
+          {
+            "url": "http://mmmonaka.blog63.fc2.com",
+            "status": "no-snapshot-reported"
+          }
+        ]
       }
     },
     {
@@ -1426,5 +1917,8 @@
   "probeRuns": [
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46301963645",
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46302304376"
+  ],
+  "retryRuns": [
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303572704"
   ]
 }
