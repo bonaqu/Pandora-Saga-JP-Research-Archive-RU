@@ -1,0 +1,23 @@
+name: Forum index recovery
+on:
+  pull_request:
+    paths:
+      - scripts/recover_forum_index.py
+      - .github/workflows/forum-index.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/recover_forum_index.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forum-index-report
+          path: forum-index-report.json
