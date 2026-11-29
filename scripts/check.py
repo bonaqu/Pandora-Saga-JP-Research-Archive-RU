@@ -192,3 +192,9 @@ assert len(rights['permissionContacts'])==2 and all(x['status']=='draft-not-sent
 assert 'НЕ отправлены' in (root/'permission-requests.md').read_text(encoding='utf-8')
 assert (root/'fourth-jobs.html').is_file()
 print('32 historical JP/EN class labels; 16 parents; no invented fourth-tier IDs; permission drafts unsent')
+
+archive_probe=json.loads((ROOT/'data'/'archive-evidence.json').read_text(encoding='utf-8'))
+notice_probe={x['id']:x for x in archive_probe['results'] if x['id'] in ('442','443','444')}
+assert set(notice_probe)=={'442','443','444'}
+assert all(notice_probe[i]['status']=='no-snapshot-reported' and len(notice_probe[i]['attempts'])==3 for i in ('442','443'))
+assert notice_probe['444']['snapshot']['timestamp']=='20130507123015' and notice_probe['444']['htmlRetrieved']
