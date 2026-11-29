@@ -34,6 +34,38 @@
       "url": "https://ja.wikipedia.org/w/index.php?title=パンドラサーガ&oldid=110690313",
       "scope": "Текст японской Википедии, редакция 110690313",
       "summary": "Текст доступен по CC BY-SA 4.0. Русский перевод той же лицензии, авторство через историю редакций; самостоятельная вёрстка, без копирования логотипа или чужих файлов. Лицензия не распространяется автоматически на ссылки на сторонние сайты."
+    },
+    {
+      "sourceId": "429",
+      "url": "https://ja.wikipedia.org/w/index.php?title=ウィローエンターテイメント&oldid=111778967",
+      "scope": "Лицензированный текст: Willoo Entertainment",
+      "summary": "CC BY-SA 4.0; перевод той же лицензии, авторство через историю редакций. Это разрешение на текст конкретной статьи, не на игровые материалы и не на полное зеркало сайта."
+    },
+    {
+      "sourceId": "430",
+      "url": "https://ja.wikipedia.org/w/index.php?title=ロッソインデックス&oldid=110292744",
+      "scope": "Лицензированный текст: Rosso Index (Gonzo Rosso)",
+      "summary": "CC BY-SA 4.0; перевод той же лицензии, авторство через историю редакций. Это разрешение на текст конкретной статьи, не на игровые материалы и не на полное зеркало сайта."
+    },
+    {
+      "sourceId": "001",
+      "url": "https://wikiwiki.jp/pp/policies",
+      "scope": "WIKIWIKI: права на материалы, ст. 8 (п. 1–4)",
+      "summary": "Условия платформы предоставляют права оператору и третьим лицам, которым оператор выдаст разрешение. Общего разрешения всем посетителям на зеркалирование не установлено. Проверенная текущая редакция содержит отметку полной переработки 04.02.2016; прежние условия отдельно не проверены."
+    },
+    {
+      "sourceId": "003",
+      "url": "https://wikiwiki.jp/pansaga/",
+      "scope": "pansaga: права на иллюстрации",
+      "summary": "Главная указывает, что права на изображения принадлежат соответствующим компаниям. Свободное редактирование страницы не устанавливает лицензию на её перевод и распространение."
+    },
+    {
+      "sourceId": "434",
+      "url": "https://wikiwiki.jp/pandoras/ぱんさが通信/160.5",
+      "scope": "Официальная рассылка 160.5",
+      "summary": "В конце выпуска от 5 июля 2012 года явно запрещено неразрешённое повторное использование и перепечатка опубликованного содержания. Это относится к выпуску, а не автоматически ко всем авторским страницам Wiki.",
+      "clauseFragment": "掲載内容の無断転用、転載はお断りいたします。",
+      "clauseRun": "https://wikiwiki.jp/pandoras/ぱんさが通信/160.5"
     }
   ],
   "authorizedPublicMirrors": [
@@ -44,6 +76,22 @@
       "url": "https://ja.wikipedia.org/w/index.php?title=パンドラサーガ&oldid=110690313",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "historyUrl": "https://ja.wikipedia.org/w/index.php?title=パンドラサーガ&action=history"
+    },
+    {
+      "sourceId": "429",
+      "scope": "article-text",
+      "license": "CC BY-SA 4.0",
+      "url": "https://ja.wikipedia.org/w/index.php?title=ウィローエンターテイメント&oldid=111778967",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "historyUrl": "https://ja.wikipedia.org/w/index.php?title=ウィローエンターテイメント&action=history"
+    },
+    {
+      "sourceId": "430",
+      "scope": "article-text",
+      "license": "CC BY-SA 4.0",
+      "url": "https://ja.wikipedia.org/w/index.php?title=ロッソインデックス&oldid=110292744",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "historyUrl": "https://ja.wikipedia.org/w/index.php?title=ロッソインデックス&action=history"
     }
   ],
   "kitReview": {
@@ -89,5 +137,49 @@
       }
     ],
     "note": "Счётчики слов не подтверждают содержание или объём лицензии. Требуется прочитать конкретные условия."
-  }
+  },
+  "siteReviews": [
+    {
+      "sourceId": "001",
+      "site": "Pandorasaga Wiki",
+      "url": "https://wikiwiki.jp/pandoras/",
+      "status": "permission-unconfirmed",
+      "detail": "Редактирование открыто; лицензия на публичный перевод не обнаружена на главной; рассылки имеют отдельные ограничения."
+    },
+    {
+      "sourceId": "002",
+      "site": "Pandorasaga DB",
+      "url": "https://wikiwiki.jp/pandora-saga/",
+      "status": "permission-unconfirmed",
+      "detail": "Открытое редактирование; лицензия на републикацию не установлена."
+    },
+    {
+      "sourceId": "003",
+      "site": "pansaga",
+      "url": "https://wikiwiki.jp/pansaga/",
+      "status": "permission-unconfirmed",
+      "detail": "Права на изображения отнесены к игровым компаниям."
+    },
+    {
+      "sourceId": "437",
+      "site": "p-saga",
+      "url": "https://wikiwiki.jp/p-saga/",
+      "status": "permission-unconfirmed",
+      "detail": "Главная от 05.09.2008 доступна, открытое редактирование; внешняя лицензия не указана."
+    },
+    {
+      "sourceId": "005",
+      "site": "VIP Wiki",
+      "url": "https://wikiwiki.jp/vippandora/",
+      "status": "permission-unconfirmed",
+      "detail": "Главная от 31.01.2025 и игровые разделы доступны; открытой лицензии на зеркалирование в проверенной странице нет."
+    },
+    {
+      "sourceId": "219",
+      "site": "DOWADOWA-DAN",
+      "url": "https://wikiwiki.jp/dowa/:Footer",
+      "status": "restricted",
+      "detail": "Подвал прямо ограничивает повторное использование."
+    }
+  ]
 }

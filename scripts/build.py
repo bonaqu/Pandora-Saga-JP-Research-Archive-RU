@@ -24,7 +24,7 @@ def page(title,body,depth=''):
         return '<a href="'+depth+path+'">'+esc(label)+'</a>'
     def menu(label,items):
         return '<details class="nav-menu"><summary>'+esc(label)+'</summary><div class="nav-links">'+''.join(navlink(path,name) for path,name in items)+'</div></details>'
-    nav='<nav aria-label="Основная навигация">'+navlink('library.html','Русские сайты')+''.join(menu(label,items) for label,items in READY_MENU)+menu('Исследование',[('queue.html','Очередь сайтов'),('official.html','Реконструкция официального портала'),('fansites.html','Фан-сайты'),('catalog.html','Каталог материалов'),('forums.html','Форумы'),('media.html','Медиа'),('experiments.html','Эксперименты'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID'),('archives.html','Снимки'),('research.html','Методика'),('credits.html','Авторы и источники'),('rights.html','Условия использования')])+'</nav>'
+    nav='<nav aria-label="Основная навигация">'+navlink('library.html','Русские сайты')+navlink('queue.html','Все найденные сайты (очередь)')+''.join(menu(label,items) for label,items in READY_MENU)+menu('Исследование',[('queue.html','Очередь сайтов'),('official.html','Реконструкция официального портала'),('fansites.html','Фан-сайты'),('catalog.html','Каталог материалов'),('forums.html','Форумы'),('media.html','Медиа'),('experiments.html','Эксперименты'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID'),('archives.html','Снимки'),('research.html','Методика'),('credits.html','Авторы и источники'),('rights.html','Условия использования')])+'</nav>'
     return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header>'+nav+'</header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a></p></footer><script src="'+depth+'nav.js"></script></body></html>'
 
 def put(path,text):
@@ -70,6 +70,11 @@ def main():
         rights_body+='<article><h2>'+esc(x['scope'])+'</h2><p>'+esc(x['summary'])+'</p><p><a href="pages/'+esc(x['sourceId'])+'.html">Карточка источника</a> · <a rel="noopener noreferrer" href="'+esc(x['url'])+'">Доказательство / исторический адрес</a></p></article>'
         if x.get('clauseFragment'):
             rights_body+='<p lang="ja">Краткий оригинальный фрагмент: '+esc(x['clauseFragment'])+'</p><p><a href="'+esc(x['clauseRun'])+'">Журнал проверки формулировки</a></p>'
+    if rights.get('siteReviews'):
+        rights_body+='<h2>Проверка прав по японским Wiki</h2><div class="scroll"><table><thead><tr><th>Сайт</th><th>Статус</th><th>Основание</th></tr></thead><tbody>'
+        for review in rights['siteReviews']:
+            rights_body+='<tr><td><a href="pages/'+esc(review['sourceId'])+'.html">'+esc(review['site'])+'</a></td><td>'+('Ограничено' if review['status']=='restricted' else 'Разрешение не подтверждено')+'</td><td>'+esc(review['detail'])+' · <a rel="noopener noreferrer" href="'+esc(review['url'])+'">Проверенный адрес</a></td></tr>'
+        rights_body+='</tbody></table></div>'
     if rights.get('kitReview'):
         rights_body+='<p><a href="'+esc(rights['kitReview']['run'])+'">Журнал проверки ZIP и прав</a> · '+esc(rights['kitReview']['note'])+'</p>'
     put('rights.html',page('Права на материалы и восстановление медиа',rights_body))

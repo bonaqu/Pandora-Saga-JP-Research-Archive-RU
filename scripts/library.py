@@ -54,7 +54,7 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution,ready):
             attrs=' data-group="'+str(g)+'" data-read="'+str(rcount)+'" data-captures="'+str(captures)+'" data-search="'+esc(name+' '+' '.join(r['ru']+' '+r['jp']+' '+r['url'] for r in items))+'"'
             cards.append('<article class="site-tile"'+attrs+'><h3><a href="sites/'+s+'.html">'+esc(name)+'</a></h3><p>'+str(len(done))+' локальных переводов / '+str(len(items))+' записей · '+str(captures)+' снимков</p></article>')
             if done:
-                available.append('<article class="site-tile"><h3>'+esc(name)+'</h3><ul>'+''.join('<li><a href="localized/'+esc(r['id'])+'.html">'+esc(r['ru'])+'</a></li>' for r in done)+'</ul></article>')
+                available.append('<article class="site-tile"><h3>'+esc(name)+'</h3><ul>'+''.join('<li><a href="localized/'+esc(r['id'])+'.html">'+esc(r['ru'])+'</a>'+(' <small>(история оператора)</small>' if ready[r['id']].get('topic')=='publisher-history' else '')+'</li>' for r in done)+'</ul></article>')
         if cards:sections.append('<section class="site-group"><h2>'+esc(group)+'</h2><div class="site-grid">'+''.join(cards)+'</div></section>')
         if available:published.append('<section><h2>'+esc(group)+'</h2><div class="site-grid">'+''.join(available)+'</div></section>')
     choices=''.join('<option value="'+str(i)+'">'+esc(g)+'</option>' for i,g in enumerate(GROUPS))
