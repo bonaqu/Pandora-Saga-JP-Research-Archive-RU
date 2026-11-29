@@ -27,6 +27,7 @@ echo 3. Download fan sites (bounded batch)
 echo 4. Download registry (bounded batch)
 echo 5. Download a custom Wayback URL
 echo 6. Upload an existing ZIP to a separate PRIVATE repo
+echo 7. Recover downloaded files and create ZIP (NO network)
 echo 0. Exit
 set "MODE="
 set /p "MODE=Select [1]: "
@@ -38,6 +39,7 @@ if "%MODE%"=="3" "%P%" scripts\import_wayback.py fans
 if "%MODE%"=="4" "%P%" scripts\import_wayback.py registry
 if "%MODE%"=="5" goto custom
 if "%MODE%"=="6" goto upload
+if "%MODE%"=="7" "%P%" scripts\import_wayback.py recover
 if errorlevel 1 goto fail
 goto done
 :custom
