@@ -247,3 +247,6 @@ assert not any('raw_import' in p.parts for p in root.rglob('*'))
 news=(root/'portal-preview/news/6729.html').read_text(encoding='utf-8')
 assert 'Не полный перевод' in news and '双乾ヘヴンスソード' in news and '双坤グランドソード' in news
 assert '444' not in ready
+
+provisional=json.loads((root/'provisional-import-terms.json').read_text(encoding='utf-8'))
+assert provisional['status']=='editorial-provisional-not-game-id-confirmed' and len(provisional['rows'])==4

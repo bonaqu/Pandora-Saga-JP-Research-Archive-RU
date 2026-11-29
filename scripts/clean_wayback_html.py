@@ -17,7 +17,7 @@ def rewriter(records,rec,missing):
         if value.startswith('#') and kind=='link':return value
         base=rec['actual'];u=original(value,base)
         dest=aliases.get(u,{})
-        if dest.get('status')=='downloaded' and dest.get('clean'):
+        if dest.get('status')=='downloaded' and dest.get('clean') and not dest.get('parseError'):
             if kind=='link' and dest['format']!='html':return None
             if kind!='link' and dest['format']=='html':return None
             tail=urlsplit(value).fragment
@@ -38,7 +38,7 @@ def clean_html(raw,rec,records,missing):
     soup,enc=parse(raw,rec.get('charset'))
     rewrite=rewriter(records,rec,missing)
     for t in list(soup.find_all(id=lambda x:x in ARCHIVE_IDS)):
-        t.decompose()
+        if t.parent is not None:t.decompose()
     for c in soup.find_all(string=lambda x:isinstance(x,Comment)):
         if re.search(r'FILE ARCHIVED ON|WAYBACK|playback timings|archive\.org',str(c),re.I):c.extract()
     for t in list(soup.find_all(['script','iframe','object','embed','base','applet','noscript'])):
@@ -98,7 +98,7 @@ def clean_site(folder):
     (tmp/'assets/missing.svg').write_text(PLACEHOLDER,encoding='utf-8')
     results=[]
     for url,rec in records.items():
-        if rec.get('status')!='downloaded' or not rec.get('clean'):continue
+        if rec.get('status')!='downloaded' or not rec.get('clean') or rec.get('parseError'):continue
         raw=safe_file(folder,rec['raw']).read_bytes()
         if digest(raw)!=rec['sha256']:raise ValueError('raw hash mismatch: '+url)
         dest=safe_file(tmp,rec['clean']);dest.parent.mkdir(parents=True,exist_ok=True);missing=set()

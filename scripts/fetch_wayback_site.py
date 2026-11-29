@@ -73,13 +73,14 @@ def run(args,fetcher):
                 url,kind,depth,stamp=q.popleft()
                 if url in seen or excluded(url) or not same_scope(url,group[0][0]):continue
                 seen.add(url)
-                if kind=='page':
-                    if pages>=args.max_pages:continue
-                    pages+=1
-                else:
-                    if assets>=args.max_assets:continue
-                    assets+=1
                 rec=m['records'].get(url,{})
+                if rec.get('status')!='downloaded':
+                    if kind=='page':
+                        if pages>=args.max_pages:continue
+                        pages+=1
+                    else:
+                        if assets>=args.max_assets:continue
+                        assets+=1
                 if rec.get('status')=='downloaded':
                     raw=safe_file(folder,rec['raw']).read_bytes()
                     if digest(raw)!=rec['sha256']:raise ValueError('cached file hash mismatch '+url)
@@ -100,16 +101,20 @@ def run(args,fetcher):
                     except Exception as e:
                         m['records'][url]={'status':'unresolved','error':str(e)}
                         print('Unavailable:',url,str(e),flush=True);continue
-                if fmt=='html':
-                    soup,enc=parse(raw,charset)
-                    rec['encoding']=enc
-                    for u,k in links(soup,actual):
-                        if k=='asset' or depth<args.depth:q.append((u,k,depth+(k=='page'),date))
-                elif fmt=='css':
-                    css,enc=decode(raw,charset);rec['encoding']=enc
-                    for v in css_refs(css):
-                        u=original(v,actual)
-                        if not excluded(u):q.append((u,'asset',depth,date))
+                try:
+                    if fmt=='html':
+                        soup,enc=parse(raw,charset)
+                        rec['encoding']=enc
+                        for u,k in links(soup,actual):
+                            if k=='asset' or depth<args.depth:q.append((u,k,depth+(k=='page'),date))
+                    elif fmt=='css':
+                        css,enc=decode(raw,charset);rec['encoding']=enc
+                        for v in css_refs(css):
+                            u=original(v,actual)
+                            if not excluded(u):q.append((u,'asset',depth,date))
+                except (UnicodeError,ValueError) as e:
+                    rec['parseError']=str(e)
+                    print('Manual review required:',url,str(e),flush=True)
                 save_manifest(folder,m)
         except StopImport as e:
             stop=str(e)

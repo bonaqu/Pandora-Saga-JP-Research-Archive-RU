@@ -15,9 +15,11 @@ BLOCK = re.compile(r'(?:^|[/_.?&=-])(?:login|logout|register|regist|payment|purc
 IMAGE_SUFFIXES = {'.png','.jpg','.jpeg','.gif','.ico','.webp','.avif'}
 ASSET_SUFFIXES = IMAGE_SUFFIXES | {'.css','.js','.woff','.woff2','.ttf','.svg'}
 def web_url(url):
-    u=urlsplit(url)
-    if u.scheme not in ('http','https') or not u.hostname or u.username or u.password:return None
-    if u.port not in (None,80,443):return None
+    try:
+        u=urlsplit(url)
+        if u.scheme not in ('http','https') or not u.hostname or u.username or u.password:return None
+        if u.port not in (None,80,443):return None
+    except ValueError:return None
     host=u.hostname.lower()
     return urlunsplit((u.scheme.lower(),host,u.path or '/',u.query,''))
 def original(url,base=None):
@@ -38,9 +40,11 @@ def snapshot_parts(url):
     return None,original(url)
 def scope(url):
     u=urlsplit(url); host=u.hostname.removeprefix('www.')
-    first=u.path.strip('/').split('/')[0]
+    parts=u.path.strip('/').split('/')
     # Shared-host sites must not crawl into unrelated accounts.
-    return host+('/'+first if first and host in {'wikiwiki.jp','ameblo.jp','blog.livedoor.jp','seesaawiki.jp','blog.goo.ne.jp','jbbs.shitaraba.net','jbbs.livedoor.jp'} else '')
+    if host in {'seesaawiki.jp','jbbs.shitaraba.net','jbbs.livedoor.jp'}:return host+'/'+ '/'.join(parts[:2])
+    if host in {'wikiwiki.jp','ameblo.jp','blog.livedoor.jp','blog.goo.ne.jp'}:return host+'/'+parts[0]
+    return host
 def same_scope(url,seed):
     return scope(url)==scope(seed)
 def site_name(url):
@@ -68,10 +72,10 @@ def css_refs(text):
     for m in CSS_URL.finditer(text):yield next(x for x in m.groups() if x is not None).strip()
     for m in CSS_IMPORT.finditer(text):yield m[3]
 def excluded(url):
-    return not url or bool(BLOCK.search(urlsplit(url).path))
+    return not url or urlsplit(url).path.lower()=='/getloginimage' or bool(BLOCK.search(urlsplit(url).path))
 def links(soup,base):
     for t in soup.find_all(True):
-        if t.get('id') in ARCHIVE_IDS or t.find_parent(id=lambda x:x in ARCHIVE_IDS):continue
+        if t.get('id') in ARCHIVE_IDS or t.find_parent(id=lambda x:x in ARCHIVE_IDS) or t.find_parent('form'):continue
         for attr in ('href','src','poster','background'):
             v=t.get(attr)
             if not isinstance(v,str) or v.startswith('#'):continue
@@ -111,7 +115,7 @@ def classify(raw,mime,url,kind):
     if raw.startswith(b'RIFF') and raw[8:12]==b'WEBP':return 'image','.webp'
     if raw.startswith(b'wOFF'):return 'font','.woff'
     if raw.startswith(b'wOF2'):return 'font','.woff2'
-    if mime=='text/css' or suffix=='.css':return 'css','.css'
+    if mime=='text/css' or suffix=='.css' and mime in ('text/plain','application/octet-stream'):return 'css','.css'
     if mime in ('text/javascript','application/javascript','application/x-javascript') or suffix=='.js':return 'script','.js'
     if mime=='image/svg+xml' or suffix=='.svg':return 'svg-inert','.svg'
     if kind=='page' and mime.startswith('text/'):return 'unexpected-text',None

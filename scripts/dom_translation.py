@@ -15,7 +15,7 @@ def nodes(soup):
             if isinstance(v,str) and JP.search(v):out.append(('attr',t,k,v))
     return out
 def structure(soup):
-    return [(t.name,tuple(sorted((k,str(v)) for k,v in t.attrs.items() if k not in ATTRS and not (k=='value' and t.name=='input') and not (k=='lang' and t.name=='html')))) for t in soup.find_all(True)]
+    return [(t.name,tuple(p.name for p in t.parents),tuple(sorted((k,str(v)) for k,v in t.attrs.items() if k not in ATTRS and not (k=='value' and t.name=='input') and not (k=='lang' and t.name=='html')))) for t in soup.find_all(True)]
 def packet(path):
     raw=path.read_bytes();soup=BeautifulSoup(raw.decode('utf-8'),'html.parser')
     return {'version':1,'sha256':digest(raw),'entries':[{'id':i,'kind':k,'attribute':a,'source':v,'ru':None} for i,(k,t,a,v) in enumerate(nodes(soup))]}

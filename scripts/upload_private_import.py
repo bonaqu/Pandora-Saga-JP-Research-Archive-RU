@@ -17,6 +17,8 @@ def main():
     for exe in ('git','gh'):
         if not shutil.which(exe):raise SystemExit('Install Git and GitHub CLI; no upload performed.')
     run('gh','auth','status')
+    username=run('gh','api','user','--jq','.login',capture=True).stdout.strip()
+    if username.casefold()!=OWNER_REPO.split('/')[0].casefold():raise SystemExit('Wrong GitHub account; upload cancelled')
     print('Destination:',OWNER_REPO,'PRIVATE ONLY. Branch:',BRANCH,'File:',source.name)
     if input('Upload this package? Type YES: ').strip()!='YES':raise SystemExit('Cancelled')
     if not verify(OWNER_REPO):
@@ -36,7 +38,7 @@ def main():
         if dest.exists():raise SystemExit('Package already exists; no overwrite')
         shutil.copyfile(source,dest)
         run('git','add','--','imports/'+source.name,cwd=folder)
-        run('git','-c','user.name=Pandora local import','-c','user.email=local-import@users.noreply.github.com','commit','-m','Add private local import '+source.name,cwd=folder)
+        run('git','-c','user.name='+username,'-c','user.email='+username+'@users.noreply.github.com','commit','-m','Add private local import '+source.name,cwd=folder)
         if not verify(OWNER_REPO):raise SystemExit('Privacy could not be verified immediately before push')
         run('git','push','origin',BRANCH,cwd=folder)
     print('Uploaded to https://github.com/'+OWNER_REPO+'/tree/'+BRANCH+'/imports')

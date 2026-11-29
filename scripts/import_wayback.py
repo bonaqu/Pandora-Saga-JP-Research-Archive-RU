@@ -20,7 +20,13 @@ def main():
     if not htmls:raise SystemExit('No HTML retrieved; inspect manifests and retry later. No ZIP created.')
     for html in htmls:
         path=html.parent.parent/'translation-packets'/(html.stem+'.json');path.parent.mkdir(exist_ok=True)
-        path.write_text(json.dumps(packet(html),ensure_ascii=False,indent=2),encoding='utf-8')
+        current=packet(html)
+        if path.exists():
+            old=json.loads(path.read_text(encoding='utf-8'))
+            if old.get('sha256')==current['sha256']:continue
+            backup=path.with_name(path.stem+'-'+str(old.get('sha256','unknown'))[:12]+'.json')
+            if not backup.exists():path.rename(backup)
+        path.write_text(json.dumps(current,ensure_ascii=False,indent=2),encoding='utf-8')
     name='raw_import-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S')+'.zip'
     archive=ROOT/name
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:

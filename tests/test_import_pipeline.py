@@ -4,7 +4,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from import_common import *
 from clean_wayback_html import clean_html,clean_css,clean_site
 from dom_translation import packet,apply,structure
-from fetch_wayback_site import ArchiveRedirect
+from fetch_wayback_site import ArchiveRedirect, run
+from types import SimpleNamespace
+from unittest.mock import patch
 from urllib.request import Request
 from bs4 import BeautifulSoup
 
@@ -46,6 +48,27 @@ class ImportTests(unittest.TestCase):
         text=clean_css('@import "x.css"; a{background:url(img.gif)}',lambda v,k:'local/'+v)
         self.assertIn('local/x.css',text);self.assertIn('local/img.gif',text)
         with self.assertRaises(ValueError):ArchiveRedirect().redirect_request(Request('https://web.archive.org/web/2010/http://x.org'),None,302,'',{},'https://x.org')
+    def test_bounded_crawl_and_resume(self):
+        class Fake:
+            requests=0
+            def get(self,url):
+                self.requests+=1
+                stamp,u=snapshot_parts(url)
+                if u.endswith('/a'):
+                    raw=b'<html><body><a href="/b">B</a><img src="/a.gif"><a href="http://other.jp/x">X</a></body></html>';mime='text/html'
+                elif u.endswith('/b'):raw=b'<html><body>B</body></html>';mime='text/html'
+                elif u.endswith('/a.gif'):raw=b'GIF89aTEST';mime='image/gif'
+                else:raise AssertionError(u)
+                return raw,mime,'utf-8',url,'20101128000000',u
+        with tempfile.TemporaryDirectory() as d:
+            args=SimpleNamespace(output=d,date='20101128',max_pages=1,max_assets=5,depth=1)
+            seed='https://web.archive.org/web/20101128000000/http://test.jp/a'
+            with patch('fetch_wayback_site.seeds',return_value=[seed]):
+                first=Fake();run(args,first);self.assertEqual(first.requests,2)
+                second=Fake();run(args,second);self.assertEqual(second.requests,1)
+            records=json.loads(next(Path(d).glob('*/manifest.json')).read_text())['records']
+            self.assertEqual(len(records),3)
+            self.assertTrue(all(v['status']=='downloaded' for v in records.values()))
     def test_manifest_inert_and_safe_path(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);(root/'raw').mkdir();raw=b'<html><head></head><body><table><tr><td>1</td></tr></table></body></html>'
