@@ -1,0 +1,22 @@
+from urllib.parse import urlsplit
+import json
+def build_fans(rows,evidence,put,page,esc,root,out):
+    d=json.loads((root/'data/registered-fansites.json').read_text(encoding='utf-8'))
+    reg={r['id']:r for r in rows};ev={e['id']:e for e in evidence['results']}
+    cards=[]
+    for f in d['sites']:
+        r=reg[f['id']]; snap=ev.get(f['id'],{}).get('snapshot',{})
+        u=snap.get('url','').replace('http://web.archive.org/','https://web.archive.org/',1)
+        links='<a href="pages/'+esc(f['id'])+'.html">Карточка / русский разбор</a>'
+        if u and urlsplit(u).hostname=='web.archive.org':links+=' · <a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">Снимок сайта</a>'
+        sources=' · '.join('<a target="_blank" rel="noopener noreferrer" href="'+esc(x['snapshot'])+'">'+esc(x['timestamp'][:4]+'-'+x['timestamp'][4:6]+'-'+x['timestamp'][6:8])+'</a>' for x in f['discovery'])
+        cards.append('<article class="site-tile" data-search="'+esc(r['ru']+' '+f['url'])+'"><h3>'+esc(r['ru'])+'</h3><p class="meta">'+esc(f['url'])+'</p><p>'+links+'</p><p>Регистрация подтверждена каталогом: '+sources+'</p></article>')
+    archive_links=[]
+    for x in d['catalogues']:
+        if x.get('status')!='retrieved':continue
+        s=x.get('snapshot',{});u=s.get('url','').replace('http://web.archive.org/','https://web.archive.org/',1)
+        if urlsplit(u).hostname=='web.archive.org':archive_links.append('<li><a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(x['id'])+' · '+esc(s['timestamp'])+'</a> · '+str(x['links'])+' баннеров</li>')
+    body='<p class="notice">'+esc(d['note'])+'</p><p><strong>'+str(len(d['sites']))+' зарегистрированных адресов</strong> · <a href="'+esc(d['run'])+'">Журнал обнаружения</a> · <a href="registered-fansites.json">JSON</a></p><details><summary>Исторические страницы официального каталога</summary><ul>'+''.join(archive_links)+'</ul></details><label>Поиск <input id="siteq" placeholder="Домен или название"></label><p id="sitecount" aria-live="polite"></p><section class="site-group"><div class="site-grid">'+''.join(cards)+'</div></section><script src="library.js"></script>'
+    put('fansites.html',page('Официальный каталог японских фан-сайтов',body))
+    (out/'registered-fansites.json').write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf-8')
+    return len(d['sites'])

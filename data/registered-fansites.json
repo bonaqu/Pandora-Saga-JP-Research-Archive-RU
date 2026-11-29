@@ -1,0 +1,826 @@
+{
+  "checkedAt": "2026-11-29",
+  "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46301391755",
+  "note": "55 уникальных адресов по баннерам официального каталога. Это исторические регистрации, не доказательство доступности нынешнего сайта и не лицензия на копирование.",
+  "catalogues": [
+    {
+      "id": "fan-list-2010",
+      "status": "retrieved",
+      "original": "https://pandorasaga.com/community/fansite_list.action",
+      "url": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+        "timestamp": "20101128005919"
+      },
+      "links": 10
+    },
+    {
+      "id": "fan-list-2009",
+      "status": "retrieved",
+      "original": "http://pandorasaga.com/community/fansite_list.action",
+      "url": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+        "timestamp": "20090505213133"
+      },
+      "links": 10
+    },
+    {
+      "id": "fan-list-2013",
+      "status": "retrieved",
+      "original": "https://pandorasaga.com/community/fansite_list.action",
+      "url": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+        "timestamp": "20130626012308"
+      },
+      "links": 10
+    },
+    {
+      "id": "fan-page-0",
+      "status": "retrieved",
+      "original": "https://pandorasaga.com/community/fansite_list.action?page=2",
+      "url": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+        "timestamp": "20101127211845"
+      },
+      "links": 10
+    },
+    {
+      "id": "fan-page-1",
+      "status": "retrieved",
+      "original": "https://pandorasaga.com/community/fansite_list.action?page=3",
+      "url": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+        "timestamp": "20101127211343"
+      },
+      "links": 10
+    },
+    {
+      "id": "fan-page-2",
+      "status": "retrieved",
+      "original": "https://pandorasaga.com/community/fansite_list.action?page=4",
+      "url": "https://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+        "timestamp": "20101127211149"
+      },
+      "links": 6
+    },
+    {
+      "id": "fan-page-3",
+      "status": "retrieved",
+      "original": "http://pandorasaga.com:80/community/fansite_list.action?page=2",
+      "url": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+        "timestamp": "20101127211845"
+      },
+      "links": 10
+    },
+    {
+      "id": "fan-page-4",
+      "status": "retrieved",
+      "original": "http://pandorasaga.com:80/community/fansite_list.action?page=3",
+      "url": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+        "timestamp": "20101127211343"
+      },
+      "links": 10
+    },
+    {
+      "id": "fan-page-5",
+      "status": "failed",
+      "original": "http://pandorasaga.com:80/community/fansite_list.action?page=4",
+      "url": "https://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+        "timestamp": "20101127211149"
+      },
+      "links": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "fan-page-6",
+      "status": "retrieved",
+      "original": "http://pandorasaga.com:80/community/fansite_list.action?page=5",
+      "url": "https://web.archive.org/web/20110521203609/http://pandorasaga.com/community/fansite_list.action?page=5",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20110521203609/http://pandorasaga.com/community/fansite_list.action?page=5",
+        "timestamp": "20110521203609"
+      },
+      "links": 3
+    },
+    {
+      "id": "fan-page-7",
+      "status": "no-snapshot-reported",
+      "original": "http://pandorasaga.com:80/community/fansite_list.action?page=6",
+      "links": 0
+    }
+  ],
+  "sites": [
+    {
+      "url": "http://tazdaxer.blog.ocn.ne.jp/blog/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "226",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://kiye08.blog77.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "227",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://xcirnox.blog86.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "228",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://www2.tbb.t-com.ne.jp/bloodymary/index.html",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "229",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://tsukivoice.blog66.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "230",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://tendoublog.blog121.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "231",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://jin666666.blog24.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "232",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://koume528.blog29.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "233",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://ameblo.jp/mazka-klein",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "234",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://hakurei1224.blog31.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101128005919/https://pandorasaga.com/community/fansite_list.action",
+          "timestamp": "20101128005919",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "235",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://www2.hp-ez.com/hp/glowmoon/page1",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "236",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://panfal.blog49.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "237",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://www12.ocn.ne.jp/~p_marian/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        },
+        {
+          "snapshot": "https://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+          "timestamp": "20101127211149",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=4"
+        }
+      ],
+      "id": "238",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://sassimasen.blog43.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "239",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://runpa712.blog38.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "240",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://1st.geocities.jp/hp_peacemaker/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "241",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://chorissu.blog23.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "242",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://mxrx.blog56.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "243",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://perlpink.blog121.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "244",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://highlander.sokushinbutsu.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20090505213133/http://pandorasaga.com:80/community/fansite_list.action?",
+          "timestamp": "20090505213133",
+          "page": "http://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "245",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://peacemaker33.blog.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "246",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://feireng.blog.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "247",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://iktusn0124.web.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "248",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://glorydays.me/reichskreis/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "249",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://mmosansaku.blog.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "250",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://zenosan.blog9.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "251",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://ma2dairake.web.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "252",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://bosansai.blog.fc2.com/blog-category-1.html",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "253",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://ameblo.jp/pi-ling/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "254",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://maria942.blog129.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20130626012308/http://pandorasaga.com:80/community/fansite_list.action",
+          "timestamp": "20130626012308",
+          "page": "https://pandorasaga.com/community/fansite_list.action"
+        }
+      ],
+      "id": "255",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://ifwwwwwum.blog41.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "256",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://virginia6.blog41.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "257",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://pansagakal.blog62.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "258",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://www16.atpages.jp/pandoraitem/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "072",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://snkkkkk.blog15.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "259",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://yukanaka.blog61.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "260",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://minebajoy.blog15.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "261",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://daijiten.dip.jp/pandorasaga/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "262",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://teatimeno.blog12.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "263",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://hachisu.blog.shinobi.jp/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211845/http://pandorasaga.com/community/fansite_list.action?page=2",
+          "timestamp": "20101127211845",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=2"
+        }
+      ],
+      "id": "264",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://pandra.at.webry.info/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "265",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://blog.goo.ne.jp/toumakdk",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "266",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://yuzuyuzumitu.blog61.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "267",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://gccs7051.blog49.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "268",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://redknights77.blog66.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "269",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://www11.atpages.jp/pleasure/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "270",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "271",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://wiki.livedoor.jp/bandaidyu/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "272",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://carori.blog66.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "273",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://mosshari.blog78.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211343/http://pandorasaga.com/community/fansite_list.action?page=3",
+          "timestamp": "20101127211343",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=3"
+        }
+      ],
+      "id": "274",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://ameblo.jp/ougonnoyoakedan/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+          "timestamp": "20101127211149",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=4"
+        }
+      ],
+      "id": "275",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://eritto.blog25.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+          "timestamp": "20101127211149",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=4"
+        }
+      ],
+      "id": "276",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://www.pandora-saga.net/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+          "timestamp": "20101127211149",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=4"
+        },
+        {
+          "snapshot": "https://web.archive.org/web/20110521203609/http://pandorasaga.com/community/fansite_list.action?page=5",
+          "timestamp": "20110521203609",
+          "page": "http://pandorasaga.com:80/community/fansite_list.action?page=5"
+        }
+      ],
+      "id": "277",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://mmmonaka.blog63.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+          "timestamp": "20101127211149",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=4"
+        },
+        {
+          "snapshot": "https://web.archive.org/web/20110521203609/http://pandorasaga.com/community/fansite_list.action?page=5",
+          "timestamp": "20110521203609",
+          "page": "http://pandorasaga.com:80/community/fansite_list.action?page=5"
+        }
+      ],
+      "id": "278",
+      "status": "registered-link"
+    },
+    {
+      "url": "http://gahdis.blog8.fc2.com/",
+      "discovery": [
+        {
+          "snapshot": "https://web.archive.org/web/20101127211149/http://pandorasaga.com/community/fansite_list.action?page=4",
+          "timestamp": "20101127211149",
+          "page": "https://pandorasaga.com/community/fansite_list.action?page=4"
+        },
+        {
+          "snapshot": "https://web.archive.org/web/20110521203609/http://pandorasaga.com/community/fansite_list.action?page=5",
+          "timestamp": "20110521203609",
+          "page": "http://pandorasaga.com:80/community/fansite_list.action?page=5"
+        }
+      ],
+      "id": "279",
+      "status": "registered-link"
+    }
+  ]
+}
