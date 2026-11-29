@@ -1333,24 +1333,48 @@
     {
       "id": "303",
       "original": "https://pandorasaga.com/gamedata/gamedata5_1.html",
-      "status": "no-snapshot-reported",
-      "snapshot": {},
-      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682",
-      "htmlRetrieved": false,
-      "title": null,
-      "encoding": null,
-      "error": null
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128010448/https://pandorasaga.com/gamedata/gamedata5_1.html",
+        "timestamp": "20101128010448"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/gamedata/gamedata5_1.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/gamedata/gamedata5_1.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
     },
     {
       "id": "304",
       "original": "https://pandorasaga.com/gamedata/gamedata1_5.html",
-      "status": "no-snapshot-reported",
-      "snapshot": {},
-      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682",
-      "htmlRetrieved": false,
-      "title": null,
-      "encoding": null,
-      "error": null
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127234113/https://pandorasaga.com/gamedata/gamedata1_5.html",
+        "timestamp": "20101127234113"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/gamedata/gamedata1_5.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/gamedata/gamedata1_5.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
     },
     {
       "id": "305",
@@ -1435,13 +1459,25 @@
     {
       "id": "310",
       "original": "https://pandorasaga.com/gamedata/gamedata2_2.html",
-      "status": "no-snapshot-reported",
-      "snapshot": {},
-      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682",
-      "htmlRetrieved": false,
-      "title": null,
-      "encoding": null,
-      "error": null
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128012519/https://pandorasaga.com/gamedata/gamedata2_2.html",
+        "timestamp": "20101128012519"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/gamedata/gamedata2_2.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/gamedata/gamedata2_2.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
     },
     {
       "id": "311",
@@ -1622,13 +1658,25 @@
     {
       "id": "322",
       "original": "https://pandorasaga.com/gamedata/gamedata8_6.html",
-      "status": "no-snapshot-reported",
-      "snapshot": {},
-      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682",
-      "htmlRetrieved": false,
-      "title": null,
-      "encoding": null,
-      "error": null
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128004300/https://pandorasaga.com/gamedata/gamedata8_6.html",
+        "timestamp": "20101128004300"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/gamedata/gamedata8_6.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/gamedata/gamedata8_6.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
     },
     {
       "id": "323",
@@ -1809,13 +1857,25 @@
     {
       "id": "346",
       "original": "https://pandorasaga.com/support/support1_1.html",
-      "status": "request-failed",
-      "snapshot": {},
-      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682",
-      "htmlRetrieved": false,
-      "title": null,
-      "encoding": null,
-      "error": "<urlopen error timed out>"
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127220043/https://pandorasaga.com/support/support1_1.html",
+        "timestamp": "20101127220043"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/support/support1_1.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/support/support1_1.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
     },
     {
       "id": "347",
@@ -1868,13 +1928,25 @@
     {
       "id": "350",
       "original": "https://pandorasaga.com/support/support5_5.html",
-      "status": "request-failed",
-      "snapshot": {},
-      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682",
-      "htmlRetrieved": false,
-      "title": null,
-      "encoding": null,
-      "error": "<urlopen error timed out>"
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127234035/https://pandorasaga.com/support/support5_5.html",
+        "timestamp": "20101127234035"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/support/support5_5.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/support/support5_5.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
     },
     {
       "id": "351",
@@ -1907,6 +1979,315 @@
       "title": "パンドラサーガ",
       "encoding": "utf-8",
       "error": null
+    },
+    {
+      "id": "379",
+      "original": "https://pandorasaga.com/gamedata/gamedata7_6.html",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128041743/http://pandorasaga.com/gamedata/gamedata7_6.html",
+        "timestamp": "20101128041743"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "http://pandorasaga.com/gamedata/gamedata7_6.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/gamedata/gamedata7_6.html",
+          "date": "20101128",
+          "status": "no-snapshot-reported"
+        },
+        {
+          "url": "http://pandorasaga.com/gamedata/gamedata7_6.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "380",
+      "original": "https://pandorasaga.com/top/information_detail.action?id=343",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128043810/http://pandorasaga.com/top/information_detail.action?id=343",
+        "timestamp": "20101128043810"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/top/information_detail.action?id=343",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=343",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "381",
+      "original": "https://pandorasaga.com/top/information_detail.action?id=1674",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128042434/https://pandorasaga.com/top/information_detail.action?id=1674",
+        "timestamp": "20101128042434"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/top/information_detail.action?id=1674",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=1674",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "382",
+      "original": "https://pandorasaga.com/gamedata/gamedata9_4.html",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128042836/http://pandorasaga.com/gamedata/gamedata9_4.html",
+        "timestamp": "20101128042836"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/gamedata/gamedata9_4.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/gamedata/gamedata9_4.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "383",
+      "original": "https://pandorasaga.com/community/community3_3a_001.html",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128022914/https://pandorasaga.com/community/community3_3a_001.html",
+        "timestamp": "20101128022914"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/community/community3_3a_001.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/community/community3_3a_001.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "384",
+      "original": "https://pandorasaga.com/community/screen_shot_list.action?page=2",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127200544/http://pandorasaga.com/community/screen_shot_list.action?page=2",
+        "timestamp": "20101127200544"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/community/screen_shot_list.action?page=2",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/community/screen_shot_list.action?page=2",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "385",
+      "original": "https://pandorasaga.com/community/screen_shot_list.action?page=3",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127195936/http://pandorasaga.com/community/screen_shot_list.action?page=3",
+        "timestamp": "20101127195936"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/community/screen_shot_list.action?page=3",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/community/screen_shot_list.action?page=3",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "386",
+      "original": "https://pandorasaga.com/community/screen_shot_list.action?page=4",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127201939/http://pandorasaga.com/community/screen_shot_list.action?page=4",
+        "timestamp": "20101127201939"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/community/screen_shot_list.action?page=4",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/community/screen_shot_list.action?page=4",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "387",
+      "original": "https://pandorasaga.com/community/screen_shot_list.action?page=5",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127201317/http://pandorasaga.com/community/screen_shot_list.action?page=5",
+        "timestamp": "20101127201317"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/community/screen_shot_list.action?page=5",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/community/screen_shot_list.action?page=5",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "388",
+      "original": "https://pandorasaga.com/community/screen_shot_list.action?page=6",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127195402/http://pandorasaga.com/community/screen_shot_list.action?page=6",
+        "timestamp": "20101127195402"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/community/screen_shot_list.action?page=6",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/community/screen_shot_list.action?page=6",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "389",
+      "original": "https://pandorasaga.com/community/screen_shot_list.action?page=7",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101127195029/http://pandorasaga.com/community/screen_shot_list.action?page=7",
+        "timestamp": "20101127195029"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/community/screen_shot_list.action?page=7",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/community/screen_shot_list.action?page=7",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "390",
+      "original": "https://pandorasaga.com/community/community3_4.html",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20101128041623/http://pandorasaga.com/community/community3_4.html",
+        "timestamp": "20101128041623"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "https://pandorasaga.com/community/community3_4.html",
+      "attempts": [
+        {
+          "url": "https://pandorasaga.com/community/community3_4.html",
+          "date": "20101128",
+          "status": "retrieved"
+        }
+      ]
+    },
+    {
+      "id": "391",
+      "original": "http://pandorasaga.com/comingsoon.action",
+      "status": "snapshot-reported",
+      "snapshot": {
+        "status": "200",
+        "available": true,
+        "url": "http://web.archive.org/web/20090505232242/http://pandorasaga.com:80/comingsoon.action",
+        "timestamp": "20090505232242"
+      },
+      "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349",
+      "htmlRetrieved": true,
+      "title": "パンドラサーガ",
+      "encoding": "utf-8",
+      "requested": "http://pandorasaga.com/comingsoon.action",
+      "attempts": [
+        {
+          "url": "http://pandorasaga.com/comingsoon.action",
+          "date": "20101128",
+          "status": "no-snapshot-reported"
+        },
+        {
+          "url": "http://pandorasaga.com/comingsoon.action",
+          "date": "20090801",
+          "status": "retrieved"
+        }
+      ]
     }
   ],
   "runs": [
@@ -1919,6 +2300,7 @@
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46301391755",
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46301963645",
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46302304376",
-    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682"
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303366682",
+    "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46304227349"
   ]
 }
