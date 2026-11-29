@@ -99,6 +99,7 @@ def main():
         archive_rows+='<tr><td><a href="pages/'+esc(e['id'])+'.html">'+esc(e['id'])+'</a></td><td>'+esc(e['original'])+'</td><td>'+esc(e['status'])+'</td><td>'+href+'</td></tr>'
     put('archives.html',page('Архивные снимки: подтверждённые метаданные','<p>'+esc(evidence['note'])+'</p><p><a href="'+esc(evidence['run'])+'">Журнал проверки</a> · <a href="archive-evidence.json">JSON</a> · <a href="replays.html">Проверка содержимого</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Исходный URL</th><th>Результат</th><th>Снимок</th></tr></thead><tbody>'+archive_rows+'</tbody></table></div>'))
     shutil.copyfile(ROOT/'data'/'archive-evidence.json',OUT/'archive-evidence.json')
+    shutil.copyfile(ROOT/'data'/'fan-child-navigation.json',OUT/'fan-child-navigation.json')
     replay_rows=''
     for e in replay['results']:
         snapshot=e.get('snapshot',{})
