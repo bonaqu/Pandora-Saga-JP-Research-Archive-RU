@@ -18,6 +18,10 @@ jobs:
       - run: python scripts/build.py
       - run: python scripts/check.py
       - run: node --check reader-extension/background.js && node --check reader-extension/reader.js && node --test tests/reader.test.cjs
+      - name: Browser smoke tests (system Chrome)
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.51.1
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)" node tests/browser-smoke.cjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
