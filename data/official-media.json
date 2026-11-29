@@ -4431,5 +4431,20 @@
   ],
   "probeRuns": [
     "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303768421"
-  ]
+  ],
+  "kitIntegrity": {
+    "id": "kit",
+    "status": "integrity-confirmed",
+    "bytes": 3030355,
+    "sha256": "0f95500f0961d330de15cc5ebafe5128cb822f8da465c05faa4ee6de4871e409",
+    "entries": 48,
+    "types": {
+      ".jpg": 33,
+      ".db": 5,
+      ".gif": 4,
+      ".png": 1
+    },
+    "documentation_candidates": [],
+    "run": "https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/46303985027"
+  }
 }

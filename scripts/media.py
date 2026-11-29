@@ -21,6 +21,9 @@ def build_media(put,page,esc,root,out,rows):
         buckets[k].append('<tr><td>'+a+'</td><td>'+esc(x['type'])+'</td><td>'+sources+'</td><td>'+esc(status)+'</td></tr>')
     tested=sum(bool(x.get('probe')) for x in data['assets']);confirmed=sum(x.get('status')=='signature-confirmed' for x in data['assets'])
     body='<p>Проверено '+str(tested)+' из '+str(len(data['assets']))+' адресов; сигнатура подтверждена: '+str(confirmed)+'<br><progress max="'+str(len(data['assets']))+'" value="'+str(confirmed)+'"></progress></p><p><a href="'+esc(data['probeRuns'][-1])+'">Журнал проверки файлов</a></p><p class="notice">'+esc(data['note'])+'</p><p><strong>'+str(len(data['assets']))+' уникальных адресов</strong> · <a href="rights.html">Условия использования</a> · <a href="'+esc(data['run'])+'">Журнал обнаружения</a> · <a href="official-media.json">JSON</a></p>'
+    kit=data.get('kitIntegrity')
+    if kit:
+        body+='<article><h2>Оригинальный фан-кит: целостность ZIP подтверждена</h2><p>'+str(kit['bytes'])+' байт · '+str(kit['entries'])+' записей · проверка CRC успешна.</p><p>33 JPEG, 4 GIF, 1 PNG, 5 служебных DB; остальные записи — каталоги. Отдельный файл лицензии не обнаружен по именам.</p><p>SHA-256: <code>'+esc(kit['sha256'])+'</code></p><p><a href="'+esc(kit['run'])+'">Журнал проверки</a> · <a href="rights.html">Условия использования</a>. ZIP не размещён локально.</p></article>'
     for k,title in sections.items():
         if buckets[k]:body+='<details '+('open' if k!='other' else '')+'><summary>'+esc(title)+' ('+str(len(buckets[k]))+')</summary><div class="scroll"><table><thead><tr><th>Файл / поиск архива</th><th>Тип</th><th>Источник</th><th>Статус</th></tr></thead><tbody>'+''.join(buckets[k])+'</tbody></table></div></details>'
     put('media.html',page('Оригинальные японские медиа — реестр',body))
