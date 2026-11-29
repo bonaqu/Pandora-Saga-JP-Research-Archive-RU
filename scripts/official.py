@@ -14,6 +14,8 @@ def build_official(rows, evidence, put,page,esc,root,out):
     unique_targets={x['id'] for x in survey+follow}
     metrics='<p>Публичные разделы последнего прохода: '+str(good)+' / '+str(len(survey))+' HTML получено<br><progress max="'+str(len(survey))+'" value="'+str(good)+'"></progress></p><p><a href="media.html">Реестр оригинальных медиа →</a> · <a href="'+esc(d['surveyRun'])+'">Журнал проверки</a></p>'
     metrics+='<p>После повторной проверки: '+str(len(recovered))+' / '+str(len(unique_targets))+' уникальных адресов получено в двух проходах. <a href="'+esc(d['followupRun'])+'">Отчёт повторной проверки</a>.</p>'
+    early=d.get('early',[])
+    if early:metrics+='<p>Ранние объявления и мини-сайты: '+str(sum(x['status']=='retrieved' for x in early))+' / '+str(len(early))+' HTML получено. <a href="'+esc(d['earlyRun'])+'">Отчёт</a>.</p>'
     links=''
     for r in official:
         s=byid.get(r['id'],{}).get('snapshot',{})
