@@ -210,3 +210,34 @@ assert 'Полных локальных страниц об игре: '+str(sum(
 assert 'Связанных исторических статей: '+str(sum(x.get('topic')=='publisher-history' for x in local)) in home
 assert 'id="research-tools"' in (root/'queue.html').read_text(encoding='utf-8')
 print('Game-first reader navigation and separate context counter checked')
+
+# The portal preview is never counted as a complete localized edition.
+preview=json.loads((root/'portal-preview/index.json').read_text(encoding='utf-8'))
+assert preview['status']=='navigation-preview-not-localized'
+assert len(preview['sections'])==7
+assert all(x['localPath'] is None or x['sourceId'] in ready for x in preview['records'])
+for key in preview['sections']:
+    p=root/'portal-preview'/ (key+'.html')
+    text=p.read_text(encoding='utf-8')
+    assert 'МАКЕТ' in text and 'crest.svg' in text and 'style.css' in text
+    parser=Links();parser.feed(text)
+    assert all(not urlsplit(x).scheme and not urlsplit(x).netloc for x in parser.links),p
+for p in (root/'localized').glob('*.html'):
+    parser=Links();parser.feed(p.read_text(encoding='utf-8'))
+    assert all(not urlsplit(x).scheme and not urlsplit(x).netloc for x in parser.links),p
+for p in (root/'local-content/wikipedia').glob('*.html'):
+    parser=Links();parser.feed(p.read_text(encoding='utf-8'))
+    assert all('/pages/' not in x for x in parser.links),p
+print('Seven local portal preview routes, static CSS/SVG and local-only reader links checked')
+
+audit=json.loads((root/'portal-resource-audit.json').read_text(encoding='utf-8'))
+assets=audit['notice']['assets']
+assert len(assets)==len({x['url'] for x in assets})==audit['notice']['resourceCount']==41
+from collections import Counter
+assert Counter(x['status'] for x in assets)=={'signature-confirmed':9,'unresolved':20,'external-not-fetched':11,'dynamic-login-not-fetched':1}
+assert all(len(x['sha256'])==64 and x['bytes']>0 and '2007'<=x['timestamp'][:4]<='2020' for x in assets if x['status']=='signature-confirmed')
+assert Counter(x['format'] for x in assets if x['status']=='signature-confirmed')=={'js':5,'css':2,'ico':1,'png':1}
+assert audit['campaign']['status']=='retrieved' and not audit['campaign']['catalogueLinks'] and not audit['campaign']['candidateProbes']
+assert '№3577' in (root/'portal-audit.html').read_text(encoding='utf-8')
+assert json.loads((root/'registered-fansites.json').read_text(encoding='utf-8'))['campaign3577']['confirmedFanSites']==0
+print('41 notice resource links accounted for; 9 signatures confirmed; campaign separate from fan catalogue')

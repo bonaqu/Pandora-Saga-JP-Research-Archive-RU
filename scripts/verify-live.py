@@ -24,11 +24,16 @@ for attempt in range(6):
         nav=home.split('<nav aria-label="Основная навигация">',1)[1].split('</nav>',1)[0]
         assert 'Исследование' not in nav and 'queue.html' not in nav
         assert 'id="research-tools"' in get('queue.html')
+        assert 'МАКЕТ' in get('portal-preview/index.html')
+        assert len(json.loads(get('portal-preview/index.json'))['sections'])==7
         assert 'Анализ дополнительных исторических измерений' in get('experiments.html')
         assert len(json.loads(get('measurement-analysis.json'))['series'])==6
         assert len(json.loads(get('historical-fourth-jobs.json'))['rows'])==32
         assert 'Исторические профессии IV ступени' in get('fourth-jobs.html')
         assert 'НЕ отправлены' in get('permission-requests.md')
+        audit=json.loads(get('portal-resource-audit.json'))
+        assert len(audit['notice']['assets'])==41
+        assert 'Проверка ресурсов официального портала' in get('portal-audit.html')
         print('Live Pages verified:',base,expected,release['localizedPages'])
         break
     except Exception as exc:

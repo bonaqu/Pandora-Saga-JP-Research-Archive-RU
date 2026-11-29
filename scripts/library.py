@@ -63,7 +63,7 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution,ready):
         if available:published.append('<section><h2>'+esc(group)+'</h2><div class="site-grid">'+''.join(available)+'</div></section>')
     choices=''.join('<option value="'+str(i)+'">'+esc(g)+'</option>' for i,g in enumerate(GROUPS))
     controls='<label>Поиск сайта <input id="siteq"></label><p id="sitecount" aria-live="polite"></p><div class="filters"><label>Тип сайта <select id="sitegroup"><option value="">Все</option>'+choices+'</select></label><label>Материалы <select id="siteavailability"><option value="">Все</option><option value="read">Есть редакционная справка</option><option value="capture">Есть архивный снимок</option><option value="pending">Без справки и снимка</option></select></label></div>'
-    tools=[('official.html','Реконструкция официального портала'),('fansites.html','Фан-сайты'),('catalog.html','Прежние карточки'),('forums.html','Форумы'),('media.html','Медиа'),('experiments.html','Измерения'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID'),('fourth-jobs.html','Профессии IV ступени'),('archives.html','Снимки'),('research.html','Методика'),('rights.html','Условия использования')]
+    tools=[('official.html','Реконструкция официального портала'),('portal-audit.html','Проверка ресурсов №6729 и №3577'),('fansites.html','Фан-сайты'),('catalog.html','Прежние карточки'),('forums.html','Форумы'),('media.html','Медиа'),('experiments.html','Измерения'),('glossary.html','Словарь'),('crosswalk.html','Сверка по ID'),('fourth-jobs.html','Профессии IV ступени'),('archives.html','Снимки'),('research.html','Методика'),('rights.html','Условия использования')]
     tools_html='<details id="research-tools"><summary>Служебные материалы (не локализованные сайты)</summary><ul>'+''.join('<li><a href="'+esc(url)+'">'+esc(label)+'</a></li>' for url,label in tools)+'</ul></details>'
     put('queue.html',page('Очередь восстановления японских сайтов','<p>Обнаружено '+str(total)+' групп сайтов и '+str(len(rows))+' записей. Это исследовательский реестр, не готовые переводы.</p>'+tools_html+controls+''.join(sections)+'<script src="library.js"></script>'))
     game_count=sum(e.get('topic')!='publisher-history' for e in ready.values())
@@ -71,7 +71,7 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution,ready):
     body='<p>Русские версии японских сайтов Pandora Saga. Все опубликованные страницы открываются здесь, без внешнего переводчика.</p><p><strong id="localization-count">Полных локальных страниц об игре: '+str(game_count)+'</strong> · <span id="context-count">Связанных исторических статей: '+str(context_count)+'</span></p>'
     body+='<p class="meta">Известных записей в очереди: '+str(len(rows))+'. Это не число восстановленных сайтов.</p>'
     if not published:body+='<p class="notice" id="no-localizations">Готовых полных русских страниц пока нет. Найденные адреса, архивные снимки и конспекты не выдаются за переводы.</p>'
-    body+=''.join(published)
+    body+=''.join(published)+'<p class="meta"><a href="portal-preview/index.html">Макет официального портала</a> — отдельная техническая реконструкция, не готовый перевод.</p>'
     home=page('Русские сайты Pandora Saga',body)
     put('library.html',home);put('index.html',home)
     return total

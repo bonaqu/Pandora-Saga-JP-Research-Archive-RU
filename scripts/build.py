@@ -2,6 +2,7 @@ from pathlib import Path
 from library import build_library,site_groups, GROUPS
 from localization import load as load_localizations,publish as publish_localizations
 from official import build_official
+from portal_preview import build_portal_preview
 from fans import build_fans
 from reader import build_reader
 from media import build_media
@@ -19,13 +20,13 @@ def read(name, extra):
             rows.extend(csv.DictReader(f))
     return rows
 def esc(s): return html.escape(str(s),quote=True)
-def page(title,body,depth=''):
+def page(title,body,depth='',extra_css=''):
     def navlink(path,label):
         return '<a href="'+depth+path+'">'+esc(label)+'</a>'
     def menu(label,items):
-        return '<details class="nav-menu"><summary>'+esc(label)+'</summary><div class="nav-links">'+''.join(navlink(path,name) for path,name in items)+'</div></details>'
+        return '<details class="nav-menu"><summary>'+esc(label)+'</summary><div class="nav-links">'+''.join(navlink(path,name) if path else '<span class="nav-unavailable">'+esc(name)+'</span>' for path,name in items)+'</div></details>'
     nav='<nav aria-label="Основная навигация">'+navlink('library.html','Русские сайты')+''.join(menu(label,items) for label,items in READY_MENU)+'</nav>'
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header>'+nav+'</header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a> · <a href="'+depth+'queue.html">Служебная очередь восстановления</a></p></footer><script src="'+depth+'nav.js"></script></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css">'+('<link rel="stylesheet" href="'+esc(extra_css)+'">' if extra_css else '')+'<body><header>'+nav+'</header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a> · <a href="'+depth+'queue.html">Служебная очередь восстановления</a></p></footer><script src="'+depth+'nav.js"></script></body></html>'
 
 def put(path,text):
     p=OUT/path
@@ -42,14 +43,19 @@ def main():
     terms=read('glossary.csv','glossary-extra.csv')
     ready=load_localizations(ROOT,rows)
     READY_MENU.clear()
-    for g,label in enumerate(GROUPS):
+    categories=[('Официальный сайт',{0}),('Игровые Wiki',{1}),('Фан-сайты и блоги',{2,3,4,6}),('Базы данных и калькуляторы',{5})]
+    for label,group_ids in categories:
         items=[]
         for (k,key,name),members in sorted(site_groups(rows).items()):
-            if k==g:
+            if k in group_ids:
                 done=[r for r in members if r['id'] in ready]
+                done.sort(key=lambda r:ready[r['id']].get('topic')=='publisher-history')
                 if done:items.append(('localized/'+done[0]['id']+'.html',name))
-        if items:READY_MENU.append((label,items))
+        if not items:items=[(None,'Полных локальных сайтов пока нет')]
+        if 0 in group_ids:items.append(('portal-preview/index.html','Макет портала — не полный перевод'))
+        READY_MENU.append((label,items))
     publish_localizations(ROOT,OUT,ready,rows,put,page,esc)
+    build_portal_preview(ROOT,OUT,rows,ready,put,page,esc)
     from urllib.parse import unquote
     assert len({unquote(r['url']).rstrip('/') for r in rows})==len(rows), 'duplicate source URL'
     assert len({t['jp'] for t in terms})==len(terms), 'duplicate JP glossary term'
@@ -128,6 +134,14 @@ def main():
         archive_rows+='<tr><td><a href="pages/'+esc(e['id'])+'.html">'+esc(e['id'])+'</a></td><td>'+esc(e['original'])+'</td><td>'+esc(e['status'])+'</td><td>'+href+'</td></tr>'
     put('archives.html',page('Архивные снимки: подтверждённые метаданные','<p>'+esc(evidence['note'])+'</p><p><a href="'+esc(evidence['run'])+'">Журнал проверки</a>'+followups+' · <a href="archive-evidence.json">JSON</a> · <a href="replays.html">Проверка содержимого</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Исходный URL</th><th>Результат</th><th>Снимок</th></tr></thead><tbody>'+archive_rows+'</tbody></table></div>'))
     shutil.copyfile(ROOT/'data'/'archive-evidence.json',OUT/'archive-evidence.json')
+    audit=json.loads((ROOT/'data'/'portal-resource-audit.json').read_text(encoding='utf-8'))
+    assets=audit['notice']['assets']
+    counts=Counter(x['status'] for x in assets)
+    asset_rows=''.join('<tr><td>'+esc(x['url'])+'</td><td>'+esc(x['kind'])+'</td><td>'+esc(x['status'])+'</td><td>'+esc(x.get('format','—'))+'</td><td>'+esc(x.get('timestamp','—'))+'</td></tr>' for x in assets)
+    audit_body='<p>'+esc(audit['note'])+'</p><p>№6729: '+str(len(assets))+' ссылок, '+str(counts['signature-confirmed'])+' файлов подтверждено, '+str(counts['unresolved'])+' не получено; '+str(counts['external-not-fetched'])+' внешних/служебных и '+str(counts['dynamic-login-not-fetched'])+' динамический исключены.</p><div class="scroll"><table><thead><tr><th>Адрес</th><th>Тип ссылки</th><th>Статус</th><th>Формат</th><th>Дата снимка</th></tr></thead><tbody>'+asset_rows+'</tbody></table></div><p>№3577: HTML получен; прямых ссылок на каталог и подтверждённых адресов фан-сайтов нет. <a href="fansites.html">Отдельный официальный каталог</a>.</p><p><a href="portal-resource-audit.json">JSON проверки</a> · <a href="'+esc(audit['run'])+'">Журнал CI</a></p>'
+    put('portal-audit.html',page('Проверка ресурсов официального портала',audit_body))
+    shutil.copyfile(ROOT/'data'/'portal-resource-audit.json',OUT/'portal-resource-audit.json')
+
     shutil.copyfile(ROOT/'data'/'fan-child-navigation.json',OUT/'fan-child-navigation.json')
     replay_rows=''
     for e in replay['results']:
