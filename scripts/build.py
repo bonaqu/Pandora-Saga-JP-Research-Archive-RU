@@ -17,7 +17,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'fansites.html">Фан-сайты</a> · <a href="'+depth+'catalog.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'reader.html">Перевод оригиналов</a> · <a href="'+depth+'research.html">Методика</a> · <a href="'+depth+'rights.html">Права</a> · <a href="'+depth+'media.html">Медиа</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'official.html">Официальный сайт</a> · <a href="'+depth+'fansites.html">Фан-сайты</a> · <a href="'+depth+'catalog.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'reader.html">Перевод оригиналов</a> · <a href="'+depth+'research.html">Методика</a> · <a href="'+depth+'rights.html">Права</a> · <a href="'+depth+'media.html">Медиа</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer><p>Некоммерческий фан-архив · <a href="'+depth+'credits.html">Авторы и источники</a></p></footer></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -41,6 +41,9 @@ def main():
     by_archive={e['id']:e for e in evidence['results']}
     replay=json.loads((ROOT/'data'/'replay-evidence.json').read_text(encoding='utf-8'))
     replay_by_id={e['id']:e for e in replay['results'] if e['status']=='replay-retrieved'}
+    attribution=json.loads((ROOT/'data'/'source-attribution.json').read_text(encoding='utf-8'))
+    assert all(i in ids for i in attribution['bySource'])
+    shutil.copyfile(ROOT/'data'/'source-attribution.json',OUT/'source-attribution.json')
     rights=json.loads((ROOT/'data'/'rights-evidence.json').read_text(encoding='utf-8'))
     assert all(x['sourceId'] in ids for x in rights['evidence'])
     rights_body='<p>'+esc(rights['policy'])+'</p><p>Полных публичных зеркал с подтверждёнными правами: '+str(len(rights['authorizedPublicMirrors']))+'</p>'
@@ -53,6 +56,7 @@ def main():
     put('rights.html',page('Права на материалы и восстановление медиа',rights_body))
     shutil.copyfile(ROOT/'data'/'rights-evidence.json',OUT/'rights-evidence.json')
     media_count=build_media(put,page,esc,ROOT,OUT,rows)
+    put('credits.html',page('О проекте и источниках','<p>Некоммерческий русскоязычный фан-архив японской Pandora Saga. Исторические издатели игры: Gonzo Rosso, Rosso Index, Willoo Entertainment; конкретные подписи и авторы указываются по источникам. Неизвестное авторство не выдумывается.</p><p>'+esc(attribution['note'])+'</p><p><a href="source-attribution.json">Реестр авторства (JSON)</a> · <a href="rights.html">Исторические условия использования</a></p>'))
     official_count=build_official(rows,evidence,put,page,esc,ROOT,OUT)
     fan_count=build_fans(rows,evidence,put,page,esc,ROOT,OUT)
     site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT)
@@ -63,6 +67,8 @@ def main():
         title=esc(r['ru'])
         status=esc(STATUS.get(r['status'],r['status']))
         item='<p lang="ja">'+esc(r['jp'])+'</p><p>'+esc(r['summary'])+'</p><p class="meta">'+esc(r['period'])+' · '+status+' · приоритет '+esc(r['priority'])+'</p><p>'+('<span>Исторический адрес: '+esc(r['url'])+'</span>' if r['category'] in ('Архивный поиск','Фан-сайты','Официальный сайт') or urlsplit(r['url']).hostname in ('pandorasaga.com','www.pandorasaga.com') else link(r['url']))+' · <a rel="noopener noreferrer" href="https://web.archive.org/web/*/'+esc(r['url'])+'">Поиск снимков Wayback (не подтверждены)</a></p>'
+        credit=attribution['bySource'].get(r['id'],{})
+        item+='<p class="meta">Автор: '+esc(credit.get('author','не установлен'))+' · Историческая компания / источник авторства: '+esc(credit.get('publisher','не установлена'))+' · <a href="'+esc('../credits.html')+'">Об архиве</a></p>'
         e=by_archive.get(r['id'])
         if e and e['status']=='snapshot-reported':
             snap=e['snapshot']
@@ -74,7 +80,7 @@ def main():
             found=replay_by_id[r['id']]
             item+='<p>Replay: HTTP '+esc(found['http'])+' · '+esc(found['bytes'])+' байт HTML · '+esc(found['title'])+' · <a href="'+esc('../replays.html')+'">Отчёт</a></p>'
         put('pages/'+r['id']+'.html',page(r['ru'],item+'<p>Исторические наблюдения не подтверждают механику OS автоматически.</p>','../'))
-        cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item.replace('href="../replays.html"','href="replays.html"')+'</article>')
+        cards.append('<article data-category="'+esc(r['category'])+'" data-status="'+esc(r['status'])+'" data-priority="'+esc(r['priority'])+'"><h2><a href="pages/'+r['id']+'.html">'+title+'</a></h2>'+item.replace('href="../replays.html"','href="replays.html"').replace('href="../credits.html"','href="credits.html"')+'</article>')
     archive_rows=''
     for e in evidence['results']:
         snapshot=e.get('snapshot',{})

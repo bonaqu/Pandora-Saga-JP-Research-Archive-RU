@@ -39,3 +39,10 @@ assert not rights['authorizedPublicMirrors']
 assert '再配布' in next(x for x in rights['evidence'] if x['sourceId']=='342')['clauseFragment']
 assert (root/'media.html').is_file() and (root/'rights.html').is_file()
 print('Official media records checked:',len(media['assets']))
+
+credits=json.loads((root/'source-attribution.json').read_text(encoding='utf-8'))
+assert set(credits['bySource']) <= {r['id'] for r in rows}
+assert (root/'credits.html').is_file()
+assert next(t for t in terms if t['id']=='equipment_category.0')['ru']=='Одноручный меч'
+assert reader['片手剣']=='Одноручный меч'
+print('Attribution records checked:',len(credits['bySource']))
