@@ -1,3 +1,7 @@
+## Linked historical publisher articles and rights audit
+
+- Full Russian local editions of two fixed CC BY-SA Japanese Wikipedia articles (Willoo Entertainment and Rosso Index), linked to the Pandora Saga article and one another. Historical corporate claims and source contradictions labelled. Six priority Wiki rights reviews recorded, eight source entries added.
+
 ## First complete local Russian article
 
 - Japanese Wikipedia, pinned revision 110690313, CC BY-SA 4.0: all article sections translated; preserved headings, class hierarchy, dates, numeric values and notes. Local CSS, no machine translator. Confirmed 28 profession names and six races; 32 tier-four names explicitly provisional; seven place labels aligned to matched game IDs.
@@ -169,3 +173,9 @@
 ## PR #1
 
 Перенос исходного реестра, 10 новых записей, GitHub Pages и ZIP. Сборка и deploy успешны.
+
+## PR #31 — исторические измерения и проверка публичного релиза
+
+- Шесть независимых сводок исторических измерений, 100 ударов в серии магической атаки, сравнение ЛВК/ИНТ и заточки; условия и ограничения явно указаны.
+- Исправлен счётчик разрешённых материалов: три статьи не являются тремя зеркалами.
+- После deploy проверяются публичные файлы и соответствие коммиту.

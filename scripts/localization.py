@@ -11,6 +11,10 @@ class LocalDocument(HTMLParser):
         if tag=='html':self.ru=a.get('lang')=='ru'
         assert tag not in ('script','iframe','object','embed','form','base'),tag
         assert not any(k.startswith('on') for k in a),tag
+        if a.get('target'):
+            assert tag=='a' and a['target']=='_top'
+            assert re.fullmatch(r'\.\./\.\./(?:localized|pages)/[0-9]+\.html(?:#[A-Za-z0-9_-]+)?',a.get('href','')),a
+
         assert not (tag=='meta' and a.get('http-equiv','').lower()=='refresh')
         for k in ('href','src','poster','action','srcset'):
             if k in a:
@@ -72,6 +76,6 @@ def publish(root,out,ready,rows,put,page,esc):
                     u=urlsplit(e[field])
                     assert u.scheme=='https' and u.hostname and not u.username and not u.password
                     credits+=' · <a target="_blank" rel="noopener noreferrer" href="'+esc(e[field])+'">'+label+'</a>'
-            body='<p>'+esc(name)+' · '+menu+'</p><iframe class="local-edition" title="'+esc(r['ru'])+'" sandbox="allow-same-origin" src="../local-content/'+esc(e['file'])+'"></iframe><p class="meta">Неофициальная русская редакция · Источник: '+esc(e['originalUrl'])+credits+'</p>'
+            body='<p>'+esc(name)+' · '+menu+'</p><iframe class="local-edition" title="'+esc(r['ru'])+'" sandbox="allow-same-origin allow-top-navigation-by-user-activation" src="../local-content/'+esc(e['file'])+'"></iframe><p class="meta">Неофициальная русская редакция · Источник: '+esc(e['originalUrl'])+credits+'</p>'
             put('localized/'+rid+'.html',page(r['ru'],body,'../'))
     put('localization-index.json',json.dumps({'version':1,'pages':list(ready.values())},ensure_ascii=False,indent=2))

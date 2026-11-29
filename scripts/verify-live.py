@@ -1,0 +1,30 @@
+"""Check actual public Pages bytes after deploy; no external translation or source crawling."""
+import json, os, sys, time
+from urllib.request import Request, urlopen
+from urllib.parse import urljoin, urlsplit
+base=sys.argv[1].rstrip('/')+'/'
+assert urlsplit(base).scheme=='https'
+expected=os.environ['GITHUB_SHA']
+def get(path):
+    with urlopen(Request(urljoin(base,path),headers={'User-Agent':'PandoraArchive-CI/1.0','Cache-Control':'no-cache'}),timeout=15) as res:
+        assert res.status==200
+        assert urlsplit(res.url).hostname==urlsplit(base).hostname
+        return res.read().decode('utf-8')
+for attempt in range(6):
+    try:
+        release=json.loads(get('release.json?commit='+expected))
+        assert release['commit']==expected,release
+        home=get('index.html')
+        for rid,slug in [('428','pandora'),('429','willoo'),('430','rosso')]:
+            wrapper=get('localized/'+rid+'.html')
+            content=get('local-content/wikipedia/'+slug+'.html')
+            assert 'iframe' in wrapper and 'lang="ru"' in content and 'CC BY-SA 4.0' in content
+        assert 'Русские сайты' in home
+        assert 'Анализ дополнительных исторических измерений' in get('experiments.html')
+        assert len(json.loads(get('measurement-analysis.json'))['series'])==6
+        print('Live Pages verified:',base,expected,release['localizedPages'])
+        break
+    except Exception as exc:
+        print('Attempt',attempt+1,repr(exc),flush=True)
+        if attempt==5: raise
+        time.sleep(10)

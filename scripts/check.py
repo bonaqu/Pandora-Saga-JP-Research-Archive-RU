@@ -101,7 +101,7 @@ with TemporaryDirectory() as tmp:
         dest=target/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(body,encoding='utf-8')
     result=load(base,[source])
     publish(base,target,result,[source],put_test,lambda title,body,depth:body,escape)
-    assert 'sandbox="allow-same-origin"' in (target/'localized'/'1.html').read_text(encoding='utf-8')
+    assert 'sandbox="allow-same-origin allow-top-navigation-by-user-activation"' in (target/'localized'/'1.html').read_text(encoding='utf-8')
     assert (target/'local-content'/'test'/'style.css').is_file()
     assert 'Content-Security-Policy' in (target/'local-content'/'test'/'index.html').read_text(encoding='utf-8')
     for invalid in [valid.replace('lang="ru"','lang="ja"'),valid.replace('style.css','https://example.jp/style.css'),valid.replace('</body>','<script>alert(1)</script></body>')]:
@@ -138,3 +138,38 @@ if '428' in ready:
     for place in edition['terminologyEvidence']['placeMappings']:
         # In running Russian text the location may be inflected.
         assert place['ru'].lower() in html.lower() or (place['id']=='1001004' and 'Астира' in html) or (place['id']=='2004001' and 'пустыне Химурарту' in html) or (place['id']=='2003001' and 'Долине Нельштадт' in html),place
+
+# Linked publisher pages are historical context, not independent site mirrors.
+for rid,filename,sections,rev in [('429','willoo.html',{'history','works','mmorpg','mobile','references','related'},111778967),('430','rosso.html',{'history','ngc','terra','warp','gonzo-online','gonzo','rosso','services','ended','related','references','materials','external'},110292744)]:
+    if rid not in ready:continue
+    edition=next(x for x in local if x['sourceId']==rid)
+    assert edition['topic']=='publisher-history' and edition['revisionId']==rev
+    assert any(x['sourceId']==rid and x['scope']=='article-text' for x in rights['authorizedPublicMirrors'])
+    p=root/'local-content/wikipedia'/filename
+    parser=WikiChecks();parser.feed(p.read_text(encoding='utf-8'))
+    assert sections<=parser.ids
+    content=p.read_text(encoding='utf-8')
+    assert '../../localized/428.html' in content and 'target="_top"' in content
+    assert 'CC BY-SA 4.0' in content
+print('Linked Japanese publisher history pages checked')
+
+# Historic observations: arithmetic and source identities; never assert OS parity.
+analysis=json.loads((root/'measurement-analysis.json').read_text(encoding='utf-8'))
+series=analysis['series']
+ids={r['id'] for r in rows}
+assert len(series)==6
+assert all(s['status']=='historical-player-observation' and s['sourceId'] in ids for s in series)
+assert all(len(row)==len(s['columns']) for s in series for row in s['rows'])
+assert {s['sourceId'] for s in series}=={'431','432','433','147'}
+base=series[0]['rows'][0][5]
+assert sum(row[1] for row in series[0]['rows'])==100
+for bonus,n,total,lo,hi,mean,change,expected,residual in series[0]['rows']:
+    assert lo<=mean<=hi and abs(total/n-mean)<0.011
+    assert abs(change-(mean/base-1)*100)<0.011
+    assert abs(expected-base*(1+bonus/100))<0.011
+    assert abs(residual-(mean-base*(1+bonus/100)))<0.011
+for level,lo,hi,final_lo,final_hi,delta_lo,delta_hi in series[4]['rows']:
+    assert (final_lo,final_hi)==(31+lo,31+hi)
+    assert (delta_lo,delta_hi)==(lo-8,hi-20)
+assert 'Полных публичных зеркал с подтверждёнными правами:' not in (root/'rights.html').read_text(encoding='utf-8')
+print('Historical analysis: six independent series, arithmetic and evidence links checked')

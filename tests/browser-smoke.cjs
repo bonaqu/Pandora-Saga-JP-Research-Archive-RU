@@ -37,6 +37,18 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    await page.setViewportSize({width:390,height:844});
    assert(await wiki.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    await page.setViewportSize({width:1366,height:768});
+   if(local.some(x=>x.sourceId==='429')){
+     await wiki.locator('main a[href="../../localized/429.html"]').first().click();
+     await page.waitForURL('**/localized/429.html');
+     const willoo=page.frameLocator('iframe.local-edition');
+     assert.equal(await willoo.locator('#history').count(),1);
+     await willoo.locator('main a[href="../../localized/430.html"]').first().click();
+     await page.waitForURL('**/localized/430.html');
+     const rosso=page.frameLocator('iframe.local-edition');
+     assert.equal(await rosso.locator('#services').count(),1);
+     await rosso.locator('main a[href="../../localized/428.html"]').first().click();
+     await page.waitForURL('**/localized/428.html');
+   }
  }
  await page.goto(base+'/media.html');assert.equal(requests,0);assert(await page.locator('.load-media').count()>=19);await page.locator('.load-media').first().click();await page.locator('.media-slot img:visible').first().waitFor();assert.equal(requests,1);await page.locator('.load-media').first().click();assert.equal(await page.locator('.media-slot img').count(),0);
  await page.setViewportSize({width:390,height:844});await page.goto(base+'/index.html');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
