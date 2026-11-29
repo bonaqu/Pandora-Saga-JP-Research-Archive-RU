@@ -1,4 +1,5 @@
 from pathlib import Path
+from library import build_library
 import csv, html, json, shutil, zipfile
 from collections import Counter
 from urllib.parse import urlsplit
@@ -12,7 +13,7 @@ def read(name, extra):
     return rows
 def esc(s): return html.escape(str(s),quote=True)
 def page(title,body,depth=''):
-    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
+    return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+depth+'style.css"><body><header><nav><a href="'+depth+'library.html">Сайты</a> · <a href="'+depth+'index.html">Каталог</a> · <a href="'+depth+'archives.html">Снимки</a> · <a href="'+depth+'forums.html">Форумы</a> · <a href="'+depth+'experiments.html">Эксперименты</a> · <a href="'+depth+'glossary.html">Словарь</a> · <a href="'+depth+'crosswalk.html">Сверка по ID</a> · <a href="'+depth+'research.html">Методика</a></nav></header><main><h1>'+esc(title)+'</h1>'+body+'</main></body></html>'
 def put(path,text):
     p=OUT/path
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -36,6 +37,8 @@ def main():
     by_archive={e['id']:e for e in evidence['results']}
     replay=json.loads((ROOT/'data'/'replay-evidence.json').read_text(encoding='utf-8'))
     replay_by_id={e['id']:e for e in replay['results'] if e['status']=='replay-retrieved'}
+    site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT)
+    shutil.copyfile(ROOT/'site'/'library.js',OUT/'library.js')
     cards=[]
     for r in rows:
         assert all(r[k] for k in ('id','jp','ru','url','summary','status','priority'))
@@ -99,7 +102,7 @@ def main():
     n_read=counts['read']
     progress='<p><label>Карточки с русским конспектом: '+str(n_read)+' из '+str(len(rows))+' ('+str(round(100*n_read/len(rows),1))+'%) <progress max="'+str(len(rows))+'" value="'+str(n_read)+'"></progress></label></p><p>Это прогресс по текущему реестру, не доля всего японского интернета и не процент полных переводов.</p>'
     stats=' · '.join(esc(STATUS.get(k,k))+': '+str(v) for k,v in sorted(counts.items()))
-    put('index.html',page('Pandora Saga — японский архив знаний','<p>Русские конспекты японских источников, а не полные зеркала. Историческая версия отделена от OS.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p>'+progress+'<p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
+    put('index.html',page('Pandora Saga — японский архив знаний','<p><a href="library.html"><strong>Открыть библиотеку сайтов →</strong></a></p><p>Русские конспекты японских источников; оригинальное оформление доступно по ссылкам на источники.</p><p><strong>'+str(len(rows))+' материалов · '+str(len(terms))+' терминов</strong></p>'+progress+'<p>'+stats+'</p><p><a href="archive.zip">Скачать офлайн-архив</a> · <a href="sources.json">Реестр JSON</a></p>'+controls+'<section id="cards">'+''.join(cards)+'</section><script src="search.js"></script>'))
     cross=json.loads((ROOT/'data'/'terminology-crosswalk.json').read_text(encoding='utf-8'))
     assert len({x['id'] for x in cross['rows']})==len(cross['rows'])
     crossrows=''.join('<tr>'+''.join('<td>'+esc(v)+'</td>' for v in (x['jp'],x['en'],x['ru'],x['id'],', '.join(map(str,x['osIds'])),', '.join(x['osLabels']),x['osMatch']))+'</tr>' for x in cross['rows'])
@@ -134,5 +137,5 @@ def main():
         for p in sorted(OUT.rglob('*')):
             if p.is_file() and p.name!='archive.zip': z.write(p,p.relative_to(OUT))
     with zipfile.ZipFile(OUT/'archive.zip') as z: assert z.testzip() is None
-    print(json.dumps({'sources':len(rows),'terms':len(terms),'crosswalk':len(cross['rows']),'statuses':counts},ensure_ascii=False))
+    print(json.dumps({'sites':site_count,'sources':len(rows),'terms':len(terms),'crosswalk':len(cross['rows']),'statuses':counts},ensure_ascii=False))
 if __name__=='__main__': main()
