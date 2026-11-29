@@ -134,6 +134,14 @@ def main():
         archive_rows+='<tr><td><a href="pages/'+esc(e['id'])+'.html">'+esc(e['id'])+'</a></td><td>'+esc(e['original'])+'</td><td>'+esc(e['status'])+'</td><td>'+href+'</td></tr>'
     put('archives.html',page('Архивные снимки: подтверждённые метаданные','<p>'+esc(evidence['note'])+'</p><p><a href="'+esc(evidence['run'])+'">Журнал проверки</a>'+followups+' · <a href="archive-evidence.json">JSON</a> · <a href="replays.html">Проверка содержимого</a></p><div class="scroll"><table><thead><tr><th>ID</th><th>Исходный URL</th><th>Результат</th><th>Снимок</th></tr></thead><tbody>'+archive_rows+'</tbody></table></div>'))
     shutil.copyfile(ROOT/'data'/'archive-evidence.json',OUT/'archive-evidence.json')
+    audit=json.loads((ROOT/'data'/'portal-resource-audit.json').read_text(encoding='utf-8'))
+    assets=audit['notice']['assets']
+    counts=Counter(x['status'] for x in assets)
+    asset_rows=''.join('<tr><td>'+esc(x['url'])+'</td><td>'+esc(x['kind'])+'</td><td>'+esc(x['status'])+'</td><td>'+esc(x.get('format','—'))+'</td><td>'+esc(x.get('timestamp','—'))+'</td></tr>' for x in assets)
+    audit_body='<p>'+esc(audit['note'])+'</p><p>№6729: '+str(len(assets))+' ссылок, '+str(counts['signature-confirmed'])+' файлов подтверждено, '+str(counts['unresolved'])+' не получено; '+str(counts['external-not-fetched'])+' внешних/служебных и '+str(counts['dynamic-login-not-fetched'])+' динамический исключены.</p><div class="scroll"><table><thead><tr><th>Адрес</th><th>Тип ссылки</th><th>Статус</th><th>Формат</th><th>Дата снимка</th></tr></thead><tbody>'+asset_rows+'</tbody></table></div><p>№3577: HTML получен; прямых ссылок на каталог и подтверждённых адресов фан-сайтов нет. <a href="fansites.html">Отдельный официальный каталог</a>.</p><p><a href="portal-resource-audit.json">JSON проверки</a> · <a href="'+esc(audit['run'])+'">Журнал CI</a></p>'
+    put('portal-audit.html',page('Проверка ресурсов официального портала',audit_body))
+    shutil.copyfile(ROOT/'data'/'portal-resource-audit.json',OUT/'portal-resource-audit.json')
+
     shutil.copyfile(ROOT/'data'/'fan-child-navigation.json',OUT/'fan-child-navigation.json')
     replay_rows=''
     for e in replay['results']:

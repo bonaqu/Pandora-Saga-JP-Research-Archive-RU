@@ -229,3 +229,15 @@ for p in (root/'local-content/wikipedia').glob('*.html'):
     parser=Links();parser.feed(p.read_text(encoding='utf-8'))
     assert all('/pages/' not in x for x in parser.links),p
 print('Seven local portal preview routes, static CSS/SVG and local-only reader links checked')
+
+audit=json.loads((root/'portal-resource-audit.json').read_text(encoding='utf-8'))
+assets=audit['notice']['assets']
+assert len(assets)==len({x['url'] for x in assets})==audit['notice']['resourceCount']==41
+from collections import Counter
+assert Counter(x['status'] for x in assets)=={'signature-confirmed':9,'unresolved':20,'external-not-fetched':11,'dynamic-login-not-fetched':1}
+assert all(len(x['sha256'])==64 and x['bytes']>0 and '2007'<=x['timestamp'][:4]<='2020' for x in assets if x['status']=='signature-confirmed')
+assert Counter(x['format'] for x in assets if x['status']=='signature-confirmed')=={'js':5,'css':2,'ico':1,'png':1}
+assert audit['campaign']['status']=='retrieved' and not audit['campaign']['catalogueLinks'] and not audit['campaign']['candidateProbes']
+assert '№3577' in (root/'portal-audit.html').read_text(encoding='utf-8')
+assert json.loads((root/'registered-fansites.json').read_text(encoding='utf-8'))['campaign3577']['confirmedFanSites']==0
+print('41 notice resource links accounted for; 9 signatures confirmed; campaign separate from fan catalogue')

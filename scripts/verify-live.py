@@ -31,6 +31,9 @@ for attempt in range(6):
         assert len(json.loads(get('historical-fourth-jobs.json'))['rows'])==32
         assert 'Исторические профессии IV ступени' in get('fourth-jobs.html')
         assert 'НЕ отправлены' in get('permission-requests.md')
+        audit=json.loads(get('portal-resource-audit.json'))
+        assert len(audit['notice']['assets'])==41
+        assert 'Проверка ресурсов официального портала' in get('portal-audit.html')
         print('Live Pages verified:',base,expected,release['localizedPages'])
         break
     except Exception as exc:
