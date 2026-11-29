@@ -1,0 +1,31 @@
+name: Child HTML and free translator checks
+on:
+  pull_request:
+    paths:
+      - scripts/inspect_fan_child_replays.py
+      - scripts/probe_translators.cjs
+      - .github/workflows/child-replay.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  child-html:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/inspect_fan_child_replays.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fan-child-html-report
+          path: fan-child-replays.json
+  translated-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.51.1
+      - run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/probe_translators.cjs

@@ -60,3 +60,9 @@ assert sum(len(x['pages']) for x in nav['sites'])>=100
 assert all(len({p['url'] for p in s['pages']})==len(s['pages']) for s in nav['sites'])
 assert sum(x.get('integrity',{}).get('status')=='integrity-confirmed' for x in media['assets'])>=20
 print('Fan child links:',sum(len(x['pages']) for x in nav['sites']))
+
+nav=json.loads((root/'fan-child-navigation.json').read_text(encoding='utf-8'))
+assert nav['probeCounts']['checked']==90
+assert nav['probeCounts']['inPeriod']==19
+assert sum(p.get('status')=='snapshot-reported' for x in nav['sites'] for p in x['pages'])==19
+print('Dated fan child snapshots:',nav['probeCounts']['inPeriod'])
