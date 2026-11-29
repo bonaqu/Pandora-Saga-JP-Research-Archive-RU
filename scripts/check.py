@@ -26,9 +26,9 @@ print('Terminology crosswalk checked:',len(terms))
 assert len({r['id'] for r in rows})==len(rows)
 print('All internal links and source IDs checked:',len(rows))
 
-reader=json.loads((root/'reader-extension'/'terms.json').read_text(encoding='utf-8'))
+reader=json.loads((root/'reader-terms.json').read_text(encoding='utf-8'))
 assert reader['マルチショット']=='Пятикратный выстрел' and reader['スナイパー']=='Стрелок'
-assert (root/'reader-extension.zip').is_file() and (root/'reader.html').is_file()
+assert not (root/'reader-extension.zip').exists() and (root/'reader.html').is_file()
 print('Reader terminology checked:',len(reader))
 
 media=json.loads((root/'official-media.json').read_text(encoding='utf-8'))
@@ -80,3 +80,33 @@ probes=json.loads((root/'translation-provider-evidence.json').read_text(encoding
 assert len(probes['probes'])==4 and not any(x['confirmedRu'] for x in probes['probes'])
 assert (root/'translation-status.html').is_file()
 print('Translation provider probes checked:',len(probes['probes']))
+
+# Exercise the nonempty local-edition path with original synthetic test content.
+# Fixtures are temporary, never part of the production localization counter.
+from tempfile import TemporaryDirectory
+from localization import load, publish
+from html import escape
+with TemporaryDirectory() as tmp:
+    base=Path(tmp);(base/'data').mkdir();(base/'localized-content'/'test').mkdir(parents=True)
+    target=base/'out';target.mkdir()
+    source={'id':'1','url':'https://example.jp/test','category':'Симуляторы','ru':'Тест'}
+    e={'sourceId':'1','originalUrl':source['url'],'review':'full-ru-reviewed','translationMethod':'editorial','permissionEvidence':'Original synthetic fixture written for this test','file':'test/index.html','assets':['test/style.css']}
+    manifest=base/'data'/'localized-pages.json'
+    manifest.write_text(json.dumps({'version':1,'pages':[e]}),encoding='utf-8')
+    content=base/'localized-content'/'test'/'index.html'
+    valid='<!doctype html><html lang="ru"><head><link rel="stylesheet" href="style.css"></head><body><h1>Проверочная русская страница</h1></body></html>'
+    content.write_text(valid,encoding='utf-8')
+    (content.parent/'style.css').write_text('body { color: black }',encoding='utf-8')
+    def put_test(path,body):
+        dest=target/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(body,encoding='utf-8')
+    result=load(base,[source])
+    publish(base,target,result,[source],put_test,lambda title,body,depth:body,escape)
+    assert 'sandbox="allow-same-origin"' in (target/'localized'/'1.html').read_text(encoding='utf-8')
+    assert (target/'local-content'/'test'/'style.css').is_file()
+    assert 'Content-Security-Policy' in (target/'local-content'/'test'/'index.html').read_text(encoding='utf-8')
+    for invalid in [valid.replace('lang="ru"','lang="ja"'),valid.replace('style.css','https://example.jp/style.css'),valid.replace('</body>','<script>alert(1)</script></body>')]:
+        content.write_text(invalid,encoding='utf-8')
+        try:load(base,[source])
+        except AssertionError:pass
+        else:raise AssertionError('Invalid local edition accepted')
+print('Synthetic local-edition acceptance and rejection checked')
