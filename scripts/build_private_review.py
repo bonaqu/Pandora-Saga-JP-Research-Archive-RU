@@ -173,12 +173,16 @@ def source_limit(record):
     if (record.get('requested')=='http://eritto.blog25.fc2.com/' and
         record.get('sha256')=='aaeae179d7836c7d319d40ad5f770d0935019cafd64e215cd0d79c5d0fab2df3'):
         return 'password-gated-entry'
+    if (record.get('requested')=='http://tsukivoice.blog66.fc2.com/blog-entry-204.html' and
+        record.get('sha256')=='5be5ec98e164819fec2db669b40849e976c69faaff60fce8c656c45879a6b6b3'):
+        return 'administrator-only-comment'
     return None
 
 def limit_label(row):
     reason=row.get('sourceLimit')
     return {'first-post-only-archive-gate':'Снимок содержит только первое сообщение и архивное ограничение доступа',
-            'password-gated-entry':'В списке записей есть материал, закрытый паролем или доступный друзьям блога'}.get(reason,'Ограниченный снимок' if reason else '')
+            'password-gated-entry':'В списке записей есть материал, закрытый паролем или доступный друзьям блога',
+            'administrator-only-comment':'В снимке есть комментарий, доступный только администратору'}.get(reason,'Ограниченный снимок' if reason else '')
 
 def edition_workload(rows):
     pending=[r for r in rows if r['status']!='translated']
