@@ -20,9 +20,10 @@ MODES=['notice_6729','official_portal','fan_sites_55','guilds_and_blogs','forums
 def safe_scope(url):
     u=urlsplit(url);h=u.hostname or '';parts=[p for p in u.path.split('/') if p]
     if h in NO_CRAWL or excluded_source_host(h):return None
+    if h=='w.atwiki.jp' and u.path.startswith('/netgame/'):return h+u.path.rstrip('/')
     if h=='pandorasaga.com' or h.endswith('.pandorasaga.com'):return 'pandorasaga.com/'
     if h in MULTITOPIC:
-        return h+u.path if parts else None
+        return h+u.path.rstrip('/') if parts else None
     if h=='www.kyodemo.net':
         m=re.match(r'^/sdemo/r/[^/]+/\d+',u.path)
         return h+m[0]+'/' if m else None
@@ -40,7 +41,9 @@ def safe_scope(url):
     if h in ('4gamer.net','www.4gamer.net'):
         return h+'/games/042/G004203/' if u.path.startswith('/games/042/G004203/') else None
     if h in ('mmoinfo.net','www.mmoinfo.net'):
-        return h+'/news/press/pandorasaga/' if u.path.startswith('/news/press/pandorasaga/') else None
+        if u.path.startswith('/news/press/pandorasaga/'):return h+'/news/press/pandorasaga/'
+        if u.path=='/ranking/votec.cgi' and re.search(r'(?:^|&)item=6886(?:&|$)',u.query):return h+u.path+'?'+u.query
+        return None
     return h+'/' if h else None
 def within(url,sc,kind='page'):
     u=urlsplit(url);h=u.hostname or '';host,path=sc.split('/',1)
@@ -50,7 +53,9 @@ def within(url,sc,kind='page'):
     if kind=='asset' and h=='wikiwiki.jp' and (u.path.startswith('/common/assets/') or u.path=='/common/user-favicon.ico'):
         return Path(u.path).suffix.lower() in ASSET_SUFFIXES
     prefix='/'+path
-    if not sc.endswith('/'):return u.path==prefix
+    if not sc.endswith('/'):
+        if '?' in prefix:return u.path+'?'+u.query==prefix
+        return u.path.rstrip('/')==prefix.rstrip('/')
     if u.path.rstrip('/')==prefix.rstrip('/') or u.path.startswith(prefix):return True
     return h in ('jbbs.livedoor.jp','jbbs.shitaraba.net') and u.path.startswith('/bbs/read.cgi/'+path)
 def skip(url):
@@ -243,7 +248,8 @@ def run(args,fetch):
         while processed<limit and not stop:
             pending=[(i,q) for i,q in state['queue'].items() if i not in seen and q['status'] in ('pending','retry') and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
             if not pending:break
-            ident,q=min(pending,key=lambda x:(x[1]['attempts'],x[1]['priority'],x[0]))
+            # Give retries a bounded share without starving new discoveries.
+            ident,q=min(pending,key=lambda x:(x[1]['priority']+min(x[1]['attempts'],3)*4,x[1]['attempts'],x[0]))
             seen.add(ident);processed+=1
             try:capture(q)
             except StopImport as e:
@@ -278,7 +284,7 @@ def run(args,fetch):
                         ident=key(sc+'|'+u)
                         if ident in state['queue'] and state['queue'][ident]['status'] in ('retry','unresolved','pending'):
                             q=state['queue'][ident]
-                            if q['stamp']!=stamp:q.update(stamp=stamp,status='pending',attempts=0)
+                            if q['stamp']!=stamp and q.get('provenance')!='user-confirmed-capture':q.update(stamp=stamp,status='pending',attempts=0)
                         else:queue_add(state,u,stamp,kind,sc,'cdx:'+sc,18 if kind=='page' else 9)
                 state['index'][sc]={'attempts':old.get('attempts',0)+1,'cursor':cursor,'complete':not cursor,'rows':old.get('rows',0)+len(rows)}
                 print('CDX',sc,'rows',len(rows),'complete',not cursor,flush=True)

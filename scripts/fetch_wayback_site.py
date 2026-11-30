@@ -11,6 +11,8 @@ class ArchiveRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         if urlsplit(newurl).hostname!=ARCHIVE or urlsplit(newurl).scheme!='https':
             raise ValueError('redirect outside HTTPS Wayback blocked')
+        _,actual=snapshot_parts(newurl)
+        if actual and excluded_source(actual):raise ValueError('redirect to excluded source blocked before request')
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
 class Fetcher:
@@ -21,6 +23,8 @@ class Fetcher:
     def get(self,url):
         if self.requests>=self.limit:raise StopImport('request budget reached')
         if urlsplit(url).hostname!=ARCHIVE or urlsplit(url).scheme!='https':raise ValueError('not HTTPS Wayback')
+        _,target=snapshot_parts(url)
+        if target and excluded_source(target):raise ValueError('excluded source')
         time.sleep(max(0,self.delay-(time.monotonic()-self.last)))
         self.last=time.monotonic();self.requests+=1
         req=urllib.request.Request(url,headers={'User-Agent':'PandoraSagaLocalArchive/1.0 (personal historical import)'})
@@ -59,7 +63,7 @@ def run(args,fetcher):
     groups={}
     for seed in seeds(args):
         stamp,url=snapshot_parts(seed)
-        if not url or excluded(url):continue
+        if not url or excluded(url) or excluded_source(url):continue
         stamp=stamp or args.date
         if not '2007'<=stamp[:4]<='2020':continue
         groups.setdefault(site_name(url),[]).append((url,stamp))
@@ -76,7 +80,7 @@ def run(args,fetcher):
           try:
               while q:
                   url,kind,depth,stamp=q.popleft()
-                  if url in seen or excluded(url) or not permitted_resource(url,group[0][0],kind):continue
+                  if url in seen or excluded(url) or excluded_source(url) or not permitted_resource(url,group[0][0],kind):continue
                   seen.add(url)
                   rec=m['records'].get(url,{})
                   if getattr(args,'skip_known_404',False) and rec.get('status')=='unresolved' and ('HTTP Error 404' in rec.get('error','') or 'nonhistorical replay' in rec.get('error','')):continue
