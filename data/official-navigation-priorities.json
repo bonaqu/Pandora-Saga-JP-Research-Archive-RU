@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "sourceRunId": "46410135174",
-  "assemblySha256": "3cc73860c903b639c0ca1622e16a7ad75e385ed819c093e852b41be028c99907",
+  "sourceRunId": "46426144618",
+  "assemblySha256": "938ac8f7e59fce4cc9d0b13890d8dce387a1b26937dad24a1b9ae05f5efe40c8",
   "method": "Distinct official HTML pages with an exact unresolved official page URL. Eligible pending/retry page targets only, minimum five pages; excludes private targets.",
-  "officialHtmlChecked": 57,
+  "officialHtmlChecked": 59,
   "rows": [
     {
       "url": "https://pandorasaga.com/beginner/beginner1_1.html",
@@ -23,30 +23,42 @@
     },
     {
       "url": "http://pandorasaga.com/beginner/beg_guide01.html",
-      "referenceCount": 8
+      "referenceCount": 10
     },
     {
       "url": "http://pandorasaga.com/beginner/beginner1_1.html",
-      "referenceCount": 8
+      "referenceCount": 10
     },
     {
       "url": "http://pandorasaga.com/index.action",
-      "referenceCount": 8
+      "referenceCount": 10
     },
     {
       "url": "http://pandorasaga.com/support/support5_2.html",
-      "referenceCount": 8
+      "referenceCount": 10
     },
     {
       "url": "http://pandorasaga.com/support/support5_4.html",
-      "referenceCount": 8
+      "referenceCount": 10
     },
     {
       "url": "http://pandorasaga.com/support/support6_1.html",
-      "referenceCount": 8
+      "referenceCount": 10
     },
     {
       "url": "http://pandorasaga.com/top/diary.html",
+      "referenceCount": 7
+    },
+    {
+      "url": "http://pandorasaga.com/community/community3_3a_001.html",
+      "referenceCount": 5
+    },
+    {
+      "url": "http://pandorasaga.com/community/community3_4a.html",
+      "referenceCount": 5
+    },
+    {
+      "url": "http://pandorasaga.com/community/screen_shot_list.action",
       "referenceCount": 5
     },
     {
