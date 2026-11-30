@@ -98,7 +98,7 @@ class ReviewTests(unittest.TestCase):
             with patch('build_private_review.verified_packets',return_value=(packets,[])):
                 report=build(*args,out)
                 self.assertEqual([x['status'] for x in report['pages']],['translated','no-compatible-edition'])
-                self.assertEqual(report['navigation'],{'localHtmlLinks':1,'missingLocalHtmlTargets':0,'conflictingEditions':0})
+                self.assertEqual(report['navigation'],{'localHtmlLinks':1,'missingLocalHtmlTargets':0,'conflictingEditions':0,'fragmentLinks':0,'resolvedFragments':0,'missingFragments':0,'textFragmentDirectives':0,'pagesWithMissingFragments':0})
                 self.assertEqual(report['visual']['localAssetReferences'],1)
                 self.assertEqual(report['visual']['missingLocalAssetTargets'],0)
                 self.assertEqual(report['visual']['imageElements'],1)
