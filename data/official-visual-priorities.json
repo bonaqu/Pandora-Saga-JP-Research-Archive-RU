@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "sourceRunId": "46445807009",
-  "assemblySha256": "50b3196671104272f4015551acecb35ffb1be40421af93f32dc634033415cb06",
+  "sourceRunId": "46453778106",
+  "assemblySha256": "3c78afcb7485cd373101b65459e8d7f70fa73f288d63aeb8dbab83a91a3a3941",
   "method": "Distinct official HTML pages with an exact missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles are visited once. Eligible pending/retry URLs only, minimum five pages.",
-  "officialHtmlChecked": 65,
+  "officialHtmlChecked": 66,
   "rows": [
     {
       "url": "http://pandorasaga.com/img/beginner/beg_course_bottom.jpg",
@@ -79,12 +79,6 @@
     },
     {
       "url": "http://pandorasaga.com/img/gamedata/race_dwarf.jpg",
-      "referenceCount": 49,
-      "directPages": 0,
-      "cssDependentPages": 49
-    },
-    {
-      "url": "http://pandorasaga.com/img/gamedata/race_elf.jpg",
       "referenceCount": 49,
       "directPages": 0,
       "cssDependentPages": 49
@@ -180,12 +174,6 @@
       "cssDependentPages": 49
     },
     {
-      "url": "http://pandorasaga.com/img/index/index_rightbn_head.gif",
-      "referenceCount": 49,
-      "directPages": 0,
-      "cssDependentPages": 49
-    },
-    {
       "url": "http://pandorasaga.com/img/index/index_rightbn_main.gif",
       "referenceCount": 49,
       "directPages": 0,
@@ -276,18 +264,6 @@
       "cssDependentPages": 49
     },
     {
-      "url": "http://pandorasaga.com/img/sub/sub_main_head.gif",
-      "referenceCount": 49,
-      "directPages": 0,
-      "cssDependentPages": 49
-    },
-    {
-      "url": "http://pandorasaga.com/img/sub/topics_border.gif",
-      "referenceCount": 49,
-      "directPages": 0,
-      "cssDependentPages": 49
-    },
-    {
       "url": "http://pandorasaga.com/img/sub/topics_foot.gif",
       "referenceCount": 49,
       "directPages": 0,
@@ -355,62 +331,62 @@
     },
     {
       "url": "http://pandorasaga.com/favicon.ico",
-      "referenceCount": 15,
-      "directPages": 15,
+      "referenceCount": 16,
+      "directPages": 16,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_guide.gif",
-      "referenceCount": 15,
-      "directPages": 15,
+      "referenceCount": 16,
+      "directPages": 16,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_start_game.gif",
-      "referenceCount": 15,
-      "directPages": 15,
+      "referenceCount": 16,
+      "directPages": 16,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_tutorial.gif",
-      "referenceCount": 15,
-      "directPages": 15,
+      "referenceCount": 16,
+      "directPages": 16,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_whats_pnd.gif",
-      "referenceCount": 15,
-      "directPages": 15,
+      "referenceCount": 16,
+      "directPages": 16,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/main.css",
-      "referenceCount": 15,
-      "directPages": 15,
+      "referenceCount": 16,
+      "directPages": 16,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/other.css",
+      "referenceCount": 16,
+      "directPages": 16,
+      "cssDependentPages": 0
+    },
+    {
+      "url": "http://pandorasaga.com/img/index/index_mainte.gif",
       "referenceCount": 15,
       "directPages": 15,
       "cssDependentPages": 0
     },
     {
-      "url": "http://pandorasaga.com/img/index/index_mainte.gif",
-      "referenceCount": 14,
-      "directPages": 14,
-      "cssDependentPages": 0
-    },
-    {
       "url": "http://pandorasaga.com/img/index/spacer.gif",
-      "referenceCount": 14,
-      "directPages": 14,
+      "referenceCount": 15,
+      "directPages": 15,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_diary.gif",
-      "referenceCount": 10,
-      "directPages": 10,
+      "referenceCount": 11,
+      "directPages": 11,
       "cssDependentPages": 0
     },
     {

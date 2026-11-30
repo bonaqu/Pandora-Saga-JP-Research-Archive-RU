@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "sourceRunId": "46445807009",
-  "assemblySha256": "50b3196671104272f4015551acecb35ffb1be40421af93f32dc634033415cb06",
+  "sourceRunId": "46453778106",
+  "assemblySha256": "3c78afcb7485cd373101b65459e8d7f70fa73f288d63aeb8dbab83a91a3a3941",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
-  "nonOfficialHtmlChecked": 48,
+  "nonOfficialHtmlChecked": 51,
   "nonOfficialScopesChecked": 37,
   "rows": [
     {
@@ -32,6 +32,13 @@
       "url": "http://parts.blog.livedoor.jp/img/usr/cmn/logo_blog_premium.png",
       "referenceCount": 7,
       "directPages": 7,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/css/f2c32.css",
+      "referenceCount": 5,
+      "directPages": 5,
       "cssDependentPages": 0
     },
     {
@@ -77,6 +84,27 @@
       "cssDependentPages": 5
     },
     {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/site.css?_=20140425152133",
       "referenceCount": 3,
@@ -92,10 +120,38 @@
     },
     {
       "scope": "feireng.blog.fc2.com/",
-      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/css/f2c32.css",
+      "url": "http://static.fc2.com/css/blog/entry_adult.css",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "https://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "https://blog-imgs-60.fc2.com/f/e/i/feireng/xxxs.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "https://static.fc2cn.com/share/fc2footermenu/blank.gif",
+      "referenceCount": 2,
+      "directPages": 0,
+      "cssDependentPages": 2
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
