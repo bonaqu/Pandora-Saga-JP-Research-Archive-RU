@@ -107,3 +107,44 @@ def build_catalog(data,assembly,put,page,esc,source_rows=()):
     body+='</section><script src="archive-catalog.js"></script>'
     put('archive-catalog.html',page('Указатель подготовленных архивных страниц',body))
     put('archive-catalog.json',json.dumps(data,ensure_ascii=False,indent=2))
+
+# Sites with verified RU editions only; discovered URLs are not usable copies.
+ARCHIVE_GROUPS=('Официальный портал','Wiki, базы и гайды','Кланы и блоги','Форумы и сообщества','Игровые медиа','Другие архивы')
+SITE_NAMES={
+    'pandorasaga.com/':'Официальный сайт Pandora Saga',
+    'pandorasaga.blog.jp/':'Блог Pandora Saga',
+    'feireng.blog.fc2.com/':'Записки Фэйрена',
+    'gccs7051.blog49.fc2.com/':'Приключения Сеньора',
+    'tsukivoice.blog66.fc2.com/':'Тихая луна · Tsukivoice',
+    'ameblo.jp/psdk/':'DeathKnight',
+    'ameblo.jp/mazka-klein/':'Блог Тиби Мацуки',
+    'market2.info/':'Market2 — аукцион',
+    'www.4gamer.net/games/042/G004203/':'4Gamer',
+    'www.gameoo.jp/0095':'Gameoo!! JAPAN',
+    'www.onlinegamer.jp/game/1000000347':'OnlineGamer',
+    'www.zoome.jp/':'Zoome — видеотеги',
+    '1st.geocities.jp/hp_peacemaker/':'Клан PeaceMaker',
+    'highlander.sokushinbutsu.com/':'Клан Highlander',
+    'iktusn0124.web.fc2.com/':'Клан Иккитосэн',
+    'ma2dairake.web.fc2.com/':'Дом Мацудайра',
+}
+def archive_group(scope):
+    host=scope.split('/',1)[0].lower()
+    if host=='pandorasaga.com':return 0
+    if host.startswith('wiki.') or host=='market2.info' or 'wikiwiki.' in host:return 1
+    if any(x in host for x in ('2ch.net','5ch.net','jbbs.','shitaraba','guild.mmo-station','chibicon')):return 3
+    if any(x in host for x in ('4gamer','game.watch.','gameoo','inside-games','onlinegamer','ms-onlinegame','zoome','mmofan','botnews')) or scope.startswith('blog.livedoor.jp/botnews/'):return 4
+    if any(x in host for x in ('blog','ameblo','geocities','fc2.com','sokushinbutsu','ash.jp','kakuyomu')):return 2
+    return 5
+
+def reader_site_groups(catalog):
+    scopes=defaultdict(list)
+    for row in catalog['pages']:
+        if row['status']=='translated':scopes[row['scope']].append(row)
+    groups=defaultdict(list)
+    for scope,rows in sorted(scopes.items()):
+        # Prefer the official home page; otherwise choose an unrestricted, relatively complete capture.
+        first=min(rows,key=lambda x:(x['limited'],section_of(x.get('officialRoute',''))!='home',x['placeholders'], -int(x['capture']),x['id']))
+        label=SITE_NAMES.get(scope,scope.rstrip('/'))
+        groups[archive_group(scope)].append({'id':first['id'],'scope':scope,'name':label,'count':len(rows),'limited':first['limited']})
+    return [(label,groups[i]) for i,label in enumerate(ARCHIVE_GROUPS) if groups[i]]

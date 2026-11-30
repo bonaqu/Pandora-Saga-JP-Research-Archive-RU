@@ -25,3 +25,13 @@ main:has(>.local-edition){max-width:1600px;padding-top:10px}main:has(>.local-edi
 .private-review-storage{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.private-review-storage button:disabled{opacity:.55;cursor:not-allowed}#private-review-storage-status{overflow-wrap:anywhere}.private-review-controls .private-review-storage{grid-column:1/-1;margin:0}
 
 .archive-catalog-entry[hidden]{display:none!important}.archive-catalog-entry h3{overflow-wrap:anywhere}
+
+/* Site chooser: one categorized, scrollable menu instead of empty categories. */
+.site-menu-links{left:0;right:auto;width:min(420px,calc(100vw - 28px));min-width:0}
+.site-menu-group{margin:0;padding:6px 0;border-bottom:1px solid #354354}
+.site-menu-group:last-child{border-bottom:0}
+.site-menu-group h2{padding:5px 10px;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.site-menu-entry{text-decoration:none;border-radius:4px;line-height:1.35}
+.site-menu-entry span,.site-menu-entry small{display:block;overflow-wrap:anywhere}
+.site-menu-entry small{font-size:.78rem;color:var(--muted);margin-top:3px}
+@media(max-width:600px){.site-menu-links{left:10px;right:10px;width:auto}}
