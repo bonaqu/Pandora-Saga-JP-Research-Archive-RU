@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceRunId": "46507977573",
-  "assemblySha256": "963c5b7b6c9e018f735b0b4dbef0be777417775ebb7c2f4f53a7874ce9400192",
+  "sourceRunId": "46519054743",
+  "assemblySha256": "bae72f8f7670b69f9864b8234aa8ebf3fb86c9dbc7b471c3a01f99e54a4d5478",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
   "nonOfficialHtmlChecked": 56,
   "nonOfficialScopesChecked": 38,
@@ -120,13 +120,6 @@
     },
     {
       "scope": "sassimasen.blog43.fc2.com/",
-      "url": "http://blog43.fc2.com/image/powered2.gif",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "sassimasen.blog43.fc2.com/",
       "url": "http://blog43.fc2.com/image/w-black.gif",
       "referenceCount": 3,
       "directPages": 3,
@@ -149,13 +142,6 @@
     {
       "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/4gamer_logo.gif",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/as_point.gif",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
@@ -252,27 +238,6 @@
       "cssDependentPages": 0
     },
     {
-      "scope": "feireng.blog.fc2.com/",
-      "url": "https://static.fc2cn.com/share/fc2footermenu/blank.gif",
-      "referenceCount": 2,
-      "directPages": 0,
-      "cssDependentPages": 2
-    },
-    {
-      "scope": "tsukivoice.blog66.fc2.com/",
-      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_ebm001.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "tsukivoice.blog66.fc2.com/",
-      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_eby001.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
       "scope": "tsukivoice.blog66.fc2.com/",
       "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_etp001.gif",
       "referenceCount": 2,
@@ -345,13 +310,6 @@
     {
       "scope": "tsukivoice.blog66.fc2.com/",
       "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "tsukivoice.blog66.fc2.com/",
-      "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
