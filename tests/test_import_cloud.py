@@ -5,6 +5,44 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from cloud_wayback import *
 from bs4 import BeautifulSoup
 class CloudTests(unittest.TestCase):
+    def test_mmofan_title_not_sidebar_and_main_only(self):
+        u='https://mmofan.blog39.fc2.com/blog-entry-3220.html'
+        wrong=BeautifulSoup('<html><title>別のゲーム</title><body><aside>パンドラサーガ</aside><div id="box_main"><div class="entry_title">別のゲーム</div></div></body></html>','html.parser')
+        self.assertFalse(relevant(wrong,u,True))
+        good=BeautifulSoup('<html><head><title>パンドラサーガ MMOfan</title><link rel="stylesheet" href="/style.css"></head><body><aside><a href="/blog-category-999.html">別のゲーム</a></aside><div id="box_main"><div class="entry_title">パンドラサーガ</div><a href="/blog-category-301.html">攻略</a></div></body></html>','html.parser')
+        self.assertTrue(relevant(good,u,False))
+        v=discovery_view(good,u)
+        urls={x for x,_ in links(v,u)}
+        self.assertIn('https://mmofan.blog39.fc2.com/blog-category-301.html',urls)
+        self.assertIn('https://mmofan.blog39.fc2.com/style.css',urls)
+        self.assertNotIn('https://mmofan.blog39.fc2.com/blog-category-999.html',urls)
+        good.select_one('#box_main').decompose()
+        self.assertFalse(relevant(good,u,True))
+    def test_mmofan_migration_preserves_independent_discovery(self):
+        root='https://mmofan.blog39.fc2.com/blog-entry-3220.html'
+        wrong='http://mmofan.blog39.fc2.com/blog-entry-11527.html'
+        keep='https://mmofan.blog39.fc2.com/blog-category-301.html'
+        pending='https://mmofan.blog39.fc2.com/blog-category-999.html'
+        state=fresh_state()
+        def q(url,status,provenance,**extra):
+            return {'scope':MMOFAN_SCOPE,'url':url,'status':status,'provenance':provenance,**extra}
+        state['queue']={'bad':q(wrong,'accepted','internal:'+key(root),format='html',sha256='a',retained=True),
+            'alternate':q(wrong,'accepted','internal:'+key(root),format='html',sha256='b'),
+            'root':q(root,'accepted','registry:205',format='html',sha256='c'),
+            'keep':q(keep,'pending','internal:'+key(root)),
+            'pending':q(pending,'retry','internal:'+key(wrong)),
+            'independent':q(pending,'pending','registry:other'),
+            'foreign':{**q(pending,'pending','internal:'+key(wrong)),'scope':'example.jp/'}}
+        doc={'version':1,'scope':MMOFAN_SCOPE,'retainedSource':root,'reviewedUnrelated':[{'url':wrong,'sha256':'a'}],'retainedDiscoveryUrls':[keep]}
+        self.assertEqual(mmofan_topic_audit(state,doc),{'quarantined':1,'removedUnverifiedDiscoveries':1})
+        self.assertEqual(state['queue']['bad']['status'],'rejected-topic')
+        self.assertTrue(state['queue']['bad']['retained'])
+        self.assertEqual(state['queue']['alternate']['status'],'accepted')
+        self.assertNotIn('pending',state['queue'])
+        self.assertTrue(all(k in state['queue'] for k in ('keep','root','independent','foreign')))
+        state['queue']['later']=q(pending,'pending','internal:'+key(root))
+        self.assertEqual(mmofan_topic_audit(state,doc),{'quarantined':0,'removedUnverifiedDiscoveries':0})
+        self.assertIn('later',state['queue'])
     def test_news_discovery_isolates_pandora_assets(self):
         src='https://www.4gamer.net/games/042/G004203/20090416008/'
         soup=BeautifulSoup('<html><head><link rel="stylesheet" href="/style.css"></head><body><div class="maintxt">パンドラサーガの攻略<img src="/games/042/G004203/20090416008/TN/007.jpg"></div><aside><img src="/games/040/G004099/20090418003/TN/018.gif"></aside></body></html>','html.parser')
