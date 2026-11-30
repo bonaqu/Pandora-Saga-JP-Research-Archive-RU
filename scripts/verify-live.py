@@ -20,6 +20,11 @@ for attempt in range(6):
             content=get('local-content/wikipedia/'+slug+'.html')
             assert 'iframe' in wrapper and 'lang="ru"' in content and 'CC BY-SA 4.0' in content
         assert 'Русские сайты' in home
+        assert 'href="private-review.html"' in home
+        reader=get('private-review.html')
+        assert 'id="private-review-file"' in reader and 'sandbox="allow-same-origin"' in reader
+        assert 'allow-scripts' not in reader and 'не отправляется на сервер' in reader
+        assert 'openReview' in get('private-review.js')
         assert 'Полных локальных страниц об игре:' in home and 'Связанных исторических статей:' in home
         nav=home.split('<nav aria-label="Основная навигация">',1)[1].split('</nav>',1)[0]
         assert 'Исследование' not in nav and 'queue.html' not in nav

@@ -209,6 +209,12 @@ home=(root/'index.html').read_text(encoding='utf-8')
 assert 'Полных локальных страниц об игре: '+str(sum(x.get('topic')!='publisher-history' for x in local)) in home
 assert 'Связанных исторических статей: '+str(sum(x.get('topic')=='publisher-history' for x in local)) in home
 assert 'id="research-tools"' in (root/'queue.html').read_text(encoding='utf-8')
+assert 'href="private-review.html"' in home
+private_reader=(root/'private-review.html').read_text(encoding='utf-8')
+assert 'id="private-review-file"' in private_reader and 'sandbox="allow-same-origin"' in private_reader
+assert 'allow-scripts' not in private_reader and 'не отправляется на сервер' in private_reader
+assert (root/'private-review.js').is_file()
+assert not (root/'review-manifest.json').exists() and not (root/'raw_import').exists()
 print('Game-first reader navigation and separate context counter checked')
 
 # The portal preview is never counted as a complete localized edition.

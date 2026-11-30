@@ -39,7 +39,7 @@ jobs:
           fi
       - run: python scripts/build.py
       - run: python scripts/check.py
-      - run: node --check reader-extension/background.js && node --check reader-extension/reader.js && node --check reader-extension/auto-bridge.js && node --check reader-extension/site-bridge.js && node --check site/reader-links.js && node --test tests/reader.test.cjs
+      - run: node --check reader-extension/background.js && node --check reader-extension/reader.js && node --check reader-extension/auto-bridge.js && node --check reader-extension/site-bridge.js && node --check site/reader-links.js && node --test tests/reader.test.cjs tests/private-review.test.cjs
       - name: Browser smoke tests (system Chrome)
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.51.1
