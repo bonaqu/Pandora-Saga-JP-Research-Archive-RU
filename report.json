@@ -4,153 +4,106 @@
     "queue": 0,
     "indexes": 0
   },
-  "privateRemoved": 3,
+  "privateRemoved": 0,
   "requests": 45,
+  "availabilityChecks": 5,
+  "availabilityHits": 3,
   "stop": "request budget reached",
-  "queueBefore": 1461,
-  "queueAfter": 1574,
+  "queueBefore": 1574,
+  "queueAfter": 1700,
   "statusCounts": {
-    "accepted": 50,
-    "retry": 131,
-    "pending": 1390,
+    "accepted": 57,
+    "retry": 147,
+    "pending": 1493,
     "rejected-topic": 1,
     "rejected-language": 2
   },
   "acceptedThisRun": {
-    "html": 6,
-    "script": 2,
-    "image": 2
+    "html": 3,
+    "image": 3,
+    "script": 1
   },
-  "cleanPages": 6,
-  "verifiedScopes": 22,
+  "cleanPages": 3,
+  "verifiedScopes": 24,
   "cdxComplete": 1,
-  "cdxChecked": 29,
+  "cdxChecked": 34,
   "cleanup": [
     {
-      "site": "1st.geocities.jp-hp_peacemaker--6807d217",
+      "site": "feireng.blog.fc2.com--63531915",
       "status": "cleaned",
       "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "ameblo.jp-mazka-klein--b4a651e7",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "dwarfdwarfdwarfdwarf.blog91.fc2.com--bd0e93a7",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "kakuyomu.jp-works-16817139556104175824--d8466f9b",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "mmosansaku.blog.fc2.com--d4071b84",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
+      "files": 2,
       "generation": "clean"
     },
     {
       "site": "pandorasaga.blog.jp--a1650c45",
       "status": "cleaned",
-      "pages": 0,
-      "files": 0,
+      "pages": 1,
+      "files": 1,
       "generation": "clean"
     },
     {
-      "site": "pandorasaga.com--3a38b18f",
+      "site": "zenosan.blog9.fc2.com--3c667835",
       "status": "cleaned",
-      "pages": 2,
+      "pages": 1,
       "files": 3,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://pandorasaga.com/top/information_detail.action?id=343",
+      "url": "https://pandorasaga.blog.jp/",
       "format": "html",
-      "capture": "20101127190526",
-      "sha256": "f7304ee57852c00c0a982c2ec4270622e4c4ab2c3403796eceadef2a4cf7d33e",
-      "bytes": 9022
+      "capture": "20140812234542",
+      "sha256": "2e58b6bbf8335c2dc510e00c3455f74dfa52adf01777976e9f86744f4b4a3dbf",
+      "bytes": 37078
     },
     {
-      "url": "http://pandorasaga.com/beginner/beginner2_1.html",
+      "url": "http://feireng.blog.fc2.com/",
       "format": "html",
-      "capture": "20130507142248",
-      "sha256": "490807a0371fea75905ed2c65d747589a16f280607e9a4a51ffa33aa9f195263",
-      "bytes": 12613
+      "capture": "20140804015849",
+      "sha256": "4736717a086207507bcc56f2e08bec02bd27f8051783c3e6b34b7f816f695129",
+      "bytes": 27498
     },
     {
-      "url": "https://ameblo.jp/mazka-klein",
+      "url": "http://zenosan.blog9.fc2.com/",
       "format": "html",
-      "capture": "20201031095626",
-      "sha256": "0b268528c05654f6e925982dbcbbe0a04fb1a3a5f28910f451272db6f0ae4af1",
-      "bytes": 74983
+      "capture": "20140804012153",
+      "sha256": "f7dd42c535102fb9abba37fb9e4033aad1a602eaddf38808529537391fc599e4",
+      "bytes": 42965
     },
     {
-      "url": "http://1st.geocities.jp/hp_peacemaker/",
-      "format": "html",
-      "capture": "20090413104422",
-      "sha256": "b50e22f476b77b59b874520ed306bc1dea4b7d48d30daeb0c6f2940767853050",
-      "bytes": 7134
-    },
-    {
-      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/",
-      "format": "html",
-      "capture": "20090819084723",
-      "sha256": "b28a149d158757854c8602d6124cd95599e17efc759075c32f0156a204af857d",
-      "bytes": 26231
-    },
-    {
-      "url": "https://kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
-      "format": "html",
-      "capture": "20220912221159",
-      "sha256": "d968a8386aadd8dc4e3a2795420fda2863bcbc3d37859febb98d9172579a19cf",
-      "bytes": 63688
-    },
-    {
-      "url": "http://parts.blog.livedoor.jp/js/related_articles.js",
-      "format": "script",
-      "capture": "20150912093118",
-      "sha256": "576bc7e2c37515cccda77e51696ea08d3ed03a1301a805357ffc47e4f52c1729",
-      "bytes": 3330
-    },
-    {
-      "url": "https://c.stat100.ameba.jp/ameblo/assets/runtime-main_pc_module_ba3ee77_module.js",
-      "format": "script",
-      "capture": "20201031091541",
-      "sha256": "ad727bc1e2d6fd9652f32e2c3fbb1f3d868846c76484dd13025a9e841fd1efb1",
-      "bytes": 3629
-    },
-    {
-      "url": "http://blog-imgs-46.fc2.com/m/o/m/momokasudou/1x0_point2.png",
+      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/xxxs.jpg",
       "format": "image",
-      "capture": "20130426072536",
-      "sha256": "1280ad5bd8e17fbf5e47f741b2815f7a090daecc3bcd8fe600d998693d69ada0",
-      "bytes": 1066
+      "capture": "20140901102737",
+      "sha256": "ced5a529d7e2270663d6c79424c571e2b1db97b8f1a3b97580385f1661ac8ba5",
+      "bytes": 3257
     },
     {
-      "url": "https://pandorasaga.com/img/beginner/beg_ss_a07.jpg",
+      "url": "http://blog-imgs-61.fc2.com/t/e/s/test0006/fc2_bottom_bnr_close.png",
       "format": "image",
-      "capture": "20101127205329",
-      "sha256": "fa391e3445a92d3171c6d30b48f3ad315c7aece477be407351345021f82be082",
-      "bytes": 72834
+      "capture": "20140804021930",
+      "sha256": "5b20a3e55eda8ed582681eb9a05069aaaf5da9c12d9b9d6769cfc05ebb539993",
+      "bytes": 429
+    },
+    {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/2014030817453669fs.jpg",
+      "format": "image",
+      "capture": "20140901091316",
+      "sha256": "34468d70e9908c63e43b84270b0f2c125c2d9218889fbad37cde714a87a1ec37",
+      "bytes": 29244
+    },
+    {
+      "url": "http://static.fc2.com/js/blog/ad_ref.js?20121115",
+      "format": "script",
+      "capture": "20140804021922",
+      "sha256": "e1156155a3ebefa4308df4dfbac8ad51c6a91196ff88c777daff52c2bcc2cbf6",
+      "bytes": 3649
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "sealedRun": "46337251440",
+  "sealedRun": "46338883896",
   "sealedParts": 1,
-  "sealedBytes": 274514,
+  "sealedBytes": 131228,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }

@@ -1519,14 +1519,24 @@
     },
     "2b1378fa337dd026c4be6042": {
       "url": "https://pandorasaga.blog.jp/",
-      "stamp": "20101128",
+      "stamp": "20140812234542",
       "scope": "pandorasaga.blog.jp/",
       "kind": "page",
       "provenance": "registry:170",
       "priority": 4,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": "20140812234542",
+      "actual": "https://pandorasaga.blog.jp/",
+      "capture": "20140812234542",
+      "format": "html",
+      "bytes": 37078,
+      "sha256": "2e58b6bbf8335c2dc510e00c3455f74dfa52adf01777976e9f86744f4b4a3dbf",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46338883896"
     },
     "de2495cd21bc8d621f38641f": {
       "url": "https://plaza.rakuten.co.jp/seiryuweb/diary/200802030002/",
@@ -1711,8 +1721,10 @@
       "provenance": "registry:226",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "a05fdebdde7217842b549f4a": {
       "url": "http://kiye08.blog77.fc2.com/",
@@ -1777,7 +1789,7 @@
       "provenance": "registry:232",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "3b3970f785f3bb4836833761": {
@@ -1840,7 +1852,7 @@
       "provenance": "registry:237",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "1ccffa2ccf5a8061faaddf7f": {
@@ -1932,7 +1944,7 @@
       "provenance": "registry:244",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "d0d96ca7eb697c6e4d71f5a6": {
@@ -1978,9 +1990,19 @@
       "kind": "page",
       "provenance": "registry:247",
       "priority": 4,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": "20140804015849",
+      "actual": "http://feireng.blog.fc2.com/",
+      "capture": "20140804015849",
+      "format": "html",
+      "bytes": 27498,
+      "sha256": "4736717a086207507bcc56f2e08bec02bd27f8051783c3e6b34b7f816f695129",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46338883896"
     },
     "b89b2526fb4da520a1317466": {
       "url": "http://iktusn0124.web.fc2.com/",
@@ -2036,9 +2058,19 @@
       "kind": "page",
       "provenance": "registry:251",
       "priority": 4,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": "20140804012153",
+      "actual": "http://zenosan.blog9.fc2.com/",
+      "capture": "20140804012153",
+      "format": "html",
+      "bytes": 42965,
+      "sha256": "f7dd42c535102fb9abba37fb9e4033aad1a602eaddf38808529537391fc599e4",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46338883896"
     },
     "c02bf9ba3ff7e51790ea18f0": {
       "url": "http://ma2dairake.web.fc2.com/",
@@ -2081,8 +2113,8 @@
       "provenance": "registry:255",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>"
     },
     "73ee2494de6c341d78a94372": {
       "url": "http://ifwwwwwum.blog41.fc2.com/",
@@ -2260,8 +2292,10 @@
       "provenance": "registry:270",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "0918b3a844bce52dc250718b": {
       "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/",
@@ -2301,7 +2335,7 @@
       "provenance": "registry:273",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "6e1c54f533f752fa4f33085c": {
@@ -2356,8 +2390,8 @@
       "provenance": "registry:278",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>"
     },
     "96f7d70e0dea7371d30acea2": {
       "url": "http://gahdis.blog8.fc2.com/",
@@ -2628,8 +2662,9 @@
       "kind": "asset",
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "02cfa786b410a86ddb272c27": {
       "url": "http://pandorasaga.com/js/back-img.js",
@@ -3103,8 +3138,9 @@
       "kind": "asset",
       "provenance": "internal:dcc93070bb4907b5890a0910",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "82f07e7a65fadb8b05664be4": {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata07.jpg",
@@ -5312,8 +5348,9 @@
       "kind": "asset",
       "provenance": "internal:ca5151f9c81b5667a103f2ea",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "4f0a7355e205412c15e301df": {
       "url": "http://ash.jp/~tukuyomi/img/back_img.jpg",
@@ -7322,9 +7359,10 @@
       "kind": "asset",
       "provenance": "internal:ca5151f9c81b5667a103f2ea",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "86775075e722887ed8e1ccb4": {
       "url": "http://ash.jp/~tukuyomi/img/tframe_top.jpg",
@@ -8101,9 +8139,10 @@
       "kind": "asset",
       "provenance": "internal:6bbab03118272bbad28ef292",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "5a0d1939465eebd8e18e6fad": {
       "url": "http://blog-imgs-46.fc2.com/m/m/o/mmosansaku/20121108224506c77.jpg",
@@ -8167,9 +8206,10 @@
       "kind": "asset",
       "provenance": "internal:6bbab03118272bbad28ef292",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "9737ff7aecdc187f6d077c12": {
       "url": "http://mmosansaku.blog.fc2.com/?mode=friends",
@@ -10762,9 +10802,10 @@
       "kind": "asset",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "587e1259270ee9b65e05652e": {
       "url": "http://blog-imgs-26-origin.fc2.com/m/m/o/mmofan/2008022506s.jpg",
@@ -10839,9 +10880,10 @@
       "kind": "asset",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "e1e7378af2125c1e691f91f4": {
       "url": "http://blog-imgs-26-origin.fc2.com/m/m/o/mmofan/2008022509.jpg",
@@ -13654,7 +13696,7 @@
       "provenance": "registry:028",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>"
     },
@@ -13812,9 +13854,10 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "4034f65efc6cc16d681ad4a3": {
       "url": "http://www.4gamer.net/js/4g.js",
@@ -13845,9 +13888,10 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "0eaf8a46b4c443fa83f9924c": {
       "url": "http://www.4gamer.net/image/line_solid_786.gif",
@@ -13967,9 +14011,10 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "65521844c6b368babe11216c": {
       "url": "http://www.4gamer.net/games/042/G004203/index_news.html",
@@ -15136,9 +15181,10 @@
       "kind": "asset",
       "provenance": "internal:1367565b727d41a64e47f457",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "e7a94bb5cbe8f3877d8f0be7": {
       "url": "https://pandorasaga.com/img/beginner/beg_ss_12.jpg",
@@ -16129,9 +16175,10 @@
       "kind": "asset",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "9462658d0619c09c9fa8f7b2": {
       "url": "https://stat100.ameba.jp/p_skin/kirakira_usr_ad/css/common.css",
@@ -17094,9 +17141,10 @@
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "66e43fba22e90febdde93f06": {
       "url": "https://kakuyomu.jp/works/16817139556104175824/episodes/16817139558170807356",
@@ -17149,9 +17197,10 @@
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "c31a43700abcbf84893aa065": {
       "url": "https://cdn-static.kakuyomu.jp/images/common/app-store-badge.svg?jAhXGigHvs2D",
@@ -17207,6 +17256,1428 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": true
+    },
+    "77c574d54b6704c043d2765e": {
+      "url": "http://pandorasaga.blog.jp/archives/8668065.html",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f8293627dd65a57dbc033f18": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/7/1/71696fa7.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c72b1f31e5ba0ec1983138a4": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/7/b/7bd5aa6c.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "968814fe6138cb33e1ca0eda": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/d/5/d530f98e.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "cfc7ff0a7e5910d9732715e3": {
+      "url": "https://platform.twitter.com/widgets.js",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "de169393876556dc6ffc4efa": {
+      "url": "http://pandorasaga.blog.jp/archives/7937456.html",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dfafef17ee7d800a3f52a1aa": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/d/a/dada8d15.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f9f32bae456bc74612ec4b03": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/d/3/d3466aab.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8ad29d00d028d564c0a90606": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/e/6/e6df9512.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "909412ebf5d7c2cf15ba8985": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/2/b/2b3718bf.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8847afa7c35817c4b5855355": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/3/5/352adb6c.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0af6e4525d55542f8eb1da02": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/d/d/dd3ec708.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "HTTP Error 404: NOT FOUND"
+    },
+    "4c1158ede119f4fc9a57b8d7": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/6/8/68137984.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b9f966761d933105bc93cfb7": {
+      "url": "http://pandorasaga.blog.jp/archives/7070580.html",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6544b42bda02c20e49a5c8b3": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/9/d/9d56f48b.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "49e22698ef3ab844765e0ace": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/b/3/b3771cff.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1364394b64e1271e0be848d4": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/e/3/e3e3ad9b.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
+    },
+    "27358b68bc71aa7895814be2": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/1/1/110e6b3c.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e7a4f4948d8d0bc5ec36500f": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/1/a/1a1c0b36.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a25690e0563f21e852537cb7": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/4/e/4ee02197.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "16055cbb2db0d213804e2707": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/d/3/d3fb9410.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
+    },
+    "d72cbe2da342846cf9c95bb0": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/3/7/37ce76ea.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5bd94dfe89cb16db29dc39be": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/d/5/d58f3084.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e00c548cd8387723f2afd682": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/9/2/9204af78.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1e7f3d0bf36a7e63e86312e9": {
+      "url": "http://pandorasaga.blog.jp/?p=2",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "633c9d61e71f9d3e8db68637": {
+      "url": "http://pandorasaga.blog.jp/?p=3",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "54c59b2561165d355258bb44": {
+      "url": "http://pandorasaga.blog.jp/archives/6860866.html",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2484701ce4b23cf85cf771de": {
+      "url": "http://pandorasaga.blog.jp/archives/6642997.html",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1df1eb4b23f5688b906deeaa": {
+      "url": "http://pandorasaga.blog.jp/archives/6232696.html",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a5b805f439b3e913dec54074": {
+      "url": "http://pandorasaga.blog.jp/archives/6073596.html",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9293ccf0568f2f2087c9668c": {
+      "url": "http://parts.blog.livedoor.jp/img/usr/cmn/logo_blog.png",
+      "stamp": "20140812234542",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:68d7eba090857f0e4b534912",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "79d2b23820c7c618cb5568d1": {
+      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/css/f2c32.css",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4e274c7ce7c3b58cfc25217a": {
+      "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c0fc18e762358946dddacace": {
+      "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "618cb012f3aacfdc662c7be0": {
+      "url": "http://feireng.blog.fc2.com/blog-entry-19.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "706aeb38da4ab360d9504165": {
+      "url": "http://yads.yahoo.co.jp/js/yads.js",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "68f177b66c776a762aa4b665": {
+      "url": "http://feireng.blog.fc2.com/blog-category-1.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7c2df495bd59857517a55450": {
+      "url": "http://feireng.blog.fc2.com/blog-entry-18.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0ea0fd7d1ab1a81f9d677be7": {
+      "url": "http://feireng.blog.fc2.com/blog-entry-17.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0454484421b5e2747bbf08ef": {
+      "url": "http://feireng.blog.fc2.com/blog-entry-16.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "da11ca23e1b43f50e8a889f9": {
+      "url": "http://feireng.blog.fc2.com/blog-entry-15.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "220d4bf0018f4e64b4d9e5e9": {
+      "url": "http://feireng.blog.fc2.com/page-1.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0455ea5d17bee5b93bcc9bf1": {
+      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/xxxs.jpg",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://blog-imgs-60.fc2.com/f/e/i/feireng/xxxs.jpg",
+      "capture": "20140901102737",
+      "format": "image",
+      "bytes": 3257,
+      "sha256": "ced5a529d7e2270663d6c79424c571e2b1db97b8f1a3b97580385f1661ac8ba5",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46338883896"
+    },
+    "f7edcbcf3b2fb222af8b2713": {
+      "url": "http://feireng.blog.fc2.com/blog-date-201310.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "093626ab841c97aee2c0b089": {
+      "url": "http://feireng.blog.fc2.com/blog-date-201309.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c77e3c7153f34d89b2a808eb": {
+      "url": "http://feireng.blog.fc2.com/blog-date-201308.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "db4c755a03c8677a168dcf8a": {
+      "url": "http://feireng.blog.fc2.com/blog-date-201307.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8ab66c2304613593b4d9691f": {
+      "url": "http://feireng.blog.fc2.com/blog-date-201306.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "78c48c56f73f1c6a8f034b64": {
+      "url": "http://feireng.blog.fc2.com/blog-date-201305.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6d53340ac10bfe25670e8097": {
+      "url": "http://feireng.blog.fc2.com/blog-category-0.html",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "04a7132b4c011bcb85fabf00": {
+      "url": "http://feireng.blog.fc2.com/?mode=friends",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0239448b72910299eadc57cf": {
+      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+    },
+    "1a7a9baa3b0cc07045572e6e": {
+      "url": "http://admin.blog.fc2.com/i/image/janre.js",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "52ad2819a454167e94a18e80": {
+      "url": "http://blog-imgs-61.fc2.com/t/e/s/test0006/fc2_bottom_bnr_close.png",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "834372b11e8f9a473340f09e": {
+      "url": "http://static.fc2.com/js/blog/headbar_ad_load.js?genre=48&20140612",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "84851b016787180aa3f13cbf": {
+      "url": "http://static.fc2.com/js/blog/ad_ref.js?20121115",
+      "stamp": "20140804015849",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:61aa49dc1b55a2917e0364c6",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "94c19bb870dc6d5596061b9d": {
+      "url": "http://blog-imgs-51.fc2.com/z/e/n/zenosan/css/30e2c.css",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1ddb892f4db5d1a4ec604bac": {
+      "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f8677195bb50bd4a6d583236": {
+      "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d9465a6b9d37ca307fbdb49d": {
+      "url": "http://zenosan.blog9.fc2.com/blog-entry-121.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1f24d7536bd84abb3e486df7": {
+      "url": "http://blog-imgs-68.fc2.com/z/e/n/zenosan/201406132308598e2.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d1d84d9790e73a2eb5043aab": {
+      "url": "http://blog-imgs-68.fc2.com/z/e/n/zenosan/201406132308598e2s.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c1d0f990116804a3b2e50639": {
+      "url": "http://yads.yahoo.co.jp/js/yads.js",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6aec7b86e005b63bdfcfa515": {
+      "url": "http://zenosan.blog9.fc2.com/blog-category-1.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3e8d6361bd0cba7ab8903734": {
+      "url": "http://zenosan.blog9.fc2.com/blog-entry-120.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8f622482c5a439494c7f4614": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/2014030817453815e.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e46be13c134ae5e77e15077a": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/2014030817453815es.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ab51d3b33ab6b09b5c88e018": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/2014030817453669f.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0c3650dd45ae64281e273975": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/2014030817453669fs.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/2014030817453669fs.jpg",
+      "capture": "20140901091316",
+      "format": "image",
+      "bytes": 29244,
+      "sha256": "34468d70e9908c63e43b84270b0f2c125c2d9218889fbad37cde714a87a1ec37",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46338883896"
+    },
+    "db8a91f3d429251c857e94cf": {
+      "url": "http://zenosan.blog9.fc2.com/blog-entry-119.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "38b34c5edb44234ce3bf6be3": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/201402180046501e5.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "715c229568d5a2c95ff696af": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/201402180046501e5s.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2b5f04b4b77005a6de7cff90": {
+      "url": "http://zenosan.blog9.fc2.com/blog-entry-118.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d68b7f23beb45b7c01a912a4": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/20140210200841a2b.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4d3ec1e3b5f74060053f78a6": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/20140210200841a2bs.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4a953407eb46c266dce44c43": {
+      "url": "http://zenosan.blog9.fc2.com/blog-entry-117.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cdb457fd41da1b22a8ac3ac6": {
+      "url": "http://blog-imgs-47.fc2.com/z/e/n/zenosan/20140101161929677.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8c5b8c3254636387b206b5e5": {
+      "url": "http://blog-imgs-47.fc2.com/z/e/n/zenosan/20140101161929677s.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "763fd571ba5d6d659b7bad67": {
+      "url": "http://zenosan.blog9.fc2.com/page-1.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e4a2b48454772e2b271acd67": {
+      "url": "http://blog-imgs-61.fc2.com/z/e/n/zenosan/201308110429057ads.jpg",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6a54e4523d0e86223eaacc20": {
+      "url": "http://zenosan.blog9.fc2.com/blog-entry-116.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c7e4973ba257afdaa25de48d": {
+      "url": "http://zenosan.blog9.fc2.com/blog-entry-65.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "97a2b7e495aa35fed9a52616": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201406.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5f22a9b93a98620951a7e0aa": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201403.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d96eccd3ce411084fc2dbb54": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201402.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0f2562af6deec9c8e4d8858b": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201401.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6f25399263e9669ea6479ea4": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201312.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b71948335350f2c177a1754e": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201309.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d372e3b9e2094c2e7d6b4486": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201308.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "87801558d89cb528b1a89f42": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201307.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3893082609fd0d330d35fcb2": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201306.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "83e86e67ad97402f14c1a250": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201305.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "670de4372790626639d56f51": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201304.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "faad9c59505ea46c0e7f77d2": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201303.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "44449275720824094790fc0c": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201302.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dd0f1da05b78aeb54b32ec3a": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201301.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "da5867c767aee0e85134a37e": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201212.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "075fc1bd9a0b41e9eebe45a8": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201211.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "24e7d53146761f4e20d6fc70": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201210.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "861f6753aaf6b823ff31f6bf": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201209.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6369c36517a806eb8dd18c49": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201208.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c295bb55af00c8c0b9830f9d": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201207.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "94c4a73ee4121c919903c9f3": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201206.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6ba3f8ba9a7629ab8f68a410": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201205.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c039ece939c0e8801ee3f18c": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201204.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a77e50b0ebcfa7c3b39ac533": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201203.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fc093441376909883fc34a9d": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201202.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f1fe2688faf4701e7ed2660e": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201201.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a3990790d381541f49935c8d": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201112.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "12dbcb5f66f57a5c16d2e90c": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201111.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "51d30a61c1763ccac3f8f365": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201110.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "207432a5fe8928ad4a0d3351": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201108.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6254475e8ba9dc6afab937a5": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201105.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8ae17c7325b58c15a655a26e": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201104.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1955328c070e2b7107684e74": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201103.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "86e0907fcbb5c124d88f13ee": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201102.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1c0e902d4f1ab54bb5bc0776": {
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201101.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "afa107114d6fdbc5760f854a": {
+      "url": "http://zenosan.blog9.fc2.com/blog-category-0.html",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dc5abd37db588791a635b2ce": {
+      "url": "http://zenosan.blog9.fc2.com/?mode=friends",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dbb2e5e79374982e96feaa6f": {
+      "url": "http://admin.blog.fc2.com/i/image/janre.js",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "04c0624ca9d14d1c86c52f61": {
+      "url": "http://blog-imgs-61.fc2.com/t/e/s/test0006/fc2_bottom_bnr_close.png",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://blog-imgs-61.fc2.com/t/e/s/test0006/fc2_bottom_bnr_close.png",
+      "capture": "20140804021930",
+      "format": "image",
+      "bytes": 429,
+      "sha256": "5b20a3e55eda8ed582681eb9a05069aaaf5da9c12d9b9d6769cfc05ebb539993",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46338883896"
+    },
+    "25aa950f7b2dba1ee37f5e0f": {
+      "url": "http://static.fc2.com/js/blog/headbar_ad_load.js?genre=48&20140612",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0fc7b4cebfbab1b06b60f7fb": {
+      "url": "http://static.fc2.com/js/blog/ad_ref.js?20121115",
+      "stamp": "20140804012153",
+      "scope": "zenosan.blog9.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:c500bcb4c1d72a75b48e3f40",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://static.fc2.com/js/blog/ad_ref.js?20121115",
+      "capture": "20140804021922",
+      "format": "script",
+      "bytes": 3649,
+      "sha256": "e1156155a3ebefa4308df4dfbac8ad51c6a91196ff88c777daff52c2bcc2cbf6",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46338883896"
+    },
+    "80788b40b578bdbf571eb155": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/2014030817453815e.jpg",
+      "stamp": "20140804012153",
+      "scope": "blog-imgs-66.fc2.com/",
+      "kind": "page",
+      "provenance": "link:c500bcb4c1d72a75b48e3f40",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0b1a42396aca749850cd21fa": {
+      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/2014030817453669f.jpg",
+      "stamp": "20140804012153",
+      "scope": "blog-imgs-66.fc2.com/",
+      "kind": "page",
+      "provenance": "link:c500bcb4c1d72a75b48e3f40",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "898b7600ff9c8d57e91074e1": {
+      "url": "http://blog.fc2.com/theme-161081-48.html",
+      "stamp": "20140804012153",
+      "scope": "blog.fc2.com/",
+      "kind": "page",
+      "provenance": "link:c500bcb4c1d72a75b48e3f40",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
     }
   },
   "index": {
@@ -17327,6 +18798,26 @@
     "bosansai.blog.fc2.com/": {
       "attempts": 1,
       "error": "<urlopen error timed out>"
+    },
+    "carori.blog66.fc2.com/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "chorissu.blog23.fc2.com/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "daijiten.dip.jp/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "dwarfdwarfdwarfdwarf.blog91.fc2.com/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "eritto.blog.fc2.com/": {
+      "attempts": 1,
+      "error": "The read operation timed out"
     }
   },
   "verifiedScopes": [
@@ -17337,6 +18828,7 @@
     "ash.jp/~tukuyomi/",
     "blog.livedoor.jp/botnews/",
     "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+    "feireng.blog.fc2.com/",
     "gccs7051.blog49.fc2.com/",
     "guild.mmo-station.com/room/",
     "highlander.sokushinbutsu.com/",
@@ -17351,7 +18843,12 @@
     "sassimasen.blog43.fc2.com/",
     "slmoon.blog21.fc2.com/",
     "snkkkkk.blog15.fc2.com/",
-    "www.4gamer.net/games/042/G004203/"
+    "www.4gamer.net/games/042/G004203/",
+    "zenosan.blog9.fc2.com/"
   ],
-  "privateTargets": []
+  "privateTargets": [],
+  "lastIndexResult": {
+    "attempted": 5,
+    "succeeded": 0
+  }
 }
