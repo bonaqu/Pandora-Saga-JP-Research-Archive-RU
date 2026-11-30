@@ -6,11 +6,22 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from build_private_review import build,choose,sha,visual_refs
+from build_private_review import build,choose,sha,visual_refs,review_index
 from dom_translation import packet
 from assemble_wayback import file_hash
 
 class ReviewTests(unittest.TestCase):
+    def test_review_index_scope_and_status(self):
+        def row(scope,title,status,images,missing):
+            return {'scope':scope,'title':title,'status':status,'url':'https://example.jp/?x=1&y=2','path':'raw_import/example/clean/pages/a.html','visual':{'imageElements':images,'placeholderImages':missing}}
+        s=review_index([row('a.example/','<script>','no-compatible-edition',3,2),row('pandorasaga.com/','Русская страница','translated',5,1)])
+        self.assertIn('<details open><summary>pandorasaga.com/ — 1 / 1',s)
+        self.assertIn('a.example/ — 0 / 1',s)
+        self.assertIn('&lt;script&gt;',s)
+        self.assertNotIn('<script>',s)
+        self.assertIn('Изображения без явной заглушки: 1 / 3',s)
+        self.assertIn('Русских редакций: 1 / 2',s)
+        self.assertIn('Японский исходник',s)
     def test_visual_refs(self):
         path='raw_import/example/clean/pages/a.html'
         data=b'<img src="../assets/missing.svg" data-archive-missing="true"><img src="../assets/real.png" srcset="../assets/real.png 2x"><link rel="stylesheet" href="../assets/main.css"><div style="background:url(\'\')"></div>'
