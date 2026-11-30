@@ -1,26 +1,60 @@
 {
   "mode": "bootstrap",
-  "requests": 16,
-  "stop": "CDX HTTP 503; stopped safely",
-  "queueBefore": 1184,
-  "queueAfter": 1244,
+  "excludedRemoved": {
+    "queue": 510,
+    "indexes": 4
+  },
+  "requests": 45,
+  "stop": "request budget reached",
+  "queueBefore": 734,
+  "queueAfter": 1259,
   "statusCounts": {
-    "accepted": 15,
-    "retry": 101,
-    "pending": 1125,
+    "accepted": 24,
+    "retry": 119,
+    "pending": 1113,
     "rejected-topic": 1,
     "rejected-language": 2
   },
   "acceptedThisRun": {
-    "html": 2
+    "html": 9,
+    "image": 1,
+    "script": 1
   },
-  "cleanPages": 2,
-  "verifiedScopes": 11,
+  "cleanPages": 9,
+  "verifiedScopes": 16,
   "cdxComplete": 1,
-  "cdxChecked": 18,
+  "cdxChecked": 19,
   "cleanup": [
     {
-      "site": "ash.jp--ae32a0d9",
+      "site": "ameblo.jp-psdk--af6418f0",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "highlander.sokushinbutsu.com--9f73c85b",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "iktusn0124.web.fc2.com--a0e1eb53",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "mmofan.blog39.fc2.com--749d6539",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "mmosansaku.blog.fc2.com--d4071b84",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -32,27 +66,118 @@
       "pages": 1,
       "files": 1,
       "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "peacemaker33.blog.fc2.com--e5637d2d",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "sassimasen.blog43.fc2.com--2210ff04",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "snkkkkk.blog15.fc2.com--33c719a7",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://ash.jp/~tukuyomi/",
+      "url": "http://mmosansaku.blog.fc2.com/",
       "format": "html",
-      "capture": "20100731034441",
-      "sha256": "5a8dc10066e565f8901cd33d0d2df4fa21c6e2dafab164811e712280ece9534c",
-      "bytes": 3567
+      "capture": "20130602155805",
+      "sha256": "7ff6882c6e0a928bfe1aa20a7987d5a8587aae8113087221ec58543705f1445b",
+      "bytes": 37182
     },
     {
-      "url": "https://pandorasaga.blog.jp/archives/18252539.html",
+      "url": "https://mmofan.blog39.fc2.com/blog-entry-3220.html",
       "format": "html",
-      "capture": "20150912092641",
-      "sha256": "b58bab4089289ed1da4918c3f1346ef5d1e86da7de8e2f2fd150b2b5cbd6a555",
-      "bytes": 30702
+      "capture": "20130426095406",
+      "sha256": "ecf856384d1396c2155ed7aced925191f15c304d49d5d5c6e31b0e20187584cd",
+      "bytes": 110382
+    },
+    {
+      "url": "http://iktusn0124.web.fc2.com/",
+      "format": "html",
+      "capture": "20140804012205",
+      "sha256": "559b069f22c4bf624f6f0585bf9cc415459b3525ef309205e7fe3ef595f5d15b",
+      "bytes": 6397
+    },
+    {
+      "url": "http://peacemaker33.blog.fc2.com/",
+      "format": "html",
+      "capture": "20140804041045",
+      "sha256": "f4f588e072eab700381f28b5cfbd0886bc3747e90d356581a8d5f60fea3b7822",
+      "bytes": 38976
+    },
+    {
+      "url": "https://ameblo.jp/psdk/entry-10588590707.html",
+      "format": "html",
+      "capture": "20220518165550",
+      "sha256": "0edade2438b397cd0d36682d374e8ee86276863156715df207c119c1d0682cb9",
+      "bytes": 141229
+    },
+    {
+      "url": "https://pandorasaga.blog.jp/archives/14960558.html",
+      "format": "html",
+      "capture": "20190222021727",
+      "sha256": "d56986689f5bc98ce8e5a9900f11e4b00c823f3da676e5cc435c288c3bf2b61f",
+      "bytes": 30362
+    },
+    {
+      "url": "http://sassimasen.blog43.fc2.com/",
+      "format": "html",
+      "capture": "20081218131116",
+      "sha256": "1f29edaffa5919b58240318f89a11e7809339686b816e05ed636b9f6efdd89bb",
+      "bytes": 30925
+    },
+    {
+      "url": "http://highlander.sokushinbutsu.com/",
+      "format": "html",
+      "capture": "20090416050133",
+      "sha256": "380b9ab5c68ea239b7f3777d26b02c927463a18f18c2991778692e3708038495",
+      "bytes": 2142
+    },
+    {
+      "url": "http://snkkkkk.blog15.fc2.com/",
+      "format": "html",
+      "capture": "20190605204323",
+      "sha256": "983e90ffad4e934d03549d5eba1b2852e5c173a724762cdd9725941fc124fd46",
+      "bytes": 39389
+    },
+    {
+      "url": "https://pandorasaga.com/favicon.ico",
+      "format": "image",
+      "capture": "20101127093757",
+      "sha256": "09b4503eaf6c18c8b174b296cd4f536db9db6a687e6266326f84837e0760380e",
+      "bytes": 4662
+    },
+    {
+      "url": "http://pandorasaga.com/js/back-img.js",
+      "format": "script",
+      "capture": "20130501131918",
+      "sha256": "5b246356c57a6fbb44c6403f251b30a21fc0726b7c8f890ff2875ea9ce44e210",
+      "bytes": 260
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "sealedRun": "46335209665",
+  "sealedRun": "46336093812",
   "sealedParts": 1,
-  "sealedBytes": 28589,
+  "sealedBytes": 215536,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }
