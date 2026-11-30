@@ -51,6 +51,8 @@ def build_cloud_progress(root,ready,put,page,esc):
     if review:
         body+=table([('Повторно применённые русские редакции',review['appliedHtml']),('Текстовые узлы этих редакций',review['nodes']),('Изменившиеся хэши исходного HTML',review['changedSourceHash']),('Ручная проверка окончаний строк',review['manualLineEndingReviewHtml']),('Без применённого перевода в этой сборке',review['notAppliedInThisReview'])])
         body+='<p>'+esc(review['note'])+'</p>'
+        if 'verifiedEditorialBundles' in review:
+            body+=table([('Проверено зашифрованных редакторских пакетов',review['verifiedEditorialBundles']),('Восстановлено страниц из этих пакетов',review['verifiedEditorialPages']),('Проверено узлов в пакетах',review['verifiedEditorialNodes']),('Ошибок восстановления пакетов',review['failedEditorialBundles'])])
     previous=assembly.get('previousReview')
     if previous:
         body+='<p>Предыдущая независимая проверка: '+esc(previous['appliedHtml'])+' из '+esc(previous['assembledHtml'])+' HTML; '+esc(previous['nodes'])+' узлов. Не суммировать проверки разных сборок.</p>'
