@@ -149,6 +149,24 @@ class CloudTests(unittest.TestCase):
         self.assertEqual((q['status'],q['attempts']),('pending',0))
         for field in ('retryAfter','networkFailures','availabilityChecked','reason'):
             self.assertNotIn(field,q)
+    def test_visual_reference_priority_never_adds_or_revives(self):
+        state=fresh_state()
+        official='https://pandorasaga.com/img/main.css'
+        other='https://pandorasaga.com/img/other.css'
+        def q(url,scope,status='pending',attempts=0):
+            return {'url':url,'scope':scope,'status':status,'attempts':attempts,'kind':'asset','priority':8}
+        state['queue']={'b':q(official,'pandorasaga.com/'),'a':q(other,'pandorasaga.com/'),'foreign':q(official,'example.jp/'),'done':q(official,'pandorasaga.com/','accepted')}
+        rows=[{'url':official,'referenceCount':29},{'url':'https://pandorasaga.com/img/absent.css','referenceCount':20}]
+        self.assertEqual(visual_reference_priorities(state,rows),2)
+        self.assertEqual(set(state['queue']),{'a','b','foreign','done'})
+        self.assertEqual(state['queue']['done']['status'],'accepted')
+        self.assertNotIn('visualReferenceCount',state['queue']['foreign'])
+        self.assertEqual(choose_capture(list(state['queue'].items())[:2],0)[0],'b')
+        state['queue']['b']['attempts']=1
+        self.assertEqual(choose_capture(list(state['queue'].items())[:2],0)[0],'a')
+        self.assertEqual(visual_reference_priorities(state,[]),0)
+        self.assertNotIn('visualReferenceCount',state['queue']['b'])
+        with self.assertRaises(ValueError):visual_reference_priorities(state,[{'url':'https://example.jp/img/main.css','referenceCount':29}])
     def test_visual_asset_slots(self):
         def item(name,kind,priority=8):
             return name,{'url':'https://example.jp/'+name,'kind':kind,'priority':priority,'attempts':0}

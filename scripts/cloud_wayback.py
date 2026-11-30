@@ -271,6 +271,29 @@ def visual_asset_lane(q):
     if suffix in IMAGE_SUFFIXES:return 'image'
     return 'inert-or-unknown'
 
+def visual_reference_priorities(state, rows):
+    """Update existing official visual entries only; never add or revive URLs."""
+    weights={}
+    for row in rows:
+        u=row['url'];n=row['referenceCount']
+        if (urlsplit(u).hostname!='pandorasaga.com' or original(u)!=u or
+            visual_asset_lane({'url':u}) not in ('layout','image') or type(n) is not int or n<1 or u in weights):
+            raise ValueError('invalid visual priority record')
+        weights[u]=n
+    matched=0
+    for q in state['queue'].values():
+        q.pop('visualReferenceCount',None)
+        if q['kind']=='asset' and q['scope']=='pandorasaga.com/' and q['url'] in weights:
+            q['visualReferenceCount']=weights[q['url']]
+            matched+=1
+    return matched
+
+def capture_order(item):
+    ident,q=item
+    # A bounded four-point bonus is no stronger than one prior failed attempt.
+    bonus=min(4,q.get('visualReferenceCount',0)//5) if q['kind']=='asset' else 0
+    return (q['priority']+min(q['attempts'],3)*4-bonus,q['attempts'],ident)
+
 def choose_capture(pending,processed,roots=False):
     """Two page slots per asset slot; alternate styles/fonts and images."""
     if not roots:
@@ -283,7 +306,7 @@ def choose_capture(pending,processed,roots=False):
             primary=[(i,q) for i,q in pending if visual_asset_lane(q)==preferred]
             secondary=[(i,q) for i,q in pending if visual_asset_lane(q) in ('layout','image')]
             pending=primary or secondary or pending
-    return min(pending,key=lambda x:(x[1]['priority']+min(x[1]['attempts'],3)*4,x[1]['attempts'],x[0]))
+    return min(pending,key=capture_order)
 
 def pin_confirmed_capture(q,stamp):
     """Preserve verified dates even when the existing registry date matches."""
@@ -573,11 +596,14 @@ def run(args,fetch):
                 print('CDX error',sc,str(e)[:150],flush=True)
             checkpoint()
         state['lastIndexResult']={'attempted':index_count,'succeeded':index_succeeded}
+    priority_doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
+    if priority_doc.get('version')!=1:raise ValueError('unsupported visual priority version')
+    visual_prioritized=visual_reference_priorities(state,priority_doc['rows'])
     if not stop:fetch_pending(args.budget)
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'recoveredNetworkRetries':recovered_network,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():
