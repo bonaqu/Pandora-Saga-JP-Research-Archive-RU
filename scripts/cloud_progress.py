@@ -146,6 +146,8 @@ def build_cloud_progress(root,ready,put,page,esc):
             if 'fragmentLinks' in navigation:
                 body+=table([('Якорные переходы',navigation['fragmentLinks']),('Разрешённые фрагменты',navigation['resolvedFragments']),('Отсутствующие фрагменты',navigation['missingFragments']),('HTML с отсутствующими фрагментами',navigation['pagesWithMissingFragments']),('Текстовые директивы без проверки',navigation['textFragmentDirectives'])])
             body+='<p>'+esc(navigation['note'])+'</p>'
+        if 'reviewedPrunedHtml' in review:
+            body+=table([('HTML с проверенной проекцией после очистки',review['reviewedPrunedHtml']),('Узлы редакции, удалённые при очистке',review['reviewedPrunedNodes'])])
         if 'verifiedEditorialBundles' in review:
             body+=table([('Проверено зашифрованных редакторских пакетов',review['verifiedEditorialBundles']),('Восстановлено страниц из этих пакетов',review['verifiedEditorialPages']),('Проверено узлов в пакетах',review['verifiedEditorialNodes']),('Ошибок восстановления пакетов',review['failedEditorialBundles'])])
     pilot=assembly.get('localStaticPilot')
