@@ -10,63 +10,119 @@
     "removed": 0,
     "resetIndexes": 0
   },
-  "unrelatedGameRemoved": 34,
+  "unrelatedGameRemoved": 0,
   "requests": 45,
   "availabilityChecks": 5,
-  "availabilityHits": 0,
+  "availabilityHits": 3,
   "stop": "request budget reached",
-  "queueBefore": 1882,
-  "queueAfter": 1883,
+  "queueBefore": 1883,
+  "queueAfter": 2013,
   "statusCounts": {
-    "accepted": 67,
-    "retry": 185,
-    "pending": 1628,
+    "accepted": 78,
+    "retry": 204,
+    "pending": 1728,
     "rejected-topic": 1,
     "rejected-language": 2
   },
   "acceptedThisRun": {
-    "svg-inert": 1,
-    "image": 1
+    "html": 6,
+    "image": 5
   },
-  "cleanPages": 0,
+  "cleanPages": 6,
   "verifiedScopes": 27,
   "cdxComplete": 5,
-  "cdxChecked": 38,
+  "cdxChecked": 43,
   "cleanup": [
     {
-      "site": "game.watch.impress.co.jp-docs-updateinfo-online-316732.html-35f3ce03",
+      "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 0,
-      "files": 0,
-      "generation": "clean"
-    },
-    {
-      "site": "pandorasaga.blog.jp--a1650c45",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
+      "pages": 6,
+      "files": 11,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/ah.20161117.svg",
-      "format": "svg-inert",
-      "capture": "20170807111925",
-      "sha256": "91877832e5a278e4b1eda8cbf779e3a065a1f8cd9fcdb817cfa18513a17662c7",
-      "bytes": 5183
+      "url": "https://pandorasaga.com/support/support5_4.html",
+      "format": "html",
+      "capture": "20101127130933",
+      "sha256": "eaf9c5dc77702d6670daa8b011ad91fd50af0a4913d6ec42a2ef5207e1b9bd3b",
+      "bytes": 8627
     },
     {
-      "url": "http://parts.blog.livedoor.jp/img/face/5.gif",
+      "url": "https://pandorasaga.com/community/community3_2.html",
+      "format": "html",
+      "capture": "20101127140724",
+      "sha256": "5f339f98bd21cdc3e7d6a22e4f69e6008ea1ba047c2c21b984b731a90e12b847",
+      "bytes": 11197
+    },
+    {
+      "url": "https://pandorasaga.com/community/community1_2.html",
+      "format": "html",
+      "capture": "20101127185038",
+      "sha256": "691369274a657b1f546d9e0a6a58bf02e084d73bee24218c7afacab37934bbcb",
+      "bytes": 13925
+    },
+    {
+      "url": "https://pandorasaga.com/support/support5_2.html",
+      "format": "html",
+      "capture": "20101127140644",
+      "sha256": "db8bc12491fb57ce1f13a924899e351d375d6775d92f38ba4c70303ae8439779",
+      "bytes": 39090
+    },
+    {
+      "url": "https://pandorasaga.com/beginner/beginner5_7.html",
+      "format": "html",
+      "capture": "20101127231612",
+      "sha256": "2f7af14aa12dd1d9463976362c240a5f8f2fd7ff65069ecc7454e1fcaccba2a1",
+      "bytes": 10765
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata6_1.html",
+      "format": "html",
+      "capture": "20101128000111",
+      "sha256": "8da3d699971572a918581aa03a94f1dd5109ac88f54b6f9820c7217b6a3ceebd",
+      "bytes": 10078
+    },
+    {
+      "url": "https://pandorasaga.com/img/community/movie/movie_06a.gif",
       "format": "image",
-      "capture": "20150912093125",
-      "sha256": "d735d05b2300e3acbad670ae6d94da06196ce615733d4d9d30a0f96e5b05846e",
-      "bytes": 236
+      "capture": "20101127140919",
+      "sha256": "37cce6c4cae76860856b919174dac367befbdc244cbffb7365b4437d084fcb2c",
+      "bytes": 35556
+    },
+    {
+      "url": "https://pandorasaga.com/img/community/movie/movie_10a.gif",
+      "format": "image",
+      "capture": "20101127141302",
+      "sha256": "9459c92a12d260f0598c11bc898f885d6ad2a27bae9c86a7ccda655fab513abd",
+      "bytes": 33109
+    },
+    {
+      "url": "https://pandorasaga.com/img/index/spacer.gif",
+      "format": "image",
+      "capture": "20101127094441",
+      "sha256": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
+      "bytes": 43
+    },
+    {
+      "url": "https://pandorasaga.com/img/gamedata/pvp_img_01.jpg",
+      "format": "image",
+      "capture": "20101128004951",
+      "sha256": "2e64975c14b3a0c6e91e88b74901ae3e998adcb87d136b1c41976b78f05eafa4",
+      "bytes": 68688
+    },
+    {
+      "url": "http://pandorasaga.com/img/info_image_img/3134.jpg",
+      "format": "image",
+      "capture": "20130512205203",
+      "sha256": "c72c7899c908a3446def858e9f1146eb3f0425837a7026f4628671b072bb0526",
+      "bytes": 6442
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "sealedRun": "46341805971",
+  "sealedRun": "46342380090",
   "sealedParts": 1,
-  "sealedBytes": 6256,
+  "sealedBytes": 371197,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }

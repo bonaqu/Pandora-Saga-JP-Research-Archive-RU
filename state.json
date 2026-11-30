@@ -24,7 +24,7 @@
       "stamp": "20101127135517",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:213",
+      "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
       "attempts": 2,
@@ -35,7 +35,7 @@
       "stamp": "20101127221242",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:283",
+      "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
       "attempts": 2,
@@ -46,7 +46,7 @@
       "stamp": "20101127224723",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:296",
+      "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
       "attempts": 2,
@@ -76,7 +76,7 @@
       "stamp": "20101127234652",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:300",
+      "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
       "attempts": 2,
@@ -87,7 +87,7 @@
       "stamp": "20101127221322",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:302",
+      "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
       "attempts": 2,
@@ -154,7 +154,7 @@
       "stamp": "20101128012519",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:310",
+      "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
       "attempts": 2,
@@ -275,7 +275,7 @@
       "stamp": "20101127131006",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:214",
+      "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
       "attempts": 2,
@@ -423,10 +423,18 @@
       "stamp": "20101127185038",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:210",
-      "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "provenance": "user-confirmed-capture",
+      "priority": 3,
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/community/community1_2.html",
+      "capture": "20101127185038",
+      "format": "html",
+      "bytes": 13925,
+      "sha256": "691369274a657b1f546d9e0a6a58bf02e084d73bee24218c7afacab37934bbcb",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
     },
     "0e38b4f8a43ee56ccc4a4100": {
       "url": "https://pandorasaga.com/community/fansite_list.action",
@@ -443,20 +451,29 @@
       "stamp": "20101127131149",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:212",
-      "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "provenance": "user-confirmed-capture",
+      "priority": 3,
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "46b307eeeba996be63534b4b": {
       "url": "https://pandorasaga.com/community/community3_2.html",
       "stamp": "20101127140724",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:216",
-      "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "provenance": "user-confirmed-capture",
+      "priority": 3,
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/community/community3_2.html",
+      "capture": "20101127140724",
+      "format": "html",
+      "bytes": 11197,
+      "sha256": "5f339f98bd21cdc3e7d6a22e4f69e6008ea1ba047c2c21b984b731a90e12b847",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
     },
     "4c508030f9d4ad45e1573450": {
       "url": "https://pandorasaga.com/top/diary.html",
@@ -493,20 +510,36 @@
       "stamp": "20101127140644",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:223",
-      "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "provenance": "user-confirmed-capture",
+      "priority": 3,
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/support/support5_2.html",
+      "capture": "20101127140644",
+      "format": "html",
+      "bytes": 39090,
+      "sha256": "db8bc12491fb57ce1f13a924899e351d375d6775d92f38ba4c70303ae8439779",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
     },
     "0db54c71cf09d96fe5e0d10a": {
       "url": "https://pandorasaga.com/support/support5_4.html",
       "stamp": "20101127130933",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:224",
-      "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "provenance": "user-confirmed-capture",
+      "priority": 3,
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/support/support5_4.html",
+      "capture": "20101127130933",
+      "format": "html",
+      "bytes": 8627,
+      "sha256": "eaf9c5dc77702d6670daa8b011ad91fd50af0a4913d6ec42a2ef5207e1b9bd3b",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
     },
     "af472edd7f3c3773cde7a44c": {
       "url": "http://pandorasaga.com/index.action",
@@ -583,10 +616,18 @@
       "stamp": "20101127231612",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:292",
-      "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "provenance": "user-confirmed-capture",
+      "priority": 3,
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/beginner/beginner5_7.html",
+      "capture": "20101127231612",
+      "format": "html",
+      "bytes": 10765,
+      "sha256": "2f7af14aa12dd1d9463976362c240a5f8f2fd7ff65069ecc7454e1fcaccba2a1",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
     },
     "01d254464a493c777fad95e2": {
       "url": "https://pandorasaga.com/beginner/beginner3_4.html",
@@ -643,10 +684,18 @@
       "stamp": "20101128000111",
       "scope": "pandorasaga.com/",
       "kind": "page",
-      "provenance": "registry:305",
-      "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "provenance": "user-confirmed-capture",
+      "priority": 3,
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/gamedata/gamedata6_1.html",
+      "capture": "20101128000111",
+      "format": "html",
+      "bytes": 10078,
+      "sha256": "8da3d699971572a918581aa03a94f1dd5109ac88f54b6f9820c7217b6a3ceebd",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
     },
     "e70fdd9f94b4d104ec31072a": {
       "url": "https://pandorasaga.com/gamedata/gamedata3_1.html",
@@ -1486,8 +1535,10 @@
       "provenance": "registry:063",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": "20111008120406"
     },
     "ebeae69efb358e99018a501b": {
       "url": "http://toki.2ch.net/test/read.cgi/mmo/1310296347/",
@@ -1508,8 +1559,10 @@
       "provenance": "registry:065",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": "20111122203815"
     },
     "f404458724063c7f591cdcad": {
       "url": "http://kamome.2ch.net/test/read.cgi/net/1310523749/",
@@ -2361,8 +2414,10 @@
       "provenance": "registry:274",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "95522bbbde7ac41fd87462c5": {
       "url": "http://ameblo.jp/ougonnoyoakedan",
@@ -2533,8 +2588,10 @@
       "provenance": "registry:367",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "4f20d0edb6a9795ea580b582": {
       "url": "http://safle.blog129.fc2.com/",
@@ -2562,14 +2619,16 @@
     },
     "6d1fdbfa2719ba7aa4597f85": {
       "url": "https://pandorasaga.blog.jp/archives/18327328.html",
-      "stamp": "20101128",
+      "stamp": "20221204204735",
       "scope": "pandorasaga.blog.jp/",
       "kind": "page",
       "provenance": "registry:377",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": "20221204204735"
     },
     "933488183b29d365fe91767c": {
       "url": "https://pandorasaga.blog.jp/archives/18252539.html",
@@ -2945,8 +3004,16 @@
       "kind": "asset",
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "http://pandorasaga.com/img/info_image_img/3134.jpg",
+      "capture": "20130512205203",
+      "format": "image",
+      "bytes": 6442,
+      "sha256": "c72c7899c908a3446def858e9f1146eb3f0425837a7026f4628671b072bb0526",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
     },
     "2ab1340f401dc386e5984b42": {
       "url": "http://pandorasaga.com/img/info_image_img/1330.jpg",
@@ -3165,8 +3232,9 @@
       "kind": "asset",
       "provenance": "internal:dcc93070bb4907b5890a0910",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "17c6402a57836ce60ba3dee0": {
       "url": "https://pandorasaga.com/img/index/index_mainte.gif",
@@ -3296,8 +3364,16 @@
       "kind": "asset",
       "provenance": "internal:dcc93070bb4907b5890a0910",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/img/index/spacer.gif",
+      "capture": "20101127094441",
+      "format": "image",
+      "bytes": 43,
+      "sha256": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
     },
     "3225a219fe0b6e79f68ed4aa": {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata01_2.jpg",
@@ -3445,8 +3521,9 @@
       "kind": "asset",
       "provenance": "internal:917216739df3ea2aa6d04c4b",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "9d07e2da773e31c7fc00ee17": {
       "url": "https://pandorasaga.com/img/info_image_img/421.gif",
@@ -5420,8 +5497,9 @@
       "kind": "asset",
       "provenance": "internal:ca5151f9c81b5667a103f2ea",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "d4a490666f6c5f36949ab765": {
       "url": "http://ash.jp/~tukuyomi/img/tframe_right.jpg",
@@ -7931,9 +8009,10 @@
       "kind": "asset",
       "provenance": "internal:6bbab03118272bbad28ef292",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "f232ec80a6b5d860f6a71a8b": {
       "url": "http://blog-imgs-46.fc2.com/m/m/o/mmosansaku/20111205050039377.jpg",
@@ -11028,9 +11107,10 @@
       "kind": "asset",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "a25d9224208229ef309bb109": {
       "url": "http://blog-imgs-26-origin.fc2.com/m/m/o/mmofan/rss.png",
@@ -11406,9 +11486,10 @@
       "kind": "asset",
       "provenance": "internal:bd4597900be1fd5cd8b20034",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "e1c8d362617189faffdab4f4": {
       "url": "http://iktusn0124.web.fc2.com/bnr/ronbanner.gif",
@@ -11759,9 +11840,10 @@
       "kind": "asset",
       "provenance": "internal:aace597d5ac333f19d49b95c",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "97b2fe6a83e05afc10a22250": {
       "url": "http://peacemaker33.blog.fc2.com/blog-category-0.html",
@@ -12885,9 +12967,10 @@
       "kind": "asset",
       "provenance": "internal:0faa4f1501677be70128d7b5",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "aaa356d7abeed64d3bf301bf": {
       "url": "http://snkkkkk.blog15.fc2.com/blog-date-201905.html",
@@ -14371,9 +14454,10 @@
       "kind": "asset",
       "provenance": "internal:0843661233b4d6855c891d78",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "3d6b3a32d69763765aa20c29": {
       "url": "http://pandorasaga.blog.jp/archives/12718118.html",
@@ -14415,9 +14499,10 @@
       "kind": "asset",
       "provenance": "internal:1f9fe5f5dda91bed97699a19",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "f9d29614945c2fea51157ea5": {
       "url": "https://pandorasaga.com/img/beginner/keyboard02.gif",
@@ -14635,9 +14720,10 @@
       "kind": "asset",
       "provenance": "internal:1367565b727d41a64e47f457",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "a2d6e9a66e6ab9bec1aefcaf": {
       "url": "https://pandorasaga.com/img/beginner/beg_ss_w01.jpg",
@@ -14966,9 +15052,17 @@
       "kind": "asset",
       "provenance": "internal:05e2142d9cb644346390ab21",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "https://pandorasaga.com/img/gamedata/pvp_img_01.jpg",
+      "capture": "20101128004951",
+      "format": "image",
+      "bytes": 68688,
+      "sha256": "2e64975c14b3a0c6e91e88b74901ae3e998adcb87d136b1c41976b78f05eafa4",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
     },
     "4e79a7350fb4d56f933789c9": {
       "url": "https://pandorasaga.com/img/gamedata/pvp_img_02.jpg",
@@ -15476,9 +15570,10 @@
       "kind": "asset",
       "provenance": "internal:fd50c509a045ae460115da93",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "88865bb01682da695b9f5aa2": {
       "url": "https://pandorasaga.com/img/beginner/beg_ss_a05.jpg",
@@ -16080,9 +16175,10 @@
       "kind": "asset",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "75814b217cf27e96b34f1027": {
       "url": "https://c.stat100.ameba.jp/ameblo/assets/6986019_module.js",
@@ -18150,9 +18246,10 @@
       "kind": "asset",
       "provenance": "internal:c500bcb4c1d72a75b48e3f40",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     "0fc7b4cebfbab1b06b60f7fb": {
       "url": "http://static.fc2.com/js/blog/ad_ref.js?20121115",
@@ -18392,9 +18489,10 @@
       "kind": "asset",
       "provenance": "internal:b23a05f830dd6658953d886e",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "e529cecb9d5dd6b150b884f9": {
       "url": "http://www.inside-games.jp/base/images/navi_main07.gif",
@@ -20656,9 +20754,10 @@
       "kind": "asset",
       "provenance": "internal:0f0b38610d01fff4aa6122f9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "7eea85ae3f3f4798fc7d8744": {
       "url": "http://poporu24.blog13.fc2.com/blog-category-1.html",
@@ -20835,6 +20934,1454 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false
+    },
+    "df1a8484c348b8cc0dc4d0a4": {
+      "url": "https://pandorasaga.com/img/sub/ber_out03.jpg",
+      "stamp": "20101127130933",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:ee936ee99db67e2916b8dcab",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "370b2d5ac20e5b2ce75b851b": {
+      "url": "https://pandorasaga.com/img/sub/ber_community03.jpg",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "81bcb6ba7e7734c2e101f340": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_title1.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b3216b22a7f40059b51b07ee": {
+      "url": "https://pandorasaga.com/img/community/movie/pv_01.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "22ffbed5987f48260bc002da": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_01a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
+    },
+    "9c7829205cfc4b248c6b007e": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_title2.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "40286f124e30265d1e96608b": {
+      "url": "https://pandorasaga.com/img/community/movie/cmver_15.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fcf6606df33949ef349e0dfb": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_02a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8b5ca686acfa1f8911d59987": {
+      "url": "https://pandorasaga.com/img/community/movie/cmver_30.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "df42861f11c0e324ffebf330": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_03a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "af1a99ef73343108578b88a0": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_title3.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "60d5ed5032907edda27c65db": {
+      "url": "https://pandorasaga.com/img/community/movie/tutorial_01.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "261a321b3cb918b1a37a10b8": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_04a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
+    },
+    "9b327255ff6de66a67304b90": {
+      "url": "https://pandorasaga.com/img/community/movie/tutorial_02.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ae489b937b367763b7fe1f18": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_05a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "472826dede133a386f57f12f": {
+      "url": "https://pandorasaga.com/img/community/movie/tutorial_03.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "03bcda3515ec5e42723625e7": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_06a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "https://pandorasaga.com/img/community/movie/movie_06a.gif",
+      "capture": "20101127140919",
+      "format": "image",
+      "bytes": 35556,
+      "sha256": "37cce6c4cae76860856b919174dac367befbdc244cbffb7365b4437d084fcb2c",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
+    },
+    "79d5b8eef444b2269aa63edb": {
+      "url": "https://pandorasaga.com/img/community/movie/tutorial_04.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "41c1a6b67b050bc2c1a2c4ca": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_07a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2ee5cb220b4ef00e58dce536": {
+      "url": "https://pandorasaga.com/img/community/movie/tutorial_05.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2770f50ce7b5ed6c7f45c699": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_08a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "378818f5c4ad7f9ba0c226a5": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_title4.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "20fad0204698ad15020d6aa2": {
+      "url": "https://pandorasaga.com/img/community/movie/imgpv_01.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "588ef9b5241817da03ba6c26": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_09a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "063cc9d0aedd251855ea73db": {
+      "url": "https://pandorasaga.com/img/community/movie/imgpv_02.wmv",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "11165580ad128c897f84d577": {
+      "url": "https://pandorasaga.com/img/community/movie/movie_10a.gif",
+      "stamp": "20101127140724",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:e5e12b669a960dfc3f635f33",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "https://pandorasaga.com/img/community/movie/movie_10a.gif",
+      "capture": "20101127141302",
+      "format": "image",
+      "bytes": 33109,
+      "sha256": "9459c92a12d260f0598c11bc898f885d6ad2a27bae9c86a7ccda655fab513abd",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46342380090"
+    },
+    "71c1ed66161c4e2150498628": {
+      "url": "https://pandorasaga.com/img/sub/ber_community01.jpg",
+      "stamp": "20101127185038",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d1178afe98e7ff4830603501",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e55c785c6bacd31030f4e38a": {
+      "url": "https://pandorasaga.com/img/sub/ber_out01.jpg",
+      "stamp": "20101127140644",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b3a96e118c17016d80cf39f3",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6f1bb28f329ad394a393890a": {
+      "url": "https://pandorasaga.com/img/beginner/realm01.jpg",
+      "stamp": "20101127231612",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:6c0c83d9455cbb81f94a248b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "876f9985204fc79da55d699c": {
+      "url": "https://pandorasaga.com/img/beginner/realm02.jpg",
+      "stamp": "20101127231612",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:6c0c83d9455cbb81f94a248b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9b9a69e737498824502e790e": {
+      "url": "https://pandorasaga.com/img/beginner/realm03.jpg",
+      "stamp": "20101127231612",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:6c0c83d9455cbb81f94a248b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5e0b5c07a6b8ee0fd8513c00": {
+      "url": "https://pandorasaga.com/img/sub/ber_gamedata05.jpg",
+      "stamp": "20101128000111",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b709bb2ac23a4699b8e94253",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "163a224104e9064dff47f019": {
+      "url": "http://glorydays.me/",
+      "stamp": "20130601085917",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fdcfec515757dd99f5e1f14b": {
+      "url": "http://glorydays.me/%e3%80%8e%e5%af%be%e9%ad%94%e5%bf%8d%e3%82%a2%e3%82%b5%e3%82%ae%e3%80%9c%e6%b1%ba%e6%88%a6%e3%82%a2%e3%83%aa%e3%83%bc%e3%83%8a%e3%80%9c%e3%80%8f%e3%82%ad%e3%83%a3%e3%83%a9%e3%82%af%e3%82%bf%e3%83%bc-2/",
+      "stamp": "20160206102303",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "20b33e24079771195d25632f": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8810%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891300%ef%bd%9e-%e3%80%8c%e5%88%b6%e6%9c%8d%e3%81%ae%e8%8a%bd%e3%80%8d%e5%85%ac%e6%bc%94-2/",
+      "stamp": "20160206125926",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "819756d5427e4f10b5b22388": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8810%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891300%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0k-%e3%80%8c%e6%9c%80%e7%b5%82%e3%83%99-2/",
+      "stamp": "20160209081632",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d580f967baa3fcae2e8fda33": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8810%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891700%ef%bd%9e-%e3%80%8c%e5%88%b6%e6%9c%8d%e3%81%ae%e8%8a%bd%e3%80%8d%e5%85%ac%e6%bc%94-2/",
+      "stamp": "20160206050548",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "16a41dae09d71e4ace0e3511": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8810%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891700%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0k-%e3%80%8c%e6%9c%80%e7%b5%82%e3%83%99-2/",
+      "stamp": "20160209031303",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4b9b7572ca1fa1cfbd5e7be4": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8811%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0n%e3%80%8c%e3%81%93%e3%81%93%e3%81%ab%e3%81%a0%e3%81%a3-2/",
+      "stamp": "20160210144956",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3f94d0e2feae734dc8217c91": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8811%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%891230%ef%bd%9e-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0-3/",
+      "stamp": "20160205172040",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d4c376299445a1121a00e825": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8811%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%891230%ef%bd%9e-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0-4/",
+      "stamp": "20160205174108",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5abc05cc921c48283e94c488": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8811%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%891300%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0e-%e3%80%8c%e6%89%8b%e3%82%92%e3%81%a4-2/",
+      "stamp": "20160206011517",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0336dea576768e28b43830bf": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8811%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%891330%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a04-%e3%80%8c%e5%a4%a2%e3%82%92%e6%ad%bb-2/",
+      "stamp": "20160209044450",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7e1521473239a15cdf6af0f7": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8811%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%891700%ef%bd%9e-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0-3/",
+      "stamp": "20160205175710",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7a67d36a7edaa5fee33f30ab": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8811%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%891700%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0e-%e3%80%8c%e6%89%8b%e3%82%92%e3%81%a4-2/",
+      "stamp": "20160204132831",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2c8538b73a0d28126253c7f3": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8811%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%891730%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a04-%e3%80%8c%e5%a4%a2%e3%82%92%e6%ad%bb-2/",
+      "stamp": "20160209124156",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fce21fb21def6635408f6f45": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8812%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0h%e3%80%8c%e6%9c%80%e7%b5%82%e3%83%99%e3%83%ab%e3%81%8c-2/",
+      "stamp": "20160204100708",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "38e70fda12306df56b2b36ea": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8812%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0kii-%e3%80%8c%e3%83%a9%e3%83%a0%e3%83%8d%e3%81%ae%e9%a3%b2-2/",
+      "stamp": "20160206220425",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "efe5359be9f64156e566249e": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8812%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0n%e3%80%8c%e3%81%93%e3%81%93%e3%81%ab%e3%81%a0%e3%81%a3-2/",
+      "stamp": "20160210205114",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "11f5dcdd9e54350f166250ed": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8812%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e7%94%b0%e5%8e%9f%e7%b7%8f%e4%b8%80%e6%9c%97-%e3%80%8c%e3%83%89%ef%bd%9e%e3%81%aa-2/",
+      "stamp": "20160209075946",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a1fb670270f5c8037d0ba9d1": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8813%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0bii%e3%80%8c%e9%80%86%e4%b8%8a%e3%81%8c%e3%82%8a%e3%80%8d-2/",
+      "stamp": "20160210140727",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1f009a65e255860021f14666": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8813%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0e-%e3%80%8c%e6%89%8b%e3%82%92%e3%81%a4%e3%81%aa%e3%81%8e-2/",
+      "stamp": "20160204233145",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9fb16645681028a3fb078bdf": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8813%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf%e3%83%bc%e3%81%ae-2/",
+      "stamp": "20160204151941",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a4de764308b05e0d563ec54f": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8813%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e5%b2%a9%e6%9c%ac%e8%bc%9d%e9%9b%84-%e3%80%8c%e9%9d%92%e6%98%a5%e3%81%af%e3%81%be-2/",
+      "stamp": "20160209101411",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d69585b867993bbaecf96cb6": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8814%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0h%e3%80%8c%e6%9c%80%e7%b5%82%e3%83%99%e3%83%ab%e3%81%8c-2/",
+      "stamp": "20160205193757",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7223219a714f63e102f31187": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8814%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0m%e3%80%8creset%e3%80%8d%e5%85%ac%e6%bc%94-%e6%9f%b4-2/",
+      "stamp": "20160210193840",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "378c718150f167affa04cec8": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8814%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0s-%e3%80%8c%e5%88%b6%e6%9c%8d%e3%81%ae%e8%8a%bd%e3%80%8d-2/",
+      "stamp": "20160204103302",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "675eaba5cec59e23086edd14": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8815%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84-2/",
+      "stamp": "20160205122353",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "99c045e9520211344dc2d2e1": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8815%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0kii-%e3%80%8c%e3%83%a9%e3%83%a0%e3%83%8d%e3%81%ae%e9%a3%b2-2/",
+      "stamp": "20160205043639",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "54541af59db21bd19503357b": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8815%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0m%e3%80%8creset%e3%80%8d%e5%85%ac%e6%bc%94-2/",
+      "stamp": "20160210123449",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "26d5ef9367494b16c2ebb38d": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8816%e6%97%a5%ef%bc%88%e5%9c%9f%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0bii%e3%80%8c%e9%80%86%e4%b8%8a%e3%81%8c%e3%82%8a%e3%80%8d-2/",
+      "stamp": "20160210181108",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "69d3f9d72df33f5b5f2cb44c": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8817%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0n%e3%80%8c%e3%81%93%e3%81%93%e3%81%ab%e3%81%a0%e3%81%a3-2/",
+      "stamp": "20160210173849",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1a736f40b2a668bc73a35a66": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8817%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891230%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf-2/",
+      "stamp": "20160205212229",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f3a8579b2c60f19c29c760c3": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8817%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891700%ef%bd%9e-%e3%80%8c%e6%89%8b%e3%82%92%e3%81%a4%e3%81%aa%e3%81%8e%e3%81%aa%e3%81%8c-2/",
+      "stamp": "20160204225815",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "90b70e82e647d5cbbb174859": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8817%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891700%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf-2/",
+      "stamp": "20160206204429",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6066f8105a08ecc62f1816fe": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8818%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0h%e3%80%8c%e6%9c%80%e7%b5%82%e3%83%99%e3%83%ab%e3%81%8c-2/",
+      "stamp": "20160206050304",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "094a4af6cdae8075be59e999": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8818%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0kii-%e3%80%8c%e3%83%a9%e3%83%a0%e3%83%8d%e3%81%ae%e9%a3%b2-2/",
+      "stamp": "20160206222153",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5be3cd96e7e3015409b69ff7": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8818%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0m%e3%80%8creset%e3%80%8d%e5%85%ac%e6%bc%94-2/",
+      "stamp": "20160210131406",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "45864a7494a2d10e84ee168f": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8819%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0h%e3%80%8c%e6%9c%80%e7%b5%82%e3%83%99%e3%83%ab%e3%81%8c/",
+      "stamp": "20160125061749",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1a6b4ff6dbdb53cec3fc3942": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8819%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0h%e3%80%8c%e6%9c%80%e7%b5%82%e3%83%99%e3%83%ab%e3%81%8c-2/",
+      "stamp": "20160207010240",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c34a0aaa396725e1adbce516": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8819%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0s-%e3%80%8c%e5%88%b6%e6%9c%8d%e3%81%ae%e8%8a%bd%e3%80%8d/",
+      "stamp": "20160125030618",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7ef9dbbfe33c14562c675468": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8819%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0s-%e3%80%8c%e5%88%b6%e6%9c%8d%e3%81%ae%e8%8a%bd%e3%80%8d-2/",
+      "stamp": "20160205220802",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1d3991d5df93ed02fc9c2ddc": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8820%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84/",
+      "stamp": "20160126152949",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d2c7dd1bc9559629d02b8d90": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8820%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84-2/",
+      "stamp": "20160206192531",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0dd319bd1cbd49bfefcd4b20": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8820%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e7%a0%94%e7%a9%b6%e7%94%9f-%e3%80%8cparty%e3%81%8c%e5%a7%8b%e3%81%be%e3%82%8b%e3%82%88/",
+      "stamp": "20160126145119",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4b57a059432c5c5a1fc9b84d": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8820%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e7%a0%94%e7%a9%b6%e7%94%9f-%e3%80%8cparty%e3%81%8c%e5%a7%8b%e3%81%be%e3%82%8b-2/",
+      "stamp": "20160205201330",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fc3ab609dcd6b413092f8bcb": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8821%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84/",
+      "stamp": "20160129131853",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cea81b7350452939e332e630": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8821%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84-2/",
+      "stamp": "20160206080155",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "912f8ebddd09ae7b44990741": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8821%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e7%a0%94%e7%a9%b6%e7%94%9f-%e3%80%8cparty%e3%81%8c%e5%a7%8b%e3%81%be%e3%82%8b%e3%82%88/",
+      "stamp": "20160129162801",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0a5e5eaf952e805910786f6f": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8821%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e7%a0%94%e7%a9%b6%e7%94%9f-%e3%80%8cparty%e3%81%8c%e5%a7%8b%e3%81%be%e3%82%8b-2/",
+      "stamp": "20160205155001",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bb90d998eed7abe3c780924f": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8825%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84/",
+      "stamp": "20160204054140",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a267e5cd09002bdeb2f5665e": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8825%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84-2/",
+      "stamp": "20160205104029",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "642e04aae6e635851d092b00": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8825%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0e-%e3%80%8c%e6%89%8b%e3%82%92%e3%81%a4%e3%81%aa%e3%81%8e/",
+      "stamp": "20160204054054",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4f71878e40100f4f0c10e0bc": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8825%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0e-%e3%80%8c%e6%89%8b%e3%82%92%e3%81%a4%e3%81%aa%e3%81%8e-2/",
+      "stamp": "20160206195704",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5f5659357a5538e2ea17ee9b": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8825%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0n%e3%80%8c%e3%81%93%e3%81%93%e3%81%ab%e3%81%a0%e3%81%a3/",
+      "stamp": "20160204060239",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "69fe9fb7254ed9a63f9c4281": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8825%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0n%e3%80%8c%e3%81%93%e3%81%93%e3%81%ab%e3%81%a0%e3%81%a3-2/",
+      "stamp": "20160210200341",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2bdd4da9219d6957d32fab41": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8825%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e6%98%a5%e9%a2%a8%e4%ba%ad%e5%b0%8f%e6%9c%9d-%e3%80%8c%e3%82%a4%e3%83%b4%e3%81%af/",
+      "stamp": "20160204043209",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8ba72d2f02ad261df8271276": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8825%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e6%98%a5%e9%a2%a8%e4%ba%ad%e5%b0%8f%e6%9c%9d-%e3%80%8c%e3%82%a4%e3%83%b4%e3%81%af-2/",
+      "stamp": "20160209085156",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c38c06002e2aeed973c9ab62": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8826%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%80%8c%e5%88%b6%e6%9c%8d%e3%81%ae%e8%8a%bd%e3%80%8d%e5%85%ac%e6%bc%94/",
+      "stamp": "20160204155859",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "78e78338ee804cc765842dd5": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8826%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%80%8c%e5%88%b6%e6%9c%8d%e3%81%ae%e8%8a%bd%e3%80%8d%e5%85%ac%e6%bc%94-2/",
+      "stamp": "20160204205138",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "397f08dc29809331b6713794": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8826%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84/",
+      "stamp": "20160204053212",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ec1dc8ff003860344f98c747": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8826%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84-2/",
+      "stamp": "20160204120943",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e5efe495f481a998faa23077": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8826%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0bii%e3%80%8c%e9%80%86%e4%b8%8a%e3%81%8c%e3%82%8a%e3%80%8d/",
+      "stamp": "20160204154811",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "db9d3b7aae2a88740bf60ba2": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8826%e6%97%a5%ef%bc%88%e7%81%ab%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0bii%e3%80%8c%e9%80%86%e4%b8%8a%e3%81%8c%e3%82%8a%e3%80%8d-2/",
+      "stamp": "20160210124954",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8bc25caf16a6aece4e4e3724": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8827%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0kii-%e3%80%8c%e3%83%a9%e3%83%a0%e3%83%8d%e3%81%ae%e9%a3%b2/",
+      "stamp": "20160204195650",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f5d57de21b47ca04d0795e81": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8827%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0kii-%e3%80%8c%e3%83%a9%e3%83%a0%e3%83%8d%e3%81%ae%e9%a3%b2-2/",
+      "stamp": "20160204205421",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "af7141a9a92886cac298f669": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8827%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf%e3%83%bc%e3%81%ae/",
+      "stamp": "20160206035230",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "68c8236c58fb9714335ee93c": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8827%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf%e3%83%bc%e3%81%ae-2/",
+      "stamp": "20160204202435",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "aed2b381878f817dabda4302": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8827%e6%97%a5%ef%bc%88%e6%b0%b4%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0m%e3%80%8creset%e3%80%8d%e5%85%ac%e6%bc%94-%e8%bf%91-2/",
+      "stamp": "20160210180914",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6a0ba885a3a8128fb6a10a18": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8828%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0bii%e3%80%8c%e9%80%86%e4%b8%8a%e3%81%8c%e3%82%8a%e3%80%8d/",
+      "stamp": "20160206072255",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0cf323ebbba98d1a6f8b508f": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8828%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0bii%e3%80%8c%e9%80%86%e4%b8%8a%e3%81%8c%e3%82%8a%e3%80%8d-2/",
+      "stamp": "20160210224431",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "acfcb37bcdc413d2a9a4da07": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8828%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0h%e3%80%8c%e6%9c%80%e7%b5%82%e3%83%99%e3%83%ab%e3%81%8c/",
+      "stamp": "20160204214911",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "83349d9526a714669ee2072f": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8828%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0h%e3%80%8c%e6%9c%80%e7%b5%82%e3%83%99%e3%83%ab%e3%81%8c-2/",
+      "stamp": "20160204114513",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "79a5be86fe06c45457a9d6e8": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8828%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e7%94%b0%e5%8e%9f%e7%b7%8f%e4%b8%80%e6%9c%97-%e3%80%8c%e3%83%89%ef%bd%9e%e3%81%aa/",
+      "stamp": "20160206124010",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c7331ce565f30a10bf21738c": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8828%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e7%94%b0%e5%8e%9f%e7%b7%8f%e4%b8%80%e6%9c%97-%e3%80%8c%e3%83%89%ef%bd%9e%e3%81%aa-2/",
+      "stamp": "20160209072211",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dfd26917f09a3751b78df304": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8828%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e7%a0%94%e7%a9%b6%e7%94%9f-%e3%80%8cparty%e3%81%8c%e5%a7%8b%e3%81%be%e3%82%8b%e3%82%88/",
+      "stamp": "20160206175935",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3d977f540dc7ecd09fa23629": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8828%e6%97%a5%ef%bc%88%e6%9c%a8%ef%bc%89-%e7%a0%94%e7%a9%b6%e7%94%9f-%e3%80%8cparty%e3%81%8c%e5%a7%8b%e3%81%be%e3%82%8b-2/",
+      "stamp": "20160205145245",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f50a51a3468f44682b4f1cdc": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8829%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84/",
+      "stamp": "20160206120057",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2d65454b844b3006370badb9": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8829%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%81%b2%e3%81%be%e3%82%8f%e3%82%8a%e7%b5%84%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84-2/",
+      "stamp": "20160204194147",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "baa0fa1239fb63fbb1c12fcc": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8829%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a04%e3%80%8c%e5%a4%a2%e3%82%92%e6%ad%bb%e3%81%aa%e3%81%9b-2/",
+      "stamp": "20160209101936",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "25cbf51ca4ec5739080af424": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8829%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0n%e3%80%8c%e3%81%93%e3%81%93%e3%81%ab%e3%81%a0%e3%81%a3/",
+      "stamp": "20160204144325",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "93baa05c91e5684d73dea919": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8829%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0n%e3%80%8c%e3%81%93%e3%81%93%e3%81%ab%e3%81%a0%e3%81%a3-2/",
+      "stamp": "20160210144609",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "faae4f883e9b046d7abac38a": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8829%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0s-%e3%80%8c%e5%88%b6%e6%9c%8d%e3%81%ae%e8%8a%bd%e3%80%8d/",
+      "stamp": "20160206195049",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "71584b5ebcbae181046786e9": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8829%e6%97%a5%ef%bc%88%e9%87%91%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0s-%e3%80%8c%e5%88%b6%e6%9c%8d%e3%81%ae%e8%8a%bd%e3%80%8d-2/",
+      "stamp": "20160206062113",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c06723ae612dccc8e4deced8": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8830%e6%97%a5%ef%bc%88%e5%9c%9f%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0m%e3%80%8creset%e3%80%8d%e5%85%ac%e6%bc%94-%e4%b9%85%e4%bb%a3/",
+      "stamp": "20160206025740",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2d2a3a0485507f62b7d1a778": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8830%e6%97%a5%ef%bc%88%e5%9c%9f%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0m%e3%80%8creset%e3%80%8d%e5%85%ac%e6%bc%94-%e4%b9%85-2/",
+      "stamp": "20160210222531",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2e5a0ac75e95d8fcc73cccd1": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8830%e6%97%a5%ef%bc%88%e5%9c%9f%ef%bc%891430%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a08-%e3%80%8c%e4%bc%9a%e3%81%84%e3%81%9f%e3%81%8b/",
+      "stamp": "20160205171540",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7ed6582ceaffd7f895894c04": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8830%e6%97%a5%ef%bc%88%e5%9c%9f%ef%bc%891430%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a08-%e3%80%8c%e4%bc%9a%e3%81%84%e3%81%9f-2/",
+      "stamp": "20160209083431",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "37beba2afeefcff15536d76d": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8830%e6%97%a5%ef%bc%88%e5%9c%9f%ef%bc%891830%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a08-%e3%80%8c%e4%bc%9a%e3%81%84%e3%81%9f%e3%81%8b/",
+      "stamp": "20160204143002",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f21f88a13bc9e27a5ebeeba0": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8830%e6%97%a5%ef%bc%88%e5%9c%9f%ef%bc%891830%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a08-%e3%80%8c%e4%bc%9a%e3%81%84%e3%81%9f-2/",
+      "stamp": "20160209104959",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3bf4d78a0ea52385b7c42b8f": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8831%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891230%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf/",
+      "stamp": "20160207011449",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "99e712fa22d8937969e9749c": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8831%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891230%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf-2/",
+      "stamp": "20160206221347",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0a2b78d71f3aaf253e782854": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8831%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891330%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0b-%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84%e3%81%be/",
+      "stamp": "20160204232442",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "07492b47695773f530cdd0c4": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8831%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891330%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0b-%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84-2/",
+      "stamp": "20160209022709",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d14d0da65a66e715f1e2f90b": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8831%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891700%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf/",
+      "stamp": "20160205064841",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0dd7814fc1c61585c81f5d43": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8831%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891700%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf-2/",
+      "stamp": "20160205121422",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1777e1e71131f5484126ec9e": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8831%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891730%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0b-%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84%e3%81%be/",
+      "stamp": "20160204172720",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e5a3972447a856a31bf10962": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%8831%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%891730%ef%bd%9e-%e3%83%81%e3%83%bc%e3%83%a0b-%e3%80%8c%e3%81%9f%e3%81%a0%e3%81%84-2/",
+      "stamp": "20160209085734",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1e70d36b5364926b3a5f2581": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%884%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e3%83%81%e3%83%bc%e3%83%a0kiv%e3%80%8c%e3%82%b7%e3%82%a2%e3%82%bf%e3%83%bc%e3%81%ae-2/",
+      "stamp": "20160206235041",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2a382753b1afd87050110c6b": {
+      "url": "http://glorydays.me/%e3%80%90%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e3%80%911%e6%9c%884%e6%97%a5%ef%bc%88%e6%9c%88%ef%bc%89-%e7%a0%94%e7%a9%b6%e7%94%9f-%e3%80%8cparty%e3%81%8c%e5%a7%8b%e3%81%be%e3%82%8b%e3%82%88-2/",
+      "stamp": "20160205214912",
+      "scope": "glorydays.me/",
+      "kind": "page",
+      "provenance": "cdx:glorydays.me/",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
     }
   },
   "index": {
@@ -20999,6 +22546,36 @@
     "feireng.blog.fc2.com/": {
       "attempts": 1,
       "error": "<urlopen error timed out>"
+    },
+    "gahdis.blog8.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796093076.1451101
+    },
+    "gamehimeji.blog.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796093088.2253199
+    },
+    "glorydays.me/": {
+      "attempts": 1,
+      "cursor": "eJxVjjEOwjAMRa_C8gckKmynTe3jJCHAAEKCqbcnSZOhUoanH_t9v_Pl8fp8t1vYfucrsoMSjBoIgjRwiGkkccDcv8yPLWZkD0tQXRqtCAXudVsVeYVyE-yJTd1Q0kOLQ6Bnl2oaTqqCuNTuXmxjer-Jy_AkJyH2JDRzeWJ_TzE1Dw",
+      "complete": false,
+      "rows": 100
+    },
+    "guild.mmo-station.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "retryAfter": 1796093116.281795
+    },
+    "guild.mmo-station.com/room/4098/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "The read operation timed out",
+      "retryAfter": 1796093128.4252486
     }
   },
   "verifiedScopes": [
@@ -21033,6 +22610,6 @@
   "privateTargets": [],
   "lastIndexResult": {
     "attempted": 5,
-    "succeeded": 2
+    "succeeded": 1
   }
 }
