@@ -6,6 +6,7 @@ relative navigation does not break when only some pages are translated.
 """
 import argparse
 import hashlib
+import html
 import io
 import json
 import re
@@ -142,6 +143,12 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
             if len(rows)!=ar['cleanedHtml']:raise ValueError('Assembly page total mismatch')
             report={'version':1,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows}
             out.writestr('review-manifest.json',json.dumps(report,ensure_ascii=False,indent=2))
+            # Separate navigation index; never inject review markup into captures.
+            links=[]
+            for row in rows:
+                label='Русская редакция' if row['status']=='translated' else 'Японский исходник — редакция не применена'
+                links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+html.escape(row['url'])+'</a> — '+label+'</li>')
+            out.writestr('OPEN-PRIVATE-REVIEW.html','<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Закрытая проверка Pandora Saga</title><style>body{font:16px/1.6 sans-serif;max-width:1000px;margin:2em auto;padding:0 1em}li{overflow-wrap:anywhere}</style><h1>Закрытая проверка Pandora Saga</h1><p>Это индекс локальной проверки, не опубликованные копии. Японские страницы без применённой редакции отмечены отдельно.</p><ul>'+''.join(links)+'</ul></html>')
         with ZipFile(stage/'review.zip') as z:
             if z.testzip() is not None:raise ValueError('Review archive damaged')
         with output.open('xb') as f, (stage/'review.zip').open('rb') as src:
