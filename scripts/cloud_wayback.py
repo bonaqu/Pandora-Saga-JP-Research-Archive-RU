@@ -361,7 +361,7 @@ def migrate_scopes(state):
     # For broad legacy wiki scopes, only accepted or explicitly seeded accounts
     # may anchor a migrated scope. A platform footer is not a new game source.
     wiki_anchors={safe_scope(q['url']) for q in old.values()
-                  if q['kind']=='page' and q['scope']=='wiki.livedoor.jp/' and
+                  if q['kind']=='page' and urlsplit(q['url']).hostname=='wiki.livedoor.jp' and
                   (q['status']=='accepted' or q.get('provenance','').startswith(('registry:','search:','custom','user-confirmed-capture')))}
     def target_for(q):
         if skip(q['url']):return None
