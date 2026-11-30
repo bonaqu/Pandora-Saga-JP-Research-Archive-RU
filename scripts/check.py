@@ -283,6 +283,19 @@ assert review['changedSourceHash']<=review['appliedHtml']
 assert review['manualLineEndingReviewHtml']<=review['changedSourceHash']
 assert review['nodes']<=progress['privatePrepared']['nodes']
 assert review['failedEditorialBundles']==0
+if 'assetDecodeAudit' in review:
+    asset_audit=review['assetDecodeAudit']
+    assert asset_audit['version']==1 and asset_audit['status']=='offline-asset-decode-only'
+    assert asset_audit['assemblySha256']==assembly['privateArchiveSha256']
+    assert asset_audit['reviewSha256']==review['navigation']['archiveSha256']
+    assert asset_audit['pages']==assembly['formats']['html']
+    assert asset_audit['images']==assembly['formats'].get('image',0)
+    assert asset_audit['fonts']==assembly['formats'].get('font',0)
+    assert asset_audit['css']==assembly['formats'].get('css',0)
+    assert asset_audit['assets']==sum(asset_audit[k] for k in ('images','fonts','css'))
+    assert asset_audit['placeholderFiles']==assembly['scopes']
+    assert 0<=asset_audit['onePixelImages']<=asset_audit['images']
+    assert asset_audit['bytesChecked']>0
 if 'workload' in review:
     w=review['workload']
     assert w['sourceNodes']==review['nodes']+w['untranslatedNodes']
