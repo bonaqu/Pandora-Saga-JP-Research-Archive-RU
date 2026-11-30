@@ -75,7 +75,7 @@ def run(args,fetcher):
           try:
               while q:
                   url,kind,depth,stamp=q.popleft()
-                  if url in seen or excluded(url) or not same_scope(url,group[0][0]):continue
+                  if url in seen or excluded(url) or not permitted_resource(url,group[0][0],kind):continue
                   seen.add(url)
                   rec=m['records'].get(url,{})
                   if getattr(args,'skip_known_404',False) and rec.get('status')=='unresolved' and ('HTTP Error 404' in rec.get('error','') or 'nonhistorical replay' in rec.get('error','')):continue
@@ -94,7 +94,7 @@ def run(args,fetcher):
                       try:
                           replay='https://web.archive.org/web/'+stamp+'id_/'+quote(url,safe=":/?&=;%+,$!~*'()@[]")
                           raw,mime,charset,final,date,actual=fetcher.get(replay)
-                          if not same_scope(actual,group[0][0]):raise ValueError('redirect to another site')
+                          if not permitted_resource(actual,group[0][0],kind):raise ValueError('redirect to another site')
                           fmt,ext=classify(raw,mime,url,kind)
                           if not ext:raise ValueError(fmt)
                           rel='raw/'+key(url)+'.bin';safe_file(folder,rel).write_bytes(raw)

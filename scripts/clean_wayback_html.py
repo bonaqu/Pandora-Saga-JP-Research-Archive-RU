@@ -37,23 +37,33 @@ def clean_css(text,rewrite):
 def clean_html(raw,rec,records,missing):
     soup,enc=parse(raw,rec.get('charset'))
     rewrite=rewriter(records,rec,missing)
+    # BeautifulSoup's html.parser may interpret a legacy XHTML Content-Type
+    # declaration as a non-void meta element. Preserve its children rather
+    # than deleting the rest of the head along with the declaration.
+    for t in list(soup.find_all('meta')):
+        if t.attrs is None or t.parent is None:continue
+        if t.contents:
+            for child in list(t.contents):t.insert_before(child.extract())
     for t in list(soup.find_all(id=lambda x:x in ARCHIVE_IDS)):
         if t.parent is not None:t.decompose()
     for c in soup.find_all(string=lambda x:isinstance(x,Comment)):
         if re.search(r'FILE ARCHIVED ON|WAYBACK|playback timings|archive\.org',str(c),re.I):c.extract()
     for t in list(soup.find_all(['script','iframe','object','embed','base','applet','noscript'])):
+        if t.attrs is None or t.parent is None:continue
         if t.name in ('iframe','object','embed','applet'):
             span=soup.new_tag('span');span['class']='archive-inactive';span.string='[Исторический активный блок отключён]';t.replace_with(span)
         else:t.decompose()
     for t in list(soup.find_all('meta')):
-        if t.has_attr('charset') or t.get('http-equiv','').lower() in ('content-type','refresh','content-security-policy'):t.decompose()
+        if t.attrs is None or t.parent is None:continue
+        if t.has_attr('charset') or (t.get('http-equiv') or '').lower() in ('content-type','refresh','content-security-policy'):t.decompose()
     for t in soup.find_all('form'):
         t.name='div';t.attrs={k:v for k,v in t.attrs.items() if k in ('id','class','style')}
     for t in soup.find_all(['input','button','select','textarea']):t['disabled']='disabled'
     for t in list(soup.find_all(True)):
+        if t.attrs is None or t.parent is None:continue
         for k in list(t.attrs):
             if k.startswith('on') or k in ('action','formaction','ping','target','srcdoc','integrity','nonce','autofocus'):del t[k]
-        if t.name=='link' and not set(t.get('rel',[])) & {'stylesheet','icon','shortcut','apple-touch-icon'}:
+        if t.name=='link' and not set(t.get('rel') or []) & {'stylesheet','icon','shortcut','apple-touch-icon'}:
             t.decompose();continue
         for k in ('href','src','poster','background'):
             if not t.has_attr(k):continue
@@ -65,14 +75,14 @@ def clean_html(raw,rec,records,missing):
         # Old pages usually use src; retain only locally resolved srcset candidates.
         if t.has_attr('srcset'):
             candidates=[]
-            for item in t['srcset'].split(','):
+            for item in (t['srcset'] or '').split(','):
                 fields=item.split()
                 if fields:
                     dest=rewrite(fields[0],'asset')
                     if dest:candidates.append(' '.join([dest,*fields[1:]]))
             if candidates:t['srcset']=', '.join(candidates)
             else:del t['srcset']
-        if t.has_attr('style'):t['style']=clean_css(t['style'],rewrite)
+        if t.has_attr('style'):t['style']=clean_css(t['style'] or '',rewrite)
         if t.name=='style':t.string=clean_css(t.get_text(),rewrite)
     if not soup.html:
         html=soup.new_tag('html');nodes=list(soup.contents)
