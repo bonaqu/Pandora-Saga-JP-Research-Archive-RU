@@ -445,6 +445,35 @@ class CloudTests(unittest.TestCase):
             self.assertEqual(second['statusCounts'],first['statusCounts'])
             self.assertTrue(second['serviceCooldownActive'])
             self.assertFalse(args.package.exists())
+    def test_priority_replay_before_index_respects_stop_and_budget(self):
+        self.assertEqual(priority_replay_limit(45,12),9)
+        self.assertEqual(priority_replay_limit(5,4),0)
+        self.assertEqual(priority_replay_limit(150,0),9)
+        self.assertEqual(priority_replay_limit(1,0),0)
+        class BlockedPriority:
+            requests=0
+            seen=[]
+            def get(self,url):
+                self.requests+=1
+                _,u=snapshot_parts(url);self.seen.append(u)
+                raise StopImport('HTTP 503; stopped safely')
+            def index(self,params):raise AssertionError('CDX after stop')
+            def availability(self,url,stamp):raise AssertionError('unexpected availability request')
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='custom',url='http://pandorasaga.com/',retain=False,budget=10,index_pages=1,index_limit=10)
+            state=fresh_state();seed_mode(state,args.mode,args.url)
+            for q in state['queue'].values():q.update(status='accepted',retained=True)
+            state['verifiedScopes']=['pandorasaga.com/']
+            doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
+            u=doc['rows'][0]['url']
+            self.assertTrue(queue_add(state,u,'20101128','asset','pandorasaga.com/','internal:fixture',8))
+            save(args.state,state)
+            fetch=BlockedPriority();summary=run(args,fetch)
+            self.assertEqual(fetch.seen,[u]);self.assertEqual(summary['requests'],1)
+            self.assertEqual(summary['priorityReplayBeforeIndex'],1)
+            self.assertTrue(summary['serviceCooldownActive'])
+            second=run(args,fetch)
+            self.assertEqual(fetch.seen,[u]);self.assertEqual(second['priorityReplayBeforeIndex'],0)
     def test_cloud_end_to_end_and_resume(self):
         class Fake:
             requests=0
