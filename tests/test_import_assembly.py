@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from bs4 import BeautifulSoup
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from assemble_wayback import assemble
+from assemble_wayback import assemble,shared_static_assets,SHARED_STATIC
 from import_common import key,digest
 from clean_wayback_html import rewriter
 
@@ -65,6 +65,56 @@ class TestAssembly(unittest.TestCase):
             self.assertEqual(r['excluded'],1)
             self.assertEqual(r['scopes'],2)
             self.assertEqual(r['linkComparison'][0]['after'],1)
+    def test_reviewed_shared_platform_asset_and_provenance(self):
+        import base64,posixpath
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';b=p/'b.zip';out=p/'out.zip'
+            u='http://one.blog.fc2.com/guide.html'
+            img=next(u for u,f in SHARED_STATIC.items() if f=='image')
+            raw=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aL5sAAAAASUVORK5CYII=')
+            self.make_archive(a,[(u,('<html><body><img src="'+img+'"><a href="'+img+'">link</a></body></html>').encode(),'html','20100101000000')],scope='one.blog.fc2.com/')
+            self.make_archive(b,[(img,raw,'image','20100101000001')],scope='two.blog12.fc2.com/')
+            # make_archive uses GIF metadata by default; the shared resource is PNG.
+            with ZipFile(b) as z:members={n:z.read(n) for n in z.namelist()}
+            m=json.loads(members['raw_import/example/manifest.json'])
+            m['records'][img].update(mime='image/png',clean='assets/'+key(img)+'.png')
+            members['raw_import/example/manifest.json']=json.dumps(m).encode()
+            with ZipFile(b,'w') as z:
+                for n,v in members.items():z.writestr(n,v)
+            before=[digest(x.read_bytes()) for x in (a,b)]
+            r=assemble([a,b],out)
+            self.assertEqual(r['formats'],{'html':1,'image':1})
+            self.assertEqual(len(r['sharedStaticReferences']),1)
+            evidence=r['sharedStaticReferences'][0]
+            self.assertEqual(evidence['sourceScope'],'two.blog12.fc2.com/')
+            self.assertEqual(evidence['sha256'],digest(raw))
+            self.assertEqual(evidence['timestamp'],'20100101000001')
+            with ZipFile(out) as z:
+                n=next(n for n in z.namelist() if n.endswith('/clean/pages/'+key(u)+'.html'))
+                doc=BeautifulSoup(z.read(n),'html.parser')
+                dest=posixpath.normpath(posixpath.join(posixpath.dirname(n),doc.img['src']))
+                self.assertEqual(z.read(dest),raw)
+                self.assertFalse(doc.a.has_attr('href'))
+            self.assertEqual(before,[digest(x.read_bytes()) for x in (a,b)])
+    def test_shared_static_rejects_conflict_redirect_and_foreign_scope(self):
+        img=next(u for u,f in SHARED_STATIC.items() if f=='image')
+        rec={'actual':img,'format':'image','status':'downloaded','clean':'assets/a.png','sha256':'a','timestamp':'20100101000000'}
+        with TemporaryDirectory() as td:
+            p=Path(td)
+            groups={'one.blog.fc2.com/':(p/'one',{}),
+                    'two.blog12.fc2.com/':(p/'two',{img:rec}),
+                    'other.example.jp/':(p/'other',{})}
+            shared,_=shared_static_assets(groups)
+            self.assertIn(img,shared[p/'one'])
+            self.assertNotIn(p/'other',shared)
+            groups['three.blog.fc2.com/']=(p/'three',{img:{**rec,'sha256':'b'}})
+            shared,_=shared_static_assets(groups)
+            self.assertNotIn(p/'one',shared)
+            groups.pop('three.blog.fc2.com/')
+            groups['two.blog12.fc2.com/']=(p/'two',{img:{**rec,'actual':'https://example.jp/redirect.png'}})
+            self.assertEqual(shared_static_assets(groups),({},{}))
+            groups['two.blog12.fc2.com/']=(p/'two',{img:{**rec,'format':'html'}})
+            self.assertEqual(shared_static_assets(groups),({},{}))
     def test_redirect_alias_is_unambiguous(self):
         old='https://example.jp/old'
         new='https://example.jp/new'
