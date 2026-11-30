@@ -10,7 +10,12 @@ from import_wayback import recover
 ROOT=Path(__file__).resolve().parents[1]
 GAME=re.compile(r'パンドラ\s*サーガ|pandora\s*saga|パンサガ|ぱんさが',re.I)
 KANA=re.compile(r'[\u3041-\u3096\u30a1-\u30fa]')
-LINKS=re.compile(r'相互リンク|リンク集|友達|フレンド|クラン|ギルド|掲示板|リンク|\bリンク\b|\blinks?\b|\bbbs\b',re.I)
+LINKS=re.compile(r'相互リンク|リンク集|友達|フレンド|クラン|ギルド|掲示板|リンク|バナー|\bリンク\b|\blinks?\b|\bbbs\b',re.I)
+PRIVATE_LINK=re.compile(r'メンバー(?:専用)?掲示板|メンバー専用|メンバーのみ|ギルド(?:専用|メンバー専用)掲示板|クラン(?:専用|メンバー専用)掲示板|会員専用|パスワード(?:制|保護)|members?[- ]only',re.I)
+PRIVATE_HOSTS={'iktusn0124.bbs.fc2.com'}
+def known_private(url):
+    u=urlsplit(url)
+    return u.hostname in PRIVATE_HOSTS or u.hostname=='ash.jp' and bool(re.match(r'^/~tukuyomi/cgi-bin/gate(?:/|$)',u.path))
 PLATFORM={'wikiwiki.jp','atwiki.jp','gamerch.com','seesaawiki.jp','ameblo.jp','blog.goo.ne.jp','blog.livedoor.jp','plaza.rakuten.co.jp','jbbs.livedoor.jp','jbbs.shitaraba.net','mmo-station.com','geocities.jp','1st.geocities.jp','www.geocities.jp','kakuyomu.jp'}
 OFFICIAL=['444','213','283','296','298','300','302','304','306','308','310','312','313','307','309','311','314','214','215','188','282','285','287','290','293','294']
 LAST_YEAR=str(datetime.now(timezone.utc).year)
@@ -59,7 +64,7 @@ def within(url,sc,kind='page'):
     if u.path.rstrip('/')==prefix.rstrip('/') or u.path.startswith(prefix):return True
     return h in ('jbbs.livedoor.jp','jbbs.shitaraba.net') and u.path.startswith('/bbs/read.cgi/'+path)
 def skip(url):
-    if excluded(url) or excluded_source(url):return True
+    if excluded(url) or excluded_source(url) or known_private(url):return True
     u=urlsplit(url)
     return bool(re.search(r'(?:^|[&])(?:token|access_token|auth|session|sessionid|sid|key|password|passwd|email|code)=',u.query,re.I) or re.search(r'(?:^|[?&])(?:cmd|plugin|action)=(?:edit|diff|upload|attach|login|search|new|backup|delete|rss|trackback)',u.query,re.I)
         or re.search(r'(?:^|/)(?:edit|login|admin|wp-admin|feed|rss|config/plugin)(?:/|$)',u.path,re.I))
@@ -75,12 +80,18 @@ def relevant(soup,url,verified):
     title=soup.title.get_text(' ',strip=True) if soup.title else ''
     body=(soup.body or soup).get_text(' ',strip=True)
     return bool(GAME.search(title+' '+body[:150000]) or verified or (urlsplit(url).hostname or '')=='pandorasaga.com' or (urlsplit(url).hostname or '').endswith('.pandorasaga.com'))
+def private_targets(soup,url):
+    for t in soup.find_all('a',href=True):
+        label=t.get_text(' ',strip=True)+' '+ ' '.join(str(x.get('alt') or '') for x in t.find_all('img'))
+        target=original(t['href'],url)
+        if target and PRIVATE_LINK.search(label):yield target
+
 def candidates(soup,url):
     for t in soup.find_all('a',href=True):
         label=t.get_text(' ',strip=True)+' '+ ' '.join(str(x.get('alt') or '') for x in t.find_all('img'))
         parent=t.parent.get_text(' ',strip=True)[:300] if t.parent else ''
         target=original(t['href'],url)
-        if target and not skip(target) and safe_scope(target) and safe_scope(target)!=safe_scope(url) and (GAME.search(label) or LINKS.search(label+' '+parent)):
+        if target and not PRIVATE_LINK.search(label) and not skip(target) and safe_scope(target) and safe_scope(target)!=safe_scope(url) and (GAME.search(label) or LINKS.search(label+' '+parent)):
             yield target
 def index_parse(raw):
     records=[];cursor=None;after=False
@@ -112,7 +123,7 @@ class CloudFetcher(Fetcher):
             raise
 def queue_add(state,url,stamp='20101128',kind='page',scope_hint=None,provenance='registry',priority=20):
     ts,u=snapshot_parts(url)
-    if not u or skip(u):return False
+    if not u or skip(u) or u in state.get('privateTargets',[]):return False
     sc=scope_hint or safe_scope(u)
     if not sc or excluded_source_host(sc.split('/',1)[0]):return False
     external=not within(u,sc,kind)
@@ -176,7 +187,15 @@ def prune_excluded(state):
     for sc in indexes:del state['index'][sc]
     state['verifiedScopes']=[sc for sc in state['verifiedScopes'] if not excluded_source_host(sc.split('/',1)[0])]
     return {'queue':len(removed),'indexes':len(indexes)}
-def fresh_state():return {'version':1,'queue':{},'index':{},'verifiedScopes':[]}
+def prune_private(state):
+    private=set(state.get('privateTargets',[]))
+    remove=[i for i,q in state['queue'].items() if known_private(q['url']) or q['url'] in private or q.get('actual') and (known_private(q['actual']) or q['actual'] in private)]
+    for i in remove:del state['queue'][i]
+    scopes=[sc for sc in state['index'] if sc.split('/',1)[0] in PRIVATE_HOSTS]
+    for sc in scopes:del state['index'][sc]
+    state['verifiedScopes']=[sc for sc in state['verifiedScopes'] if sc.split('/',1)[0] not in PRIVATE_HOSTS]
+    return len(remove)
+def fresh_state():return {'version':1,'queue':{},'index':{},'verifiedScopes':[],'privateTargets':[]}
 def save(path,obj):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(path)
 def replay(q):
@@ -185,6 +204,7 @@ def run(args,fetch):
     state=json.loads(args.state.read_text(encoding='utf-8')) if args.state.exists() else fresh_state()
     assert state['version']==1
     removed=prune_excluded(state)
+    private_removed=prune_private(state)
     seed_mode(state,args.mode,args.url)
     if args.retain:
         for q in state['queue'].values():
@@ -196,7 +216,7 @@ def run(args,fetch):
     if args.mode=='notice_6729':selected_urls={q['url'] for q in selection['queue'].values()}
     else:selected_urls=None
     def eligible(q):
-        if skip(q['url']) or excluded_source_host(q['scope'].split('/',1)[0]):return False
+        if skip(q['url']) or q['url'] in state.get('privateTargets',[]) or excluded_source_host(q['scope'].split('/',1)[0]):return False
         if args.mode in ('all_jp_sources','bootstrap','discover_new_jp_sites'):return True
         if selected_urls is not None:return q['url'] in selected_urls or q['kind']=='asset' and q['scope'] in selected_scopes
         return q['scope'] in selected_scopes
@@ -205,10 +225,12 @@ def run(args,fetch):
     def checkpoint():
         state['verifiedScopes']=sorted(verified);save(args.state,state)
     def capture(q):
+        nonlocal private_removed
         q['attempts']+=1
         raw,mime,charset,final,stamp,actual=fetch.get(replay(q))
         if sum(x['bytes'] for x in reports)+len(raw)>64*1024*1024:raise StopImport('raw byte budget reached')
         if excluded_source(actual):raise ValueError('redirect to excluded domain')
+        if known_private(actual) or actual in state.get('privateTargets',[]):raise ValueError('redirect to member-only resource')
         if q.get('externalAsset'):
             if urlsplit(actual)[1:]!=urlsplit(q['url'])[1:]:raise ValueError('external asset redirected to a different resource')
         elif not within(actual,q['scope'],q['kind']):raise ValueError('redirect outside intended site')
@@ -221,6 +243,8 @@ def run(args,fetch):
             if not relevant(soup,actual,q['scope'] in verified):
                 q.update(status='rejected-topic',reason='no game evidence');return
             verified.add(q['scope'])
+            state['privateTargets']=sorted(set(state.get('privateTargets',[]))|set(private_targets(soup,actual)))
+            private_removed+=prune_private(state)
             for u,k in links(soup,actual):
                 queue_add(state,u,stamp,k,q['scope'],'internal:'+key(q['url']),15 if k=='page' else 8)
             for u in candidates(soup,actual):
@@ -300,7 +324,7 @@ def run(args,fetch):
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'requests':fetch.requests,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'requests':fetch.requests,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():
