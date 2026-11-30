@@ -6,144 +6,67 @@
   },
   "privateRemoved": 0,
   "scopeMigration": {
-    "moved": 54,
-    "removed": 6,
-    "resetIndexes": 3
+    "moved": 0,
+    "removed": 0,
+    "resetIndexes": 0
   },
+  "unrelatedGameRemoved": 34,
   "requests": 45,
   "availabilityChecks": 5,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 1682,
-  "queueAfter": 1916,
+  "queueBefore": 1882,
+  "queueAfter": 1883,
   "statusCounts": {
     "accepted": 67,
-    "retry": 166,
-    "pending": 1680,
+    "retry": 185,
+    "pending": 1628,
     "rejected-topic": 1,
     "rejected-language": 2
   },
   "acceptedThisRun": {
-    "html": 5,
-    "image": 4,
-    "svg-inert": 1
+    "svg-inert": 1,
+    "image": 1
   },
-  "cleanPages": 5,
+  "cleanPages": 0,
   "verifiedScopes": 27,
-  "cdxComplete": 3,
-  "cdxChecked": 33,
+  "cdxComplete": 5,
+  "cdxChecked": 38,
   "cleanup": [
-    {
-      "site": "game.watch.impress.co.jp-docs-20081031-on1031.htm-d4a23b39",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 2,
-      "generation": "clean"
-    },
     {
       "site": "game.watch.impress.co.jp-docs-updateinfo-online-316732.html-35f3ce03",
       "status": "cleaned",
-      "pages": 1,
+      "pages": 0,
+      "files": 0,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.blog.jp--a1650c45",
+      "status": "cleaned",
+      "pages": 0,
       "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "poporu24.blog13.fc2.com--fb48f66d",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "www.4gamer.net-games-042-G004203--1897d4da",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 3,
-      "generation": "clean"
-    },
-    {
-      "site": "www.inside-games.jp-article-2007-12-10-25626.html-0c628407",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 2,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://www.inside-games.jp/article/2007/12/10/25626.html",
-      "format": "html",
-      "capture": "20091223210518",
-      "sha256": "091d7c94cf5f77f4030ab1a9a7be2ca2e306add60472f063372be1ea120fea67",
-      "bytes": 42220
-    },
-    {
-      "url": "https://www.4gamer.net/games/042/G004203/20090416008/",
-      "format": "html",
-      "capture": "20090419161111",
-      "sha256": "c596b8af024013f09b543ee36013d5f6648782f638a00ceb5a9a70b9b2474163",
-      "bytes": 100097
-    },
-    {
-      "url": "https://game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
-      "format": "html",
-      "capture": "20170808045725",
-      "sha256": "1a3d328d9efca18cb67d0cda9cfd4529b3ba9a1d3f096c66702fde8df389eafd",
-      "bytes": 126078
-    },
-    {
-      "url": "https://game.watch.impress.co.jp/docs/20081031/on1031.htm",
-      "format": "html",
-      "capture": "20081211172432",
-      "sha256": "aa21ce1eebba780b7dba485c141a8d0ca5bf00354c55209112597185a33f1258",
-      "bytes": 66571
-    },
-    {
-      "url": "http://poporu24.blog13.fc2.com/",
-      "format": "html",
-      "capture": "20190806133603",
-      "sha256": "33b277b0ac99e0948847202cbff476bf4caf5a0ce9d7539984913d2a8696f522",
-      "bytes": 31133
-    },
-    {
-      "url": "http://parts.blog.livedoor.jp/img/cmn/clip_16_16_w.gif",
-      "format": "image",
-      "capture": "20100205131503",
-      "sha256": "f8f9959e4f7ba55f057b974afd57bed9877b705ea03e4d3462954ed21025a3a3",
-      "bytes": 391
-    },
-    {
-      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu126.gif",
-      "format": "image",
-      "capture": "20141213004155",
-      "sha256": "68d4d47b04d127de8333a3e4b6ae9a44abbe12d5766c905a00977b3277144f62",
-      "bytes": 15876
-    },
-    {
-      "url": "http://www.4gamer.net/games/040/G004099/20090418003/TN/018.gif",
-      "format": "image",
-      "capture": "20210922153740",
-      "sha256": "126c23ab4615e1d340547bbe321666c85dcf5d67dff921ad069a1489c1a02a23",
-      "bytes": 10852
-    },
-    {
-      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/gmw.20161117.svg",
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/ah.20161117.svg",
       "format": "svg-inert",
-      "capture": "20170807111918",
-      "sha256": "afb5a55faec1a65400043fd00d9ba5e781bf15dc39d6176341f751adf32d6a2d",
-      "bytes": 4723
+      "capture": "20170807111925",
+      "sha256": "91877832e5a278e4b1eda8cbf779e3a065a1f8cd9fcdb817cfa18513a17662c7",
+      "bytes": 5183
     },
     {
-      "url": "http://www.4gamer.net/games/040/G004096/20090415039/TN/020.jpg",
+      "url": "http://parts.blog.livedoor.jp/img/face/5.gif",
       "format": "image",
-      "capture": "20110729195517",
-      "sha256": "7f6ea3736b46cf713e945300e4d1f35349cebf729d0accd23d5aa2ee376be713",
-      "bytes": 4403
+      "capture": "20150912093125",
+      "sha256": "d735d05b2300e3acbad670ae6d94da06196ce615733d4d9d30a0f96e5b05846e",
+      "bytes": 236
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "sealedRun": "46340213516",
+  "sealedRun": "46341805971",
   "sealedParts": 1,
-  "sealedBytes": 302691,
+  "sealedBytes": 6256,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }

@@ -1276,7 +1276,7 @@
       "provenance": "registry:023",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "8008d4ffdd6ffc6f9861d939": {
@@ -1475,7 +1475,7 @@
       "provenance": "registry:062",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "71bafedc68d3651c6f8c1a0d": {
@@ -1616,8 +1616,10 @@
       "provenance": "registry:192",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "814802491bd9746968882360": {
       "url": "http://yuzuru.2ch.net/test/read.cgi/mmoqa/1289993769/",
@@ -1933,7 +1935,7 @@
       "provenance": "registry:242",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "62b5947893914c715ed55b52": {
@@ -1944,8 +1946,8 @@
       "provenance": "registry:243",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>"
     },
     "33464ee46a76f8ef505d0942": {
       "url": "http://perlpink.blog121.fc2.com/",
@@ -2208,7 +2210,7 @@
       "provenance": "registry:262",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "8306fc991756505054322c8d": {
@@ -2292,8 +2294,10 @@
       "provenance": "registry:269",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "28c9e0bac3498d5490e31c07": {
       "url": "http://www11.atpages.jp/pleasure/",
@@ -2379,7 +2383,7 @@
       "provenance": "registry:276",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "5b625c9b029a0cdc0e224a7d": {
@@ -2390,7 +2394,7 @@
       "provenance": "registry:277",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "39c26333e85e6752529b6d77": {
@@ -2423,8 +2427,10 @@
       "provenance": "registry:356",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "df348fc3e78e8a465e585dbb": {
       "url": "https://seesaawiki.jp/w/caster5mg2007/bbs/6891/",
@@ -2538,8 +2544,10 @@
       "provenance": "registry:368",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "e7123d66e69506628fe9e2f0": {
       "url": "http://kunkungoodsmell.blog92.fc2.com/",
@@ -2775,8 +2783,9 @@
       "kind": "asset",
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "47236472a947d5597c97cb00": {
       "url": "http://pandorasaga.com/community/community3_2.html",
@@ -2864,8 +2873,9 @@
       "kind": "asset",
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "1c98c623f93fdc6483133541": {
       "url": "http://pandorasaga.com/img/info_image_img/3493.gif",
@@ -2874,8 +2884,9 @@
       "kind": "asset",
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "a6df71378bd240f45fcc774b": {
       "url": "http://pandorasaga.com/img/info_image_img/3491.jpg",
@@ -2964,8 +2975,9 @@
       "kind": "asset",
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     "da78c6cc34262c45ec23b818": {
       "url": "http://pandorasaga.com/img/sub/go_back.jpg",
@@ -3483,8 +3495,9 @@
       "kind": "asset",
       "provenance": "internal:9fab2b5fc228d69f48ea05d3",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "d9f3e6b76a228eecccf4aaf3": {
       "url": "https://pandorasaga.com/img/gamedata/job_mage_t.jpg",
@@ -7249,9 +7262,10 @@
       "kind": "asset",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "1f3a94c73dea980f8bc92d96": {
       "url": "http://pandorasaga.blog.jp/site.css?_=20140425152133",
@@ -7260,9 +7274,10 @@
       "kind": "asset",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "3a8accdb6821e276f708068d": {
       "url": "http://parts.blog.livedoor.jp/js/emoji.js",
@@ -7456,9 +7471,17 @@
       "kind": "asset",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://parts.blog.livedoor.jp/img/face/5.gif",
+      "capture": "20150912093125",
+      "format": "image",
+      "bytes": 236,
+      "sha256": "d735d05b2300e3acbad670ae6d94da06196ce615733d4d9d30a0f96e5b05846e",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46341805971"
     },
     "92221fe4e73e2d527c13c775": {
       "url": "http://parts.blog.livedoor.jp/js/comment_loop.js",
@@ -7753,9 +7776,10 @@
       "kind": "asset",
       "provenance": "internal:6bbab03118272bbad28ef292",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "b3eeb3ae05431b57f1c465f5": {
       "url": "http://mmosansaku.blog.fc2.com/blog-entry-198.html",
@@ -11248,9 +11272,10 @@
       "kind": "asset",
       "provenance": "internal:bd4597900be1fd5cd8b20034",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "9c780a8b950e649a1c41b217": {
       "url": "http://iktusn0124.web.fc2.com/link.html",
@@ -12186,9 +12211,10 @@
       "kind": "asset",
       "provenance": "internal:98145c679e2663889e587a24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "891dec3821f2e2c464971b8b": {
       "url": "https://code.jquery.com/jquery-1.11.3.min.js",
@@ -13895,17 +13921,6 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "283a3706591e6f2049e69a21": {
-      "url": "http://www.4gamer.net/games/032/G003251/20090427022/TN/001.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
     "1dcdfd7699cf3acba5069a50": {
       "url": "http://www.4gamer.net/tags/TS/TS001/screenshot_5.gif",
       "stamp": "20090429001234",
@@ -13913,53 +13928,10 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "5cfe406dd9254f8ef0fd40ca": {
-      "url": "http://www.4gamer.net/games/017/G001723/20090416064/TN/001.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "c467e695e01ef1ff435dd3b6": {
-      "url": "http://www.4gamer.net/games/082/G008213/20090413001/TN/018.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "3cb4768d590f96d4b4d1636a": {
-      "url": "http://www.4gamer.net/games/017/G001723/20090403034/TN/001.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "b47e3465f67251ee93822148": {
-      "url": "http://www.4gamer.net/games/044/G004485/20090329001/TN/001.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "aa85d73662542fff13205c5b": {
       "url": "http://www.4gamer.net/tags/TS/TS007/screenshot_5.gif",
@@ -13972,97 +13944,8 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "5c3a9d3563d30e4aaf210fa7": {
-      "url": "http://www.4gamer.net/games/050/G005070/20090427031/TN/001.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "20164ff50ab5d9a61698a4fd": {
-      "url": "http://www.4gamer.net/games/080/G008001/20090420036/TN/067.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "c392526675f3e2247b2b63f9": {
-      "url": "http://www.4gamer.net/games/049/G004990/20090414020/TN/001.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "0b408b275d8aa5cdec1e909d": {
-      "url": "http://www.4gamer.net/games/039/G003971/20090406004/TN/034.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "retry",
-      "attempts": 1,
-      "externalAsset": true,
-      "reason": "<urlopen error timed out>"
-    },
-    "4d480f869d3fee8903f44bfd": {
-      "url": "http://www.4gamer.net/games/022/G002229/20090427049/TN/013.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
     "794c3a9c0de6f766583a2f33": {
       "url": "http://www.4gamer.net/tags/TS/TS008/screenshot_5.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "94076fcb5be99e041acfad22": {
-      "url": "http://www.4gamer.net/games/084/G008459/20090421070/TN/001.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "df43d956e9d3110e0d1007a9": {
-      "url": "http://www.4gamer.net/games/074/G007471/20090416042/TN/001.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "4449a04d328aaf95af07baa3": {
-      "url": "http://www.4gamer.net/games/030/G003061/20090416059/TN/001.jpg",
       "stamp": "20090429001234",
       "scope": "www.4gamer.net/games/042/G004203/",
       "kind": "asset",
@@ -14262,138 +14145,6 @@
     },
     "95f35968488a3665bb81fd98": {
       "url": "http://www.4gamer.net/image/line_solid_bold_568.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "82243a70071a81d2c32586a3": {
-      "url": "http://www.4gamer.net/games/038/G003892/20090428102/TN/001.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "367a635f7cc3d04c083f5df5": {
-      "url": "http://www.4gamer.net/games/040/G004083/20090427026/TN/001.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "c013d28e46d23cc87ea8c2c3": {
-      "url": "http://www.4gamer.net/games/029/G002968/20090424033/TN/001.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "712f75f0c2cec313a3d0d7de": {
-      "url": "http://www.4gamer.net/games/040/G004099/20090425003/TN/022.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "4e78c1a02e57eb84a67fd867": {
-      "url": "http://www.4gamer.net/games/089/G008959/20090426001/TN/001.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "589c7986945e90e55910455a": {
-      "url": "http://www.4gamer.net/games/040/G004032/20090427040/TN/001.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "d75bc0ca8128c69901916f0d": {
-      "url": "http://www.4gamer.net/games/082/G008261/20090424034/TN/030.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "d4b24f49f860432291a255a7": {
-      "url": "http://www.4gamer.net/games/077/G007794/20090423002/TN/001.gif",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "873c18e5195a178be49ddda0": {
-      "url": "http://www.4gamer.net/games/014/G001412/TN/385.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "9aaa65fab436bf6b3dd33b4a": {
-      "url": "http://www.4gamer.net/games/049/G004990/TN/036.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "24d30e6deac58d877d3afd31": {
-      "url": "http://www.4gamer.net/games/086/G008646/TN/113.jpg",
-      "stamp": "20090429001234",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:6bf061f03f4cc94a6cabdd24",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "bf95d943b2dff2ee11e6fb0b": {
-      "url": "http://www.4gamer.net/games/029/G002968/TN/183.jpg",
       "stamp": "20090429001234",
       "scope": "www.4gamer.net/games/042/G004203/",
       "kind": "asset",
@@ -15602,9 +15353,10 @@
       "kind": "asset",
       "provenance": "internal:437ecd92988e8fa2052e21aa",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "b495ff3aa1d2b2ea6fcaad1c": {
       "url": "http://pandorasaga.com/img/community/movie/imgpv_01.wmv",
@@ -16856,9 +16608,10 @@
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "2e17b97bf43f9410213aa15d": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-60.png?rlrrWzJp_nxx",
@@ -17619,9 +17372,10 @@
       "kind": "asset",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "52ad2819a454167e94a18e80": {
       "url": "http://blog-imgs-61.fc2.com/t/e/s/test0006/fc2_bottom_bnr_close.png",
@@ -17674,9 +17428,10 @@
       "kind": "asset",
       "provenance": "internal:c500bcb4c1d72a75b48e3f40",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "f8677195bb50bd4a6d583236": {
       "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
@@ -17707,9 +17462,10 @@
       "kind": "asset",
       "provenance": "internal:c500bcb4c1d72a75b48e3f40",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "d1d84d9790e73a2eb5043aab": {
       "url": "http://blog-imgs-68.fc2.com/z/e/n/zenosan/201406132308598e2s.jpg",
@@ -18458,9 +18214,11 @@
       "provenance": "registry:445",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "b9e880fb307dfbe4138d1a31": {
       "url": "https://www.4gamer.net/games/042/G004203/20090416008/",
@@ -18911,28 +18669,6 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "807252f526f8fc305ac078e1": {
-      "url": "http://www.4gamer.net/games/005/G000546/20090327067/TN/001.jpg",
-      "stamp": "20090419161111",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:26674b9eea3a87e05278bf80",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "95e05283a854bc70c1b35f9e": {
-      "url": "http://www.4gamer.net/games/080/G008001/20090319002/TN/001.jpg",
-      "stamp": "20090419161111",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:26674b9eea3a87e05278bf80",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
     "b6791b7a6b22feb68e0a0a2b": {
       "url": "http://www.4gamer.net/games/042/G004203/20090326045/",
       "stamp": "20090419161111",
@@ -19187,100 +18923,6 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "152c98ce51108d74b31cbafa": {
-      "url": "http://www.4gamer.net/games/040/G004099/20090418003/TN/018.gif",
-      "stamp": "20090419161111",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:26674b9eea3a87e05278bf80",
-      "priority": 8,
-      "status": "accepted",
-      "attempts": 1,
-      "externalAsset": true,
-      "actual": "http://www.4gamer.net/games/040/G004099/20090418003/TN/018.gif",
-      "capture": "20210922153740",
-      "format": "image",
-      "bytes": 10852,
-      "sha256": "126c23ab4615e1d340547bbe321666c85dcf5d67dff921ad069a1489c1a02a23",
-      "retained": true,
-      "period": "post-service-capture",
-      "retainedRun": "46340213516"
-    },
-    "178296c4d8ea609e488587c5": {
-      "url": "http://www.4gamer.net/games/036/G003691/20090417015/TN/001.jpg",
-      "stamp": "20090419161111",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:26674b9eea3a87e05278bf80",
-      "priority": 8,
-      "status": "retry",
-      "attempts": 1,
-      "externalAsset": true,
-      "reason": "<urlopen error [Errno 111] Connection refused>"
-    },
-    "91461b3214639c4a364bb59c": {
-      "url": "http://www.4gamer.net/games/050/G005019/20090416057/TN/021.jpg",
-      "stamp": "20090419161111",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:26674b9eea3a87e05278bf80",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "159bcb5b830f9bbe46a8014b": {
-      "url": "http://www.4gamer.net/games/040/G004096/20090415039/TN/020.jpg",
-      "stamp": "20090419161111",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:26674b9eea3a87e05278bf80",
-      "priority": 8,
-      "status": "accepted",
-      "attempts": 1,
-      "externalAsset": true,
-      "actual": "http://www.4gamer.net/games/040/G004096/20090415039/TN/020.jpg",
-      "capture": "20110729195517",
-      "format": "image",
-      "bytes": 4403,
-      "sha256": "7f6ea3736b46cf713e945300e4d1f35349cebf729d0accd23d5aa2ee376be713",
-      "retained": true,
-      "period": "historical",
-      "retainedRun": "46340213516"
-    },
-    "5c13aaa762c6d81370ddb051": {
-      "url": "http://www.4gamer.net/games/072/G007207/20090416063/TN/043.jpg",
-      "stamp": "20090419161111",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:26674b9eea3a87e05278bf80",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "e66c02ff97c8958705e37650": {
-      "url": "http://www.4gamer.net/games/024/G002426/20090414009/TN/001.gif",
-      "stamp": "20090419161111",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:26674b9eea3a87e05278bf80",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
-    "2cadaf97c0cf6e0d8170e380": {
-      "url": "http://www.4gamer.net/games/023/G002336/20090410070/TN/001.gif",
-      "stamp": "20090419161111",
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "kind": "asset",
-      "provenance": "internal:26674b9eea3a87e05278bf80",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
-    },
     "9ef78469cd2f98e07c25950e": {
       "url": "https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js",
       "stamp": "20170808045725",
@@ -19400,9 +19042,17 @@
       "kind": "asset",
       "provenance": "internal:13453b501505560f8eb265af",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/ah.20161117.svg",
+      "capture": "20170807111925",
+      "format": "svg-inert",
+      "bytes": 5183,
+      "sha256": "91877832e5a278e4b1eda8cbf779e3a065a1f8cd9fcdb817cfa18513a17662c7",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46341805971"
     },
     "e9bbb86b0623f74a680f33d6": {
       "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/avw.20161117.svg",
@@ -20028,9 +19678,10 @@
       "kind": "asset",
       "provenance": "internal:13453b501505560f8eb265af",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "c859fb1f8513c22c525b9d82": {
       "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu207.gif",
@@ -20095,9 +19746,10 @@
       "kind": "asset",
       "provenance": "internal:13453b501505560f8eb265af",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "44524385ad458cff92739515": {
       "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu045.gif",
@@ -20152,9 +19804,10 @@
       "kind": "asset",
       "provenance": "internal:13453b501505560f8eb265af",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "5e3996a7b820d94c51b26305": {
       "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu099.gif",
@@ -20208,9 +19861,10 @@
       "kind": "asset",
       "provenance": "internal:13453b501505560f8eb265af",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "1fc88cd783940a0e51f9c604": {
       "url": "http://yads.c.yimg.jp/js/yads-async.js",
@@ -20219,9 +19873,10 @@
       "kind": "asset",
       "provenance": "internal:13453b501505560f8eb265af",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "419bda94b3cf98e4b5148bf0": {
       "url": "http://g2.hangame.co.jp/community/noticebbs.nhn?m=read&gameid=G2_NOTICE&docid=706131",
@@ -21169,6 +20824,17 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false
+    },
+    "90d25f5e0f85c88d47876807": {
+      "url": "http://www.inside-games.jp/article/2007/12/10/25626.html",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "page",
+      "provenance": "cdx:www.inside-games.jp/article/2007/12/10/25626.html",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
     }
   },
   "index": {
@@ -21309,6 +20975,30 @@
       "cursor": null,
       "complete": true,
       "rows": 1
+    },
+    "game.watch.impress.co.jp/docs/updateinfo/online/316732.html": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "www.inside-games.jp/article/2007/12/10/25626.html": {
+      "attempts": 1,
+      "cursor": null,
+      "complete": true,
+      "rows": 1
+    },
+    "blog.livedoor.jp/mmo_matome/archives/1477121.html": {
+      "attempts": 1,
+      "cursor": null,
+      "complete": true,
+      "rows": 0
+    },
+    "eritto.blog25.fc2.com/": {
+      "attempts": 1,
+      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+    },
+    "feireng.blog.fc2.com/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
     }
   },
   "verifiedScopes": [
@@ -21342,7 +21032,7 @@
   ],
   "privateTargets": [],
   "lastIndexResult": {
-    "attempted": 2,
+    "attempted": 5,
     "succeeded": 2
   }
 }
