@@ -78,6 +78,29 @@ def verified_packets(export, source_dir, cert, secret, stage):
                 raise ValueError('Unexpected export entries')
     return result,report
 
+# Reviewed deletion-only cleaning change for one exact archived capture. The
+# original editor packet includes 13 form/advertising nodes removed by assembly.
+# Neither an unbound legacy packet nor another capture may use this exception.
+PRUNED_CAPTURE = (
+    'eff8383e8e5c1f63080c82502e312f4e023058d5326ff5cb1e69f3172d270be8',
+    '7afb5a3c07024294a8c39eb87dee44807f508a0f3ec17800c8cfe64bda24e278',
+    '82e31c0b62b769c050ffd30da845ca2341815c7dc57caf787be54f46f86d63d5',
+)
+PRUNED_IDS = frozenset((48,49,50,51,64,244,245,246,365,366,367,368,369))
+
+def rebase_reviewed_pruning(old,source,bound):
+    if (bound,old.get('sha256'),file_hash(source))!=PRUNED_CAPTURE:
+        raise ValueError('No matching reviewed cleaning projection')
+    entries=old['entries']
+    if len(entries)!=370 or any(e['id']!=i for i,e in enumerate(entries)):
+        raise ValueError('Unexpected original ordered nodes')
+    projected=[dict(e,id=i) for i,e in enumerate(e for e in entries if e['id'] not in PRUNED_IDS)]
+    # The existing strict rebase verifies all remaining node identities and text.
+    current=rebase_packet({**old,'entries':projected},source)
+    if len(current['entries'])!=357:
+        raise ValueError('Unexpected projected node count')
+    return current
+
 def choose(packets, source, raw_hash, double_cr=False):
     """Use only exact capture-bound cloud candidates; legacy text must match.
     Conflicting compatible translations are never picked silently.
@@ -89,8 +112,10 @@ def choose(packets, source, raw_hash, double_cr=False):
         try:
             try:current=rebase_packet(old,source)
             except ValueError:
-                if not double_cr:continue
-                current=rebase_packet(old,source,allow_double_cr=True);used_double=True
+                try:current=rebase_reviewed_pruning(old,source,bound)
+                except ValueError:
+                    if not double_cr:continue
+                    current=rebase_packet(old,source,allow_double_cr=True);used_double=True
         except ValueError:continue
         matches.append((current,used_double,label,old['sha256']!=current['sha256'],bound is not None))
     # Prefer authenticated cloud editions over legacy V7 if both match.
@@ -300,6 +325,8 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                             pack,used,label,changed,_=match
                             dest=stage/'translated.html';apply(src,pack,dest);data=dest.read_bytes()
                             row.update(nodes=len(pack['entries']),edition=label,changedSourceHash=changed,reviewedDoubleCr=used)
+                            if (records[p]['sha256']==PRUNED_CAPTURE[0] and row['sourceSha256']==PRUNED_CAPTURE[2] and label=='editorial/batch-46380381746-slmoon-launch'):
+                                row['reviewedPrunedNodes']=len(PRUNED_IDS)
                         fragment_data[row['path']]=fragment_info(data,row['path'])
                         if fragment_data[row['path']]!=fragment_info(src.read_bytes(),row['path']):
                             raise ValueError('Edition changed source fragment navigation')

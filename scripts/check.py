@@ -435,6 +435,10 @@ if 'navigation' in review:
     assert 0<=navigation['conflictingEditions']<=review['notAppliedInThisReview']
     assert len(navigation['archiveSha256'])==64
 assert 0<review['verifiedEditorialBundles']<=review['verifiedEditorialPages']<=review['appliedHtml']
+if 'reviewedPrunedHtml' in review:
+    assert type(review['reviewedPrunedHtml']) is int and 0<=review['reviewedPrunedHtml']<=review['appliedHtml']
+    assert type(review['reviewedPrunedNodes']) is int and review['reviewedPrunedNodes']>=review['reviewedPrunedHtml']
+    assert review['reviewedPrunedNodes']<=review['verifiedEditorialNodes']
 assert 0<review['verifiedEditorialNodes']<=review['nodes']
 assert review['verifiedEditorialPages']==sum(g['html'] for g in groups if g['report'].startswith('raw-wayback-dump/editorial/'))
 assert review['verifiedEditorialNodes']==sum(g['nodes'] for g in groups if g['report'].startswith('raw-wayback-dump/editorial/'))
