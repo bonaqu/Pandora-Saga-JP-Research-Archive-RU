@@ -1,0 +1,180 @@
+"""Build a navigable private review from assembled captures and verified editions.
+
+No network, no Pages input. Original archives remain unchanged. The output
+contains all cleaned HTML and assets, including explicitly unedited pages, so
+relative navigation does not break when only some pages are translated.
+"""
+import argparse
+import hashlib
+import html
+import io
+import json
+import posixpath
+import re
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZIP_DEFLATED
+from urllib.parse import urlsplit
+from bs4 import BeautifulSoup
+from assemble_wayback import member, file_hash, MAX_RECORD, MAX_TOTAL
+from dom_translation import packet, apply, rebase_packet
+from restore_editorial import restore
+from seal_wayback import PIN, fingerprint
+from import_common import key
+
+ID = re.compile(r'[0-9a-f]{24}')
+FOLDER = re.compile(r'editorial/batch-(\d+)(?:-[a-z0-9-]+)?')
+SCOPE = re.compile(r'raw_import/[a-zA-Z0-9._-]+/manifest\.json')
+ASSET = re.compile(r'assets/(?:missing\.svg|[0-9a-f]{24}\.[a-zA-Z0-9]+)')
+PAGE = re.compile(r'pages/[0-9a-f]{24}\.html')
+def sha(b):return hashlib.sha256(b).hexdigest()
+
+def verified_packets(export, source_dir, cert, secret, stage):
+    """Authenticate each exported overlay and recover the original ordered nodes."""
+    if fingerprint(cert)!=PIN:raise ValueError('Wrong pinned recipient')
+    result=defaultdict(list);report=[]
+    with ZipFile(export) as outer:
+        inner=member(outer,'editorial-recovery.zip',MAX_TOTAL) if outer.namelist()==['editorial-recovery.zip'] else None
+        with ZipFile(io.BytesIO(inner)) if inner is not None else ZipFile(export) as z:
+            index=json.loads(member(z,'index.json',MAX_RECORD))
+            if index.get('status')!='encrypted-editorial-only' or index.get('version')!=1:
+                raise ValueError('Invalid export index')
+            names={'index.json'}
+            for i,rec in enumerate(index['bundles']):
+                folder='editorial/'+rec['folder'];match=FOLDER.fullmatch(folder)
+                if not match or match[1]!=rec['sourceRun']:raise ValueError('Invalid overlay folder')
+                mn=folder+'/manifest.json';cn=folder+'/editorial-packets.cms'
+                if names.intersection((mn,cn)):raise ValueError('Duplicate overlay folder')
+                names.update((mn,cn))
+                raw=member(z,mn,MAX_RECORD);m=json.loads(raw)
+                cipher=member(z,cn,32*1024*1024)
+                if m['sourceRun']!=rec['sourceRun'] or m['recipientSha256']!=PIN or m['publicFullTranslationsAdded']!=0:
+                    raise ValueError('Wrong overlay manifest')
+                if sha(cipher)!=m['ciphertextSha256'] or sha(cipher)!=rec['ciphertextSha256'] or len(cipher)!=m['ciphertextBytes'] or len(cipher)!=rec['ciphertextBytes']:
+                    raise ValueError('Damaged overlay ciphertext')
+                if len(m['pages'])!=rec['pages'] or sum(p['nodes'] for p in m['pages'])!=rec['nodes']:
+                    raise ValueError('Overlay index counts differ')
+                d=stage/str(i);d.mkdir();mp=d/'manifest.json';mp.write_bytes(raw)
+                cp=d/'overlay.cms';cp.write_bytes(cipher);clear=d/'overlay.zip'
+                subprocess.run(['openssl','cms','-decrypt','-binary','-inform','DER','-in',str(cp),'-recip',str(cert),'-inkey',str(secret),'-out',str(clear)],check=True)
+                source=source_dir/(rec['sourceRun']+'.zip')
+                n=restore(source,clear,mp,d/'verified')
+                with ZipFile(clear) as ov,ZipFile(source) as src:
+                    rows=[json.loads(member(ov,p['id']+'.json',MAX_RECORD)) for p in m['pages']] if m.get('format')=='ordered-ru-nodes-v1' else json.loads(member(ov,'translations.json',MAX_RECORD))['pages']
+                    expected={p['id']:p for p in m['pages']}
+                    for row in rows:
+                        pid=row['id'];meta=expected[pid]
+                        name=next(n for n in src.namelist() if n.startswith('raw_import/') and n.endswith('/clean/pages/'+pid+'.html'))
+                        f=d/(pid+'.source.html');f.write_bytes(member(src,name,MAX_RECORD))
+                        p=packet(f)
+                        for j,(e,text) in enumerate(zip(p['entries'],row['ru'])):
+                            e['ru']=text
+                            if j in row.get('retainJapanese',[]):e['retainJapanese']=True
+                        result[pid].append((p,meta['rawSha256'],folder))
+                report.append({'folder':folder,'pages':n,'nodes':rec['nodes']})
+            if len(z.namelist())!=len(names) or set(z.namelist())!=names:
+                raise ValueError('Unexpected export entries')
+    return result,report
+
+def choose(packets, source, raw_hash, double_cr=False):
+    """Use only exact capture-bound cloud candidates; legacy text must match.
+    Conflicting compatible translations are never picked silently.
+    """
+    matches=[]
+    for old,bound,label in packets:
+        if bound is not None and bound!=raw_hash:continue
+        used_double=False
+        try:
+            try:current=rebase_packet(old,source)
+            except ValueError:
+                if not double_cr:continue
+                current=rebase_packet(old,source,allow_double_cr=True);used_double=True
+        except ValueError:continue
+        matches.append((current,used_double,label,old['sha256']!=current['sha256'],bound is not None))
+    # Prefer authenticated cloud editions over legacy V7 if both match.
+    if any(x[4] for x in matches):matches=[x for x in matches if x[4]]
+    if not matches:return None,'no-compatible-edition'
+    variants={tuple((e['ru'],bool(e.get('retainJapanese'))) for e in x[0]['entries']) for x in matches}
+    if len(variants)!=1:return None,'conflicting-compatible-editions'
+    return matches[0],'translated'
+
+def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()):
+    if output.exists():raise ValueError('Use a new private ZIP output')
+    if any(not ID.fullmatch(x) for x in double_cr):raise ValueError('Invalid reviewed ID')
+    with TemporaryDirectory(prefix='private-review-') as td:
+        stage=Path(td);packets,bundles=verified_packets(export,source_dir,cert,secret,stage)
+        if legacy:
+            with ZipFile(legacy) as z:
+                for n in z.namelist():
+                    if re.search(r'/translation-packets/[0-9a-f]{24}\.json$',n):
+                        packets[Path(n).stem].append((json.loads(member(z,n,MAX_RECORD)),None,'legacy'))
+        rows=[];total=0;links=[]
+        with ZipFile(assembly) as z,ZipFile(stage/'review.zip','w',ZIP_DEFLATED) as out:
+            ar=json.loads(member(z,'raw_import/assembly-report.json',MAX_RECORD))
+            for inp in ar['inputs']:
+                name=inp['file']
+                if not re.fullmatch(r'\d+\.zip',name) or file_hash(source_dir/name)!=inp['sha256']:
+                    raise ValueError('Assembly source package mismatch')
+            for n in sorted(z.namelist()):
+                if not SCOPE.fullmatch(n):continue
+                m=json.loads(member(z,n,MAX_RECORD));prefix=n.rsplit('/',1)[0]+'/clean/'
+                records={r['clean']:r for r in m['records'].values() if r.get('clean')}
+                cm=json.loads(member(z,prefix+'clean-manifest.json',MAX_RECORD))
+                seen=set()
+                for r in cm['files']:
+                    p=r['path']
+                    if p in seen or not (PAGE.fullmatch(p) or ASSET.fullmatch(p)) or p not in records:
+                        raise ValueError('Unexpected clean manifest path')
+                    seen.add(p);data=member(z,prefix+p,MAX_RECORD)
+                    if sha(data)!=r['sha256']:raise ValueError('Clean member hash mismatch')
+                    if PAGE.fullmatch(p):
+                        pid=Path(p).stem;src=stage/'source.html';src.write_bytes(data)
+                        match,status=choose(packets[pid],src,records[p]['sha256'],pid in double_cr)
+                        row={'path':prefix+p,'url':r['url'],'status':status,'sourceSha256':sha(data),'nodes':0}
+                        if match:
+                            pack,used,label,changed,_=match
+                            dest=stage/'translated.html';apply(src,pack,dest);data=dest.read_bytes()
+                            row.update(nodes=len(pack['entries']),edition=label,changedSourceHash=changed,reviewedDoubleCr=used)
+                        row['outputSha256']=sha(data);rows.append(row)
+                        for a in BeautifulSoup(data,'html.parser').select('a[href]'):
+                            ref=urlsplit(a['href'])
+                            if not ref.path:continue
+                            if ref.scheme or ref.netloc or ref.path.startswith('/'):
+                                raise ValueError('Unexpected external or absolute review navigation')
+                            links.append(posixpath.normpath(posixpath.join(posixpath.dirname(row['path']),ref.path)))
+                    total+=len(data)
+                    if total>MAX_TOTAL:raise ValueError('Review size limit')
+                    out.writestr(prefix+p,data)
+                if 'assets/missing.svg' not in seen:
+                    out.writestr(prefix+'assets/missing.svg',member(z,prefix+'assets/missing.svg',MAX_RECORD))
+            if len(rows)!=ar['cleanedHtml']:raise ValueError('Assembly page total mismatch')
+            targets={r['path'] for r in rows}
+            missing=sum(x not in targets for x in links)
+            if missing:raise ValueError('Local review HTML targets missing: '+str(missing))
+            report={'version':1,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
+            out.writestr('review-manifest.json',json.dumps(report,ensure_ascii=False,indent=2))
+            # Separate navigation index; never inject review markup into captures.
+            links=[]
+            for row in rows:
+                label='Русская редакция' if row['status']=='translated' else 'Японский исходник — редакция не применена'
+                links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+html.escape(row['url'])+'</a> — '+label+'</li>')
+            out.writestr('OPEN-PRIVATE-REVIEW.html','<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Закрытая проверка Pandora Saga</title><style>body{font:16px/1.6 sans-serif;max-width:1000px;margin:2em auto;padding:0 1em}li{overflow-wrap:anywhere}</style><h1>Закрытая проверка Pandora Saga</h1><p>Это индекс локальной проверки, не опубликованные копии. Японские страницы без применённой редакции отмечены отдельно.</p><ul>'+''.join(links)+'</ul></html>')
+        with ZipFile(stage/'review.zip') as z:
+            if z.testzip() is not None:raise ValueError('Review archive damaged')
+        with output.open('xb') as f, (stage/'review.zip').open('rb') as src:
+            import shutil
+            shutil.copyfileobj(src,f)
+    return report
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ('assembly','source-dir','export','cert','secret','output'):
+        p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--legacy',type=Path);p.add_argument('--reviewed-double-cr',action='append',default=[])
+    a=p.parse_args()
+    r=build(a.assembly,a.source_dir,a.export,a.cert,a.secret,a.output,a.legacy,a.reviewed_double_cr)
+    done=[x for x in r['pages'] if x['status']=='translated']
+    print(json.dumps({'pages':len(r['pages']),'translated':len(done),'nodes':sum(x['nodes'] for x in done),'changedSourceHash':sum(x['changedSourceHash'] for x in done),'reviewedDoubleCr':sum(x['reviewedDoubleCr'] for x in done),'bundles':len(r['bundles'])}))
+if __name__=='__main__':main()

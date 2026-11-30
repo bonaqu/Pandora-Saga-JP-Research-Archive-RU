@@ -283,6 +283,12 @@ assert review['changedSourceHash']<=review['appliedHtml']
 assert review['manualLineEndingReviewHtml']<=review['changedSourceHash']
 assert review['nodes']<=progress['privatePrepared']['nodes']
 assert review['failedEditorialBundles']==0
+if 'navigation' in review:
+    navigation=review['navigation']
+    assert navigation['cleanedPages']==assembly['formats']['html']
+    assert 0<=navigation['missingLocalHtmlTargets']<=navigation['localHtmlLinks']
+    assert 0<=navigation['conflictingEditions']<=review['notAppliedInThisReview']
+    assert len(navigation['archiveSha256'])==64
 assert 0<review['verifiedEditorialBundles']<=review['verifiedEditorialPages']<=review['appliedHtml']
 assert 0<review['verifiedEditorialNodes']<=review['nodes']
 assert review['verifiedEditorialPages']==sum(g['html'] for g in groups if g['report'].startswith('raw-wayback-dump/editorial/'))
