@@ -27,8 +27,10 @@
       "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095947.6988451
     },
     "df86a4cc9254b86f872217eb": {
       "url": "https://pandorasaga.com/beginner/beginner1_2.html",
@@ -38,8 +40,10 @@
       "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095983.9111533
     },
     "59d3ec2e709627847b066947": {
       "url": "https://pandorasaga.com/gamedata/gamedata1_1.html",
@@ -48,9 +52,16 @@
       "kind": "page",
       "provenance": "user-confirmed-capture",
       "priority": 1,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 3,
+      "actual": "https://pandorasaga.com/gamedata/gamedata1_1.html",
+      "capture": "20101127224723",
+      "format": "html",
+      "bytes": 9739,
+      "sha256": "8db600b5d54156c7b8bd31fca578dca7ad42e63137c4f2433575c0cea368149a",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46347083390"
     },
     "a6e3fcf23d768bf89a47e3ac": {
       "url": "https://pandorasaga.com/gamedata/gamedata1_2.html",
@@ -79,8 +90,10 @@
       "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "attempts": 3,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095898.7075598
     },
     "fb53e9d0e767331b8b1ddf3f": {
       "url": "https://pandorasaga.com/gamedata/gamedata1_4.html",
@@ -90,8 +103,10 @@
       "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095995.9665055
     },
     "e361cbfb707962e31bb900c5": {
       "url": "https://pandorasaga.com/gamedata/gamedata1_5.html",
@@ -156,9 +171,16 @@
       "kind": "page",
       "provenance": "user-confirmed-capture",
       "priority": 1,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 3,
+      "actual": "https://pandorasaga.com/gamedata/gamedata2_2.html",
+      "capture": "20101128012519",
+      "format": "html",
+      "bytes": 11799,
+      "sha256": "636ffa6f390f0143ba35809383ca7d5c73506e14562e8001b0abc7b0a32495f1",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46347083390"
     },
     "0c62d3dfeebd27cf176b415b": {
       "url": "https://pandorasaga.com/gamedata/gamedata2_3.html",
@@ -278,8 +300,10 @@
       "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095959.76472
     },
     "3a5b9678e79040bd92688bd8": {
       "url": "https://pandorasaga.com/beginner/beg_guide01.html",
@@ -326,8 +350,10 @@
       "provenance": "registry:282",
       "priority": 1,
       "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095886.5622394
     },
     "33cd56cd5e84163228491e48": {
       "url": "https://pandorasaga.com/beginner/beginner5_3.html",
@@ -355,9 +381,16 @@
       "kind": "page",
       "provenance": "registry:287",
       "priority": 1,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "status": "accepted",
+      "attempts": 3,
+      "actual": "https://pandorasaga.com/beginner/beginner5_4.html",
+      "capture": "20101127235816",
+      "format": "html",
+      "bytes": 11224,
+      "sha256": "7f9aa493ee42126f9948c8b93ecaca900aec29ce2a2a26b58d3f7550c05386cf",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46347083390"
     },
     "42eb4f7129e7e226d1bfbc3f": {
       "url": "https://pandorasaga.com/beginner/beginner3_1.html",
@@ -366,9 +399,16 @@
       "kind": "page",
       "provenance": "registry:290",
       "priority": 1,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 3,
+      "actual": "https://pandorasaga.com/beginner/beginner3_1.html",
+      "capture": "20101127234838",
+      "format": "html",
+      "bytes": 15916,
+      "sha256": "71f64304042323ee6603e097d6d80905243258a762bf011b1bf27be721651310",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46347083390"
     },
     "9d08fd9bb49a70a0aea2861f": {
       "url": "https://pandorasaga.com/beginner/beginner3_2.html",
@@ -1426,9 +1466,13 @@
       "provenance": "registry:031",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND",
-      "externalAsset": false
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "externalAsset": false,
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796095656.7519696
     },
     "aa7ed7bbccb9d874876cd96d": {
       "url": "https://kako.5ch.io/test/read.cgi/net/1321364782",
@@ -1445,16 +1489,19 @@
       "networkFailures": 1,
       "retryAfter": 1796094499.129073
     },
-    "d3fccae273bd8c2868795912": {
+    "abd9789d0b02e61e0a9b8d42": {
       "url": "https://www.kyodemo.net/sdemo/r/net/1265339764/",
       "stamp": "20101128",
-      "scope": "www.kyodemo.net/",
+      "scope": "www.kyodemo.net/sdemo/r/net/1265339764/",
       "kind": "page",
       "provenance": "registry:034",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "externalAsset": false,
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "d141634102393e621bd4b6ea": {
       "url": "https://blog.livedoor.jp/berukaruku2/archives/cat_10014096.html?p=3",
@@ -1464,8 +1511,12 @@
       "provenance": "registry:035",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796095642.1639228
     },
     "42366c11119de083344e0ffe": {
       "url": "https://ameblo.jp/kamowiz/entry-10074780227.html",
@@ -1512,8 +1563,12 @@
       "provenance": "registry:039",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796095671.3404243
     },
     "ae0a86dc483bc453a35a9d4d": {
       "url": "https://kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
@@ -1567,8 +1622,8 @@
       "provenance": "registry:064",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "6e0b105186594c88c376a4b9": {
       "url": "http://kamome.2ch.net/test/read.cgi/net/1311407571/",
@@ -1591,8 +1646,10 @@
       "provenance": "registry:066",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095803.8414302
     },
     "2b1378fa337dd026c4be6042": {
       "url": "https://pandorasaga.blog.jp/",
@@ -1637,8 +1694,12 @@
       "provenance": "registry:180",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796095698.0481522
     },
     "ce200922fc0eaf55b4902174": {
       "url": "https://pandorasaga.blog.jp/archives/14960558.html",
@@ -1738,8 +1799,10 @@
       "provenance": "registry:202",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095815.9072437
     },
     "ee8c783803866c451f41c025": {
       "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/",
@@ -1748,9 +1811,16 @@
       "kind": "page",
       "provenance": "registry:203",
       "priority": 4,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "actual": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/",
+      "capture": "20090303100707",
+      "format": "html",
+      "bytes": 17300,
+      "sha256": "81ec1b3296db718a8bdcb8ec36ed277d3c95b5d2262aafc0c93b1003f98bcc41",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46347083390"
     },
     "cf2824a60c1f3ca73c856e50": {
       "url": "https://walkure.seesaa.net/category/4442856-1.html",
@@ -1760,9 +1830,11 @@
       "provenance": "registry:204",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>",
-      "externalAsset": false
+      "externalAsset": false,
+      "networkFailures": 1,
+      "retryAfter": 1796095627.5860107
     },
     "abd6a561456738e701c29364": {
       "url": "https://mmofan.blog39.fc2.com/blog-entry-3220.html",
@@ -1837,16 +1909,17 @@
       "attempts": 2,
       "reason": "HTTP Error 404: NOT FOUND"
     },
-    "f8023759cd49c17e6cc77efd": {
+    "1d75900c1849b54c740d51f7": {
       "url": "http://www2.tbb.t-com.ne.jp/bloodymary/index.html",
       "stamp": "20101128",
-      "scope": "www2.tbb.t-com.ne.jp/",
+      "scope": "www2.tbb.t-com.ne.jp/bloodymary/",
       "kind": "page",
       "provenance": "registry:229",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: Not Found",
+      "externalAsset": false
     },
     "c2f83fd5829caf7774acde39": {
       "url": "http://tsukivoice.blog66.fc2.com/",
@@ -1856,8 +1929,10 @@
       "provenance": "registry:230",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095615.4595253
     },
     "d805d5aaadca5fe49302c289": {
       "url": "http://tendoublog.blog121.fc2.com/",
@@ -1867,8 +1942,10 @@
       "provenance": "registry:231",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095683.427514
     },
     "3114a7ca7aa60eca507350bf": {
       "url": "http://jin666666.blog24.fc2.com/",
@@ -2207,8 +2284,10 @@
       "provenance": "registry:254",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095733.4011514
     },
     "361e11d23299866c2406920e": {
       "url": "http://maria942.blog129.fc2.com/",
@@ -2300,8 +2379,10 @@
       "provenance": "registry:261",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095862.4102805
     },
     "5bfc0e4782950242645b1311": {
       "url": "http://daijiten.dip.jp/pandorasaga/",
@@ -2415,10 +2496,10 @@
       "availabilityChecked": true,
       "availabilityHint": null
     },
-    "28c9e0bac3498d5490e31c07": {
+    "a49daddfa56988edeee0cbc8": {
       "url": "http://www11.atpages.jp/pleasure/",
       "stamp": "20101128",
-      "scope": "www11.atpages.jp/",
+      "scope": "www11.atpages.jp/pleasure/",
       "kind": "page",
       "provenance": "registry:270",
       "priority": 4,
@@ -2426,7 +2507,8 @@
       "attempts": 2,
       "reason": "HTTP Error 404: NOT FOUND",
       "availabilityChecked": true,
-      "availabilityHint": null
+      "availabilityHint": null,
+      "externalAsset": false
     },
     "0918b3a844bce52dc250718b": {
       "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/",
@@ -2447,10 +2529,10 @@
       "period": "historical",
       "retainedRun": "46337251440"
     },
-    "81cbb2c3f8766c48d1713373": {
+    "9637efe28a182e6ae38bda5a": {
       "url": "http://wiki.livedoor.jp/bandaidyu/",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "registry:272",
       "priority": 4,
@@ -2463,7 +2545,8 @@
       "sha256": "64ef6e451cd2255f8245fd0460f3d6916c53b3214a911f4cd0d403dccdecb509",
       "retained": true,
       "period": "historical",
-      "retainedRun": "46344705266"
+      "retainedRun": "46344705266",
+      "externalAsset": false
     },
     "355e1fd32806f32c7e71eb2d": {
       "url": "http://carori.blog66.fc2.com/",
@@ -2569,8 +2652,8 @@
       "provenance": "registry:357",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "f8ec090381818c5a5027576d": {
       "url": "https://ameblo.jp/psdk/entry-10386210538.html",
@@ -2580,8 +2663,10 @@
       "provenance": "registry:358",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095850.3291683
     },
     "efd8d094655dc2294dfe922b": {
       "url": "https://plaza.rakuten.co.jp/seiryuweb/diary/ctgylist/?ctgy=7",
@@ -2591,22 +2676,28 @@
       "provenance": "registry:362",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>",
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
       "externalAsset": false
     },
-    "b8c9b759426ebe5d71730e7f": {
+    "d43577745e44d6f1a4d37a53": {
       "url": "http://guild.mmo-station.com/room/4098",
       "stamp": "20101128",
-      "scope": "guild.mmo-station.com/",
+      "scope": "guild.mmo-station.com/room/4098/",
       "kind": "page",
       "provenance": "registry:363",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796094579.1599095
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "http://guild.mmo-station.com/room/4098",
+      "capture": "20121130023847",
+      "format": "html",
+      "bytes": 14977,
+      "sha256": "2420e9090e3dab329eab1707caa96afd362a989e990e3bfbef2bdf4d3470a64f",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110",
+      "externalAsset": false
     },
     "bdecad20d6a06b1d31bbe0af": {
       "url": "http://jemi26.blog100.fc2.com/",
@@ -2692,8 +2783,8 @@
       "provenance": "registry:369",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "6d1fdbfa2719ba7aa4597f85": {
       "url": "https://pandorasaga.blog.jp/archives/18327328.html",
@@ -2748,8 +2839,10 @@
       "provenance": "registry:403",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095710.114548
     },
     "42547c92712bee6461682a69": {
       "url": "https://ameblo.jp/ss1017crazy/entry-11908322516.html",
@@ -5363,73 +5456,6 @@
       "period": "historical",
       "retainedRun": "46336687878"
     },
-    "abd9789d0b02e61e0a9b8d42": {
-      "url": "https://www.kyodemo.net/sdemo/r/net/1265339764/",
-      "stamp": "20101128",
-      "scope": "www.kyodemo.net/sdemo/r/net/1265339764/",
-      "kind": "page",
-      "provenance": "registry:034",
-      "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "HTTP Error 404: NOT FOUND",
-      "availabilityChecked": true,
-      "availabilityHint": null
-    },
-    "1d75900c1849b54c740d51f7": {
-      "url": "http://www2.tbb.t-com.ne.jp/bloodymary/index.html",
-      "stamp": "20101128",
-      "scope": "www2.tbb.t-com.ne.jp/bloodymary/",
-      "kind": "page",
-      "provenance": "registry:229",
-      "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
-    },
-    "a49daddfa56988edeee0cbc8": {
-      "url": "http://www11.atpages.jp/pleasure/",
-      "stamp": "20101128",
-      "scope": "www11.atpages.jp/pleasure/",
-      "kind": "page",
-      "provenance": "registry:270",
-      "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "HTTP Error 404: NOT FOUND"
-    },
-    "9637efe28a182e6ae38bda5a": {
-      "url": "http://wiki.livedoor.jp/bandaidyu/",
-      "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/bandaidyu/",
-      "kind": "page",
-      "provenance": "registry:272",
-      "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796094431.428729
-    },
-    "d43577745e44d6f1a4d37a53": {
-      "url": "http://guild.mmo-station.com/room/4098",
-      "stamp": "20101128",
-      "scope": "guild.mmo-station.com/room/4098/",
-      "kind": "page",
-      "provenance": "registry:363",
-      "priority": 4,
-      "status": "accepted",
-      "attempts": 1,
-      "actual": "http://guild.mmo-station.com/room/4098",
-      "capture": "20121130023847",
-      "format": "html",
-      "bytes": 14977,
-      "sha256": "2420e9090e3dab329eab1707caa96afd362a989e990e3bfbef2bdf4d3470a64f",
-      "retained": true,
-      "period": "historical",
-      "retainedRun": "46334190110",
-      "externalAsset": false
-    },
     "cc3f8a4127f31e3a2001c7b0": {
       "url": "https://www.kyodemo.net/sdemo/r/net/1269851858/",
       "stamp": "20100329",
@@ -7253,25 +7279,16 @@
       "status": "pending",
       "attempts": 0
     },
-    "19607e045204bbcd0db66c3e": {
+    "54e2577e44305b4d480e3e8c": {
       "url": "http://guild.mmo-station.com/bbs/list/guest/4098",
       "stamp": "20121130023847",
-      "scope": "guild.mmo-station.com/bbs/",
+      "scope": "guild.mmo-station.com/bbs/list/guest/4098/",
       "kind": "page",
       "provenance": "link:b9aa0663b46e646446ceda8f",
       "priority": 25,
       "status": "pending",
-      "attempts": 0
-    },
-    "1f36f24320c33f6045ae9f9d": {
-      "url": "http://guild.mmo-station.com/bbs/list/guild/4098",
-      "stamp": "20121130023847",
-      "scope": "guild.mmo-station.com/bbs/",
-      "kind": "page",
-      "provenance": "link:b9aa0663b46e646446ceda8f",
-      "priority": 25,
-      "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "externalAsset": false
     },
     "aa8c0bafd21845380948e939": {
       "url": "http://game.mmo-station.com/game/title/pandorasaga",
@@ -13680,18 +13697,6 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false
-    },
-    "31a75b90e871858de28113f4": {
-      "url": "https://ash.jp/~tukuyomi/",
-      "stamp": "20101128",
-      "scope": "ash.jp/~tukuyomi",
-      "kind": "page",
-      "provenance": "registry:028",
-      "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "externalAsset": false,
-      "reason": "<urlopen error timed out>"
     },
     "767624bcbb06fdb11d5feecb": {
       "url": "https://dainsleif.nobody.jp/gallery.html",
@@ -23080,9 +23085,12 @@
       "kind": "asset",
       "provenance": "internal:9469311a1d98bf1347f68868",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095874.4769268
     },
     "31331816df1039f68a58d5ee": {
       "url": "http://blog-imgs-48.fc2.com/b/o/s/bosansai/20130207145946bfc.jpg",
@@ -23113,9 +23121,10 @@
       "kind": "asset",
       "provenance": "internal:9469311a1d98bf1347f68868",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "8c80de14349b1878defa747b": {
       "url": "http://blog-imgs-48.fc2.com/b/o/s/bosansai/20130207152823376.jpg",
@@ -24200,9 +24209,17 @@
       "kind": "asset",
       "provenance": "internal:98e852b7e6126e47e7da24d6",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://blog.goo.ne.jp/js/window.js?v=1.1",
+      "capture": "20110606160144",
+      "format": "script",
+      "bytes": 65003,
+      "sha256": "57dc205b9287adfa49ca7c7759c43b347177eb5fba0ac69ca3a6f124a7b6fba7",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46347083390"
     },
     "8f6edc15005fd82de54c6bc0": {
       "url": "http://blog.goo.ne.jp/js/blog.js?v=1.1",
@@ -24259,10 +24276,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "07662edeef6d7191a4b6a0e5": {
+    "550de508da806b8154388035": {
       "url": "http://image02.wiki.livedoor.jp/css/usr/common.css",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24273,10 +24290,10 @@
       "networkFailures": 1,
       "retryAfter": 1796094455.7107868
     },
-    "fe23c97b051ff736a08fd457": {
+    "2f32f702818f7257b608d168": {
       "url": "http://image01.wiki.livedoor.jp/b/u/bandaidyu/site.css?2-3",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24284,10 +24301,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "e39bf8f3c7979181d4f133ec": {
+    "b17acf837a8edd4419232a14": {
       "url": "http://image01.wiki.livedoor.jp/css/usr/ads.css",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24295,10 +24312,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "650938b48b88102cba05c24e": {
+    "d86b49b145b98bf5151cf045": {
       "url": "http://static.wiki.livedoor.jp/js/prototype_1_5_1.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24306,10 +24323,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "d779e2012d803d4d5dacecd1": {
+    "99b8a4782c11da40e82b8a48": {
       "url": "http://static.wiki.livedoor.jp/js/usr/second/wikier.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24317,10 +24334,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "061ae64116d3bb2a864679b6": {
+    "6339698d42077d08a4c661fe": {
       "url": "http://static.wiki.livedoor.jp/js/usr/second/adsenser.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24331,10 +24348,10 @@
       "networkFailures": 1,
       "retryAfter": 1796094419.2765975
     },
-    "07dee7483f197173fa654c34": {
+    "e465670c8b54291bacd6a523": {
       "url": "http://www.livedoor.com/js/lcslog.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24345,10 +24362,10 @@
       "networkFailures": 1,
       "retryAfter": 1796094484.494147
     },
-    "5b7a99aa27869b07447c6920": {
+    "7ca10d0009682184047dace3": {
       "url": "http://wiki.livedoor.jp/bandaidyu/l/",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24356,10 +24373,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "36120a69d9930e066768ef8f": {
+    "1938cde6a1f3a275fb03e8d9": {
       "url": "http://wiki.livedoor.jp/bandaidyu/members/",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24367,10 +24384,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "cb188cebee01471e7cf46d2d": {
+    "314c541dd5e49743d0b468f6": {
       "url": "http://image01.wiki.livedoor.jp/img/usr_second/common/bt_apply.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24378,10 +24395,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "e2b58f9282bb4d4dd7c381b7": {
+    "685f3dde2ea575b8cd931c38": {
       "url": "http://image02.wiki.livedoor.jp/js/link_checker.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24389,21 +24406,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "b161335664565d6088e1e713": {
-      "url": "http://wiki.livedoor.jp/bandaidyu/hist/%a5%c8%a5%c3%a5%d7%a5%da%a1%bc%a5%b8",
-      "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
-      "kind": "page",
-      "provenance": "internal:d29a346fcdf7e06e9f3d713d",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "74bed2da092e3f618c1c2c15": {
+    "70e5eeea4d449dd66bec5d15": {
       "url": "http://image02.wiki.livedoor.jp/img/usr_second/common/icon_pen.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24411,21 +24417,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "a0658d0aec4f8ab5df9fd955": {
-      "url": "http://wiki.livedoor.jp/bandaidyu/r/?u=bandaidyu",
-      "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
-      "kind": "page",
-      "provenance": "internal:d29a346fcdf7e06e9f3d713d",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "5541577ef167517fbea7200b": {
+    "f71fe2bc7e26a8193f7d7a74": {
       "url": "http://image.profile.livedoor.jp/icon/bandaidyu_16.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24433,21 +24428,24 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "9935fbc2ff61f0327cd11def": {
+    "09502aab426b131970494dbb": {
       "url": "http://static.wiki.livedoor.jp/js/rainman.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095791.775484
     },
-    "8aa401bb962ee209850a2445": {
+    "b6b1cca276eef1bc8a09cbcc": {
       "url": "http://static.wiki.livedoor.jp/img/usr_second/common/icon_pen.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24455,10 +24453,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "b5cbd6f9bf4fc250ce88696b": {
+    "3b30594767ec931bb3249483": {
       "url": "http://image01.wiki.livedoor.jp/b/u/bandaidyu/2eb59e41.jpg",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24466,32 +24464,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "af684b6095aa98e018abfdac": {
-      "url": "http://wiki.livedoor.jp/bandaidyu/e/add?id=588348",
-      "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
-      "kind": "page",
-      "provenance": "internal:d29a346fcdf7e06e9f3d713d",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "8ff4eb21774e3b604f3113e7": {
-      "url": "http://wiki.livedoor.jp/bandaidyu/e/attachment?id=588348",
-      "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
-      "kind": "page",
-      "provenance": "internal:d29a346fcdf7e06e9f3d713d",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "7d69bdd4cc1a05d79d79c097": {
+    "b49d5be1750e4bc87c9602c4": {
       "url": "http://wiki.livedoor.jp/bandaidyu/attachment/%a5%c8%a5%c3%a5%d7%a5%da%a1%bc%a5%b8",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24499,10 +24475,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "3db89366b2e346288fda73d0": {
+    "efc4de25a1567ae9fac2875e": {
       "url": "http://wiki.livedoor.jp/bandaidyu/comment/%a5%c8%a5%c3%a5%d7%a5%da%a1%bc%a5%b8",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24510,10 +24486,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "ecb0f1df93d8aa1df0f09d7f": {
+    "a2f468d1ab71acd961ddda3a": {
       "url": "http://wiki.livedoor.jp/bandaidyu/c/9/",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24521,10 +24497,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "c288f6327e798989ba6192f0": {
+    "77628c9f4e88bf1071d7b398": {
       "url": "http://wiki.livedoor.jp/bandaidyu/c/10/",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24532,10 +24508,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "c3b3e2a74446ad9dd2b4234e": {
+    "b59388841ce39e9489919c3d": {
       "url": "http://wiki.livedoor.jp/bandaidyu/dp/%a5%c8%a5%c3%a5%d7%a5%da%a1%bc%a5%b8",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24543,10 +24519,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "9de6d2e8f225f60e37c41049": {
+    "79b28b56f8e7a5423b5aa890": {
       "url": "http://image01.wiki.livedoor.jp/img/usr_second/common/bt_twitter.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24554,10 +24530,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "18a1fc38764ded2c92827257": {
+    "ea261a7c321b72b23a96a70c": {
       "url": "http://image02.wiki.livedoor.jp/img/usr_second/common/bt_clip.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24565,10 +24541,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "4400136733fc0fd62623e8da": {
+    "a907394923819c9ea75f8324": {
       "url": "http://image02.wiki.livedoor.jp/img/usr_second/common/bt_hb.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24576,10 +24552,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "1eb90f2594834ab2541f0be9": {
+    "348b737bb6e7b002b35be8d2": {
       "url": "http://image01.wiki.livedoor.jp/img/usr_second/common/bt_delicious.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24587,10 +24563,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "3fdc85ccdd5f616439512224": {
+    "7fe7aa0719bfbe540755174c": {
       "url": "http://image01.wiki.livedoor.jp/img/usr_second/common/bt_ybm.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24598,10 +24574,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "d027200be41dcb37d6a8ddd6": {
+    "c74f979c4ae0a4520fca712b": {
       "url": "http://image01.wiki.livedoor.jp/img/usr_second/common/bt_niftyb.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24609,10 +24585,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "ff078742f6107e14e12e1001": {
+    "fbe2343a694b942d335009f1": {
       "url": "http://image01.wiki.livedoor.jp/img/usr_second/common/bt_buzzurl.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24620,21 +24596,24 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "dc69569572ed35463011ed95": {
+    "15a8e7221af7d1447375eb8d": {
       "url": "http://static.wiki.livedoor.jp/formatter-storage/images/common/spacer.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095935.6329396
     },
-    "fabb116bc2d1915cbd1041ee": {
+    "c0f3e4207e2ef2bbaedd0dd1": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a5%af%a5%e9%a5%f3%a4%ce%a5%eb%a1%bc%a5%eb?wiki_id=76425",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24642,10 +24621,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "3b8e3c4f1f04f39ab40e7384": {
+    "f3124044c418e0548f20cf96": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a1%d6%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%21%a5%a2%a5%f3%21%a1%d7%a5%af%a5%e9%a5%f3%b3%e8%c6%b0?wiki_id=76425",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24653,10 +24632,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "bebaf0895c58fa78d1f01280": {
+    "5ab52c27454eb16da74137cd": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a5%af%a5%e9%a5%f3%be%f0%ca%f3?wiki_id=76425",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24664,10 +24643,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "35e60079d14ec2737da189c9": {
+    "65c7c91fd2be9dcad555e97b": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%a4%ce%cc%fb%b2%f7%a4%ca%a4%aa%cd%a7%c3%a3?wiki_id=76425",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24675,10 +24654,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "3de5c238362267f0c221f402": {
+    "773cf0f88ddfbf4944fdb1ef": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a5%b9%a5%ab%a5%a4%a5%d7%a4%cb%a4%c4%a4%a4%a4%c6",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24686,10 +24665,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "c515ed76e8c70870615cf4b5": {
+    "d9b1d112b03c666bab62099a": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a5%af%a5%e9%a5%f3%a5%e1%a5%f3%a5%d0%a1%bc%b0%ec%cd%f7",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24697,10 +24676,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "4b9cb4c399a26184a0df8b4a": {
+    "0bccc4c62fdd6fc3a0d237c6": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%c6%fe%c2%e2%bb%d6%b4%ea%bd%f1?wiki_id=76425",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24708,10 +24687,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "7ad88ec124d0d25ac7b71634": {
+    "1e3fff52cb197a95bba2fb6d": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%bb%d7%a4%a4%bd%d0SS%a5%a2%a5%eb%a5%d0%a5%e0?wiki_id=76425",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24719,10 +24698,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "48dc41455011cff3f9126904": {
+    "58b4b377f03faeb87ea107ba": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%b1%c7%b2%e8%b4%db?wiki_id=76425",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24730,10 +24709,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "a08afb8c109549bb89f85e55": {
+    "5ee69c43b3ff6c710f238504": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%a5%e1%a5%e2%c4%a2",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24741,10 +24720,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "c49be9390edccca45cb06db7": {
+    "80e4848b64665d40b466434b": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%a4%ce%c3%e6%b1%fb%cf%aa%c5%b7%b2%b0%a4%b5%a4%f3",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24752,10 +24731,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "7eedf518096a5c78d14c06c5": {
+    "6ec01169a4c768bdadb82fe3": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a5%af%a5%e9%a5%f3%be%f0%ca%f3",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24763,10 +24742,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "67a1a6fc0252d364741f6a38": {
+    "e6236591103f2361f5943ead": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a5%c8%a5%c3%a5%d7%a5%da%a1%bc%a5%b8",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24774,10 +24753,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "24f5c95ee1e9718043fe2983": {
+    "b08680428b1c053004fd96e1": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/MenuBar1",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24785,10 +24764,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "dd738b30004e01da695cf8e2": {
+    "03d462aa889a190fd61087fd": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%bb%d7%a4%a4%bd%d0SS%a5%a2%a5%eb%a5%d0%a5%e0",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24796,10 +24775,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "71c28e254a64dd863903a6da": {
+    "27b4be9498d5d4c9964ce531": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%b1%c7%b2%e8%b4%db",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24807,10 +24786,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "7bdc58cb8cadf4b270bd046d": {
+    "ff7c7c3fe9a8b4d2fd459f19": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%a4%ce%cc%fb%b2%f7%a4%ca%a4%aa%cd%a7%c3%a3",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24818,10 +24797,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "7d140af08ebb291465127092": {
+    "318a11f7b2fd497e867bbac0": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%c6%fe%c2%e2%bb%d6%b4%ea%bd%f1",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24829,10 +24808,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "706d0db8489b97eaeb248037": {
+    "8f8a7d52748f0eb9f022187b": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a1%d6%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%21%a5%a2%a5%f3%21%a1%d7%a5%af%a5%e9%a5%f3%b3%e8%c6%b0",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24840,10 +24819,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "0216b467c793e50a8e95bddc": {
+    "beba7f02be9a6745cd3c9924": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a5%af%a5%e9%a5%f3%a4%ce%a5%eb%a1%bc%a5%eb",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24851,10 +24830,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "9a9299d595fe50e20b129b48": {
+    "3c5a652413960d1e3e25f89d": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/MenuBar2",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24862,10 +24841,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "dad3bea8003aa74b85616c98": {
+    "9401af4fceb51357f07909d5": {
       "url": "http://wiki.livedoor.jp/bandaidyu/comment/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%c6%fe%c2%e2%bb%d6%b4%ea%bd%f1",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24873,10 +24852,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "80dab587544ebe3c1ccba53a": {
+    "4dc8498cda33e4e2aa0df23b": {
       "url": "http://wiki.livedoor.jp/bandaidyu/comment/%a5%af%a5%e9%a5%f3%a5%e1%a5%f3%a5%d0%a1%bc%b0%ec%cd%f7",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
@@ -24884,10 +24863,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "ab3297fe2a81a2e2a71e1d38": {
+    "9b112e93af0a792231386e57": {
       "url": "http://image01.wiki.livedoor.jp/img/usr_second/common/logo_livedoor.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24895,10 +24874,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "5cc5cfa43b8c9cf37bbdea58": {
+    "52cd80cb9f56063e536ce53e": {
       "url": "http://image02.wiki.livedoor.jp/img/usr_second/common/logo_wiki.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24906,54 +24885,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "2089c1f81a43db983446aa13": {
-      "url": "http://wiki.livedoor.jp/bandaidyu/e/add",
-      "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
-      "kind": "page",
-      "provenance": "internal:d29a346fcdf7e06e9f3d713d",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "5f2be24a9371ecbdcc6550d6": {
-      "url": "http://wiki.livedoor.jp/tag_guide/",
-      "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
-      "kind": "page",
-      "provenance": "internal:d29a346fcdf7e06e9f3d713d",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "3f2419f4f3acdb25c074a2e2": {
-      "url": "http://wiki.livedoor.jp/staff_wiki/d/",
-      "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
-      "kind": "page",
-      "provenance": "internal:d29a346fcdf7e06e9f3d713d",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "0e3090fb7dec0c17be096588": {
-      "url": "http://wiki.livedoor.jp/livedoor256789/d/",
-      "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
-      "kind": "page",
-      "provenance": "internal:d29a346fcdf7e06e9f3d713d",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "c50d9257889fe4d3048b65fd": {
+    "c8e245e3247571289abc89a3": {
       "url": "http://image01.wiki.livedoor.jp/img/usr_second/common/bt_start.gif",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24961,10 +24896,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "2ead7bb81dd4ad2ef2467418": {
+    "7a5b0931063427f1e5286066": {
       "url": "http://st.search.livedoor.com/research/js/research_setup.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24972,10 +24907,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "f6999d7baddec6ad9a7ae2a5": {
+    "9e37f0a2a845cba4e6bf0e84": {
       "url": "http://static.wiki.livedoor.jp/js/usr/research_show.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -24983,21 +24918,24 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "6ecd03112821f543cde4ce70": {
+    "041dff97d469f959e33a5a2c": {
       "url": "http://pagead2.googlesyndication.com/pagead/show_ads.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095774.709596
     },
-    "67826dd3ce4af663d074f08c": {
+    "2635bc48ee4e44e50835b3df": {
       "url": "http://static.wiki.livedoor.jp/js/smartphone_view.js",
       "stamp": "20101016061846",
-      "scope": "wiki.livedoor.jp/",
+      "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 8,
@@ -25235,6 +25173,298 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false
+    },
+    "9d2f516d8c0cd93fa9f3af13": {
+      "url": "http://pagead2.googlesyndication.com/pagead/show_ads.js",
+      "stamp": "20090303100707",
+      "scope": "jbbs.livedoor.jp/game/40362/",
+      "kind": "asset",
+      "provenance": "internal:cd8be9994b91744116359d2d",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "802a1533c48366b23b9f54c9": {
+      "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/-100",
+      "stamp": "20090303100707",
+      "scope": "jbbs.livedoor.jp/game/40362/",
+      "kind": "page",
+      "provenance": "internal:cd8be9994b91744116359d2d",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3fd98d62386cd418657f3ae5": {
+      "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/l50",
+      "stamp": "20090303100707",
+      "scope": "jbbs.livedoor.jp/game/40362/",
+      "kind": "page",
+      "provenance": "internal:cd8be9994b91744116359d2d",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "81d43fdbdda897e1a1de1867": {
+      "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/1",
+      "stamp": "20090303100707",
+      "scope": "jbbs.livedoor.jp/game/40362/",
+      "kind": "page",
+      "provenance": "internal:cd8be9994b91744116359d2d",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0deba10abc6b03b333a0675c": {
+      "url": "http://st.search.livedoor.com/research/search_frame.js",
+      "stamp": "20090303100707",
+      "scope": "jbbs.livedoor.jp/game/40362/",
+      "kind": "asset",
+      "provenance": "internal:cd8be9994b91744116359d2d",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095827.9731345
+    },
+    "4423ab1e33d39c380e194f0b": {
+      "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/1n-",
+      "stamp": "20090303100707",
+      "scope": "jbbs.livedoor.jp/game/40362/",
+      "kind": "page",
+      "provenance": "internal:cd8be9994b91744116359d2d",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9c1e7e6998f0cbf3300eae0b": {
+      "url": "http://ecx.images-amazon.com/images/I/41EjvOeEpCL._SL160_.jpg",
+      "stamp": "20090303100707",
+      "scope": "jbbs.livedoor.jp/game/40362/",
+      "kind": "asset",
+      "provenance": "internal:cd8be9994b91744116359d2d",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1b6bce7b0a7d4fc2c0d1eb7e": {
+      "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/1-1",
+      "stamp": "20090303100707",
+      "scope": "jbbs.livedoor.jp/game/40362/",
+      "kind": "page",
+      "provenance": "internal:cd8be9994b91744116359d2d",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "50d9f82acdc5d79af900317b": {
+      "url": "http://rentalbbs.livedoor.com/",
+      "stamp": "20090303100707",
+      "scope": "rentalbbs.livedoor.com/",
+      "kind": "page",
+      "provenance": "link:cd8be9994b91744116359d2d",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "92de82a6626e3cd0f4871712": {
+      "url": "http://wiki.livedoor.jp/t/bbs-organizer?url=http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/&start=2&end=2&f=1",
+      "stamp": "20090303100707",
+      "scope": "wiki.livedoor.jp/t/",
+      "kind": "page",
+      "provenance": "link:cd8be9994b91744116359d2d",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a3ae212d69b68d7d4523f948": {
+      "url": "http://www.livedoor.com/",
+      "stamp": "20090303100707",
+      "scope": "www.livedoor.com/",
+      "kind": "page",
+      "provenance": "link:cd8be9994b91744116359d2d",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5ea308b77a8565cb4aa3ca3a": {
+      "url": "https://pandorasaga.com/img/gamedata/job_scout_t.jpg",
+      "stamp": "20101128012519",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:ffcca71b8d7cdd26d0fa864b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "71cab2d5a578ce29897cd661": {
+      "url": "https://pandorasaga.com/img/beginner/chr01.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4366be188fc22fb77223b709": {
+      "url": "https://pandorasaga.com/img/beginner/chr02.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6ee9f7e0df6b76f95165d78a": {
+      "url": "https://pandorasaga.com/img/beginner/chr03.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d8def9157e9eb0abea30c6f9": {
+      "url": "https://pandorasaga.com/img/beginner/chr09.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7d36290f4840dabacd3cbaa2": {
+      "url": "https://pandorasaga.com/img/beginner/chr10.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ed6279d4e6852ec6c4e7482f": {
+      "url": "https://pandorasaga.com/img/beginner/chr04.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "16856edf4c671acec1084620": {
+      "url": "https://pandorasaga.com/img/beginner/chr05.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796095971.8205194
+    },
+    "60450719b1d1c6f1cb289657": {
+      "url": "https://pandorasaga.com/img/beginner/chr06.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d10ab1c6760c5028d9d108fa": {
+      "url": "https://pandorasaga.com/img/beginner/chr07.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d50a866ac645d3bab283a5c6": {
+      "url": "https://pandorasaga.com/img/beginner/chr08.jpg",
+      "stamp": "20101127234838",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:b4b95a5e4edba50555bb164c",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ae2d157b2be785bf6aa96b0b": {
+      "url": "https://pandorasaga.com/img/gamedata/race_human_t.jpg",
+      "stamp": "20101127224723",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:48e8dfdfb8f7eeb3b49ca627",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cac51ce2974ec0a02decd875": {
+      "url": "https://pandorasaga.com/img/beginner/que01.jpg",
+      "stamp": "20101127235816",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:f3b632cc511fadd3e0f5925e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9b015eb7ceb431313b008107": {
+      "url": "https://pandorasaga.com/img/beginner/que02.jpg",
+      "stamp": "20101127235816",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:f3b632cc511fadd3e0f5925e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e402676be3b36fb7f8d6b57e": {
+      "url": "https://pandorasaga.com/img/beginner/que03.jpg",
+      "stamp": "20101127235816",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:f3b632cc511fadd3e0f5925e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
     }
   },
   "index": {
@@ -25336,10 +25566,6 @@
       "attempts": 1,
       "error": "<urlopen error timed out>"
     },
-    "ash.jp/~tukuyomi": {
-      "attempts": 1,
-      "error": "<urlopen error timed out>"
-    },
     "bosansai.blog.fc2.com/": {
       "attempts": 1,
       "error": "<urlopen error timed out>"
@@ -25418,12 +25644,6 @@
       "complete": false,
       "rows": 100
     },
-    "guild.mmo-station.com/": {
-      "attempts": 1,
-      "consecutiveFailures": 1,
-      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-      "retryAfter": 1796093116.281795
-    },
     "guild.mmo-station.com/room/4098/": {
       "attempts": 1,
       "consecutiveFailures": 1,
@@ -25459,6 +25679,18 @@
       "consecutiveFailures": 1,
       "error": "<urlopen error timed out>",
       "retryAfter": 1796094380.5658047
+    },
+    "jbbs.livedoor.jp/game/40362/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "The read operation timed out",
+      "retryAfter": 1796095745.5211926
+    },
+    "jemi26.blog100.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796095757.5787523
     }
   },
   "verifiedScopes": [
@@ -25477,6 +25709,7 @@
     "guild.mmo-station.com/room/4098/",
     "highlander.sokushinbutsu.com/",
     "iktusn0124.web.fc2.com/",
+    "jbbs.livedoor.jp/game/40362/",
     "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
     "ma2dairake.web.fc2.com/",
     "mmofan.blog39.fc2.com/",
@@ -25490,14 +25723,14 @@
     "sassimasen.blog43.fc2.com/",
     "slmoon.blog21.fc2.com/",
     "snkkkkk.blog15.fc2.com/",
-    "wiki.livedoor.jp/",
+    "wiki.livedoor.jp/bandaidyu/",
     "www.4gamer.net/games/042/G004203/",
     "www.inside-games.jp/article/2007/12/10/25626.html",
     "zenosan.blog9.fc2.com/"
   ],
   "privateTargets": [],
   "lastIndexResult": {
-    "attempted": 5,
+    "attempted": 2,
     "succeeded": 0
   }
 }

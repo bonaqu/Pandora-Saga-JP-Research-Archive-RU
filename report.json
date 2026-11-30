@@ -4,11 +4,11 @@
     "queue": 0,
     "indexes": 0
   },
-  "privateRemoved": 0,
+  "privateRemoved": 1,
   "scopeMigration": {
-    "moved": 0,
-    "removed": 0,
-    "resetIndexes": 0
+    "moved": 66,
+    "removed": 8,
+    "resetIndexes": 2
   },
   "unrelatedGameRemoved": 0,
   "recoveredNetworkRetries": 0,
@@ -16,39 +16,33 @@
   "availabilityChecks": 5,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 2013,
-  "queueAfter": 2263,
+  "queueBefore": 2248,
+  "queueAfter": 2274,
   "statusCounts": {
-    "accepted": 84,
-    "retry": 205,
-    "pending": 1971,
+    "accepted": 90,
+    "retry": 201,
+    "pending": 1980,
     "rejected-topic": 1,
     "rejected-language": 2
   },
   "acceptedThisRun": {
-    "html": 6
+    "html": 5,
+    "script": 1
   },
-  "cleanPages": 6,
-  "verifiedScopes": 32,
+  "cleanPages": 5,
+  "verifiedScopes": 33,
   "cdxComplete": 5,
   "cdxChecked": 48,
   "cleanup": [
     {
       "site": "blog.goo.ne.jp-toumakdk--c44078e5",
       "status": "cleaned",
-      "pages": 1,
-      "files": 1,
+      "pages": 0,
+      "files": 0,
       "generation": "clean"
     },
     {
-      "site": "bosansai.blog.fc2.com--26e806fe",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "ma2dairake.web.fc2.com--c3ee8d01",
+      "site": "jbbs.livedoor.jp-game-40362--64df639c",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -57,72 +51,58 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "pansagakal.blog62.fc2.com--b8ed2574",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "wiki.livedoor.jp--221ac70e",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
+      "pages": 4,
+      "files": 4,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://pandorasaga.com/support/support6_1.html",
+      "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/",
       "format": "html",
-      "capture": "20101127131149",
-      "sha256": "b3938a5b489c33a6559388c9e3d6c179c6718e1c2c1179e80677113540186d52",
-      "bytes": 19574
+      "capture": "20090303100707",
+      "sha256": "81ec1b3296db718a8bdcb8ec36ed277d3c95b5d2262aafc0c93b1003f98bcc41",
+      "bytes": 17300
     },
     {
-      "url": "http://pansagakal.blog62.fc2.com/",
-      "format": "html",
-      "capture": "20100306033841",
-      "sha256": "8ffdf1a8c331b9ec4afe87f73f4f34735560a29d9314fde8ea2f41e4f0460266",
-      "bytes": 31519
+      "url": "http://blog.goo.ne.jp/js/window.js?v=1.1",
+      "format": "script",
+      "capture": "20110606160144",
+      "sha256": "57dc205b9287adfa49ca7c7759c43b347177eb5fba0ac69ca3a6f124a7b6fba7",
+      "bytes": 65003
     },
     {
-      "url": "http://bosansai.blog.fc2.com/blog-category-1.html",
+      "url": "https://pandorasaga.com/gamedata/gamedata2_2.html",
       "format": "html",
-      "capture": "20140804034840",
-      "sha256": "4c9134697a167089e5af56593b7e456bd791d7ced3e52cebb6bed1c2c2e8c090",
-      "bytes": 65452
+      "capture": "20101128012519",
+      "sha256": "636ffa6f390f0143ba35809383ca7d5c73506e14562e8001b0abc7b0a32495f1",
+      "bytes": 11799
     },
     {
-      "url": "http://blog.goo.ne.jp/toumakdk",
+      "url": "https://pandorasaga.com/beginner/beginner3_1.html",
       "format": "html",
-      "capture": "20110606214909",
-      "sha256": "bbc1eed79fc40dd4c91a87e9f881bcca91995a6cc7528389dbb9526155468e96",
-      "bytes": 64121
+      "capture": "20101127234838",
+      "sha256": "71f64304042323ee6603e097d6d80905243258a762bf011b1bf27be721651310",
+      "bytes": 15916
     },
     {
-      "url": "http://wiki.livedoor.jp/bandaidyu/",
+      "url": "https://pandorasaga.com/gamedata/gamedata1_1.html",
       "format": "html",
-      "capture": "20101016061846",
-      "sha256": "64ef6e451cd2255f8245fd0460f3d6916c53b3214a911f4cd0d403dccdecb509",
-      "bytes": 31331
+      "capture": "20101127224723",
+      "sha256": "8db600b5d54156c7b8bd31fca578dca7ad42e63137c4f2433575c0cea368149a",
+      "bytes": 9739
     },
     {
-      "url": "http://ma2dairake.web.fc2.com/",
+      "url": "https://pandorasaga.com/beginner/beginner5_4.html",
       "format": "html",
-      "capture": "20130616213622",
-      "sha256": "fc2796d1880c69693d3086c94d5f1b4247fc9f8850843fab5b28d329044d7218",
-      "bytes": 3435
+      "capture": "20101127235816",
+      "sha256": "7f9aa493ee42126f9948c8b93ecaca900aec29ce2a2a26b58d3f7550c05386cf",
+      "bytes": 11224
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "sealedRun": "46344705266",
+  "sealedRun": "46347083390",
   "sealedParts": 1,
-  "sealedBytes": 162983,
+  "sealedBytes": 69879,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }
