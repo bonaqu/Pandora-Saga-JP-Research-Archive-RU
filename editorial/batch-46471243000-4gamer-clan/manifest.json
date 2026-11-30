@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "sourceRun": "46471243000",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "ciphertextSha256": "b6865d45886a5e95c42f4e4fd31bb64b82cad6c14e58fe4d59f89bc8cf22b735",
+  "ciphertextBytes": 9879,
+  "zipSha256": "81bbb3171f96a514c0753e6b9d83e13f8f3f1eee55c7d0c13e6111d43559e7a0",
+  "publicFullTranslationsAdded": 0,
+  "pages": [
+    {
+      "id": "e62271bbc0219cdc7ebe8f11",
+      "sourceRun": "46471243000",
+      "cleanSha256": "b8692ab4da253a7eeb0e956e13edf7b3f5995f641ae2e47fe9729d199a4cbcac",
+      "rawSha256": "7ba682fecca7550c945930b1663786af323326e643fc3a367650cea85024ce2d",
+      "nodes": 436,
+      "retainedJapaneseNameNodes": 0,
+      "translatedSha256": "a5eab16e4de06077a559e57ae73af904f41da3cfc59891ef2d8e0b0d96c41d1b",
+      "publication": "private-editorial-prepared",
+      "structureVerified": true
+    }
+  ]
+}
