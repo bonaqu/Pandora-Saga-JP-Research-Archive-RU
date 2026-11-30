@@ -1,3 +1,7 @@
+## PR #43 — exclude WIKIWIKI from active cloud selection
+
+- Drop wikiwiki.jp and subdomains from seeds, active checkpoints, discovery, external resource links and CDX scopes. Preserve existing source registry and encrypted archive history; keep all other Japanese platforms.
+
 ## PR #41 — encrypted cloud handoff without PC
 
 - Seal full source ZIPs with a pinned public recipient certificate (CMS AES-256-GCM, RSA OAEP SHA-256); persist authenticated ciphertext in raw-wayback-dump and Actions artifacts. Private key never committed.

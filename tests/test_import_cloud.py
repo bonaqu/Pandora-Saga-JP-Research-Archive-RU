@@ -15,13 +15,30 @@ class CloudTests(unittest.TestCase):
         self.assertRaises(ValueError,index_parse,b'<html>error</html>')
     def test_scope_and_queue(self):
         state=fresh_state()
-        self.assertTrue(queue_add(state,'https://wikiwiki.jp/pandoras/'))
+        self.assertFalse(queue_add(state,'https://wikiwiki.jp/pandoras/'))
+        self.assertTrue(queue_add(state,'https://atwiki.jp/wiki/pandora/'))
         self.assertFalse(queue_add(state,'https://wikiwiki.jp/pandoras/'))
         self.assertFalse(within('https://wikiwiki.jp/other/','wikiwiki.jp/pandoras/'))
-        self.assertTrue(within('https://wikiwiki.jp/common/assets/skin.css','wikiwiki.jp/pandoras/','asset'))
+        self.assertFalse(within('https://wikiwiki.jp/common/assets/skin.css','wikiwiki.jp/pandoras/','asset'))
         self.assertFalse(within('https://wikiwiki.jp/common/assets/skin.css','wikiwiki.jp/pandoras/','page'))
         self.assertEqual(safe_scope('https://kako.5ch.io/test/read.cgi/net/1321364782'),'kako.5ch.io/test/read.cgi/net/1321364782/')
         self.assertFalse(within('https://kako.5ch.io/test/read.cgi/net/999','kako.5ch.io/test/read.cgi/net/1321364782/'))
+    def test_exclusion_migrates_existing_state_and_blocks_reentry(self):
+        state=fresh_state()
+        state['queue']={'old':{'url':'https://wikiwiki.jp/pandoras/','scope':'wikiwiki.jp/pandoras/','status':'accepted'},'cdn':{'url':'https://cdn.example.net/x.png','scope':'wikiwiki.jp/pandoras/','status':'pending'},'foreign':{'url':'https://sub.wikiwiki.jp/x.png','scope':'example.jp/','status':'pending'},'keep':{'url':'https://atwiki.jp/wiki/pandora/','scope':'atwiki.jp/wiki/pandora/','status':'pending'}}
+        state['index']={'wikiwiki.jp/pandoras/':{'complete':True},'atwiki.jp/wiki/pandora/':{'complete':False}}
+        state['verifiedScopes']=['wikiwiki.jp/pandoras/','atwiki.jp/wiki/pandora/']
+        self.assertEqual(prune_excluded(state),{'queue':3,'indexes':1})
+        self.assertEqual(list(state['queue']),['keep'])
+        self.assertEqual(state['verifiedScopes'],['atwiki.jp/wiki/pandora/'])
+        self.assertFalse(queue_add(state,'https://wikiwiki.jp/common/assets/x.css','20101128','asset','example.jp/','internal:test'))
+        self.assertFalse(queue_add(state,'https://web.archive.org/web/20101128000000/https://wikiwiki.jp/pandoras/'))
+        self.assertIsNone(safe_scope('https://www.wikiwiki.jp./pandoras/'))
+        self.assertIsNotNone(safe_scope('https://seesaawiki.jp/w/pandora/'))
+        self.assertIsNotNone(safe_scope('https://gamerch.com/pandora/'))
+        with self.assertRaises(ValueError):seed_mode(state,'custom','wikiwiki.jp/pandoras/')
+        seed_mode(state,'all_jp_sources')
+        self.assertFalse(any(excluded_source(q['url']) for q in state['queue'].values()))
     def test_confirmed_captures_and_multitopic_scope(self):
         state=fresh_state();seed_mode(state,'bootstrap')
         captures=json.loads((ROOT/'data/confirmed-import-captures.json').read_text(encoding='utf-8'))['rows']

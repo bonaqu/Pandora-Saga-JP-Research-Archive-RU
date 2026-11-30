@@ -19,7 +19,7 @@ NO_CRAWL={'youtube.com','www.youtube.com','youtu.be','google.com','www.google.co
 MODES=['notice_6729','official_portal','fan_sites_55','guilds_and_blogs','forums_and_bbs','discover_new_jp_sites','all_jp_sources','custom','bootstrap']
 def safe_scope(url):
     u=urlsplit(url);h=u.hostname or '';parts=[p for p in u.path.split('/') if p]
-    if h in NO_CRAWL:return None
+    if h in NO_CRAWL or excluded_source_host(h):return None
     if h=='pandorasaga.com' or h.endswith('.pandorasaga.com'):return 'pandorasaga.com/'
     if h in MULTITOPIC:
         return h+u.path if parts else None
@@ -44,6 +44,7 @@ def safe_scope(url):
     return h+'/' if h else None
 def within(url,sc,kind='page'):
     u=urlsplit(url);h=u.hostname or '';host,path=sc.split('/',1)
+    if excluded_source_host(h) or excluded_source_host(host):return False
     if host in ('pandorasaga.com','www.pandorasaga.com') and (h=='pandorasaga.com' or h.endswith('.pandorasaga.com')):return True
     if h!=host:return False
     if kind=='asset' and h=='wikiwiki.jp' and (u.path.startswith('/common/assets/') or u.path=='/common/user-favicon.ico'):
@@ -53,7 +54,7 @@ def within(url,sc,kind='page'):
     if u.path.rstrip('/')==prefix.rstrip('/') or u.path.startswith(prefix):return True
     return h in ('jbbs.livedoor.jp','jbbs.shitaraba.net') and u.path.startswith('/bbs/read.cgi/'+path)
 def skip(url):
-    if excluded(url):return True
+    if excluded(url) or excluded_source(url):return True
     u=urlsplit(url)
     return bool(re.search(r'(?:^|[&])(?:token|access_token|auth|session|sessionid|sid|key|password|passwd|email|code)=',u.query,re.I) or re.search(r'(?:^|[?&])(?:cmd|plugin|action)=(?:edit|diff|upload|attach|login|search|new|backup|delete|rss|trackback)',u.query,re.I)
         or re.search(r'(?:^|/)(?:edit|login|admin|wp-admin|feed|rss|config/plugin)(?:/|$)',u.path,re.I))
@@ -108,7 +109,7 @@ def queue_add(state,url,stamp='20101128',kind='page',scope_hint=None,provenance=
     ts,u=snapshot_parts(url)
     if not u or skip(u):return False
     sc=scope_hint or safe_scope(u)
-    if not sc:return False
+    if not sc or excluded_source_host(sc.split('/',1)[0]):return False
     external=not within(u,sc,kind)
     if external and not (kind=='asset' and scope_hint and provenance.startswith(('internal:','css:')) and Path(urlsplit(u).path).suffix.lower() in ASSET_SUFFIXES):return False
     ident=key(sc+'|'+u)
@@ -141,7 +142,10 @@ def seed_mode(state,mode,custom=None):
                 q.update(stamp=stamp,priority=min(q['priority'],3),status='pending',attempts=0,provenance='user-confirmed-capture')
     if mode=='custom':
         if not custom:raise ValueError('custom requires domain or URL')
-        queue_add(state,custom if '://' in custom else 'https://'+custom,priority=0,provenance='custom');return
+        u=custom if '://' in custom else 'https://'+custom
+        _,actual=snapshot_parts(u)
+        if not actual or excluded_source(actual):raise ValueError('custom URL excluded or invalid')
+        queue_add(state,u,priority=0,provenance='custom');return
     if mode in ('notice_6729','bootstrap'):add('444',0)
     if mode in ('official_portal','bootstrap','all_jp_sources'):
         for rid in OFFICIAL:add(rid,1 if mode!='all_jp_sources' else 3)
@@ -158,6 +162,15 @@ def seed_mode(state,mode,custom=None):
     if mode in ('bootstrap','discover_new_jp_sites','all_jp_sources','guilds_and_blogs','forums_and_bbs'):
         for row in json.loads((ROOT/'data/cloud-discovery-seeds.json').read_text(encoding='utf-8'))['candidates']:
             queue_add(state,row['url'],row.get('date','20101128'),provenance='search:'+row['query'],priority=2)
+def prune_excluded(state):
+    """Remove excluded hosts from active queue, including cross-site assets.
+    Existing encrypted packages and historical source registry remain unchanged."""
+    removed=[i for i,q in state['queue'].items() if excluded_source(q['url']) or excluded_source_host(q['scope'].split('/',1)[0]) or q.get('actual') and excluded_source(q['actual'])]
+    for i in removed:del state['queue'][i]
+    indexes=[sc for sc in state['index'] if excluded_source_host(sc.split('/',1)[0])]
+    for sc in indexes:del state['index'][sc]
+    state['verifiedScopes']=[sc for sc in state['verifiedScopes'] if not excluded_source_host(sc.split('/',1)[0])]
+    return {'queue':len(removed),'indexes':len(indexes)}
 def fresh_state():return {'version':1,'queue':{},'index':{},'verifiedScopes':[]}
 def save(path,obj):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(path)
@@ -166,6 +179,7 @@ def replay(q):
 def run(args,fetch):
     state=json.loads(args.state.read_text(encoding='utf-8')) if args.state.exists() else fresh_state()
     assert state['version']==1
+    removed=prune_excluded(state)
     seed_mode(state,args.mode,args.url)
     if args.retain:
         for q in state['queue'].values():
@@ -177,6 +191,7 @@ def run(args,fetch):
     if args.mode=='notice_6729':selected_urls={q['url'] for q in selection['queue'].values()}
     else:selected_urls=None
     def eligible(q):
+        if skip(q['url']) or excluded_source_host(q['scope'].split('/',1)[0]):return False
         if args.mode in ('all_jp_sources','bootstrap','discover_new_jp_sites'):return True
         if selected_urls is not None:return q['url'] in selected_urls or q['kind']=='asset' and q['scope'] in selected_scopes
         return q['scope'] in selected_scopes
@@ -188,6 +203,7 @@ def run(args,fetch):
         q['attempts']+=1
         raw,mime,charset,final,stamp,actual=fetch.get(replay(q))
         if sum(x['bytes'] for x in reports)+len(raw)>64*1024*1024:raise StopImport('raw byte budget reached')
+        if excluded_source(actual):raise ValueError('redirect to excluded domain')
         if q.get('externalAsset'):
             if urlsplit(actual)[1:]!=urlsplit(q['url'])[1:]:raise ValueError('external asset redirected to a different resource')
         elif not within(actual,q['scope'],q['kind']):raise ValueError('redirect outside intended site')
@@ -266,7 +282,10 @@ def run(args,fetch):
                         else:queue_add(state,u,stamp,kind,sc,'cdx:'+sc,18 if kind=='page' else 9)
                 state['index'][sc]={'attempts':old.get('attempts',0)+1,'cursor':cursor,'complete':not cursor,'rows':old.get('rows',0)+len(rows)}
                 print('CDX',sc,'rows',len(rows),'complete',not cursor,flush=True)
-            except StopImport as e:stop=str(e)
+            except StopImport as e:
+                # Preserve the global rate-limit stop. A single CDX failure must
+                # not cause lost progress; the next run resumes the same cursor.
+                stop=str(e)
             except Exception as e:
                 state['index'][sc]={**old,'attempts':old.get('attempts',0)+1,'error':str(e)[:250]}
                 print('CDX error',sc,str(e)[:150],flush=True)
@@ -275,7 +294,7 @@ def run(args,fetch):
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'requests':fetch.requests,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'requests':fetch.requests,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():
