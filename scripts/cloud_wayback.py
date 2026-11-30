@@ -298,13 +298,14 @@ def choose_capture(pending,processed,roots=False):
     """Two page slots per asset slot; alternate official/fan pages and styles/images."""
     if not roots:
         has_pages=any(q['kind']=='page' for _,q in pending)
+        has_assets=any(q['kind']=='asset' for _,q in pending)
         kind='asset' if processed%3==2 else 'page'
         lane=[(i,q) for i,q in pending if q['kind']==kind]
         if lane:pending=lane
         if all(q['kind']=='page' for _,q in pending):
             # Keep large fan-blog queues from dominating the official backlog,
             # while retaining an independent slot for non-official discoveries.
-            official=(processed%3==0)
+            official=(processed%3==0) if has_assets else (processed%2==0)
             preferred=[(i,q) for i,q in pending if (q.get('scope')=='pandorasaga.com/')==official]
             if preferred:pending=preferred
         if all(q['kind']=='asset' for _,q in pending):
