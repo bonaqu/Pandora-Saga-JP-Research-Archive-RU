@@ -35,6 +35,8 @@ for attempt in range(6):
         assert len(audit['notice']['assets'])==41
         assert 'Проверка ресурсов официального портала' in get('portal-audit.html')
         assert 'Не полный перевод' in get('portal-preview/news/6729.html')
+        assert 'Дерево веток умений' in get('portal-preview/beginner.html')
+        assert '21:30 / 22:30' in get('portal-preview/news.html')
         print('Live Pages verified:',base,expected,release['localizedPages'])
         break
     except Exception as exc:

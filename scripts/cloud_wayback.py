@@ -105,10 +105,49 @@ def index_parse(raw):
         stamp,url,mime,status=parts
         if status=='200' and '2007'<=stamp[:4]<=LAST_YEAR:records.append((stamp,url,mime))
     return records,cursor
+def availability_capture(payload,requested):
+    """Availability is a hint, not proof of HTML retrieval."""
+    closest=payload.get('archived_snapshots',{}).get('closest',{})
+    if not closest.get('available') or str(closest.get('status'))!='200':return None
+    stamp,url=snapshot_parts(closest.get('url',''))
+    if not stamp or not url or stamp!=closest.get('timestamp') or not '2007'<=stamp[:4]<=LAST_YEAR:return None
+    a,b=urlsplit(requested),urlsplit(url)
+    # A scheme upgrade is allowed, but never silently substitute a different page.
+    if (a.hostname,a.path.rstrip('/'),a.query)!=(b.hostname,b.path.rstrip('/'),b.query) or skip(url):return None
+    return stamp
+
+class NoAvailabilityRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        raise ValueError('Availability redirect blocked')
+
 class CloudFetcher(Fetcher):
     max_year=LAST_YEAR
-    def index(self,params):
+    def __init__(self,*args,wall_seconds=720,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.deadline=time.monotonic()+wall_seconds
+        self.availability_opener=urllib.request.build_opener(NoAvailabilityRedirect())
+    def check_budget(self):
         if self.requests>=self.limit:raise StopImport('request budget reached')
+        if time.monotonic()+self.timeout+max(0,self.delay-(time.monotonic()-self.last))>=self.deadline:raise StopImport('wall-clock budget reached')
+    def get(self,url):
+        self.check_budget()
+        return super().get(url)
+    def availability(self,url,stamp):
+        self.check_budget()
+        time.sleep(max(0,self.delay-(time.monotonic()-self.last)))
+        self.last=time.monotonic();self.requests+=1
+        endpoint='https://archive.org/wayback/available?'+urlencode({'url':url,'timestamp':stamp})
+        try:
+            with self.availability_opener.open(urllib.request.Request(endpoint,headers={'User-Agent':'PandoraSagaResearch/1.0'}),timeout=self.timeout) as res:
+                if urlsplit(res.geturl()).hostname!='archive.org':raise ValueError('unexpected availability host')
+                raw=res.read(128*1024+1)
+                if len(raw)>128*1024:raise ValueError('availability response too large')
+                return availability_capture(json.loads(raw),url)
+        except urllib.error.HTTPError as e:
+            if e.code in (403,429,503):raise StopImport('Availability HTTP '+str(e.code)+'; stopped safely') from e
+            raise
+    def index(self,params):
+        self.check_budget()
         time.sleep(max(0,self.delay-(time.monotonic()-self.last)))
         self.last=time.monotonic();self.requests+=1
         url='https://web.archive.org/cdx/search/cdx?'+urlencode(params)
@@ -222,6 +261,7 @@ def run(args,fetch):
         return q['scope'] in selected_scopes
     args.output.mkdir(parents=True,exist_ok=True)
     stop=None
+    run_seen=set();availability_checks=0;availability_hits=0
     def checkpoint():
         state['verifiedScopes']=sorted(verified);save(args.state,state)
     def capture(q):
@@ -267,17 +307,36 @@ def run(args,fetch):
         q.update(status='accepted',actual=actual,capture=stamp,format=fmt,bytes=len(raw),sha256=digest(raw),retained=False,period='historical' if stamp[:4]<='2020' else 'post-service-capture')
         reports.append({'url':q['url'],'format':fmt,'capture':stamp,'sha256':digest(raw),'bytes':len(raw)})
     def fetch_pending(limit,roots=False):
-        nonlocal stop
-        processed=0;seen=set()
+        nonlocal stop,availability_checks,availability_hits
+        processed=0
         while processed<limit and not stop:
-            pending=[(i,q) for i,q in state['queue'].items() if i not in seen and q['status'] in ('pending','retry') and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
+            pending=[(i,q) for i,q in state['queue'].items() if i not in run_seen and q['status'] in ('pending','retry') and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
             if not pending:break
             # Give retries a bounded share without starving new discoveries.
             ident,q=min(pending,key=lambda x:(x[1]['priority']+min(x[1]['attempts'],3)*4,x[1]['attempts'],x[0]))
-            seen.add(ident);processed+=1
-            try:capture(q)
+            run_seen.add(ident);processed+=1
+            try:
+                # A limited nearest-capture lookup is useful after a failed replay.
+                # It does not replace full CDX enumeration. Never discard an exact
+                # previously verified date or override a service rate-limit stop.
+                reason=q.get('reason','').lower()
+                if (q['status']=='retry' and q.get('provenance')!='user-confirmed-capture'
+                    and not q.get('availabilityChecked') and availability_checks<min(6,max(1,args.budget//8))
+                    and hasattr(fetch,'availability') and ('404' in reason or 'timed out' in reason)):
+                    availability_checks+=1
+                    try:
+                        hint=fetch.availability(q['url'],q['stamp'])
+                        q['availabilityChecked']=True
+                        if hint:
+                            availability_hits+=1
+                            q['stamp']=hint;q['availabilityHint']=hint
+                        else:q['availabilityHint']=None
+                    except StopImport:raise
+                    except Exception as e:q['availabilityError']=str(e)[:160]
+                capture(q)
             except StopImport as e:
-                q['attempts']-=1;stop=str(e)
+                stop=str(e)
+                if q.get('attempts',0)>0 and q.get('status') in ('pending','retry'):q['attempts']-=1
             except Exception as e:
                 q['reason']=str(e)[:250];q['status']='retry' if q['attempts']<3 else 'unresolved'
             print('capture',q['status'],q['url'],flush=True)
@@ -287,8 +346,12 @@ def run(args,fetch):
     if not stop and args.mode!='notice_6729':
         scopes=sorted({q['scope'] for q in state['queue'].values() if q['kind']=='page' and eligible(q)},key=lambda x:(state['index'].get(x,{}).get('attempts',0),min(q['priority'] for q in state['queue'].values() if q['scope']==x),x))
         index_count=0
+        # When all recent CDX attempts fail, reserve more requests for replay.
+        recent=state.get('lastIndexResult',{})
+        index_budget=min(args.index_pages,2) if recent.get('attempted',0)>=2 and recent.get('succeeded',0)==0 else args.index_pages
+        index_succeeded=0
         for sc in scopes:
-            if index_count>=args.index_pages or stop:break
+            if index_count>=index_budget or stop:break
             old=state['index'].get(sc,{})
             if old.get('complete') or old.get('attempts',0)>=3 and old.get('error'):continue
             index_count+=1
@@ -311,6 +374,7 @@ def run(args,fetch):
                             if q['stamp']!=stamp and q.get('provenance')!='user-confirmed-capture':q.update(stamp=stamp,status='pending',attempts=0)
                         else:queue_add(state,u,stamp,kind,sc,'cdx:'+sc,18 if kind=='page' else 9)
                 state['index'][sc]={'attempts':old.get('attempts',0)+1,'cursor':cursor,'complete':not cursor,'rows':old.get('rows',0)+len(rows)}
+                index_succeeded+=1
                 print('CDX',sc,'rows',len(rows),'complete',not cursor,flush=True)
             except StopImport as e:
                 # Preserve the global rate-limit stop. A single CDX failure must
@@ -320,11 +384,12 @@ def run(args,fetch):
                 state['index'][sc]={**old,'attempts':old.get('attempts',0)+1,'error':str(e)[:250]}
                 print('CDX error',sc,str(e)[:150],flush=True)
             checkpoint()
+        state['lastIndexResult']={'attempted':index_count,'succeeded':index_succeeded}
     if not stop:fetch_pending(args.budget)
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'requests':fetch.requests,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():

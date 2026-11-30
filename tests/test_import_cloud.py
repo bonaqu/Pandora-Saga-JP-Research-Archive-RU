@@ -9,6 +9,19 @@ class CloudTests(unittest.TestCase):
         for lang,text,expected in [('ja','パンドラサーガの戦争攻略を説明します。日本語の文章です。',True),('en','Pandora Saga game guide in English',False),('ko','판도라 사가 게임 가이드 안내',False),('','パンドラサーガの戦争攻略を説明します。日本語の文章です。',True),('','你好，這是一個中文遊戲網站，角色技能與攻略。',False)]:
             s=BeautifulSoup(f'<html lang="{lang}"><body>{text}</body></html>','html.parser')
             self.assertEqual(language(s)[0],expected)
+    def test_availability_exact_capture(self):
+        request='https://example.jp/a?id=1'
+        def payload(url,stamp='20101128000000'):
+            return {'archived_snapshots':{'closest':{'url':url,'timestamp':stamp,'status':'200','available':True}}}
+        self.assertEqual(availability_capture(payload('http://web.archive.org/web/20101128000000/http://example.jp/a?id=1'),request),'20101128000000')
+        self.assertIsNone(availability_capture(payload('http://web.archive.org/web/20101128000000/http://example.jp/a?id=2'),request))
+        self.assertIsNone(availability_capture(payload('http://web.archive.org/web/20101128000000/http://other.jp/a?id=1'),request))
+        self.assertIsNone(availability_capture({},request))
+        self.assertIsNone(availability_capture(payload('http://web.archive.org/web/20101128000000/http://example.jp/a?id=1','20120101000000'),request))
+    def test_wall_clock_budget(self):
+        f=CloudFetcher(2.5,12,1000,45,wall_seconds=1)
+        with self.assertRaises(StopImport):f.check_budget()
+        self.assertEqual(f.requests,0)
     def test_index_cursor(self):
         rows,cursor=index_parse(b'20101128000000 http://example.jp/a text/html 200\n\nabcdef\n')
         self.assertEqual(rows,[('20101128000000','http://example.jp/a','text/html')]);self.assertEqual(cursor,'abcdef')

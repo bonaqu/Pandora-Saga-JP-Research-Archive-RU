@@ -1,3 +1,8 @@
+## PR #46 — capture availability and historical character progression
+
+- Bounded Availability fallback for replay failures, shared per-run retry deduplication, wall-clock budget, adaptive CDX allocation.
+- Publish factual tables for six attributes, six learning methods, 19 child branches, proficiency rules, training respawn and notice 343 in the existing historical portal reconstruction. Not a full mirror. Verify production routes.
+
 ## PR #45 — public clan links and members-only boundaries
 
 - Prioritize nine discovered public links from Ikkitousen, including public BBS. Detect member-only link labels and remove known private endpoints from active checkpoint. Preserve public forums and all other allowed sites.

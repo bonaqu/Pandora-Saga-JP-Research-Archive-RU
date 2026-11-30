@@ -255,3 +255,10 @@ for section,count in [('races',18),('classes',16),('overview',6),('wars',10),('b
     p=root/'portal-preview'/ (section+'.html')
     assert p.read_text(encoding='utf-8').count('<td>')>=count*2
 print('Historical portal tables present; no mirror status promotion')
+
+# Historical progression tables are factual data, not a fully localized page.
+for value in ('ВЫН — выносливость','ЛВК — ловкость','Дерево веток умений','Освоенность (вложенные очки) / предел'):
+    assert value in (root/'portal-preview/beginner.html').read_text(encoding='utf-8'),value
+for value in ('27.08.2009','21:30 / 22:30','19.05.2008'):
+    assert value in (root/'portal-preview/news.html').read_text(encoding='utf-8'),value
+assert 'Автоматически' in (root/'portal-preview/wars.html').read_text(encoding='utf-8')
