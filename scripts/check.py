@@ -386,6 +386,15 @@ if nav_priority['sourceRunId']==assembly['sourceRunIds'][-1]:
     assert nav_priority['officialHtmlChecked']==visual['officialHtmlChecked']
 assert len(nav_priority['rows'])==len({r['url'] for r in nav_priority['rows']})
 assert all(5<=r['referenceCount']<=nav_priority['officialHtmlChecked'] for r in nav_priority['rows'])
+fan_priority=json.loads((Path(__file__).resolve().parents[1]/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
+assert fan_priority['version']==1 and fan_priority['sourceRunId'] in assembly['sourceRunIds']
+assert len(fan_priority['assemblySha256'])==64
+if fan_priority['sourceRunId']==assembly['sourceRunIds'][-1]:
+    assert fan_priority['assemblySha256']==assembly['privateArchiveSha256']
+    assert fan_priority['nonOfficialHtmlChecked']==assembly['formats']['html']-review['officialHtmlTotal']
+assert 0<=fan_priority['nonOfficialScopesChecked']<=assembly['scopes']
+assert len(fan_priority['rows'])==len({(r['scope'],r['url']) for r in fan_priority['rows']})
+assert all(r['scope']!='pandorasaga.com/' and 2<=r['referenceCount']<=fan_priority['nonOfficialHtmlChecked'] and max(r['directPages'],r['cssDependentPages'])<=r['referenceCount']<=r['directPages']+r['cssDependentPages'] for r in fan_priority['rows'])
 assert 'Объединение уже полученных исходников' in (root/'cloud-progress.html').read_text(encoding='utf-8')
 assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
@@ -396,6 +405,7 @@ if progress['cloud'] is not None:
     assert set(cp['pendingAssetLanes']) <= {'layout','image','inert-or-unknown'}
     assert cp['retryWithScheduledTime']<=cp['statusCounts'].get('retry',0)
     assert 0<=cp['navigationPrioritized']<=cp['statusCounts'].get('pending',0)+cp['statusCounts'].get('retry',0)
+    assert 0<=cp['fanVisualPrioritized']<=cp['statusCounts'].get('pending',0)+cp['statusCounts'].get('retry',0)
 
 # Verify source facts and exact honor terminology without promoting to a full mirror.
 honor=json.loads((root/'portal-preview/honor-tables.json').read_text(encoding='utf-8'))

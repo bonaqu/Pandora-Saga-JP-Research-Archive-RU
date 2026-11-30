@@ -34,6 +34,7 @@ def snapshot(directory,ready,editorial):
     cloud['pendingAssetLanes']=dict(Counter(visual_asset_lane(q) for q in queue if q['status']=='pending' and q['kind']=='asset'))
     cloud['retryWithScheduledTime']=sum(q['status']=='retry' and bool(q.get('retryAfter')) for q in queue)
     cloud['navigationPrioritized']=sum(q['kind']=='page' and q['status'] in ('pending','retry') and bool(q.get('navigationReferenceCount')) for q in queue)
+    cloud['fanVisualPrioritized']=sum(q['kind']=='asset' and q['status'] in ('pending','retry') and bool(q.get('fanVisualReferenceCount')) for q in queue)
     until=state.get('serviceRetryAfter')
     if type(until) in (int,float) and until>0 and state.get('serviceStopCode') in (403,429,503):
         cloud['serviceStopCode']=state['serviceStopCode']
@@ -45,6 +46,8 @@ def build_cloud_progress(root,ready,put,page,esc):
     data=snapshot(os.environ.get('WAYBACK_STATUS_DIR'),ready,editorial)
     assembly=json.loads((root/'data/assembly-progress.json').read_text(encoding='utf-8'))
     data['offlineAssembly']=assembly
+    fan=json.loads((root/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
+    data['fanVisualPriorities']={'nonOfficialHtmlChecked':fan['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan['nonOfficialScopesChecked'],'eligibleResources':len(fan['rows']),'cssDependentResources':sum(bool(r['cssDependentPages']) for r in fan['rows'])}
     pub=data['publication'];p=data['privatePrepared'];c=data['cloud']
     rows=[('Полные опубликованные игровые статьи',pub['gameArticles']),('Связанные опубликованные исторические статьи',pub['relatedArticles']),('Полностью опубликованные разделы оригинального портала',pub['fullOfficialPortalSections']),('Полностью восстановленные сайты',pub['fullSites']),('Подготовленные HTML вне публичной библиотеки',p['html']),('Обработанные текстовые узлы этих HTML',p['nodes'])]
     body='<p>Технический отчёт, не библиотека готовых переводов. Данные разделены по этапам, а приватные переводы не считаются опубликованными.</p><h2>Публикация и подготовка</h2>'
@@ -102,6 +105,8 @@ def build_cloud_progress(root,ready,put,page,esc):
         body+='<h2>Восстановление оригинального оформления</h2>'
         body+=table([('Проверено HTML официального портала',visual['officialHtmlChecked']),('HTML с подключённым сохранённым main.css',visual['officialHtmlWithRestoredMainCss']),('Приоритетные недостающие ресурсы',visual['eligiblePriorityUrls']),('Из них через зависимости CSS',visual['priorityUrlsThroughCss'])])
         body+='<p>'+esc(visual['note'])+'</p>'
+    fv=data['fanVisualPriorities']
+    body+=table([('Проверено HTML других сайтов',fv['nonOfficialHtmlChecked']),('Проверено областей других сайтов',fv['nonOfficialScopesChecked']),('Приоритетные общие ресурсы других сайтов',fv['eligibleResources']),('Из них через зависимости CSS',fv['cssDependentResources'])])
     previous=assembly.get('previousReview')
     if previous:
         body+='<p>Предыдущая независимая проверка: '+esc(previous['appliedHtml'])+' из '+esc(previous['assembledHtml'])+' HTML; '+esc(previous['nodes'])+' узлов. Не суммировать проверки разных сборок.</p>'
@@ -110,7 +115,7 @@ def build_cloud_progress(root,ready,put,page,esc):
         body+=table([('Активные адреса',c['queue']),('Полученные HTML',c['acceptedFormats'].get('html',0)),('Полученные файлы всего',c['statusCounts'].get('accepted',0)),('Сохранённые файлы',c['retained']),('Ожидающие HTML',c['pendingHtml']),('Ожидающие ресурсы',c['pendingAssets']),('Повторные попытки',c['statusCounts'].get('retry',0)),('С заданным сроком повтора',c['retryWithScheduledTime']),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
         lanes=c['pendingAssetLanes']
         body+=table([('Ожидающие стили и шрифты',lanes.get('layout',0)),('Ожидающие изображения',lanes.get('image',0)),('Прочие ожидающие ресурсы',lanes.get('inert-or-unknown',0)),('Полученные CSS',c['acceptedFormats'].get('css',0)),('Полученные шрифты',c['acceptedFormats'].get('font',0)),('Полученные изображения',c['acceptedFormats'].get('image',0))])
-        body+=table([('Приоритетные цели навигации в очереди',c['navigationPrioritized'])])
+        body+=table([('Приоритетные цели навигации в очереди',c['navigationPrioritized']),('Приоритетные общие ресурсы других сайтов в очереди',c['fanVisualPrioritized'])])
         if c.get('serviceRetryAfter'):
             try:until=datetime.fromtimestamp(c['serviceRetryAfter'],timezone.utc).isoformat()
             except (ValueError,OverflowError,OSError):until=str(c['serviceRetryAfter'])
