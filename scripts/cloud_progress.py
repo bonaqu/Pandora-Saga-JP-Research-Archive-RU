@@ -1,0 +1,49 @@
+"""Public aggregate checkpoint status; never copy raw archive content or private URLs."""
+from pathlib import Path
+import json,os,re
+from collections import Counter
+STATUSES={'accepted','pending','retry','unresolved','rejected-topic','rejected-language'}
+FORMATS={'html','image','script','css','font','svg-inert'}
+def snapshot(directory,ready,editorial):
+    result={'version':1,'publication':{'gameArticles':sum(x.get('topic')!='publisher-history' for x in ready.values()),'relatedArticles':sum(x.get('topic')=='publisher-history' for x in ready.values()),'fullOfficialPortalSections':0,'fullSites':0},'privatePrepared':{'html':sum(g['html'] for g in editorial['groups']),'nodes':sum(g['nodes'] for g in editorial['groups']),'asOf':editorial['asOf'],'groups':editorial['groups']},'cloud':None}
+    if not directory:return result
+    directory=Path(directory)
+    if not (directory/'state.json').is_file():return result
+    state=json.loads((directory/'state.json').read_text(encoding='utf-8'))
+    assert state['version']==1 and isinstance(state['queue'],dict)
+    queue=list(state['queue'].values())
+    statuses=Counter(q['status'] for q in queue)
+    if set(statuses)-STATUSES:raise ValueError('unknown queue status')
+    formats=Counter(q.get('format') for q in queue if q['status']=='accepted')
+    if set(formats)-FORMATS:raise ValueError('unknown capture format')
+    cloud={'queue':len(queue),'statusCounts':dict(statuses),'acceptedFormats':dict(formats),'retained':sum(bool(q.get('retained')) and q['status']=='accepted' for q in queue),'verifiedScopes':len(set(state['verifiedScopes'])),'cdxChecked':len(state['index']),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'checkpointCommit':None,'runId':None,'reportMatchesCheckpoint':False}
+    if (directory/'commit.txt').is_file():
+        value=(directory/'commit.txt').read_text().strip()
+        if re.fullmatch(r'[a-f0-9]{40}',value):cloud['checkpointCommit']=value
+    if (directory/'report.json').is_file():
+        report=json.loads((directory/'report.json').read_text(encoding='utf-8'))
+        if report.get('queueAfter')==len(queue) and report.get('statusCounts')==dict(statuses):
+            cloud['reportMatchesCheckpoint']=True
+            run=str(report.get('sealedRun',''))
+            if re.fullmatch(r'\d+',run):cloud['runId']=run
+            cloud['lastCleanedHtml']=int(report.get('cleanPages',0))
+    result['cloud']=cloud
+    return result
+def build_cloud_progress(root,ready,put,page,esc):
+    editorial=json.loads((root/'data/editorial-progress.json').read_text(encoding='utf-8'))
+    data=snapshot(os.environ.get('WAYBACK_STATUS_DIR'),ready,editorial)
+    pub=data['publication'];p=data['privatePrepared'];c=data['cloud']
+    rows=[('Полные опубликованные игровые статьи',pub['gameArticles']),('Связанные опубликованные исторические статьи',pub['relatedArticles']),('Полностью опубликованные разделы оригинального портала',pub['fullOfficialPortalSections']),('Полностью восстановленные сайты',pub['fullSites']),('Подготовленные HTML вне публичной библиотеки',p['html']),('Обработанные текстовые узлы этих HTML',p['nodes'])]
+    body='<p>Технический отчёт, не библиотека готовых переводов. Данные разделены по этапам, а приватные переводы не считаются опубликованными.</p><h2>Публикация и подготовка</h2>'
+    def table(rows):return '<div class="scroll"><table><thead><tr><th>Показатель</th><th>Количество</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>' for k,v in rows)+'</tbody></table></div>'
+    body+=table(rows)+'<p>Подготовленные файлы: отчёт по состоянию на '+esc(p['asOf'])+'. Возможны разные архивные снимки одной страницы и утраченные изображения.</p>'
+    body+='<h2>Облачная очередь</h2>'
+    if c:
+        body+=table([('Активные адреса',c['queue']),('Полученные HTML',c['acceptedFormats'].get('html',0)),('Полученные файлы всего',c['statusCounts'].get('accepted',0)),('Сохранённые файлы',c['retained']),('Ожидающие',c['statusCounts'].get('pending',0)),('Повторные попытки',c['statusCounts'].get('retry',0)),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
+        if c['checkpointCommit']:body+='<p>Снимок очереди: <code>'+esc(c['checkpointCommit'])+'</code></p>'
+        if c['runId']:body+='<p>Последняя подтверждённая пачка: <a href="https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/'+esc(c['runId'])+'">'+esc(c['runId'])+'</a>.</p>'
+        if not c['reportMatchesCheckpoint']:body+='<p>Итоговый отчёт не совпал с checkpoint; приведены только счётчики очереди.</p>'
+    else:body+='<p>Checkpoint не предоставлен этой сборке. Не считать отсутствие данных нулём.</p>'
+    body+='<p>WIKIWIKI исключена из дальнейшего поиска. <a href="library.html">Открыть опубликованные страницы</a> · <a href="cloud-progress.json">Машиночитаемый статус</a>.</p>'
+    put('cloud-progress.html',page('Состояние облачного восстановления и публикации',body))
+    put('cloud-progress.json',json.dumps(data,ensure_ascii=False,indent=2))

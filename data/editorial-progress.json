@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "asOf": "2026-11-30",
+  "status": "private-preparation-metadata-only",
+  "note": "Счётчики по проверенным отчётам V2–V7. Наличие переведённых текстовых узлов не подтверждает полную сохранность графики или право публичной публикации. Не складывать с публичным счётчиком без дедупликации.",
+  "groups": [
+    {
+      "label": "Официальный портал (включая варианты снимков)",
+      "html": 32,
+      "nodes": 2199,
+      "report": "official/translation-report.json"
+    },
+    {
+      "label": "Фан-блоги",
+      "html": 8,
+      "nodes": 1264,
+      "report": "fan-translation-report.json"
+    },
+    {
+      "label": "Ранее обработанные WIKIWIKI (исключены из будущего поиска)",
+      "html": 4,
+      "nodes": 2630,
+      "report": "wiki-translation-report.json + wiki-v5-report.json"
+    },
+    {
+      "label": "Кланы и блог разработчиков из облачных пакетов",
+      "html": 6,
+      "nodes": 386,
+      "report": "cloud-v7-report.json"
+    }
+  ]
+}

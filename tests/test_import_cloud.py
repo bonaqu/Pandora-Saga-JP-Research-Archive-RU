@@ -9,6 +9,26 @@ class CloudTests(unittest.TestCase):
         for lang,text,expected in [('ja','パンドラサーガの戦争攻略を説明します。日本語の文章です。',True),('en','Pandora Saga game guide in English',False),('ko','판도라 사가 게임 가이드 안내',False),('','パンドラサーガの戦争攻略を説明します。日本語の文章です。',True),('','你好，這是一個中文遊戲網站，角色技能與攻略。',False)]:
             s=BeautifulSoup(f'<html lang="{lang}"><body>{text}</body></html>','html.parser')
             self.assertEqual(language(s)[0],expected)
+    def test_narrow_shared_scope_and_migration(self):
+        clan='http://guild.mmo-station.com/room/4098'
+        memoir='https://kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957'
+        category='https://plaza.rakuten.co.jp/seiryuweb/diary/ctgylist/?ctgy=7'
+        self.assertEqual(safe_scope(clan),'guild.mmo-station.com/room/4098/')
+        self.assertFalse(within('http://guild.mmo-station.com/room/1234',safe_scope(clan)))
+        self.assertEqual(safe_scope('http://ash.jp/~tukuyomi/'),'ash.jp/~tukuyomi/')
+        self.assertFalse(within('http://ash.jp/~another/',safe_scope('http://ash.jp/~tukuyomi/')))
+        self.assertFalse(within(memoir.rsplit('/',1)[0]+'/1234',safe_scope(memoir)))
+        self.assertTrue(within(category,safe_scope(category)))
+        self.assertFalse(within(category.replace('ctgy=7','ctgy=8'),safe_scope(category)))
+        self.assertTrue(within('https://noskill.blog113.fc2.com/?date=200802',safe_scope('https://noskill.blog113.fc2.com/?date=200802')))
+        state=fresh_state()
+        state['queue']={'old':{'url':clan,'scope':'guild.mmo-station.com/room/','kind':'page','status':'accepted','retained':True},'unrelated':{'url':'http://guild.mmo-station.com/room/','scope':'guild.mmo-station.com/room/','kind':'page','status':'pending'}}
+        state['index']={'guild.mmo-station.com/room/':{'complete':False}}
+        state['verifiedScopes']=['guild.mmo-station.com/room/']
+        self.assertEqual(migrate_scopes(state),{'moved':1,'removed':1,'resetIndexes':1})
+        self.assertEqual(len(state['queue']),1)
+        self.assertTrue(next(iter(state['queue'].values()))['retained'])
+        self.assertEqual(state['verifiedScopes'],['guild.mmo-station.com/room/4098/'])
     def test_availability_exact_capture(self):
         request='https://example.jp/a?id=1'
         def payload(url,stamp='20101128000000'):

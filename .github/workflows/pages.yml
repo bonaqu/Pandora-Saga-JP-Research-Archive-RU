@@ -5,10 +5,18 @@ on:
   push:
     branches: [bonaqu_projects]
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Wayback JP cloud pipeline']
+    types: [completed]
+    branches: [bonaqu_projects]
+concurrency:
+  group: archive-pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,6 +25,18 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r scripts/requirements-import.txt
       - run: python -m unittest discover -s tests -p 'test_import*.py'
+      - name: Read public aggregate checkpoint for Pages
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/wayback-pages-status"
+          if git ls-remote --exit-code --heads origin raw-wayback-dump >/dev/null; then
+            git fetch --depth=1 --no-tags origin refs/heads/raw-wayback-dump
+            git show FETCH_HEAD:state.json > "$RUNNER_TEMP/wayback-pages-status/state.json"
+            git show FETCH_HEAD:report.json > "$RUNNER_TEMP/wayback-pages-status/report.json" || rm -f "$RUNNER_TEMP/wayback-pages-status/report.json"
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/wayback-pages-status/commit.txt"
+            echo "WAYBACK_STATUS_DIR=$RUNNER_TEMP/wayback-pages-status" >> "$GITHUB_ENV"
+          fi
       - run: python scripts/build.py
       - run: python scripts/check.py
       - run: node --check reader-extension/background.js && node --check reader-extension/reader.js && node --check reader-extension/auto-bridge.js && node --check reader-extension/site-bridge.js && node --check site/reader-links.js && node --test tests/reader.test.cjs

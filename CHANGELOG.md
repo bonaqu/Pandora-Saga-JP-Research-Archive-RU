@@ -1,3 +1,8 @@
+## PR #47 — live publication status and precise shared-site scopes
+
+- Migrate overly broad scopes, preserve valid retained captures, reset incompatible index cursors, and protect retry attempts after rate-limit stops. Add 11 targeted JP source seeds and four new registry records; exclude WIKIWIKI.
+- Publish only aggregate checkpoint and separate public/private preparation counts; rebuild Pages after successful cloud runs and continue one bounded crawl daily.
+
 ## PR #46 — capture availability and historical character progression
 
 - Bounded Availability fallback for replay failures, shared per-run retry deduplication, wall-clock budget, adaptive CDX allocation.
