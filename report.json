@@ -1,5 +1,5 @@
 {
-  "mode": "bootstrap",
+  "mode": "all_jp_sources",
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -23,19 +23,19 @@
   "visualPrioritized": 69,
   "fanVisualPrioritized": 36,
   "navigationPrioritized": 17,
-  "requests": 1,
+  "requests": 0,
   "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "CDX HTTP 503; stopped safely",
-  "queueBefore": 2483,
-  "queueAfter": 2483,
+  "stop": "archive service cooldown (HTTP 503); no requests before epoch 1796058254.2920144",
+  "queueBefore": 2546,
+  "queueAfter": 2546,
   "statusCounts": {
     "accepted": 166,
     "retry": 460,
     "rejected-language": 3,
     "unresolved": 14,
     "rejected-topic": 13,
-    "pending": 1827
+    "pending": 1890
   },
   "acceptedThisRun": {},
   "cleanPages": 0,
@@ -48,5 +48,5 @@
   "serviceRetryAfter": 1796058254.2920144,
   "serviceStopCode": 503,
   "serviceCooldownActive": true,
-  "stateSha256": "570a32a167f3408e4161097ffcd8a853fd4bab3babb2d7bb1f699714d923faed"
+  "stateSha256": "678868be6748c46c0b082f3761a16a33f51cb77494488ffa8e38146ebf723a8c"
 }
