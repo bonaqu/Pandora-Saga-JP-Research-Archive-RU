@@ -31,6 +31,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert(/^private-review\.html#page=[a-f0-9]{24}$/.test(catalogLink));
  await page.locator('.archive-catalog-entry:visible a').first().click();
  assert(new URL(page.url()).hash.startsWith('#page='));
+ assert((await page.locator('#private-review-bookmark-status').textContent()).includes('Откройте актуальный ZIP'));
  await page.goto(base+'/private-review.html');
  let unexpected=0;await page.route('https://untrusted.invalid/**',async route=>{unexpected++;await route.abort()});
  await page.locator('#private-review-file').setInputFiles({name:'synthetic-review.zip',mimeType:'application/zip',buffer:zip(fixture())});
