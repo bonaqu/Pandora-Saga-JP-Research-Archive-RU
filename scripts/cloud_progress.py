@@ -1,6 +1,7 @@
 """Public aggregate checkpoint status; never copy raw archive content or private URLs."""
 from pathlib import Path
 import json,os,re
+from datetime import datetime,timezone
 from collections import Counter
 from cloud_wayback import visual_asset_lane
 STATUSES={'accepted','pending','retry','unresolved','rejected-topic','rejected-language'}
@@ -32,6 +33,11 @@ def snapshot(directory,ready,editorial):
     cloud['pendingAssets']=sum(q['status']=='pending' and q['kind']=='asset' for q in queue)
     cloud['pendingAssetLanes']=dict(Counter(visual_asset_lane(q) for q in queue if q['status']=='pending' and q['kind']=='asset'))
     cloud['retryWithScheduledTime']=sum(q['status']=='retry' and bool(q.get('retryAfter')) for q in queue)
+    cloud['navigationPrioritized']=sum(q['kind']=='page' and q['status'] in ('pending','retry') and bool(q.get('navigationReferenceCount')) for q in queue)
+    until=state.get('serviceRetryAfter')
+    if type(until) in (int,float) and until>0 and state.get('serviceStopCode') in (403,429,503):
+        cloud['serviceStopCode']=state['serviceStopCode']
+        cloud['serviceRetryAfter']=until
     result['cloud']=cloud
     return result
 def build_cloud_progress(root,ready,put,page,esc):
@@ -77,6 +83,11 @@ def build_cloud_progress(root,ready,put,page,esc):
         body+=table([('Активные адреса',c['queue']),('Полученные HTML',c['acceptedFormats'].get('html',0)),('Полученные файлы всего',c['statusCounts'].get('accepted',0)),('Сохранённые файлы',c['retained']),('Ожидающие HTML',c['pendingHtml']),('Ожидающие ресурсы',c['pendingAssets']),('Повторные попытки',c['statusCounts'].get('retry',0)),('С заданным сроком повтора',c['retryWithScheduledTime']),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
         lanes=c['pendingAssetLanes']
         body+=table([('Ожидающие стили и шрифты',lanes.get('layout',0)),('Ожидающие изображения',lanes.get('image',0)),('Прочие ожидающие ресурсы',lanes.get('inert-or-unknown',0)),('Полученные CSS',c['acceptedFormats'].get('css',0)),('Полученные шрифты',c['acceptedFormats'].get('font',0)),('Полученные изображения',c['acceptedFormats'].get('image',0))])
+        body+=table([('Приоритетные цели навигации в очереди',c['navigationPrioritized'])])
+        if c.get('serviceRetryAfter'):
+            try:until=datetime.fromtimestamp(c['serviceRetryAfter'],timezone.utc).isoformat()
+            except (ValueError,OverflowError,OSError):until=str(c['serviceRetryAfter'])
+            body+='<p>Последняя сохранённая сервисная пауза HTTP '+esc(c['serviceStopCode'])+': не ранее '+esc(until)+'. Это срок следующей допустимой попытки, а не гарантия доступности.</p>'
         if c['checkpointCommit']:body+='<p>Снимок очереди: <code>'+esc(c['checkpointCommit'])+'</code></p>'
         if c['runId']:body+='<p>Последняя подтверждённая пачка: <a href="https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/'+esc(c['runId'])+'">'+esc(c['runId'])+'</a>.</p>'
         if not c['reportMatchesCheckpoint']:body+='<p>Итоговый отчёт не совпал с checkpoint; приведены только счётчики очереди.</p>'
