@@ -9,6 +9,17 @@ from dom_translation import packet,apply,rebase_packet
 from restore_editorial import restore,sha
 
 class EditorialRestoreTest(unittest.TestCase):
+    def test_double_cr_requires_explicit_review(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);old=p/"old.html";new=p/"new.html"
+            old.write_bytes('<html><body><p>日本語\r\r\n文字</p></body></html>'.encode())
+            new.write_bytes(old.read_bytes().replace(b'\r\r\n',b'\r\n'))
+            prior=packet(old);prior["entries"][0]["ru"]="Русский текст"
+            with self.assertRaises(ValueError):rebase_packet(prior,new)
+            result=rebase_packet(prior,new,allow_double_cr=True)
+            self.assertEqual(result["entries"][0]["ru"],"Русский текст")
+            new.write_bytes(new.read_bytes().replace("文字".encode(),"別字".encode()))
+            with self.assertRaises(ValueError):rebase_packet(prior,new,allow_double_cr=True)
     def test_rebase_line_endings_only(self):
         with TemporaryDirectory() as td:
             p=Path(td)
