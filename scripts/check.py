@@ -270,3 +270,13 @@ assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
     cp=progress['cloud'];assert sum(cp['statusCounts'].values())==cp['queue']
     assert sum(cp['acceptedFormats'].values())==cp['statusCounts'].get('accepted',0)
+
+# Verify source facts and exact honor terminology without promoting to a full mirror.
+honor=json.loads((root/'portal-preview/honor-tables.json').read_text(encoding='utf-8'))
+assert honor['sourceId']=='379' and honor['stamp']=='20101128041743'
+assert [len(x['rows']) for x in honor['blocks']]==[12,10,13,3,3,6]
+assert sum(r[2]=='Не раскрыто' for r in honor['blocks'][1]['rows'])==3
+assert honor['blocks'][0]['rows'][7][2:4]==['129 000','640 000']
+assert honor['blocks'][2]['rows'][5][2]=='Физический урон оружием +15'
+assert 'honor.html' in (root/'portal-preview/wars.html').read_text(encoding='utf-8')
+assert '379' not in ready
