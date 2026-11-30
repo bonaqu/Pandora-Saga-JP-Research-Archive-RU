@@ -23,25 +23,57 @@
     "46410135174"
   ],
   "formats": {
-    "html": 115,
+    "html": 109,
     "image": 24,
     "script": 5,
     "css": 8,
     "svg-inert": 2
   },
   "scopes": 38,
-  "comparedHtml": 115,
-  "improvedHtml": 87,
+  "comparedHtml": 109,
+  "improvedHtml": 80,
   "worsenedHtml": 1,
-  "unresolvedBefore": 9594,
-  "unresolvedAfter": 8909,
-  "excludedCaptures": 4,
+  "unresolvedBefore": 7907,
+  "unresolvedAfter": 7238,
+  "excludedCaptures": 10,
   "duplicateCaptures": 0,
   "alternateCaptures": 0,
   "rawBytesChecked": 5737092,
-  "privateArchiveSha256": "2fd18e40054a32fa743d3e903036949a529d5aac66f2c16c67231922dd54cea0",
-  "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. 2 исключённых WIKIWIKI HTML и 2 изображения других игр не включены. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Сборка не считается опубликованным переводом.",
+  "privateArchiveSha256": "79e05ad9af94f96133f4e2d08baab500f6171de25a681048df3c1c08ec9e5488",
+  "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. Исключены 2 WIKIWIKI HTML, 2 изображения других игр и 6 подтверждённых HTML MMOfan о других играх. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Сборка не считается опубликованным переводом.",
   "privateReview": {
+    "appliedHtml": 77,
+    "nodes": 5841,
+    "changedSourceHash": 66,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 32,
+    "verifiedEditorialBundles": 20,
+    "verifiedEditorialPages": 42,
+    "verifiedEditorialNodes": 3173,
+    "failedEditorialBundles": 0,
+    "note": "В тематической сборке после проверки MMOfan все 20 редакторских пакетов восстановлены, 77 из 109 HTML получили русскую редакцию; остальные 32 остаются японскими исходниками. Все 57 официальных HTML этой сборки переведены по доступному тексту. Это не весь исторический портал, не подтверждение сохранности оригинальной графики и не публичные копии. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Исторический FAQ отражает требования своего времени, а не рекомендации по безопасности современного ПК; неподтверждённые названия отдельных навыков и экипировки — редакционные варианты.",
+    "navigation": {
+      "localHtmlLinks": 665,
+      "missingLocalHtmlTargets": 0,
+      "conflictingEditions": 0,
+      "cleanedPages": 109,
+      "archiveSha256": "611d17c075332fe151b222ac508c9270778208dd4f029e8490d35a68550bd2da",
+      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
+    },
+    "officialHtmlTranslated": 57,
+    "officialHtmlTotal": 57,
+    "visual": {
+      "imageElements": 2744,
+      "placeholderImages": 2622,
+      "pagesWithPlaceholders": 108,
+      "stylesheetLinks": 61,
+      "localAssetReferences": 2913,
+      "missingLocalAssetTargets": 0,
+      "emptyCssReferences": 231,
+      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
+    }
+  },
+  "previousReview": {
     "appliedHtml": 77,
     "nodes": 5841,
     "changedSourceHash": 66,
@@ -71,38 +103,6 @@
       "missingLocalAssetTargets": 0,
       "emptyCssReferences": 231,
       "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
-    }
-  },
-  "previousReview": {
-    "appliedHtml": 75,
-    "nodes": 5648,
-    "changedSourceHash": 63,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 40,
-    "verifiedEditorialBundles": 18,
-    "verifiedEditorialPages": 40,
-    "verifiedEditorialNodes": 2980,
-    "failedEditorialBundles": 0,
-    "note": "В сборке после пачки 20 проверены все 18 зашифрованных редакторских пакетов. 75 из 115 HTML получили русскую редакцию; остальные 40 остаются японскими исходниками. Все 57 официальных HTML этой сборки переведены по доступному тексту. Это не весь исторический портал, не подтверждение сохранности оригинальной графики и не публичные копии. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Исторический FAQ отражает требования своего времени, а не рекомендации по безопасности современного ПК; неподтверждённые названия отдельных навыков — редакционные варианты.",
-    "navigation": {
-      "localHtmlLinks": 792,
-      "missingLocalHtmlTargets": 0,
-      "conflictingEditions": 0,
-      "cleanedPages": 115,
-      "archiveSha256": "403894be7565a005150c388bc129c192aecec79b97a4e24a8517bfca59cb83f5",
-      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
-    },
-    "officialHtmlTranslated": 57,
-    "officialHtmlTotal": 57,
-    "visual": {
-      "imageElements": 3094,
-      "placeholderImages": 2982,
-      "pagesWithPlaceholders": 114,
-      "stylesheetLinks": 59,
-      "localAssetReferences": 3261,
-      "missingLocalAssetTargets": 0,
-      "emptyCssReferences": 231,
-      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
     },
     "assembledHtml": 115,
     "sourceRunId": "46410135174"
@@ -123,5 +123,12 @@
     "restoredImageElements": 10,
     "restoredStylesheetLinks": 2,
     "note": "Повторно использованы только два точно совпадающих адреса общих статических ресурсов FC2. Сохранены исходная область, дата снимка и SHA-256; совпадение адреса не доказывает неизменность файла на всех датах. HTML, скрипты, пользовательская графика, варианты HTTP/HTTPS и конфликтующие ресурсы между областями не объединяются."
+  },
+  "topicAudit": {
+    "quarantinedCaptures": 6,
+    "removedUnverifiedDiscoveries": 361,
+    "retainedDiscoveryUrls": 27,
+    "source": "data/mmofan-topic-audit.json",
+    "note": "Снимки шести страниц сохранены в исходных пакетах, но исключены из тематической сборки. 361 неподтверждённое обнаружение старой широкой навигации исключено из активной очереди при миграции; это не подтверждает, что содержание каждого удалённого адреса относится к другой игре. Тематические ссылки могут быть обнаружены повторно."
   }
 }
