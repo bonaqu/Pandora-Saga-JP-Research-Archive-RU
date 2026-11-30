@@ -1,30 +1,30 @@
 {
   "version": 1,
-  "sourceRunId": "46521750479",
-  "assemblySha256": "4a51e18752831e6834d7ff438160037fd96ad3f1a21b878c2bab7a836d95168e",
+  "sourceRunId": "46533055753",
+  "assemblySha256": "a1f48a9867c79f7034c1bc4b220fd0f13ac8c5639e85cd6d257146572be47b6b",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
-  "nonOfficialHtmlChecked": 57,
-  "nonOfficialScopesChecked": 39,
+  "nonOfficialHtmlChecked": 60,
+  "nonOfficialScopesChecked": 41,
   "rows": [
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 9,
+      "directPages": 9,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/favicon.ico",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 9,
+      "directPages": 9,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/3/3/33a480f5.jpg",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 9,
+      "directPages": 9,
       "cssDependentPages": 0
     },
     {
@@ -63,6 +63,20 @@
       "cssDependentPages": 5
     },
     {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://pandorasaga.blog.jp/site.css?_=20140425152133",
+      "referenceCount": 4,
+      "directPages": 4,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://parts.blog.livedoor.jp/css/template.css?v=20130404",
+      "referenceCount": 4,
+      "directPages": 4,
+      "cssDependentPages": 0
+    },
+    {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
       "referenceCount": 3,
@@ -79,20 +93,6 @@
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "http://pandorasaga.blog.jp/site.css?_=20140425152133",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "http://parts.blog.livedoor.jp/css/template.css?v=20130404",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
@@ -141,13 +141,6 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/bg_leftmenu_platform_pc.gif",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/bg_leftmenu_right_arrow.gif",
       "referenceCount": 3,
       "directPages": 3,
@@ -156,13 +149,6 @@
     {
       "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/bg_leftmenu_score_title_off.gif",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/bottom_keyword_news.gif",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
@@ -226,6 +212,13 @@
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/b/2/b2e612dc.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
@@ -296,13 +289,6 @@
     {
       "scope": "tsukivoice.blog66.fc2.com/",
       "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/frame_leftmenu_pc_end.gif",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
