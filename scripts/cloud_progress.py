@@ -45,6 +45,8 @@ def build_cloud_progress(root,ready,put,page,esc):
     data=snapshot(os.environ.get('WAYBACK_STATUS_DIR'),ready,editorial)
     assembly=json.loads((root/'data/assembly-progress.json').read_text(encoding='utf-8'))
     data['offlineAssembly']=assembly
+    fan=json.loads((root/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
+    data['fanVisualPriorities']={'nonOfficialHtmlChecked':fan['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan['nonOfficialScopesChecked'],'eligibleResources':len(fan['rows']),'cssDependentResources':sum(bool(r['cssDependentPages']) for r in fan['rows'])}
     pub=data['publication'];p=data['privatePrepared'];c=data['cloud']
     rows=[('Полные опубликованные игровые статьи',pub['gameArticles']),('Связанные опубликованные исторические статьи',pub['relatedArticles']),('Полностью опубликованные разделы оригинального портала',pub['fullOfficialPortalSections']),('Полностью восстановленные сайты',pub['fullSites']),('Подготовленные HTML вне публичной библиотеки',p['html']),('Обработанные текстовые узлы этих HTML',p['nodes'])]
     body='<p>Технический отчёт, не библиотека готовых переводов. Данные разделены по этапам, а приватные переводы не считаются опубликованными.</p><h2>Публикация и подготовка</h2>'
