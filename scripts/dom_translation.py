@@ -19,6 +19,26 @@ def structure(soup):
 def packet(path):
     raw=path.read_bytes();soup=BeautifulSoup(raw.decode('utf-8'),'html.parser')
     return {'version':1,'sha256':digest(raw),'entries':[{'id':i,'kind':k,'attribute':a,'source':v,'ru':None} for i,(k,t,a,v) in enumerate(nodes(soup))]}
+def rebase_packet(old,path):
+    """Reuse reviewed text only if ordered sources differ solely in CRLF/LF.
+    The returned packet binds to the new HTML hash; apply still verifies DOM.
+    This does not certify publication rights or matching original graphics.
+    """
+    def newline(v):return v.replace('\r\n','\n').replace('\r','\n')
+    if old.get('version')!=1 or not re.fullmatch(r'[0-9a-f]{64}',old.get('sha256','')):
+        raise ValueError('invalid prior packet')
+    fresh=packet(path)
+    if len(old['entries'])!=len(fresh['entries']):raise ValueError('node count changed')
+    for i,(before,after) in enumerate(zip(old['entries'],fresh['entries'])):
+        if (before['id'],before['kind'],before['attribute'],newline(before['source'])) != (after['id'],after['kind'],after['attribute'],newline(after['source'])):
+            raise ValueError('source content or node identity changed '+str(i))
+        ru=before.get('ru')
+        if not isinstance(ru,str) or not ru.strip() or JP.search(ru) and before.get('retainJapanese') is not True:
+            raise ValueError('missing or unreviewed translation '+str(i))
+        after['ru']=ru
+        if before.get('retainJapanese') is True:after['retainJapanese']=True
+    return fresh
+
 def apply(path,pack,out):
     raw=path.read_bytes()
     if pack['version']!=1 or pack['sha256']!=digest(raw):raise ValueError('source changed')
@@ -44,7 +64,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='mode',required=True)
     e=sub.add_parser('extract');e.add_argument('html',type=Path);e.add_argument('json',type=Path)
     a=sub.add_parser('apply');a.add_argument('html',type=Path);a.add_argument('json',type=Path);a.add_argument('output',type=Path)
+    r=sub.add_parser('rebase');r.add_argument('old_json',type=Path);r.add_argument('html',type=Path);r.add_argument('output',type=Path)
     args=p.parse_args()
-    if args.mode=='extract':args.json.write_text(json.dumps(packet(args.html),ensure_ascii=False,indent=2),encoding='utf-8')
+    if args.mode=='rebase':
+        if args.output.exists():raise ValueError('use a new packet output')
+        args.output.write_text(json.dumps(rebase_packet(json.loads(args.old_json.read_text(encoding='utf-8')),args.html),ensure_ascii=False,indent=2),encoding='utf-8')
+    elif args.mode=='extract':args.json.write_text(json.dumps(packet(args.html),ensure_ascii=False,indent=2),encoding='utf-8')
     else:apply(args.html,json.loads(args.json.read_text(encoding='utf-8')),args.output)
 if __name__=='__main__':main()
