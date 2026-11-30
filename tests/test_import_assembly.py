@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from assemble_wayback import assemble,shared_static_assets,SHARED_STATIC
 from import_common import key,digest
-from clean_wayback_html import rewriter
+from clean_wayback_html import rewriter,relative
 
 class TestAssembly(unittest.TestCase):
     def make_archive(self, path, rows, scope='example.jp/'):
@@ -80,6 +80,17 @@ class TestAssembly(unittest.TestCase):
             self.assertEqual(r['excluded'],1)
             self.assertEqual(r['scopes'],2)
             self.assertEqual(r['linkComparison'][0]['after'],1)
+    def test_virtual_relative_paths_independent_of_cwd(self):
+        import os
+        from unittest.mock import patch
+        cases=[('pages/a.html','assets/b.png','../assets/b.png'),
+               ('assets/a.css','assets/b.woff','b.woff'),
+               ('pages/a.html','../../other/clean/assets/b.png','../../../other/clean/assets/b.png'),
+               ('assets/a.css','../../other/clean/assets/b.png','../../../other/clean/assets/b.png')]
+        for cwd in ('/','/tmp','/a/b/c/d'):
+            with patch.object(os,'getcwd',return_value=cwd):
+                for src,dest,expected in cases:
+                    self.assertEqual(relative(src,dest),expected)
     def test_reviewed_shared_platform_asset_and_provenance(self):
         import base64,posixpath
         with TemporaryDirectory() as td:
