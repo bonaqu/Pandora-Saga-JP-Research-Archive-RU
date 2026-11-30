@@ -92,6 +92,37 @@ class CloudTests(unittest.TestCase):
         self.assertLessEqual(fail2['retryAfter']-fail['retryAfter'],100*86400)
         capped=index_failure({'consecutiveFailures':100},'timeout',0)
         self.assertEqual(capped['retryAfter'],7*86400)
+    def test_capture_retry_cooldown_and_legacy_migration(self):
+        q={'status':'retry','attempts':3,'stamp':'20101128000000'}
+        capture_failure(q,TimeoutError('timed out'),100)
+        self.assertEqual(q['status'],'retry')
+        self.assertEqual(q['retryAfter'],86500)
+        self.assertFalse(capture_retry_ready(q,86499))
+        self.assertTrue(capture_retry_ready(q,86500))
+        capture_failure(q,ConnectionRefusedError('connection refused'),86500)
+        self.assertEqual(q['retryAfter'],86500+2*86400)
+        for _ in range(10):
+            now=q['retryAfter'];capture_failure(q,TimeoutError('timed out'),now)
+            self.assertLessEqual(q['retryAfter']-now,7*86400)
+        capture_failure(q,ValueError('HTTP Error 404'),q['retryAfter'])
+        self.assertEqual(q['status'],'unresolved')
+        self.assertNotIn('retryAfter',q)
+        state=fresh_state()
+        state['queue']={'network':{'status':'unresolved','reason':'connection reset'},'missing':{'status':'unresolved','reason':'HTTP Error 404'}}
+        self.assertEqual(restore_network_retries(state),1)
+        self.assertEqual(state['queue']['network']['status'],'retry')
+        self.assertEqual(state['queue']['missing']['status'],'unresolved')
+        q.update(retryAfter=123,networkFailures=2,availabilityChecked=True)
+        reset_capture_date(q,'20101129000000')
+        self.assertEqual((q['status'],q['attempts']),('pending',0))
+        for field in ('retryAfter','networkFailures','availabilityChecked','reason'):
+            self.assertNotIn(field,q)
+    def test_capture_scheduler_balances_lanes(self):
+        pending=[('a',{'kind':'asset','priority':8,'attempts':0}),('p',{'kind':'page','priority':15,'attempts':0}),('r',{'kind':'page','priority':1,'attempts':2})]
+        self.assertEqual([choose_capture(pending,i)[1]['kind'] for i in range(6)],['page','page','asset','page','page','asset'])
+        self.assertEqual(choose_capture(pending[:1],0)[0],'a')
+        self.assertEqual(choose_capture(pending[1:],2)[0],'r')
+        self.assertEqual(choose_capture(pending,0,roots=True)[0],'a')
     def test_wall_clock_budget(self):
         f=CloudFetcher(2.5,12,1000,45,wall_seconds=1)
         with self.assertRaises(StopImport):f.check_budget()
