@@ -167,6 +167,25 @@ class CloudTests(unittest.TestCase):
         self.assertEqual(visual_reference_priorities(state,[]),0)
         self.assertNotIn('visualReferenceCount',state['queue']['b'])
         with self.assertRaises(ValueError):visual_reference_priorities(state,[{'url':'https://example.jp/img/main.css','referenceCount':29}])
+    def test_navigation_priorities_only_existing_public_pages(self):
+        state=fresh_state()
+        official='https://pandorasaga.com/index.action'
+        private='https://pandorasaga.com/support/hidden.html'
+        def q(url,scope='pandorasaga.com/',status='pending',kind='page'):
+            return {'url':url,'scope':scope,'status':status,'kind':kind,'priority':15,'attempts':0}
+        state['queue']={'b':q(official),'a':q('https://pandorasaga.com/other.html'),'done':q(official,status='accepted'),'foreign':q(official,scope='other.jp/'),'private':q(private),'asset':q(official,kind='asset')}
+        state['privateTargets']=[private]
+        rows=[{'url':official,'referenceCount':48},{'url':private,'referenceCount':10},{'url':'https://pandorasaga.com/absent.html','referenceCount':10}]
+        self.assertEqual(navigation_reference_priorities(state,rows),1)
+        self.assertEqual(len(state['queue']),6)
+        self.assertEqual(choose_capture(list(state['queue'].items())[:2],0)[0],'b')
+        self.assertEqual(choose_capture(list(state['queue'].items())[:2],0,roots=True)[0],'a')
+        state['queue']['b']['attempts']=1
+        self.assertEqual(choose_capture(list(state['queue'].items())[:2],0)[0],'a')
+        for k in ('done','foreign','private','asset'):self.assertNotIn('navigationReferenceCount',state['queue'][k])
+        with self.assertRaises(ValueError):navigation_reference_priorities(state,[{'url':'https://pandorasaga.com/login','referenceCount':10}])
+        self.assertEqual(navigation_reference_priorities(state,[]),0)
+        self.assertNotIn('navigationReferenceCount',state['queue']['b'])
     def test_page_scope_slots_preserve_assets_and_roots(self):
         def item(name,kind,scope,priority):
             return name,{'url':'https://example.jp/'+name,'kind':kind,'scope':scope,'priority':priority,'attempts':0}

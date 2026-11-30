@@ -313,6 +313,14 @@ assert priority['officialHtmlChecked']==visual['officialHtmlChecked']
 assert len(priority['rows'])==visual['eligiblePriorityUrls']==len({r['url'] for r in priority['rows']})
 assert sum(r['cssDependentPages']>0 for r in priority['rows'])==visual['priorityUrlsThroughCss']
 assert all(5<=r['referenceCount']<=visual['officialHtmlChecked'] and max(r['directPages'],r['cssDependentPages'])<=r['referenceCount']<=r['directPages']+r['cssDependentPages'] for r in priority['rows'])
+nav_priority=json.loads((Path(__file__).resolve().parents[1]/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
+assert nav_priority['version']==1 and nav_priority['sourceRunId'] in assembly['sourceRunIds']
+assert len(nav_priority['assemblySha256'])==64
+if nav_priority['sourceRunId']==assembly['sourceRunIds'][-1]:
+    assert nav_priority['assemblySha256']==assembly['privateArchiveSha256']
+    assert nav_priority['officialHtmlChecked']==visual['officialHtmlChecked']
+assert len(nav_priority['rows'])==len({r['url'] for r in nav_priority['rows']})
+assert all(5<=r['referenceCount']<=nav_priority['officialHtmlChecked'] for r in nav_priority['rows'])
 assert 'Объединение уже полученных исходников' in (root/'cloud-progress.html').read_text(encoding='utf-8')
 assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
@@ -322,6 +330,7 @@ if progress['cloud'] is not None:
     assert sum(cp['pendingAssetLanes'].values())==cp['pendingAssets']
     assert set(cp['pendingAssetLanes']) <= {'layout','image','inert-or-unknown'}
     assert cp['retryWithScheduledTime']<=cp['statusCounts'].get('retry',0)
+    assert 0<=cp['navigationPrioritized']<=cp['statusCounts'].get('pending',0)+cp['statusCounts'].get('retry',0)
 
 # Verify source facts and exact honor terminology without promoting to a full mirror.
 honor=json.loads((root/'portal-preview/honor-tables.json').read_text(encoding='utf-8'))
