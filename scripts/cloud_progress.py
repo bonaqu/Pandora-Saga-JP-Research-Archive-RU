@@ -57,6 +57,10 @@ def build_cloud_progress(root,ready,put,page,esc):
     if topic:
         body+=table([('Подтверждённые снимки других игр вне сборки',topic['quarantinedCaptures']),('Исключённые неподтверждённые обнаружения',topic['removedUnverifiedDiscoveries']),('Сохранённые тематические адреса',topic['retainedDiscoveryUrls'])])
         body+='<p>'+esc(topic['note'])+'</p>'
+    topic=assembly.get('slmoonTopicAudit')
+    if topic:
+        body+=table([('Снимки slmoon вне темы',topic['quarantinedCaptures']),('Исключённые неподтверждённые обнаружения slmoon',topic['removedUnverifiedDiscoveries']),('Сохранённые тематические адреса slmoon',topic['retainedDiscoveryUrls'])])
+        body+='<p>'+esc(topic['note'])+'</p>'
     shared=assembly.get('sharedStaticRecovery')
     if shared:
         body+=table([('Повторно использовано общих статических файлов',shared['uniqueFiles']),('Областей с общими ресурсами',shared['scopeCount']),('HTML с восстановленными общими ресурсами',shared['htmlCount']),('Восстановленные пары HTML/ресурс',shared['distinctPageResourceReferences']),('Восстановленные элементы изображений',shared['restoredImageElements']),('Восстановленные подключения CSS',shared['restoredStylesheetLinks'])])
