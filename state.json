@@ -3331,7 +3331,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 6
+      "visualReferenceCount": 7
     },
     "08fa931d4125ea5ddc1e588e": {
       "url": "http://pandorasaga.com/img/main.css",
@@ -3343,7 +3343,7 @@
       "status": "retry",
       "attempts": 1,
       "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 6
+      "visualReferenceCount": 7
     },
     "3eab2123eeb8e12cd338c190": {
       "url": "http://pandorasaga.com/img/other.css",
@@ -3357,7 +3357,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796120052.7066736,
-      "visualReferenceCount": 6
+      "visualReferenceCount": 7
     },
     "3195f5f372db994005ec1a9f": {
       "url": "http://pandorasaga.com/Scripts/AC_RunActiveContent.js",
@@ -3457,7 +3457,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 6
+      "visualReferenceCount": 7
     },
     "9414a79c1a4c79f62b51a4b0": {
       "url": "http://pandorasaga.com/beginner/beginner2_1.html",
@@ -3488,7 +3488,7 @@
       "status": "retry",
       "attempts": 1,
       "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 6
+      "visualReferenceCount": 7
     },
     "47236472a947d5597c97cb00": {
       "url": "http://pandorasaga.com/community/community3_2.html",
@@ -3518,7 +3518,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 6
+      "visualReferenceCount": 7
     },
     "2dbee4ba05c728b179ff377e": {
       "url": "http://pandorasaga.com/beginner/beg_guide01.html",
@@ -3539,7 +3539,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 6
+      "visualReferenceCount": 7
     },
     "f8b0e208761fab2799bc41bc": {
       "url": "http://pandorasaga.com/img/index/index_mainte.gif",
@@ -3550,7 +3550,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 5
+      "visualReferenceCount": 6
     },
     "43aed432544916d5dca1b2d6": {
       "url": "http://pandorasaga.com/img/sub/ber_out06.jpg",
@@ -3742,7 +3742,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 5
+      "visualReferenceCount": 6
     },
     "000cd499657729ec0f7b6ad3": {
       "url": "https://pandorasaga.com/favicon.ico",
@@ -5323,8 +5323,11 @@
       "kind": "page",
       "provenance": "internal:4eafb2265bc7e94669d380f7",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124123.2000113
     },
     "2aed1c72d3b0a2781c7928e3": {
       "url": "http://ameblo.jp/psdk/theme-10020318551.html",
@@ -7055,8 +7058,16 @@
       "kind": "page",
       "provenance": "internal:bd93c1d04a7eeae374023c3b",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "http://slmoon.blog21.fc2.com/blog-category-62.html",
+      "capture": "20130429194626",
+      "format": "html",
+      "bytes": 173658,
+      "sha256": "b89a479e90abebd0822ddf089cc01b5eb897e2fd86682e005853671faeccd419",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46408490355"
     },
     "e5acdd5572b3ea17b60ed2e7": {
       "url": "http://slmoon.blog21.fc2.com/blog-category-67.html",
@@ -7105,8 +7116,11 @@
       "kind": "page",
       "provenance": "internal:bd93c1d04a7eeae374023c3b",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124147.4224145
     },
     "abccacb344710fdd6648f200": {
       "url": "http://slmoon.blog21.fc2.com/blog-category-87.html",
@@ -7665,8 +7679,16 @@
       "kind": "page",
       "provenance": "internal:bd93c1d04a7eeae374023c3b",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "http://slmoon.blog21.fc2.com/?tag=%C2%E5%CD%FD%CF%AA%C5%B7",
+      "capture": "20130429204722",
+      "format": "html",
+      "bytes": 206630,
+      "sha256": "0d8e92c5c1c87ed47d9a7797ea1b64c95ee7cd6be0d9b6ef05868b56469df5ea",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46408490355"
     },
     "f532ea68fcdab982ace4d5c4": {
       "url": "http://slmoon.blog21.fc2.com/?tag=%A5%D5%A5%A1%A5%C3%A5%B7%A5%E7%A5%F3",
@@ -8167,9 +8189,17 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://pandorasaga.blog.jp/archives/26757525.html",
+      "capture": "20150912092645",
+      "format": "html",
+      "bytes": 29365,
+      "sha256": "0314c8dd3d60075aba9d42e91e78bc6b775e289b1580143978b2697039dc3c22",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46408490355"
     },
     "213a304c7db4b43b60afe4cc": {
       "url": "http://parts.blog.livedoor.jp/img/face/5.gif",
@@ -8950,9 +8980,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124350.9095502
     },
     "6f0ba6d1e3f5b2b07cf6ecf5": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-246.html",
@@ -9071,9 +9104,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124314.6950924
     },
     "c5c5b212468dba95edc71abe": {
       "url": "http://blog-imgs-52-origin.fc2.com/m/m/o/mmofan/ca593.png",
@@ -9648,9 +9684,17 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://mmofan.blog39.fc2.com/blog-category-332.html",
+      "capture": "20130424014021",
+      "format": "html",
+      "bytes": 154670,
+      "sha256": "5510134b68d95813430967c873f324923f41b06ced7e65ac3756577d77685547",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46408490355"
     },
     "7301e895c1d441e9dd5fa0a2": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-243.html",
@@ -9670,9 +9714,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124475.959945
     },
     "80d483e58d70962d33932111": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-42.html",
@@ -10817,9 +10864,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124183.7432091
     },
     "74700c24197a53e509fd6625": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-577.html",
@@ -10971,9 +11021,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124302.6444376
     },
     "430d046e13c7af28825aa44f": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-590.html",
@@ -11092,9 +11145,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124451.7886453
     },
     "181935ed73b3e2ea26b7c01f": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-253.html",
@@ -13007,9 +13063,12 @@
       "kind": "asset",
       "provenance": "internal:0a00aad0dbd2513e915d8601",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124399.25853
     },
     "90dfabf6d86df32176119598": {
       "url": "http://parts.blog.livedoor.jp/css/comment2/icon.css?v=20180704",
@@ -13137,9 +13196,12 @@
       "kind": "asset",
       "provenance": "internal:3ce26f0de0cfd3e996d7bdce",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124208.0198767
     },
     "c4f016ecc3b81675de1b9793": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-80.html",
@@ -13291,9 +13353,12 @@
       "kind": "page",
       "provenance": "internal:3ce26f0de0cfd3e996d7bdce",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124338.810214
     },
     "b0413dcbdc2ba0917c614018": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-73.html",
@@ -13313,9 +13378,12 @@
       "kind": "page",
       "provenance": "internal:3ce26f0de0cfd3e996d7bdce",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124220.0704658
     },
     "7fb091138009b949ecbcf459": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-68.html",
@@ -13760,9 +13828,12 @@
       "kind": "page",
       "provenance": "internal:0faa4f1501677be70128d7b5",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124387.098021
     },
     "356db255c799cd8e20bcdff1": {
       "url": "http://snkkkkk.blog15.fc2.com/blog-entry-266.html",
@@ -16456,9 +16527,12 @@
       "kind": "asset",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124263.5364814
     },
     "2f95bcf9e737f5e2fd39a5a9": {
       "url": "https://stat100.ameba.jp/common_style/img/favicon.ico",
@@ -16629,9 +16703,10 @@
       "kind": "page",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "bdfcabb3f50a2821dfdb4b01": {
       "url": "https://ameblo.jp/mazka-klein/entry-12138004709.html",
@@ -18087,9 +18162,12 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124232.2129865
     },
     "c77e3c7153f34d89b2a808eb": {
       "url": "http://feireng.blog.fc2.com/blog-date-201308.html",
@@ -18685,9 +18763,10 @@
       "kind": "page",
       "provenance": "internal:c500bcb4c1d72a75b48e3f40",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "24e7d53146761f4e20d6fc70": {
       "url": "http://zenosan.blog9.fc2.com/blog-date-201210.html",
@@ -21578,9 +21657,12 @@
       "kind": "page",
       "provenance": "internal:0f0b38610d01fff4aa6122f9",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124375.029834
     },
     "d968e0d4e785135c05a9e106": {
       "url": "http://poporu24.blog13.fc2.com/blog-category-3.html",
@@ -21929,9 +22011,10 @@
       "kind": "page",
       "provenance": "internal:e5e12b669a960dfc3f635f33",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "unsupported"
     },
     "11165580ad128c897f84d577": {
       "url": "https://pandorasaga.com/img/community/movie/movie_10a.gif",
@@ -23582,9 +23665,12 @@
       "kind": "page",
       "provenance": "internal:9469311a1d98bf1347f68868",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124195.8451967
     },
     "31550169af7d8c6d1765fe6d": {
       "url": "http://blog-imgs-59.fc2.com/b/o/s/bosansai/20130815140612528.jpg",
@@ -24109,9 +24195,10 @@
       "kind": "page",
       "provenance": "internal:9469311a1d98bf1347f68868",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "d3905ce8eebe880e9cfc2aa9": {
       "url": "http://bosansai.blog.fc2.com/blog-date-201208.html",
@@ -25318,9 +25405,10 @@
       "kind": "page",
       "provenance": "internal:d29a346fcdf7e06e9f3d713d",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "1e3fff52cb197a95bba2fb6d": {
       "url": "http://wiki.livedoor.jp/bandaidyu/d/%a4%b3%a4%b3%b7%a1%a4%ec%a1%f9%a5%a2%a5%f3%a1%aa%a5%a2%a5%f3%a1%aa%bb%d7%a4%a4%bd%d0SS%a5%a2%a5%eb%a5%d0%a5%e0?wiki_id=76425",
@@ -26788,9 +26876,17 @@
       "kind": "asset",
       "provenance": "internal:3d378f0873f5b096b7d61671",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "https://www.onlinegamer.jp/css/reset.css",
+      "capture": "20220705040903",
+      "format": "css",
+      "bytes": 818,
+      "sha256": "680ed68fd197b29900fdd24f833df7e3ef52f40d710114a164a4a917b16d950f",
+      "retained": true,
+      "period": "post-service-capture",
+      "retainedRun": "46408490355"
     },
     "bdff86b224afaf1ce300f1f5": {
       "url": "https://www.onlinegamer.jp/css/style.css?20220517184357",
@@ -28533,10 +28629,18 @@
       "kind": "asset",
       "provenance": "css:a030fc04977ec992a4f679f3",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "accepted",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "actual": "http://pandorasaga.com/img/index/index_head_bg.gif",
+      "capture": "20101127214518",
+      "format": "image",
+      "bytes": 155629,
+      "sha256": "d3f8e576c0e5ceb1d3e6efd43fea40892fbe623c8b4199f59e714dc1c780090c",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46408490355"
     },
     "cc313fa500e3bace440ea0cb": {
       "url": "http://pandorasaga.com/img/index/index_top_bg.jpg",
@@ -28560,10 +28664,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796123291.0308523
+      "retryAfter": 1796123291.0308523,
+      "visualReferenceCount": 48
     },
     "e60e3d155738d7002ebf2d9b": {
       "url": "http://pandorasaga.com/img/index/main_left.jpg",
@@ -28767,7 +28871,6 @@
       "status": "accepted",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "actual": "http://pandorasaga.com/img/index/index_event_ber.jpg",
       "capture": "20101127214002",
       "format": "image",
@@ -28799,7 +28902,6 @@
       "status": "accepted",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "actual": "http://pandorasaga.com/img/sub/sub_mainbg.jpg",
       "capture": "20101127214335",
       "format": "image",
@@ -28828,10 +28930,13 @@
       "kind": "asset",
       "provenance": "css:a030fc04977ec992a4f679f3",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124171.6389377
     },
     "a4e03dc3eabe968beae719dc": {
       "url": "http://pandorasaga.com/img/gungho/gu_menu_bg.jpg",
@@ -29216,10 +29321,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124290.5966535
     },
     "7e675adcdc22478ac78da99f": {
       "url": "http://pandorasaga.com/img/sub/sub_main_bottom.gif",
@@ -29327,10 +29435,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124362.975324
     },
     "e27a9b4e21ba1c6007e0c028": {
       "url": "http://pandorasaga.com/img/beginner/q.jpg",
@@ -29378,10 +29489,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796123178.8463552
+      "retryAfter": 1796123178.8463552,
+      "visualReferenceCount": 48
     },
     "8a4b1fd7104dde7e9012c230": {
       "url": "http://pandorasaga.com/img/gamedata/race_myrine.jpg",
@@ -29429,10 +29540,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124244.3370957
     },
     "c3f026b1e1366dd5a1d15f9a": {
       "url": "http://pandorasaga.com/img/gamedata/job_acolyte.jpg",
@@ -29453,10 +29567,18 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "accepted",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "actual": "http://pandorasaga.com/img/gamedata/job_scout.jpg",
+      "capture": "20101127212328",
+      "format": "image",
+      "bytes": 68352,
+      "sha256": "98cf2229d24a04d0365037a972d05b73d1c52b493959de800554b0aa2a2ffe96",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46408490355"
     },
     "a97f93ae55655dccddd0a386": {
       "url": "http://pandorasaga.com/img/gamedata/job_mage.jpg",
@@ -29595,10 +29717,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124463.9224646
     },
     "09ae0607c03a9fb22043a8f2": {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata06.jpg",
@@ -30314,9 +30439,17 @@
       "kind": "asset",
       "provenance": "internal:56dc2ebc526b33f96388a51f",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "https://parts.blog.livedoor.jp/css/comment2/icon.css?v=20180704",
+      "capture": "20221204210805",
+      "format": "css",
+      "bytes": 1124,
+      "sha256": "08736c069567e231f48318f92def7845ecdabeeefe9a6decc54011ee521e07e5",
+      "retained": true,
+      "period": "post-service-capture",
+      "retainedRun": "46408490355"
     },
     "95b3f164cbf0cf2b2e61cd33": {
       "url": "http://pandorasaga.blog.jp/site.css?_=20200409120944",
@@ -31021,9 +31154,12 @@
       "kind": "page",
       "provenance": "internal:6873b1034ade36b9db83eeb7",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124278.1382961
     },
     "579f8db3271826315cd75620": {
       "url": "https://pandorasaga.com/support/support1_3.html",
@@ -31450,9 +31586,12 @@
       "kind": "asset",
       "provenance": "internal:8e33a3d507f8f443037077d4",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124326.757854
     },
     "9121bcd3a99b8d37ac5ba753": {
       "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=",
@@ -31967,6 +32106,1902 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": true
+    },
+    "62f084cc7f2c1b05e3774931": {
+      "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.ttf?1he83s",
+      "stamp": "20221204210805",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "css:5b7f0ef565d3f1580372a883",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124135.313378
+    },
+    "a56eed563d7740ebb606e8b4": {
+      "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.woff?1he83s",
+      "stamp": "20221204210805",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "css:5b7f0ef565d3f1580372a883",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "98e753cb77a14ecb623cf316": {
+      "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.svg?1he83s",
+      "stamp": "20221204210805",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "css:5b7f0ef565d3f1580372a883",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8a0e16c5acba2823ab2c46ce": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E4%BB%A3%E7%90%86%E9%9C%B2%E5%A4%A9&page=1",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5805105d5b39a0fdcb7657fa": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-383.html",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fcf6aef2b65ff4729691dedb": {
+      "url": "http://blog-imgs-37-origin.fc2.com/s/l/m/slmoon/Archlord20091223-4.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d1b0c53be825ae785b05c908": {
+      "url": "http://blog-imgs-37-origin.fc2.com/s/l/m/slmoon/Archlord20091223-4s.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "14ca5262446624014875a4fd": {
+      "url": "http://blog-imgs-37-origin.fc2.com/s/l/m/slmoon/Archlord20091223-2.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "08a7bb14e0e36799441f2897": {
+      "url": "http://blog-imgs-37-origin.fc2.com/s/l/m/slmoon/Archlord20091223-2s.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "35926cefd92ef461fe32e7f7": {
+      "url": "http://static.fc2.com/image/clap/number/pink/5.gif",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3add254d7e297374a759dad4": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%82%A2%E3%83%BC%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%89",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f589b27c73c9c1c6c5ef700e": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%8F%E3%83%B3%E3%82%B2%E3%83%BC%E3%83%A0",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5db0f48d8c60e93b4ab4a20c": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E8%A5%BF%E6%B4%8B%E9%A2%A8",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f2241d89ee8f12db2cf4eda6": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E5%AF%BE%E4%BA%BA%E6%88%A6",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7602b5bbf90d2ab7a7deab95": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E7%94%9F%E7%94%A3",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c9edde2ded661aea319bec54": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%82%B9%E3%82%AD%E3%83%AB%E5%88%B6",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1bb75d14061c5bc0f8b1c08c": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E4%BB%A3%E7%90%86%E9%9C%B2%E5%A4%A9",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f1ad7b535e9632cd1e41df4e": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E5%A4%89%E8%BA%AB",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a68afa911a0c05ef980287a0": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=383",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "66b18ea03519f06970ea2b90": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-835.html",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0c8f03145a089df2b27efbd6": {
+      "url": "http://blog-imgs-12-origin.fc2.com/s/l/m/slmoon/MysticStone20090920-1.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "aa399dff85c9c3a73c0a4c11": {
+      "url": "http://blog-imgs-12-origin.fc2.com/s/l/m/slmoon/MysticStone20090920-1s.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0b1f6adf402e7ad82b79d676": {
+      "url": "http://blog-imgs-12-origin.fc2.com/s/l/m/slmoon/MysticStone20090920-2.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "09944dac1fe7f0b260033916": {
+      "url": "http://blog-imgs-12-origin.fc2.com/s/l/m/slmoon/MysticStone20090920-2s.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f42469b6f0f355c38729f794": {
+      "url": "http://admin.blog.fc2.com/image/w-pink.gif",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "af54fc4e56319dc17f40df33": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%9F%E3%82%B9%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%E3%82%B9%E3%83%88%E3%83%BC%E3%83%B3",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a55dd4ac527607fe1471e4a9": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%82%B8%E3%83%A7%E3%83%96%E3%83%81%E3%82%A7%E3%83%B3%E3%82%B8",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "07ca68c2695ec57a672666cb": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E5%AE%B6",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124159.5303483
+    },
+    "be316a5fcbc3f1cbe9e74b0d": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=835",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "abec7861834a9949830bae9f": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-126.html",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "490378048350dcb0a5b2e890": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/kun20080111-1.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "035bf035c787deb42bd4c397": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/kun20080111-1s.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b6a3de478ba87bd9260a23b9": {
+      "url": "http://static.fc2.com/image/clap/number/pink/8.gif",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "cf11ad2c7aee05aa92db9767": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=2D",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c585ad54519a039c6777bdb9": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E5%90%9B%E4%B8%BBonline",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "04ce717c303a5b1bd7eccc2e": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E8%B2%BF%E6%98%93",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://slmoon.blog21.fc2.com/?tag=%E8%B2%BF%E6%98%93",
+      "capture": "20130624040128",
+      "format": "html",
+      "bytes": 167801,
+      "sha256": "8d17fce9a467117724667f154123c7fe245f999ffb62d70fdcc5ce70e6f55c8d",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46408490355"
+    },
+    "5ce778774d327dfbd01763cb": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%81%8B%E3%82%8F%E3%81%84%E3%81%84",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9db2ad60b0c5d65c2ee2887f": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%9A%E3%83%83%E3%83%88",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3e5da4748dc44f7748d3810c": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=126",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ccdfc5ab923ee764917ecd21": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-725.html",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "23abe39922857bc9409727bb": {
+      "url": "http://static.fc2.com/image/clap/number/pink/1.gif",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9fee49b1cf2c73a686bf1a8d": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=MORPG",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f02a069b8edd7a332191ffdd": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%AC%E3%83%BC%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%A0",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "92d5e0060947fee7fa4afc32": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=DRIFTCITY",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3aa9c5eab61311fa0c4c17c8": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%89%E3%83%AA%E3%83%95%E3%83%88%E3%82%B7%E3%83%86%E3%82%A3",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "448dd339efce837ec8e482ae": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=725",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4795c19197694f59c14ccd7f": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-647.html",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "432b1926f40be470daf042e5": {
+      "url": "http://static.fc2.com/image/clap/number/pink/3.gif",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a28986d0d54d377282985136": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E8%82%B2%E6%88%90",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "da3883583030865ec8fb3285": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=647",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a94ef582c9060e09d045467e": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-566.html",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "21db784f1928fda1d17ff9a4": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%95%E3%83%AD%E3%83%BC%E3%83%AC%E3%83%B3%E3%82%B7%E3%82%A2",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d7a17f721b0a5b16eb010559": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E6%B5%B7%E6%B4%8B",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b42b6e80f254a8503aeb08f2": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%95%E3%82%A1%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "45dcc016569cb3cb751bdf53": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E9%87%A3%E3%82%8A%E3%82%B2%E3%83%BC%E3%83%A0",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e65f3290cbc48eda04937407": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=566",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "044e515e14ea859b2d046635": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-536.html",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://slmoon.blog21.fc2.com/blog-entry-536.html",
+      "capture": "20130624131545",
+      "format": "html",
+      "bytes": 155974,
+      "sha256": "b5334e35c1d9d9cea5710e5fd8c1f317b989065f73958ff647d406524460adfb",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46408490355"
+    },
+    "829043953b195904ac4ebd7b": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-1.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b772c6a124a55f2298ba3329": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-1s.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "fa90483dc7f9a5c0507d8f89": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-2.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1b912791a6a6cc5a87489ec2": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-2s.jpg",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "850b82295f0d59a8f660ed20": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E4%B8%89%E5%9B%BD%E7%BE%A4%E8%8B%B1%E4%BC%9D",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "103bd952ac848390d57ce8d0": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E5%8F%B2",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e890227c4420831fe5ba453d": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E6%9D%B1%E6%B4%8B%E9%A2%A8",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f2db9c54b2172d89809741c6": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E8%A4%87%E6%95%B0%E3%82%AD%E3%83%A3%E3%83%A9%E6%93%8D%E4%BD%9C",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dd6940a365e9390d71eca9be": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E6%A8%AA%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%AB",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "81216adaa34f0d1eda6abe8c": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=536",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e77fa4d9ba896822d0b8991a": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-526.html",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "eb0b7f41055b34e693b4761b": {
+      "url": "http://static.fc2.com/image/clap/number/pink/13.gif",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7938d96314316b8e75b9761f": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%AD%E3%83%8F%E3%83%B3",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "80013f529015933e9de0a478": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=R.O.H.A.N",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f37f65ed7e31f9fc1fba1180": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E7%B5%90%E5%A9%9A",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9790f570fb2683b0eabeaf04": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=526",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0c7958c88183d93b9e562c22": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-293.html",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124439.7082334
+    },
+    "b4cc3e52ab7c41f57832f405": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=RF",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a3853c3a9af020c17e46eed9": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b48d365cfe3ba87dc57b2fc6": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%82%AA%E3%83%BC%E3%83%88%E3%83%9D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1c197a9e74a07a77e87c9b11": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=293",
+      "stamp": "20130429204722",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b2bf54ca62b6e5e824e17267",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cb3d9b9e690669a651b48b24": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-3.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4b6427ab462aef7e2fa8e741": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-3s.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4000df15b013d9ff84a8c2e3": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-4.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7184a7d82b61c06adb557ffe": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-4s.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5fa8bd213eeb7968feb4627a": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-5.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8743ec9267a743d01188e62d": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-5s.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ff9ffd8675fbf5ace3f2ae2d": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-6.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "911f05496b0b34dcb9eb918e": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-6s.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f3e3616173a37f72b9240987": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-7.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9caaa8e609dbc78a204a9df5": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-7s.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2cab39e44570e5e86deba2ce": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-8.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f92eeb56f0fa775db4c24946": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-8s.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d0eda68c326ad26c301bd983": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-9.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ddf019af5dc28d4378e4a229": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-9s.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c4d4495862bf020f8ae16c32": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-10.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ebfe958a3a887d9f6c761887": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-10s.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7628affdc7eb49e4eedf7915": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-11.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5fa557b39f30f126a6667b5c": {
+      "url": "http://blog-imgs-24-origin.fc2.com/s/l/m/slmoon/3koku20071228-11s.jpg",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "35f2806f6d6db5aa4dcd07db": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-434.html",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "de0463d2fd5a59ebf5fc1606": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-535.html",
+      "stamp": "20130624131545",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:8ea5c8752adce7106aa6b7aa",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2890b47f6f20640a38b20555": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-495.html",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "63a23d7968b130869dcd1eb2": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E5%A4%A7%E8%88%AA%E6%B5%B7%E6%99%82%E4%BB%A3",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "16dbc5c670376fd1176389c2": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=495",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9d9f2494c37489f5bbf3b320": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-493.html",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f77a93e68448e18e4e744de5": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E5%B7%A8%E5%95%86%E4%BC%9D",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "55d3b737e4ccc85df32929f4": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%82%A8%E3%83%B3%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1abc17a65c45698c36a47aaa": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=493",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5aea41c1e56157f73a5f0740": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-492.html",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ae0a94a3e8fe4d22607c7231": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%82%B7%E3%83%AB%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%89%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "19930cf58f130b3214fe7d7b": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1cd691148047afb786e5bdc1": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=492",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1fece5c30e694380a216458a": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-386.html",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1bd5b62e16665da5e753fb5d": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%E3%82%AA%E3%83%87%E3%83%83%E3%82%BB%E3%82%A4",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ab3046d513e6e0f3b108fc70": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=386",
+      "stamp": "20130624040128",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b12f237e1ac7dae70992a237",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b1820661a514e572dc1376d9": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-815.html",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "21b339cd04b198cd1b0752e9": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%A9%E3%83%86%E3%83%BC%E3%83%AB",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "83f760a5abb840e25d4d0ca0": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%40games",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "de8287f35824a7801f62589a": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=815",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fd8f9f71ade3dd98ca870c03": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-773.html",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "09b1ef2ef7e776f550325178": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=773",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "redirect outside intended site"
+    },
+    "721fab9c6a97fff40489bc47": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-589.html",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a70bf97889c6f6cd49f04b17": {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3RPG",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e163fe8fcef88237baa18240": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=589",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a9ace667cda5fc2f8e303a80": {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-407.html",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a232430007041fa164a6dd2d": {
+      "url": "http://slmoon.blog21.fc2.com/admin.php?mode=editentry&no=407",
+      "stamp": "20130429194626",
+      "scope": "slmoon.blog21.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:b74af881b92d8548bb8df8d0",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f2adf986564b9f62775fbfae": {
+      "url": "http://blog-imgs-52-origin.fc2.com/m/m/o/mmofan/css/ffa32.css",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "70440cd0a66ca943d5afd0d4": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9828.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "66b0397df4ba9e1fefa68b24": {
+      "url": "http://blog-imgs-44-origin.fc2.com/m/m/o/mmofan/2012041902.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "dc0242a7aba959c937e1ee17": {
+      "url": "http://blog-imgs-44-origin.fc2.com/m/m/o/mmofan/2012041902s.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "510c0bb95e752fecbf497d24": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9030.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6105de1aad5459a8237a29d0": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009062304.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7f352ea17c163e4d4c3818d2": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009062304s.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3b441c39a2fe1b389939f0a2": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7483.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dd530c85418881e4d289c1a9": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009042804.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7779dbe867934d86c3ec6c53": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009042804s.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8b02d7ca45a77da898fc3012": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7228.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9603a64e43db4c865871d46c": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009040802.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ca1dc130859283efeaa1a867": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009040802s.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "acc63f8f8c13c6e438cfe2d2": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7099.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "67f0f53adc7c59e62da7845f": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-6777.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7ee2a77b30643d3b9d38d8e1": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009061601.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2bdce3916289d2eef38e97b4": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009061601s.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a6c922f62fc73982d90e6671": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-6714.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "56d427a008037814be295851": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-6684.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ddc9f39cc7e8f74fe3e8f644": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-6366.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ef19cc5102b87b1d7cdd55ab": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-6040.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8e1fb558d8fb4df1b9073324": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-5759.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ed21a3c7fd075f390f821268": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-5579.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "37c5021d4d1534d87e288174": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-5545.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "13b0faa080b288b60b218b19": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-5489.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d0023d2421924a69f7a83ad8": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009060201.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5311d4d4289434e634446336": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2009060201s.jpg",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0f46084bd9afa0cb4da87cda": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-5328.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a5203811b37ef9d0105ddf6f": {
+      "url": "http://mmofan.blog39.fc2.com/category332-1.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "836d12b44fe514b7451bf229": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11512.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "87c155a599212e782a84a772": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11511.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "604dca5a9907ef3be8a31fbd": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11510.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8591b74d54a7c9efabcd8fce": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11509.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "680c04d2f37fb49ce8213388": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11508.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7396443c1495fa41e6a0aa61": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11507.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3c44872b215d170e31c3532b": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11506.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0ff3f9d5342f0d77b3ad1dc2": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11505.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "876cb6303f207bde55a30ee4": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11504.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6213fb2cfb6ead610a82ef1a": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11503.html",
+      "stamp": "20130424014021",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "98308405ae3cb62df02f13ba": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/a/4/a434f361.jpg",
+      "stamp": "20150912092645",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:71313c0fc035bfeaac1a9088",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f903c3f18fed5c4fd7eaa358": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/a/4/a434f361-s.jpg",
+      "stamp": "20150912092645",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:71313c0fc035bfeaac1a9088",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "95e7d9522e9222d298c9bdf2": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/a/b/ab5b5fd8.jpg",
+      "stamp": "20150912092645",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:71313c0fc035bfeaac1a9088",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7badb69555dbd4316b5df504": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/a/b/ab5b5fd8-s.jpg",
+      "stamp": "20150912092645",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:71313c0fc035bfeaac1a9088",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d51c9e47248511fea682333c": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/6/a/6ad3a821.jpg",
+      "stamp": "20150912092645",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:71313c0fc035bfeaac1a9088",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9faba0d51cdadbe76fc2d8e0": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/6/a/6ad3a821-s.jpg",
+      "stamp": "20150912092645",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:71313c0fc035bfeaac1a9088",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f3e3991dc810f102477a4b34": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/d/d/dd9362c4.jpg",
+      "stamp": "20150912092645",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:71313c0fc035bfeaac1a9088",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "08de374f491b5e43bbb37f4c": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/d/d/dd9362c4-s.jpg",
+      "stamp": "20150912092645",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:71313c0fc035bfeaac1a9088",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
     }
   },
   "index": {
@@ -32271,6 +34306,18 @@
       "consecutiveFailures": 1,
       "error": "<urlopen error timed out>",
       "retryAfter": 1796123087.1512733
+    },
+    "mmofan.blog39.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "The read operation timed out",
+      "retryAfter": 1796124078.5936918
+    },
+    "mmosansaku.blog.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "The read operation timed out",
+      "retryAfter": 1796124090.7442038
     }
   },
   "verifiedScopes": [
@@ -32315,7 +34362,7 @@
   ],
   "privateTargets": [],
   "lastIndexResult": {
-    "attempted": 5,
+    "attempted": 2,
     "succeeded": 0
   }
 }

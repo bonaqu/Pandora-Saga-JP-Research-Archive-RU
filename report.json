@@ -12,38 +12,31 @@
   },
   "unrelatedGameRemoved": 0,
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 75,
+  "visualPrioritized": 73,
   "requests": 45,
-  "availabilityChecks": 5,
+  "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 2722,
-  "queueAfter": 2790,
+  "queueBefore": 2790,
+  "queueAfter": 2960,
   "statusCounts": {
-    "accepted": 137,
-    "retry": 283,
+    "accepted": 147,
+    "retry": 316,
     "rejected-language": 3,
     "unresolved": 14,
     "rejected-topic": 2,
-    "pending": 2351
+    "pending": 2478
   },
   "acceptedThisRun": {
-    "html": 4,
-    "image": 2,
-    "css": 1
+    "css": 2,
+    "html": 6,
+    "image": 2
   },
-  "cleanPages": 4,
+  "cleanPages": 6,
   "verifiedScopes": 38,
   "cdxComplete": 6,
-  "cdxChecked": 61,
+  "cdxChecked": 63,
   "cleanup": [
-    {
-      "site": "feireng.blog.fc2.com--63531915",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 2,
-      "generation": "clean"
-    },
     {
       "site": "mmofan.blog39.fc2.com--749d6539",
       "status": "cleaned",
@@ -52,74 +45,109 @@
       "generation": "clean"
     },
     {
-      "site": "pandorasaga.com--3a38b18f",
+      "site": "pandorasaga.blog.jp--a1650c45",
       "status": "cleaned",
       "pages": 1,
-      "files": 3,
+      "files": 2,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 2,
       "generation": "clean"
     },
     {
       "site": "slmoon.blog21.fc2.com--888704a1",
       "status": "cleaned",
-      "pages": 1,
+      "pages": 4,
+      "files": 4,
+      "generation": "clean"
+    },
+    {
+      "site": "www.onlinegamer.jp-game-1000000347-25909374",
+      "status": "cleaned",
+      "pages": 0,
       "files": 1,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://pandorasaga.com/community/fansite_list.action?page=2",
-      "format": "html",
-      "capture": "20101127211845",
-      "sha256": "75cad58e1cb9e1f58fd622ed261bdf4de6d35f565421d2375a1f667db9947e4a",
-      "bytes": 19825
-    },
-    {
-      "url": "http://pandorasaga.com/img/sub/sub_mainbg.jpg",
-      "format": "image",
-      "capture": "20101127214335",
-      "sha256": "3f0138193efa9a9ec3a10b61008fd6d57a68bffb344de4344d65e972914e0f03",
-      "bytes": 13941
-    },
-    {
-      "url": "http://slmoon.blog21.fc2.com/blog-entry-138.html",
-      "format": "html",
-      "capture": "20130430022552",
-      "sha256": "9750a1b1e6ead2c1c4dddc614a5896624a4e98d87b3d0c8272af3ae2ac4240e8",
-      "bytes": 167417
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/index_event_ber.jpg",
-      "format": "image",
-      "capture": "20101127214002",
-      "sha256": "cd14b414988a3021bddffc533f56765577c284d8f65e30a382a5ac5a915f75f1",
-      "bytes": 5962
-    },
-    {
-      "url": "http://feireng.blog.fc2.com/blog-entry-16.html",
-      "format": "html",
-      "capture": "20190721044417",
-      "sha256": "9372fe815e45101c6a321f081c22ee2117b0ea2ccf3b4e1c5cdecb72827be38d",
-      "bytes": 23184
-    },
-    {
-      "url": "http://mmofan.blog39.fc2.com/blog-entry-11527.html",
-      "format": "html",
-      "capture": "20130522092106",
-      "sha256": "bff174cb9db831a33d8bec4c572994fc946dd1e230073079a453dc5aeb79f096",
-      "bytes": 108340
-    },
-    {
-      "url": "https://static.fc2.com/css_cn/common/headbar/120710style.css",
+      "url": "https://parts.blog.livedoor.jp/css/comment2/icon.css?v=20180704",
       "format": "css",
-      "capture": "20190721043729",
-      "sha256": "4f220e6b3568b84e70c3e510b2fe47e233c4fb4388414c70d06c0cd5ce539d8a",
-      "bytes": 5237
+      "capture": "20221204210805",
+      "sha256": "08736c069567e231f48318f92def7845ecdabeeefe9a6decc54011ee521e07e5",
+      "bytes": 1124
+    },
+    {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%C2%E5%CD%FD%CF%AA%C5%B7",
+      "format": "html",
+      "capture": "20130429204722",
+      "sha256": "0d8e92c5c1c87ed47d9a7797ea1b64c95ee7cd6be0d9b6ef05868b56469df5ea",
+      "bytes": 206630
+    },
+    {
+      "url": "http://slmoon.blog21.fc2.com/blog-entry-536.html",
+      "format": "html",
+      "capture": "20130624131545",
+      "sha256": "b5334e35c1d9d9cea5710e5fd8c1f317b989065f73958ff647d406524460adfb",
+      "bytes": 155974
+    },
+    {
+      "url": "http://pandorasaga.com/img/index/index_head_bg.gif",
+      "format": "image",
+      "capture": "20101127214518",
+      "sha256": "d3f8e576c0e5ceb1d3e6efd43fea40892fbe623c8b4199f59e714dc1c780090c",
+      "bytes": 155629
+    },
+    {
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E8%B2%BF%E6%98%93",
+      "format": "html",
+      "capture": "20130624040128",
+      "sha256": "8d17fce9a467117724667f154123c7fe245f999ffb62d70fdcc5ce70e6f55c8d",
+      "bytes": 167801
+    },
+    {
+      "url": "http://slmoon.blog21.fc2.com/blog-category-62.html",
+      "format": "html",
+      "capture": "20130429194626",
+      "sha256": "b89a479e90abebd0822ddf089cc01b5eb897e2fd86682e005853671faeccd419",
+      "bytes": 173658
+    },
+    {
+      "url": "http://mmofan.blog39.fc2.com/blog-category-332.html",
+      "format": "html",
+      "capture": "20130424014021",
+      "sha256": "5510134b68d95813430967c873f324923f41b06ced7e65ac3756577d77685547",
+      "bytes": 154670
+    },
+    {
+      "url": "http://pandorasaga.com/img/gamedata/job_scout.jpg",
+      "format": "image",
+      "capture": "20101127212328",
+      "sha256": "98cf2229d24a04d0365037a972d05b73d1c52b493959de800554b0aa2a2ffe96",
+      "bytes": 68352
+    },
+    {
+      "url": "http://pandorasaga.blog.jp/archives/26757525.html",
+      "format": "html",
+      "capture": "20150912092645",
+      "sha256": "0314c8dd3d60075aba9d42e91e78bc6b775e289b1580143978b2697039dc3c22",
+      "bytes": 29365
+    },
+    {
+      "url": "https://www.onlinegamer.jp/css/reset.css",
+      "format": "css",
+      "capture": "20220705040903",
+      "sha256": "680ed68fd197b29900fdd24f833df7e3ef52f40d710114a164a4a917b16d950f",
+      "bytes": 818
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "sealedRun": "46405615561",
+  "sealedRun": "46408490355",
   "sealedParts": 1,
-  "sealedBytes": 163120,
+  "sealedBytes": 757058,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }
