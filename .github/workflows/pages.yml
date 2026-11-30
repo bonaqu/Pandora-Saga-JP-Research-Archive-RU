@@ -67,6 +67,7 @@ jobs:
             scripts/dom_translation.py
             scripts/restore_editorial.py
             scripts/export_source_packages.py
+            scripts/export_local_static.py
             scripts/seal_wayback.py
             scripts/retain_private_wayback.py
             scripts/requirements-import.txt
