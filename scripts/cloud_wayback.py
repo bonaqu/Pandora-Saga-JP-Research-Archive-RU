@@ -22,9 +22,31 @@ LAST_YEAR=str(datetime.now(timezone.utc).year)
 MULTITOPIC={'ja.wikipedia.org','www.onlinegamer.jp','onlinegamer.jp','www.ngbm.netgamebm.com','netgamebm.com','www.inside-games.jp','news.livedoor.com','headlock.jp','japan.gamespot.com','ms-onlinegame.com','onlinegamech.com','megalodon.jp','www.gameplanet.jp','www.gameoo.jp','chibicon.net','ash.jp'}
 NO_CRAWL={'youtube.com','www.youtube.com','youtu.be','google.com','www.google.com','google.co.jp','www.google.co.jp','twitter.com','x.com','facebook.com','www.facebook.com','web.archive.org','archive.org','www.archive.org','amazon.co.jp','www.amazon.co.jp'}
 MODES=['notice_6729','official_portal','fan_sites_55','guilds_and_blogs','forums_and_bbs','discover_new_jp_sites','all_jp_sources','custom','bootstrap']
+EXACT_MIXED={'game.watch.impress.co.jp','noskill.blog113.fc2.com','walkure.seesaa.net'}
+def narrowed_scope(url):
+    u=urlsplit(url);h=u.hostname or '';path=u.path.rstrip('/')
+    if h=='ash.jp':
+        m=re.match(r'^/(~[^/]+)(?:/|$)',u.path)
+        return h+'/'+m[1]+'/' if m else None
+    if h=='guild.mmo-station.com':
+        m=re.match(r'^/room/(\d+)(?:/|$)',u.path)
+        return h+'/room/'+m[1]+'/' if m else None
+    if h=='kakuyomu.jp':
+        m=re.fullmatch(r'/works/\d+/episodes/\d+',path)
+        return h+path if m else None
+    if h=='blog.livedoor.jp' and re.match(r'^/(?:botnews|mmo_matome)(?:/|$)',u.path):
+        return h+path+('?' + u.query if u.query else '') if '/archives/' in path else None
+    if h=='plaza.rakuten.co.jp' and re.match(r'^/seiryuweb(?:/|$)',u.path):
+        return h+path+('?' + u.query if u.query else '') if '/diary/' in path else None
+    if h in EXACT_MIXED:
+        return h+(path or '/')+('?' + u.query if u.query else '') if path or u.query else None
+    return False
+
 def safe_scope(url):
     u=urlsplit(url);h=u.hostname or '';parts=[p for p in u.path.split('/') if p]
     if h in NO_CRAWL or excluded_source_host(h):return None
+    narrow=narrowed_scope(url)
+    if narrow is not False:return narrow
     if h=='w.atwiki.jp' and u.path.startswith('/netgame/'):return h+u.path.rstrip('/')
     if h=='pandorasaga.com' or h.endswith('.pandorasaga.com'):return 'pandorasaga.com/'
     if h in MULTITOPIC:
@@ -58,8 +80,10 @@ def within(url,sc,kind='page'):
     if kind=='asset' and h=='wikiwiki.jp' and (u.path.startswith('/common/assets/') or u.path=='/common/user-favicon.ico'):
         return Path(u.path).suffix.lower() in ASSET_SUFFIXES
     prefix='/'+path
+    if '?' in prefix:
+        wanted_path,wanted_query=prefix.split('?',1)
+        return u.path.rstrip('/')==wanted_path.rstrip('/') and u.query==wanted_query
     if not sc.endswith('/'):
-        if '?' in prefix:return u.path+'?'+u.query==prefix
         return u.path.rstrip('/')==prefix.rstrip('/')
     if u.path.rstrip('/')==prefix.rstrip('/') or u.path.startswith(prefix):return True
     return h in ('jbbs.livedoor.jp','jbbs.shitaraba.net') and u.path.startswith('/bbs/read.cgi/'+path)
@@ -234,6 +258,42 @@ def prune_private(state):
     for sc in scopes:del state['index'][sc]
     state['verifiedScopes']=[sc for sc in state['verifiedScopes'] if sc.split('/',1)[0] not in PRIVATE_HOSTS]
     return len(remove)
+def migrate_scopes(state):
+    """Narrow old broad shared-host scopes without discarding encrypted history."""
+    def broad(sc):
+        return (sc in ('ash.jp/','guild.mmo-station.com/room/','blog.livedoor.jp/botnews/','blog.livedoor.jp/mmo_matome/','plaza.rakuten.co.jp/seiryuweb/','game.watch.impress.co.jp/','noskill.blog113.fc2.com/','walkure.seesaa.net/')
+                or bool(re.fullmatch(r'kakuyomu\.jp/works/\d+/',sc)))
+    old=state['queue'];new={};mapping={};by_parent={}
+    for q in old.values():
+        if q['kind']=='page' and broad(q['scope']):
+            sc=safe_scope(q['url'])
+            if sc and not broad(sc):
+                mapping.setdefault(q['scope'],set()).add(sc)
+                by_parent[key(q['url'])]=sc
+    moved=removed=0;verified=set(state['verifiedScopes'])
+    verified={sc for sc in verified if not broad(sc)}
+    for ident,q in old.items():
+        sc=q['scope']
+        if broad(sc):
+            if q['kind']=='page':target=safe_scope(q['url'])
+            else:
+                parent=q.get('provenance','').split(':',1)[-1]
+                target=by_parent.get(parent)
+                if not target and len(mapping.get(sc,set()))==1:target=next(iter(mapping[sc]))
+            if not target or broad(target):
+                removed+=1;continue
+            q={**q,'scope':target,'externalAsset':not within(q['url'],target,q['kind'])}
+            if q['kind']=='page' and q['externalAsset']:
+                removed+=1;continue
+            ident=key(target+'|'+q['url']);moved+=1
+        prior=new.get(ident)
+        if prior is None or (q['status']=='accepted',bool(q.get('retained')))>(prior['status']=='accepted',bool(prior.get('retained'))):new[ident]=q
+    for q in new.values():
+        if q['kind']=='page' and q['status']=='accepted':verified.add(q['scope'])
+    indexes=[sc for sc in state['index'] if broad(sc)]
+    for sc in indexes:del state['index'][sc]
+    state['queue']=new;state['verifiedScopes']=sorted(verified)
+    return {'moved':moved,'removed':removed,'resetIndexes':len(indexes)}
 def fresh_state():return {'version':1,'queue':{},'index':{},'verifiedScopes':[],'privateTargets':[]}
 def save(path,obj):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(path)
@@ -244,6 +304,7 @@ def run(args,fetch):
     assert state['version']==1
     removed=prune_excluded(state)
     private_removed=prune_private(state)
+    scope_migration=migrate_scopes(state)
     seed_mode(state,args.mode,args.url)
     if args.retain:
         for q in state['queue'].values():
@@ -315,6 +376,7 @@ def run(args,fetch):
             # Give retries a bounded share without starving new discoveries.
             ident,q=min(pending,key=lambda x:(x[1]['priority']+min(x[1]['attempts'],3)*4,x[1]['attempts'],x[0]))
             run_seen.add(ident);processed+=1
+            prior_attempts=q['attempts']
             try:
                 # A limited nearest-capture lookup is useful after a failed replay.
                 # It does not replace full CDX enumeration. Never discard an exact
@@ -336,7 +398,7 @@ def run(args,fetch):
                 capture(q)
             except StopImport as e:
                 stop=str(e)
-                if q.get('attempts',0)>0 and q.get('status') in ('pending','retry'):q['attempts']-=1
+                q['attempts']=prior_attempts
             except Exception as e:
                 q['reason']=str(e)[:250];q['status']='retry' if q['attempts']<3 else 'unresolved'
             print('capture',q['status'],q['url'],flush=True)
@@ -389,7 +451,7 @@ def run(args,fetch):
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():

@@ -262,3 +262,11 @@ for value in ('ВЫН — выносливость','ЛВК — ловкость
 for value in ('27.08.2009','21:30 / 22:30','19.05.2008'):
     assert value in (root/'portal-preview/news.html').read_text(encoding='utf-8'),value
 assert 'Автоматически' in (root/'portal-preview/wars.html').read_text(encoding='utf-8')
+
+progress=json.loads((root/'cloud-progress.json').read_text(encoding='utf-8'))
+assert progress['publication']['gameArticles']+progress['publication']['relatedArticles']==len(ready)
+assert progress['privatePrepared']['html']==50 and progress['privatePrepared']['nodes']==6479
+assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
+if progress['cloud'] is not None:
+    cp=progress['cloud'];assert sum(cp['statusCounts'].values())==cp['queue']
+    assert sum(cp['acceptedFormats'].values())==cp['statusCounts'].get('accepted',0)

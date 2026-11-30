@@ -3,6 +3,7 @@ from library import build_library,site_groups, GROUPS
 from localization import load as load_localizations,publish as publish_localizations
 from official import build_official
 from portal_preview import build_portal_preview
+from cloud_progress import build_cloud_progress
 from fans import build_fans
 from reader import build_reader
 from media import build_media
@@ -56,6 +57,7 @@ def main():
         READY_MENU.append((label,items))
     publish_localizations(ROOT,OUT,ready,rows,put,page,esc)
     build_portal_preview(ROOT,OUT,rows,ready,put,page,esc)
+    build_cloud_progress(ROOT,ready,put,page,esc)
     shutil.copyfile(ROOT/'data'/'provisional-import-terms.json',OUT/'provisional-import-terms.json')
     from urllib.parse import unquote
     assert len({unquote(r['url']).rstrip('/') for r in rows})==len(rows), 'duplicate source URL'
