@@ -20,14 +20,14 @@
     "removedUnverifiedDiscoveries": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 73,
-  "fanVisualPrioritized": 28,
+  "visualPrioritized": 69,
+  "fanVisualPrioritized": 36,
   "navigationPrioritized": 17,
-  "requests": 45,
+  "requests": 1,
   "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "request budget reached",
-  "queueBefore": 2478,
+  "stop": "CDX HTTP 503; stopped safely",
+  "queueBefore": 2483,
   "queueAfter": 2483,
   "statusCounts": {
     "accepted": 166,
@@ -37,53 +37,16 @@
     "rejected-topic": 13,
     "pending": 1827
   },
-  "acceptedThisRun": {
-    "html": 1,
-    "image": 1
-  },
-  "cleanPages": 1,
+  "acceptedThisRun": {},
+  "cleanPages": 0,
   "verifiedScopes": 38,
   "cdxComplete": 11,
   "cdxChecked": 84,
-  "cleanup": [
-    {
-      "site": "feireng.blog.fc2.com--63531915",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "pandorasaga.com--3a38b18f",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    }
-  ],
-  "captures": [
-    {
-      "url": "http://feireng.blog.fc2.com/blog-entry-10.html",
-      "format": "html",
-      "capture": "20190721041858",
-      "sha256": "fb8c62dd575b1b4a8e7cc10a37ac3c190f7fc555ad577badea634306ba4c6696",
-      "bytes": 23916
-    },
-    {
-      "url": "http://pandorasaga.com/img/sub/sub_main_head.gif",
-      "format": "image",
-      "capture": "20101127213202",
-      "sha256": "333e71984a57bdfb2e42be8f03e4f71a949fa154ef692d195a86cc9c7482645f",
-      "bytes": 27647
-    }
-  ],
-  "storage": "authenticated-encrypted-cms",
-  "serviceRetryAfter": 1796049860.933182,
+  "cleanup": [],
+  "captures": [],
+  "storage": "private-retention-requested",
+  "serviceRetryAfter": 1796058254.2920144,
   "serviceStopCode": 503,
-  "serviceCooldownActive": false,
-  "sealedRun": "46453778106",
-  "sealedParts": 1,
-  "sealedBytes": 74790,
-  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "365283d0e6e4d3d0fe7979e5725161bd8a622c63e377667c6aa36d5142740d8a"
+  "serviceCooldownActive": true,
+  "stateSha256": "570a32a167f3408e4161097ffcd8a853fd4bab3babb2d7bb1f699714d923faed"
 }
