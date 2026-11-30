@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
-from import_common import classify, digest, key, original, excluded_source, excluded_source_host, parse
+from import_common import classify, digest, key, original, excluded_source, excluded_source_host, parse, canonical_zip
 from cloud_wayback import known_private, unrelated_game_asset, relevant, MIXED_BLOG_SCOPES
 from import_wayback import recover
 
@@ -178,7 +178,9 @@ def assemble(inputs, output):
         with ZipFile(archive) as z:
             if z.testzip() is not None:
                 raise ValueError('Combined ZIP integrity failure')
-        with output.open('xb') as dst, archive.open('rb') as src:
+        canonical=Path(td)/'canonical.zip'
+        canonical_zip(archive,canonical)
+        with output.open('xb') as dst, canonical.open('rb') as src:
             shutil.copyfileobj(src,dst)
     return report
 
