@@ -400,6 +400,16 @@ assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
     cp=progress['cloud'];assert sum(cp['statusCounts'].values())==cp['queue']
     assert sum(cp['acceptedFormats'].values())==cp['statusCounts'].get('accepted',0)
+    inv=cp['inventory']
+    assert set(inv['distinctRecordedPayloadsByFormat'])<=set(cp['acceptedFormats'])
+    assert set(inv['acceptedWithoutValidHashByFormat'])<=set(cp['acceptedFormats'])
+    assert set(inv['retainedOutsideAssemblyByFormat'])<=set(cp['acceptedFormats'])
+    for fmt,count in cp['acceptedFormats'].items():
+        assert inv['distinctRecordedPayloadsByFormat'].get(fmt,0)+inv['acceptedWithoutValidHashByFormat'].get(fmt,0)<=count
+        assert inv['retainedOutsideAssemblyByFormat'].get(fmt,0)<=count
+    outside=sum(inv['retainedOutsideAssemblyByFormat'].values())
+    assert 0<=inv['retainedOutsideAssemblyRunCount']<=outside
+    assert 0<=outside+inv['retainedWithoutValidRun']<=cp['retained']
     assert cp['pendingHtml']+cp['pendingAssets']==cp['statusCounts'].get('pending',0)
     assert sum(cp['pendingAssetLanes'].values())==cp['pendingAssets']
     assert set(cp['pendingAssetLanes']) <= {'layout','image','inert-or-unknown'}
