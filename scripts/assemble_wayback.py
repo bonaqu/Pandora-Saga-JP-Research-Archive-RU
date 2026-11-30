@@ -1,0 +1,145 @@
+"""Assemble previously authenticated private Wayback source ZIPs offline.
+
+The order of arguments is explicit snapshot preference. No original ZIP is
+changed; only same-scope records are joined, and alternate captures are listed.
+The generated package is private review material, never a Pages input.
+"""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+from collections import Counter
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZIP_DEFLATED
+from import_common import classify, digest, key, original, excluded_source, excluded_source_host
+from cloud_wayback import known_private, unrelated_game_asset
+from import_wayback import recover
+
+MAX_RECORD = 10 * 1024 * 1024
+MAX_TOTAL = 256 * 1024 * 1024
+MANIFEST = re.compile(r'raw_import/[^/]+/manifest\.json')
+FORMATS = {'html','image','css','font','script','svg-inert'}
+
+def file_hash(path):
+    h = hashlib.sha256()
+    with path.open('rb') as src:
+        for chunk in iter(lambda: src.read(1024*1024), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+def member(z, name, limit):
+    rows = [i for i in z.infolist() if i.filename == name]
+    if len(rows) != 1 or rows[0].file_size > limit:
+        raise ValueError('Missing, duplicate or oversized member: ' + name)
+    return z.read(rows[0])
+
+def assemble(inputs, output):
+    inputs = [p.resolve() for p in inputs]
+    if not inputs or len(set(inputs)) != len(inputs) or output.exists():
+        raise ValueError('Use distinct input archives and a new output file')
+    report = {'version':1, 'status':'private-review-not-translated', 'selection':'first input wins; exact scope and requested URL; alternate captures remain in input ZIPs',
+              'inputs':[], 'conflicts':[], 'duplicates':0, 'excluded':0, 'selected':[], 'rawBytesChecked':0}
+    groups = {}
+    baseline = {}
+    with TemporaryDirectory(prefix='wayback-assemble-') as td:
+        root = Path(td)/'raw_import'
+        root.mkdir()
+        for path in inputs:
+            source = file_hash(path)
+            report['inputs'].append({'file':path.name,'sha256':source})
+            with ZipFile(path) as z:
+                manifests = sorted(i.filename for i in z.infolist() if MANIFEST.fullmatch(i.filename))
+                if not manifests or len(set(manifests)) != len(manifests):
+                    raise ValueError('Missing or duplicate site manifests')
+                for name in manifests:
+                    m = json.loads(member(z,name,MAX_RECORD))
+                    scope = m['scope']
+                    if m.get('version') != 1 or not isinstance(scope,str) or not scope or not isinstance(m['records'],dict):
+                        raise ValueError('Invalid source manifest')
+                    prefix = name.rsplit('/',1)[0] + '/'
+                    old_missing = {}
+                    cm = prefix+'clean/clean-manifest.json'
+                    if cm in z.namelist():
+                        old_missing = {r['url']:len(set(r['unresolvedLinks'])) for r in json.loads(member(z,cm,MAX_RECORD))['files']}
+                    for url, rec in m['records'].items():
+                        if rec.get('status') != 'downloaded':
+                            continue
+                        actual = rec['actual']
+                        if excluded_source_host(scope.split('/',1)[0]) or any(excluded_source(u) or known_private(u) or unrelated_game_asset(u) for u in (url,actual)):
+                            report['excluded'] += 1
+                            continue
+                        if original(url)!=url or original(actual)!=actual or rec.get('requested')!=url:
+                            raise ValueError('Invalid URL identity')
+                        if not re.fullmatch(r'\d{14}',rec['timestamp']) or rec['format'] not in FORMATS:
+                            raise ValueError('Invalid capture metadata')
+                        raw_name = 'raw/'+key(url)+'.bin'
+                        if rec['raw'] != raw_name:
+                            raise ValueError('Unexpected raw member path')
+                        raw = member(z,prefix+raw_name,MAX_RECORD)
+                        report['rawBytesChecked'] += len(raw)
+                        if report['rawBytesChecked'] > MAX_TOTAL:
+                            raise ValueError('Raw byte budget exceeded')
+                        if digest(raw)!=rec['sha256'] or len(raw)!=rec['bytes']:
+                            raise ValueError('Source capture integrity mismatch')
+                        fmt, ext = classify(raw,rec['mime'],actual,'page' if rec['format']=='html' else 'asset')
+                        if fmt!=rec['format'] or not ext:
+                            raise ValueError('Source format mismatch')
+                        if scope not in groups:
+                            folder = root/(re.sub(r'[^a-zA-Z0-9._-]+','-',scope)[:70]+'-'+key(scope)[:8])
+                            folder.mkdir()
+                            (folder/'raw').mkdir()
+                            groups[scope] = (folder,{})
+                        folder, records = groups[scope]
+                        provenance = {'scope':scope,'url':url,'actual':actual,'timestamp':rec['timestamp'],'sha256':rec['sha256'],'inputSha256':source}
+                        if url in records:
+                            prev=records[url]
+                            if (prev['sha256'],prev['timestamp'],prev['actual'])==(rec['sha256'],rec['timestamp'],actual):
+                                report['duplicates']+=1
+                            else:
+                                report['conflicts'].append(provenance)
+                            continue
+                        clean = ('pages/' if fmt=='html' else 'assets/')+key(url)+ext if fmt in ('html','css','image','font') else None
+                        records[url] = {**rec,'raw':raw_name,'clean':clean}
+                        (folder/raw_name).write_bytes(raw)
+                        report['selected'].append(provenance)
+                        if fmt=='html' and url in old_missing:
+                            baseline[(scope,url)]=old_missing[url]
+        if not groups:
+            raise ValueError('No eligible source records')
+        for scope,(folder,records) in groups.items():
+            (folder/'manifest.json').write_text(json.dumps({'version':1,'scope':scope,'records':records},ensure_ascii=False,indent=2),encoding='utf-8')
+        archive = Path(td)/'assembled.zip'
+        results = recover(root,archive)
+        if any(r['status']!='cleaned' for r in results):
+            raise ValueError('Combined cleanup failed; originals unchanged')
+        report['formats'] = dict(Counter(r['format'] for _,records in groups.values() for r in records.values()))
+        report['scopes'] = len(groups)
+        report['cleanedHtml'] = sum(r['pages'] for r in results)
+        report['linkComparison'] = []
+        with ZipFile(archive) as z:
+            for scope,(folder,records) in groups.items():
+                manifest = json.loads(member(z,'raw_import/'+folder.name+'/clean/clean-manifest.json',MAX_RECORD))
+                for row in manifest['files']:
+                    identity=(scope,row['url'])
+                    if identity in baseline:
+                        report['linkComparison'].append({'scope':scope,'url':row['url'],'before':baseline[identity],'after':len(set(row['unresolvedLinks']))})
+        with ZipFile(archive,'a',ZIP_DEFLATED) as z:
+            z.writestr('raw_import/assembly-report.json',json.dumps(report,ensure_ascii=False,indent=2))
+        with ZipFile(archive) as z:
+            if z.testzip() is not None:
+                raise ValueError('Combined ZIP integrity failure')
+        with output.open('xb') as dst, archive.open('rb') as src:
+            shutil.copyfileobj(src,dst)
+    return report
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('inputs',nargs='+',type=Path)
+    parser.add_argument('--output',required=True,type=Path)
+    args = parser.parse_args()
+    report=assemble(args.inputs,args.output)
+    print(json.dumps({k:report[k] for k in ('formats','scopes','cleanedHtml','duplicates','excluded','rawBytesChecked')},ensure_ascii=False))
+if __name__=='__main__':
+    main()

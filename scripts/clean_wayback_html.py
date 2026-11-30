@@ -9,9 +9,15 @@ PLACEHOLDER='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" vi
 def relative(src,dest):
     return os.path.relpath(dest,Path(src).parent).replace(os.sep,'/')
 def rewriter(records,rec,missing):
-    aliases={k:v for k,v in records.items()}
+    aliases=dict(records)
+    redirects={}
     for v in records.values():
-        if v.get('actual'):aliases.setdefault(v['actual'],v)
+        if v.get('actual') and v.get('status')=='downloaded':
+            redirects.setdefault(v['actual'],[]).append(v)
+    # A recorded request is authoritative. Ambiguous redirect aliases must
+    # not silently choose another capture or a different historical version.
+    for url, candidates in redirects.items():
+        if len(candidates)==1:aliases.setdefault(url,candidates[0])
     def rewrite(value,kind):
         if not isinstance(value,str):return None
         if value.startswith('#') and kind=='link':return value
