@@ -8,7 +8,7 @@ CSP="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
 PLACEHOLDER='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><rect width="320" height="180" fill="#29251f"/><rect x="5" y="5" width="310" height="170" fill="none" stroke="#a78b57"/><path d="M142 67l18-14 18 14v25l-18 17-18-17z" fill="#806b47" stroke="#d4ba7d"/><text x="160" y="137" text-anchor="middle" fill="#e2c491" font-family="sans-serif" font-size="12">Изображение не сохранено</text></svg>'
 def relative(src,dest):
     return os.path.relpath(dest,Path(src).parent).replace(os.sep,'/')
-def rewriter(records,rec,missing):
+def rewriter(records,rec,missing,shared=None,reused=None):
     aliases=dict(records)
     redirects={}
     for v in records.values():
@@ -28,6 +28,12 @@ def rewriter(records,rec,missing):
             if kind!='link' and dest['format']=='html':return None
             tail=urlsplit(value).fragment
             return relative(rec['clean'],dest['clean'])+('#'+tail if tail else '')
+        # Only exact shared static URL, never another scope's HTML or redirect.
+        if kind!='link' and u not in aliases and shared and u in shared:
+            dest=shared[u]
+            if reused is not None:reused.add(u)
+            tail=urlsplit(value).fragment
+            return relative(rec['clean'],dest)+('#'+tail if tail else '')
         if u:missing.add(u)
         return None
     return rewrite
@@ -40,9 +46,9 @@ def clean_css(text,rewrite):
     text=CSS_IMPORT.sub(lambda m:m[1]+'"'+(rewrite(m[3],'asset') or '')+'"',text)
     text=re.sub(r'@charset\s+["\'][^"\']+["\']\s*;', '',text,flags=re.I)
     return text
-def clean_html(raw,rec,records,missing):
+def clean_html(raw,rec,records,missing,shared=None,reused=None):
     soup,enc=parse(raw,rec.get('charset'))
-    rewrite=rewriter(records,rec,missing)
+    rewrite=rewriter(records,rec,missing,shared,reused)
     # BeautifulSoup's html.parser may interpret a legacy XHTML Content-Type
     # declaration as a non-void meta element. Preserve its children rather
     # than deleting the rest of the head along with the declaration.
@@ -106,7 +112,7 @@ def clean_html(raw,rec,records,missing):
     footer=soup.new_tag('footer');footer['data-archive-credit']='true';footer.string='Первоисточник: '+rec['actual']+' · архивная дата: '+rec['timestamp']+' · локальный исходник, не перевод.'
     soup.body.append(footer)
     return str(soup),enc
-def clean_site(folder):
+def clean_site(folder,shared=None):
     m=json.loads((folder/'manifest.json').read_text(encoding='utf-8'));records=m['records']
     out=folder/'clean'
     # Never remove the previous clean directory before a replacement is ready.
@@ -119,13 +125,13 @@ def clean_site(folder):
         if rec.get('status')!='downloaded' or not rec.get('clean') or rec.get('parseError'):continue
         raw=safe_file(folder,rec['raw']).read_bytes()
         if digest(raw)!=rec['sha256']:raise ValueError('raw hash mismatch: '+url)
-        dest=safe_file(tmp,rec['clean']);dest.parent.mkdir(parents=True,exist_ok=True);missing=set()
+        dest=safe_file(tmp,rec['clean']);dest.parent.mkdir(parents=True,exist_ok=True);missing=set();reused=set()
         if rec['format']=='html':
-            text,enc=clean_html(raw,rec,records,missing);dest.write_text(text,encoding='utf-8')
+            text,enc=clean_html(raw,rec,records,missing,shared,reused);dest.write_text(text,encoding='utf-8')
         elif rec['format']=='css':
-            text,enc=decode(raw,rec.get('charset'));dest.write_text(clean_css(text,rewriter(records,rec,missing)),encoding='utf-8')
+            text,enc=decode(raw,rec.get('charset'));dest.write_text(clean_css(text,rewriter(records,rec,missing,shared,reused)),encoding='utf-8')
         else:dest.write_bytes(raw)
-        results.append({'url':url,'path':rec['clean'],'sha256':digest(dest.read_bytes()),'unresolvedLinks':sorted(missing)})
+        results.append({'url':url,'path':rec['clean'],'sha256':digest(dest.read_bytes()),'unresolvedLinks':sorted(missing),'sharedStaticLinks':sorted(reused)})
     (tmp/'clean-manifest.json').write_text(json.dumps({'version':1,'status':'cleaned-not-translated','files':results},ensure_ascii=False,indent=2),encoding='utf-8')
     # Keep translation packets independent of directory swaps. If an old
     # clean directory is locked, use the completed staging directory directly.
