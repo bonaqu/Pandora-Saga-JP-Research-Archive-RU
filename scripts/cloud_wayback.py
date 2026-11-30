@@ -1,0 +1,248 @@
+"""Resumable JP-only archival crawl. Public output is metadata only."""
+import argparse,csv,json,re,time,urllib.error,urllib.request
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlencode,quote,urlsplit
+from import_common import *
+from fetch_wayback_site import Fetcher,StopImport,save_manifest
+from import_wayback import recover
+ROOT=Path(__file__).resolve().parents[1]
+GAME=re.compile(r'パンドラ\s*サーガ|pandora\s*saga|パンサガ|ぱんさが',re.I)
+KANA=re.compile(r'[\u3041-\u3096\u30a1-\u30fa]')
+LINKS=re.compile(r'相互リンク|リンク集|友達|フレンド|クラン|ギルド|掲示板|リンク|\bリンク\b|\blinks?\b|\bbbs\b',re.I)
+PLATFORM={'wikiwiki.jp','atwiki.jp','gamerch.com','seesaawiki.jp','ameblo.jp','blog.goo.ne.jp','blog.livedoor.jp','plaza.rakuten.co.jp','jbbs.livedoor.jp','jbbs.shitaraba.net','mmo-station.com','geocities.jp','1st.geocities.jp','www.geocities.jp','kakuyomu.jp'}
+OFFICIAL=['444','213','283','296','298','300','302','304','306','308','310','312','313','307','309','311','314','214','215','188','282','285','287','290','293','294']
+MODES=['notice_6729','official_portal','fan_sites_55','guilds_and_blogs','forums_and_bbs','discover_new_jp_sites','all_jp_sources','custom','bootstrap']
+def safe_scope(url):
+    u=urlsplit(url);h=u.hostname or '';parts=[p for p in u.path.split('/') if p]
+    if h.endswith(('.2ch.net','.5ch.net','.5ch.io','.2ch.sc')) or h in ('2ch.net','5ch.net','5ch.io','2ch.sc'):
+        m=re.match(r'^/(?:test/read\.cgi|read\.cgi)/[^/]+/\d+',u.path)
+        return h+m[0]+'/' if m else None
+    if h in ('jbbs.livedoor.jp','jbbs.shitaraba.net'):
+        m=re.match(r'^/(?:bbs/read\.cgi/)?([^/]+/\d+)(?:/|$)',u.path)
+        return h+'/'+m[1]+'/' if m else None
+    if h in PLATFORM or h.startswith(('www12.ocn.ne.jp','www2.hp-ez.com')):
+        if not parts:return None
+        count=2 if h=='seesaawiki.jp' and parts[0]=='w' or h=='atwiki.jp' and parts[0]=='wiki' else 1
+        if h=='www2.hp-ez.com' and parts[0]=='hp' or h=='kakuyomu.jp':count=2
+        return h+'/'+ '/'.join(parts[:count])+'/'
+    if h in ('4gamer.net','www.4gamer.net'):
+        return h+'/games/042/G004203/' if u.path.startswith('/games/042/G004203/') else None
+    if h in ('mmoinfo.net','www.mmoinfo.net'):
+        return h+'/news/press/pandorasaga/' if u.path.startswith('/news/press/pandorasaga/') else None
+    return h+'/' if h else None
+def within(url,sc,kind='page'):
+    u=urlsplit(url);h=u.hostname or '';host,path=sc.split('/',1)
+    if host in ('pandorasaga.com','www.pandorasaga.com') and (h=='pandorasaga.com' or h.endswith('.pandorasaga.com')):return True
+    if h!=host:return False
+    if kind=='asset' and h=='wikiwiki.jp' and (u.path.startswith('/common/assets/') or u.path=='/common/user-favicon.ico'):
+        return Path(u.path).suffix.lower() in ASSET_SUFFIXES
+    prefix='/'+path
+    if u.path.rstrip('/')==prefix.rstrip('/') or u.path.startswith(prefix):return True
+    return h in ('jbbs.livedoor.jp','jbbs.shitaraba.net') and u.path.startswith('/bbs/read.cgi/'+path)
+def skip(url):
+    if excluded(url):return True
+    u=urlsplit(url)
+    return bool(re.search(r'(?:^|[?&])(?:cmd|plugin|action)=(?:edit|diff|upload|attach|login|search|new|backup|delete|rss|trackback)',u.query,re.I)
+        or re.search(r'(?:^|/)(?:edit|login|admin|wp-admin|feed|rss)(?:/|$)',u.path,re.I))
+def language(soup):
+    lang=str(soup.html.get('lang') or '').lower() if soup.html else ''
+    txt=' '.join((soup.body or soup).stripped_strings)
+    kana=len(KANA.findall(txt));han=len(re.findall(r'[\u3400-\u9fff]',txt))
+    latin=len(re.findall(r'[A-Za-z]',txt));ko=len(re.findall(r'[\uac00-\ud7af]',txt))
+    if lang and not (lang=='ja' or lang.startswith(('ja-','ja_'))):return False,'explicit-non-japanese'
+    if ko>kana or kana<12 or (not lang.startswith('ja') and kana+han<latin*.25):return False,'insufficient-japanese'
+    return True,'japanese-content'
+def relevant(soup,url,verified):
+    title=soup.title.get_text(' ',strip=True) if soup.title else ''
+    body=(soup.body or soup).get_text(' ',strip=True)
+    return bool(GAME.search(title+' '+body[:150000]) or verified or (urlsplit(url).hostname or '').endswith('pandorasaga.com'))
+def candidates(soup,url):
+    for t in soup.find_all('a',href=True):
+        label=t.get_text(' ',strip=True)+' '+ ' '.join(str(x.get('alt') or '') for x in t.find_all('img'))
+        parent=t.parent.get_text(' ',strip=True)[:300] if t.parent else ''
+        target=original(t['href'],url)
+        if target and not skip(target) and safe_scope(target) and safe_scope(target)!=safe_scope(url) and (GAME.search(label) or LINKS.search(label+' '+parent)):
+            yield target
+def index_parse(raw):
+    records=[];cursor=None;after=False
+    for line in raw.decode('utf-8').splitlines():
+        if not line.strip():after=True;continue
+        if after:
+            if cursor is not None:raise ValueError('multiple CDX cursors')
+            cursor=line.strip();continue
+        parts=line.split()
+        if len(parts)!=4 or not re.fullmatch(r'\d{14}',parts[0]):raise ValueError('unexpected CDX row')
+        stamp,url,mime,status=parts
+        if status=='200' and '2007'<=stamp[:4]<='2020':records.append((stamp,url,mime))
+    return records,cursor
+class CloudFetcher(Fetcher):
+    def index(self,params):
+        if self.requests>=self.limit:raise StopImport('request budget reached')
+        time.sleep(max(0,self.delay-(time.monotonic()-self.last)))
+        self.last=time.monotonic();self.requests+=1
+        url='https://web.archive.org/cdx/search/cdx?'+urlencode(params)
+        try:
+            with self.opener.open(urllib.request.Request(url,headers={'User-Agent':'PandoraSagaResearch/1.0'}),timeout=self.timeout) as res:
+                if urlsplit(res.geturl()).hostname!=ARCHIVE:raise ValueError('unexpected CDX host')
+                raw=res.read(2*1024*1024+1)
+                if len(raw)>2*1024*1024:raise ValueError('CDX response too large')
+                return index_parse(raw)
+        except urllib.error.HTTPError as e:
+            if e.code in (403,429,503):raise StopImport('CDX HTTP '+str(e.code)+'; stopped safely') from e
+            raise
+def queue_add(state,url,stamp='20101128',kind='page',scope_hint=None,provenance='registry',priority=20):
+    ts,u=snapshot_parts(url)
+    if not u or skip(u):return False
+    sc=scope_hint or safe_scope(u)
+    if not sc or not within(u,sc,kind):return False
+    ident=key(sc+'|'+u)
+    if ident in state['queue']:return False
+    state['queue'][ident]={'url':u,'stamp':ts or stamp,'scope':sc,'kind':kind,'provenance':provenance,'priority':priority,'status':'pending','attempts':0}
+    return True
+def seed_mode(state,mode,custom=None):
+    rows={}
+    for filename in ['sources.csv','sources-extra.csv']:
+        with (ROOT/'data'/filename).open(encoding='utf-8-sig',newline='') as h:
+            rows.update({r['id']:r for r in csv.DictReader(h)})
+    ev=json.loads((ROOT/'data/archive-evidence.json').read_text(encoding='utf-8'))
+    ss={x['id']:x.get('snapshot',{}) for x in ev['results']}
+    fans=json.loads((ROOT/'data/registered-fansites.json').read_text(encoding='utf-8'))['sites']
+    def add(rid,p):
+        if rid not in rows:return
+        s=ss.get(rid,{}) or {};url=s.get('url') if s.get('available') else rows[rid]['url']
+        queue_add(state,url or rows[rid]['url'],provenance='registry:'+rid,priority=p)
+    if mode=='custom':
+        if not custom:raise ValueError('custom requires domain or URL')
+        queue_add(state,custom if '://' in custom else 'https://'+custom,priority=0,provenance='custom');return
+    if mode in ('notice_6729','bootstrap'):add('444',0)
+    if mode in ('official_portal','bootstrap','all_jp_sources'):
+        for rid in OFFICIAL:add(rid,1 if mode!='all_jp_sources' else 3)
+        for rid,row in rows.items():
+            h=urlsplit(row['url']).hostname or ''
+            if h=='pandorasaga.com' or h.endswith('.pandorasaga.com'):add(rid,10)
+    if mode in ('fan_sites_55','all_jp_sources'):
+        for x in fans:add(x['id'],5)
+    for rid,row in rows.items():
+        cat=row['category'].lower();h=urlsplit(row['url']).hostname or ''
+        guild=bool(re.search('клан|гильд|блог|фан',cat))
+        forum=bool(re.search('форум|тред|bbs',cat)) or any(x in h for x in ('2ch.','5ch.','jbbs.','mmo-station.'))
+        if mode=='all_jp_sources' or mode in ('guilds_and_blogs','bootstrap','discover_new_jp_sites') and guild or mode in ('forums_and_bbs','bootstrap','discover_new_jp_sites') and forum:add(rid,4 if mode!='all_jp_sources' else 12)
+    if mode in ('bootstrap','discover_new_jp_sites','all_jp_sources','guilds_and_blogs','forums_and_bbs'):
+        for row in json.loads((ROOT/'data/cloud-discovery-seeds.json').read_text(encoding='utf-8'))['candidates']:
+            queue_add(state,row['url'],row.get('date','20101128'),provenance='search:'+row['query'],priority=2)
+def fresh_state():return {'version':1,'queue':{},'index':{},'verifiedScopes':[]}
+def save(path,obj):
+    tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(path)
+def replay(q):
+    return 'https://web.archive.org/web/'+q['stamp']+'id_/'+quote(q['url'],safe=":/?&=;%+,$!~*'()@[]")
+def run(args,fetch):
+    state=json.loads(args.state.read_text(encoding='utf-8')) if args.state.exists() else fresh_state()
+    assert state['version']==1
+    seed_mode(state,args.mode,args.url)
+    if args.retain:
+        for q in state['queue'].values():
+            if q['status']=='accepted' and not q.get('retained'):q['status']='pending'
+    initial=len(state['queue']);verified=set(state['verifiedScopes']);reports=[]
+    args.output.mkdir(parents=True,exist_ok=True)
+    stop=None
+    def checkpoint():
+        state['verifiedScopes']=sorted(verified);save(args.state,state)
+    def capture(q):
+        q['attempts']+=1
+        raw,mime,charset,final,stamp,actual=fetch.get(replay(q))
+        if not within(actual,q['scope'],q['kind']):raise ValueError('redirect outside intended site')
+        fmt,ext=classify(raw,mime,actual,q['kind'])
+        if not ext:raise ValueError(fmt)
+        if fmt=='html':
+            soup,_=parse(raw,charset)
+            ok,reason=language(soup)
+            if not ok:q.update(status='rejected-language',reason=reason);return
+            if not relevant(soup,actual,q['scope'] in verified):
+                q.update(status='rejected-topic',reason='no game evidence');return
+            verified.add(q['scope'])
+            for u,k in links(soup,actual):
+                queue_add(state,u,stamp,k,q['scope'],'internal:'+key(q['url']),15 if k=='page' else 8)
+            for u in candidates(soup,actual):
+                queue_add(state,u,stamp,provenance='link:'+key(q['url']),priority=25)
+        elif q['scope'] not in verified:
+            q.update(status='pending',reason='wait for JP page');return
+        elif fmt=='css':
+            content,_=decode(raw,charset)
+            for ref in css_refs(content):
+                u=original(ref,actual)
+                if u:queue_add(state,u,stamp,'asset',q['scope'],'css:'+key(q['url']),8)
+        folder=args.output/(re.sub(r'[^a-zA-Z0-9._-]+','-',q['scope'])[:70]+'-'+key(q['scope'])[:8])
+        folder.mkdir(exist_ok=True);(folder/'raw').mkdir(exist_ok=True)
+        p=folder/'manifest.json'
+        m=json.loads(p.read_text(encoding='utf-8')) if p.exists() else {'version':1,'scope':q['scope'],'records':{}}
+        k=key(q['url']);rel='raw/'+k+'.bin';(folder/rel).write_bytes(raw)
+        clean=('pages/' if fmt=='html' else 'assets/')+k+ext if fmt in ('html','css','image','font') else None
+        m['records'][q['url']]={'status':'downloaded','requested':q['url'],'actual':actual,'timestamp':stamp,'replay':final,'mime':mime,'charset':charset,'format':fmt,'raw':rel,'clean':clean,'bytes':len(raw),'sha256':digest(raw)}
+        save_manifest(folder,m)
+        q.update(status='accepted',actual=actual,capture=stamp,format=fmt,bytes=len(raw),sha256=digest(raw),retained=False)
+        reports.append({'url':q['url'],'format':fmt,'capture':stamp,'sha256':digest(raw),'bytes':len(raw)})
+    def fetch_pending(limit,roots=False):
+        nonlocal stop
+        processed=0;seen=set()
+        while processed<limit and not stop:
+            pending=[(i,q) for i,q in state['queue'].items() if i not in seen and q['status'] in ('pending','retry') and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
+            if not pending:break
+            ident,q=min(pending,key=lambda x:(x[1]['attempts'],x[1]['priority'],x[0]))
+            seen.add(ident);processed+=1
+            try:capture(q)
+            except StopImport as e:
+                q['attempts']-=1;stop=str(e)
+            except Exception as e:
+                q['reason']=str(e)[:250];q['status']='retry' if q['attempts']<3 else 'unresolved'
+            print('capture',q['status'],q['url'],flush=True)
+            checkpoint()
+    checkpoint()
+    fetch_pending(min(12,max(1,args.budget//3)),roots=True)
+    if not stop:
+        scopes=sorted({q['scope'] for q in state['queue'].values() if q['kind']=='page'},key=lambda x:(state['index'].get(x,{}).get('attempts',0),min(q['priority'] for q in state['queue'].values() if q['scope']==x),x))
+        index_count=0
+        for sc in scopes:
+            if index_count>=args.index_pages or stop:break
+            old=state['index'].get(sc,{})
+            if old.get('complete') or old.get('attempts',0)>=3 and old.get('error'):continue
+            index_count+=1
+            params={'url':sc,'matchType':'prefix','from':'2007','to':'2020','filter':'statuscode:200','fl':'timestamp,original,mimetype,statuscode','collapse':'urlkey','limit':str(args.index_limit),'showResumeKey':'true'}
+            if old.get('cursor'):params['resumeKey']=old['cursor']
+            if sc=='pandorasaga.com/':params.update(url='pandorasaga.com',matchType='domain')
+            try:
+                rows,cursor=fetch.index(params)
+                if cursor and cursor==old.get('cursor'):raise ValueError('CDX cursor did not advance')
+                for stamp,url,mime in rows:
+                    u=original(url)
+                    if not u:continue
+                    kind='page' if mime in ('text/html','application/xhtml+xml','warc/revisit') else 'asset'
+                    if kind=='asset' and not (mime.startswith('image/') or mime in ('text/css','application/javascript','text/javascript') or Path(urlsplit(u).path).suffix.lower() in ASSET_SUFFIXES):continue
+                    if within(u,sc,kind):
+                        ident=key(sc+'|'+u)
+                        if ident in state['queue'] and state['queue'][ident]['status'] in ('retry','unresolved','pending'):
+                            q=state['queue'][ident]
+                            if q['stamp']!=stamp:q.update(stamp=stamp,status='pending',attempts=0)
+                        else:queue_add(state,u,stamp,kind,sc,'cdx:'+sc,18 if kind=='page' else 9)
+                state['index'][sc]={'attempts':old.get('attempts',0)+1,'cursor':cursor,'complete':not cursor,'rows':old.get('rows',0)+len(rows)}
+                print('CDX',sc,'rows',len(rows),'complete',not cursor,flush=True)
+            except StopImport as e:stop=str(e)
+            except Exception as e:
+                state['index'][sc]={**old,'attempts':old.get('attempts',0)+1,'error':str(e)[:250]}
+                print('CDX error',sc,str(e)[:150],flush=True)
+            checkpoint()
+    if not stop:fetch_pending(args.budget)
+    checkpoint()
+    cleanup=[]
+    if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
+    summary={'mode':args.mode,'requests':fetch.requests,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
+    return summary
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--mode',choices=MODES,default='bootstrap');p.add_argument('--url')
+    for k in ('state','report','output','package'):p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument('--budget',type=int,default=45);p.add_argument('--index-pages',type=int,default=5);p.add_argument('--index-limit',type=int,default=100)
+    p.add_argument('--retain',action='store_true');a=p.parse_args()
+    if not 1<=a.budget<=150 or not 1<=a.index_pages<=15 or not 1<=a.index_limit<=500:p.error('invalid bounded budget')
+    run(a,CloudFetcher(2.5,12,10*1024*1024,a.budget))
+if __name__=='__main__':main()
