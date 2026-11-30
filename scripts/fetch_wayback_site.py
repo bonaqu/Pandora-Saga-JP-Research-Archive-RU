@@ -14,6 +14,7 @@ class ArchiveRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
 class Fetcher:
+    max_year='2020'
     def __init__(self,delay,timeout,max_bytes,limit):
         self.opener=urllib.request.build_opener(ArchiveRedirect())
         self.delay=delay;self.timeout=timeout;self.max_bytes=max_bytes;self.limit=limit;self.requests=0;self.last=0
@@ -28,7 +29,7 @@ class Fetcher:
                 raw=res.read(self.max_bytes+1)
                 if len(raw)>self.max_bytes:raise ValueError('file exceeds byte limit')
                 stamp,actual=snapshot_parts(res.geturl())
-                if not stamp or not actual or not '2007'<=stamp[:4]<='2020':raise ValueError('nonhistorical replay')
+                if not stamp or not actual or not '2007'<=stamp[:4]<=self.max_year:raise ValueError('nonhistorical replay')
                 return raw,res.headers.get_content_type(),res.headers.get_content_charset(),res.geturl(),stamp,actual
         except urllib.error.HTTPError as e:
             if e.code in (403,429,503):

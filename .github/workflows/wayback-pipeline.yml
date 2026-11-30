@@ -6,6 +6,7 @@ on:
       - '.github/workflows/wayback-pipeline.yml'
       - 'scripts/cloud_wayback.py'
       - 'data/cloud-discovery-seeds.json'
+      - 'data/confirmed-import-captures.json'
   workflow_dispatch:
     inputs:
       batch:

@@ -1,5 +1,6 @@
 """Resumable JP-only archival crawl. Public output is metadata only."""
 import argparse,csv,json,re,time,urllib.error,urllib.request
+from datetime import datetime,timezone
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlencode,quote,urlsplit
@@ -12,16 +13,26 @@ KANA=re.compile(r'[\u3041-\u3096\u30a1-\u30fa]')
 LINKS=re.compile(r'相互リンク|リンク集|友達|フレンド|クラン|ギルド|掲示板|リンク|\bリンク\b|\blinks?\b|\bbbs\b',re.I)
 PLATFORM={'wikiwiki.jp','atwiki.jp','gamerch.com','seesaawiki.jp','ameblo.jp','blog.goo.ne.jp','blog.livedoor.jp','plaza.rakuten.co.jp','jbbs.livedoor.jp','jbbs.shitaraba.net','mmo-station.com','geocities.jp','1st.geocities.jp','www.geocities.jp','kakuyomu.jp'}
 OFFICIAL=['444','213','283','296','298','300','302','304','306','308','310','312','313','307','309','311','314','214','215','188','282','285','287','290','293','294']
+LAST_YEAR=str(datetime.now(timezone.utc).year)
+MULTITOPIC={'ja.wikipedia.org','www.onlinegamer.jp','onlinegamer.jp','www.ngbm.netgamebm.com','netgamebm.com','www.inside-games.jp','news.livedoor.com','headlock.jp','japan.gamespot.com','ms-onlinegame.com','onlinegamech.com','megalodon.jp','www.gameplanet.jp','www.gameoo.jp','chibicon.net','ash.jp'}
+NO_CRAWL={'youtube.com','www.youtube.com','youtu.be','google.com','www.google.com','google.co.jp','www.google.co.jp','twitter.com','x.com','facebook.com','www.facebook.com','web.archive.org','archive.org','www.archive.org','amazon.co.jp','www.amazon.co.jp'}
 MODES=['notice_6729','official_portal','fan_sites_55','guilds_and_blogs','forums_and_bbs','discover_new_jp_sites','all_jp_sources','custom','bootstrap']
 def safe_scope(url):
     u=urlsplit(url);h=u.hostname or '';parts=[p for p in u.path.split('/') if p]
+    if h in NO_CRAWL:return None
+    if h=='pandorasaga.com' or h.endswith('.pandorasaga.com'):return 'pandorasaga.com/'
+    if h in MULTITOPIC:
+        return h+u.path if parts else None
+    if h=='www.kyodemo.net':
+        m=re.match(r'^/sdemo/r/[^/]+/\d+',u.path)
+        return h+m[0]+'/' if m else None
     if h.endswith(('.2ch.net','.5ch.net','.5ch.io','.2ch.sc')) or h in ('2ch.net','5ch.net','5ch.io','2ch.sc'):
         m=re.match(r'^/(?:test/read\.cgi|read\.cgi)/[^/]+/\d+',u.path)
         return h+m[0]+'/' if m else None
     if h in ('jbbs.livedoor.jp','jbbs.shitaraba.net'):
         m=re.match(r'^/(?:bbs/read\.cgi/)?([^/]+/\d+)(?:/|$)',u.path)
         return h+'/'+m[1]+'/' if m else None
-    if h in PLATFORM or h.endswith(('.atwiki.jp','.gamerch.com')) or h.startswith(('www12.ocn.ne.jp','www2.hp-ez.com')):
+    if h in PLATFORM or h.endswith(('.atwiki.jp','.gamerch.com')) or h in ('wiki.livedoor.jp','guild.mmo-station.com','www2.tbb.t-com.ne.jp','www.sns-park.com','www2.atpaint.jp') or h.startswith(('www12.ocn.ne.jp','www2.hp-ez.com','www11.atpages.jp','www16.atpages.jp','www11.uploader.jp','www6.uploader.jp')):
         if not parts:return None
         count=2 if h=='seesaawiki.jp' and parts[0]=='w' or h=='atwiki.jp' and parts[0]=='wiki' else 1
         if h=='www2.hp-ez.com' and parts[0]=='hp' or h=='kakuyomu.jp' or h.endswith('.atwiki.jp') and parts[0]=='wiki':count=2
@@ -38,13 +49,14 @@ def within(url,sc,kind='page'):
     if kind=='asset' and h=='wikiwiki.jp' and (u.path.startswith('/common/assets/') or u.path=='/common/user-favicon.ico'):
         return Path(u.path).suffix.lower() in ASSET_SUFFIXES
     prefix='/'+path
+    if not sc.endswith('/'):return u.path==prefix
     if u.path.rstrip('/')==prefix.rstrip('/') or u.path.startswith(prefix):return True
     return h in ('jbbs.livedoor.jp','jbbs.shitaraba.net') and u.path.startswith('/bbs/read.cgi/'+path)
 def skip(url):
     if excluded(url):return True
     u=urlsplit(url)
     return bool(re.search(r'(?:^|[&])(?:token|access_token|auth|session|sessionid|sid|key|password|passwd|email|code)=',u.query,re.I) or re.search(r'(?:^|[?&])(?:cmd|plugin|action)=(?:edit|diff|upload|attach|login|search|new|backup|delete|rss|trackback)',u.query,re.I)
-        or re.search(r'(?:^|/)(?:edit|login|admin|wp-admin|feed|rss)(?:/|$)',u.path,re.I))
+        or re.search(r'(?:^|/)(?:edit|login|admin|wp-admin|feed|rss|config/plugin)(?:/|$)',u.path,re.I))
 def language(soup):
     lang=str(soup.html.get('lang') or '').lower() if soup.html else ''
     txt=' '.join((soup.body or soup).stripped_strings)
@@ -74,9 +86,10 @@ def index_parse(raw):
         parts=line.split()
         if len(parts)!=4 or not re.fullmatch(r'\d{14}',parts[0]):raise ValueError('unexpected CDX row')
         stamp,url,mime,status=parts
-        if status=='200' and '2007'<=stamp[:4]<='2020':records.append((stamp,url,mime))
+        if status=='200' and '2007'<=stamp[:4]<=LAST_YEAR:records.append((stamp,url,mime))
     return records,cursor
 class CloudFetcher(Fetcher):
+    max_year=LAST_YEAR
     def index(self,params):
         if self.requests>=self.limit:raise StopImport('request budget reached')
         time.sleep(max(0,self.delay-(time.monotonic()-self.last)))
@@ -112,6 +125,18 @@ def seed_mode(state,mode,custom=None):
         if rid not in rows:return
         s=ss.get(rid,{}) or {};url=s.get('url') if s.get('available') else rows[rid]['url']
         queue_add(state,url or rows[rid]['url'],provenance='registry:'+rid,priority=p)
+    # Reuse exact dates from the user's verified previous downloads, without
+    # asserting that an archive replay is still available or already translated.
+    known=json.loads((ROOT/'data/confirmed-import-captures.json').read_text(encoding='utf-8'))['rows']
+    for row in known:
+        k=row['kind'];url=row['url'];stamp=row['timestamp']
+        if not (mode=='all_jp_sources' or mode=='bootstrap' and k in ('official','wiki') or mode=='official_portal' and k=='official' or mode in ('fan_sites_55','guilds_and_blogs') and k=='fan' or mode=='notice_6729' and 'id=6729' in url):continue
+        queue_add(state,url,stamp,provenance='user-confirmed-capture',priority=0 if 'id=6729' in url else 3 if k=='official' else 4)
+        sc=safe_scope(url)
+        if sc:
+            q=state['queue'].get(key(sc+'|'+url))
+            if q and q['status']!='accepted' and q.get('stamp')!=stamp:
+                q.update(stamp=stamp,priority=min(q['priority'],3),status='pending',attempts=0,provenance='user-confirmed-capture')
     if mode=='custom':
         if not custom:raise ValueError('custom requires domain or URL')
         queue_add(state,custom if '://' in custom else 'https://'+custom,priority=0,provenance='custom');return
@@ -189,7 +214,7 @@ def run(args,fetch):
         clean=('pages/' if fmt=='html' else 'assets/')+k+ext if fmt in ('html','css','image','font') else None
         m['records'][q['url']]={'status':'downloaded','requested':q['url'],'actual':actual,'timestamp':stamp,'replay':final,'mime':mime,'charset':charset,'format':fmt,'raw':rel,'clean':clean,'bytes':len(raw),'sha256':digest(raw)}
         save_manifest(folder,m)
-        q.update(status='accepted',actual=actual,capture=stamp,format=fmt,bytes=len(raw),sha256=digest(raw),retained=False)
+        q.update(status='accepted',actual=actual,capture=stamp,format=fmt,bytes=len(raw),sha256=digest(raw),retained=False,period='historical' if stamp[:4]<='2020' else 'post-service-capture')
         reports.append({'url':q['url'],'format':fmt,'capture':stamp,'sha256':digest(raw),'bytes':len(raw)})
     def fetch_pending(limit,roots=False):
         nonlocal stop
@@ -216,9 +241,10 @@ def run(args,fetch):
             old=state['index'].get(sc,{})
             if old.get('complete') or old.get('attempts',0)>=3 and old.get('error'):continue
             index_count+=1
-            params={'url':sc,'matchType':'prefix','from':'2007','to':'2020','filter':'statuscode:200','fl':'timestamp,original,mimetype,statuscode','collapse':'urlkey','limit':str(args.index_limit),'showResumeKey':'true'}
+            params={'url':sc,'matchType':'prefix','from':'2007','to':LAST_YEAR,'filter':'statuscode:200','fl':'timestamp,original,mimetype,statuscode','collapse':'urlkey','limit':str(args.index_limit),'showResumeKey':'true'}
             if old.get('cursor'):params['resumeKey']=old['cursor']
             if sc=='pandorasaga.com/':params.update(url='pandorasaga.com',matchType='domain')
+            elif not sc.endswith('/'):params.update(matchType='exact')
             try:
                 rows,cursor=fetch.index(params)
                 if cursor and cursor==old.get('cursor'):raise ValueError('CDX cursor did not advance')
