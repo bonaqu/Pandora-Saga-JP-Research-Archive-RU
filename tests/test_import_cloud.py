@@ -53,6 +53,38 @@ class CloudTests(unittest.TestCase):
         self.assertEqual(len(state['queue']),1)
         self.assertTrue(next(iter(state['queue'].values()))['retained'])
         self.assertEqual(state['verifiedScopes'],['guild.mmo-station.com/room/4098/'])
+    def test_legacy_wiki_host_migration_only_anchored_accounts(self):
+        root='http://wiki.livedoor.jp/bandaidyu/'
+        child=root+'d/guide'
+        other='http://wiki.livedoor.jp/unrelated/d/'
+        asset='http://image01.wiki.livedoor.jp/b/u/bandaidyu/site.css'
+        state=fresh_state()
+        state['queue']={'root':{'url':root,'scope':'wiki.livedoor.jp/','kind':'page','status':'accepted','retained':True,'provenance':'registry:272'},
+                        'child':{'url':child,'scope':'wiki.livedoor.jp/','kind':'page','status':'pending','provenance':'internal:'+key(root)},
+                        'other':{'url':other,'scope':'wiki.livedoor.jp/','kind':'page','status':'pending','provenance':'internal:'+key(root)},
+                        'staff':{'url':'http://wiki.livedoor.jp/staff_wiki/d/','scope':'wiki.livedoor.jp/','kind':'page','status':'pending','provenance':'internal:'+key(root)},
+                        'edit':{'url':root+'e/add','scope':'wiki.livedoor.jp/','kind':'page','status':'pending','provenance':'internal:'+key(root)},
+                        'asset':{'url':asset,'scope':'wiki.livedoor.jp/','kind':'asset','status':'pending','provenance':'internal:'+key(root)}}
+        state['index']={'wiki.livedoor.jp/':{'complete':False}}
+        state['verifiedScopes']=['wiki.livedoor.jp/']
+        summary=migrate_scopes(state)
+        self.assertEqual(summary,{'moved':3,'removed':3,'resetIndexes':1})
+        self.assertEqual({q['url'] for q in state['queue'].values()},{root,child,asset})
+        self.assertEqual({q['scope'] for q in state['queue'].values()},{'wiki.livedoor.jp/bandaidyu/'})
+        self.assertEqual(state['verifiedScopes'],['wiki.livedoor.jp/bandaidyu/'])
+        self.assertFalse(within(other,safe_scope(root)))
+        self.assertFalse(queue_add(state,root+'e/add'))
+        self.assertIsNone(safe_scope('http://wiki.livedoor.jp/staff_wiki/'))
+    def test_public_guest_board_and_private_guild_board(self):
+        guest='http://guild.mmo-station.com/bbs/list/guest/4098'
+        private='http://guild.mmo-station.com/bbs/list/guild/4098'
+        self.assertEqual(safe_scope(guest),'guild.mmo-station.com/bbs/list/guest/4098/')
+        self.assertTrue(within(guest,safe_scope(guest)))
+        self.assertFalse(within(guest.replace('4098','1234'),safe_scope(guest)))
+        self.assertTrue(known_private(private))
+        state=fresh_state()
+        self.assertTrue(queue_add(state,guest))
+        self.assertFalse(queue_add(state,private))
     def test_availability_exact_capture(self):
         request='https://example.jp/a?id=1'
         def payload(url,stamp='20101128000000'):
