@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "sourceRun": "46380381746",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "pages": [
+    {
+      "id": "62af8db9820b286b588680a0",
+      "title": "Концепт-арт: персонажи",
+      "sourceUrl": "https://pandorasaga.com/community/community3_4a.html",
+      "capture": "20101128012044",
+      "sourceRun": "46380381746",
+      "rawSha256": "a2e60190f5e7d1038ddfca1a91a71feafeb6a5502e05200431260ca42224eb6c",
+      "cleanSha256": "6cb5011a100e4492aeacad7712c5df4f5e57a9adc22901a03d3eece03db7f872",
+      "translatedSha256": "32fbe2cbc733b269849372a67b7a768920645f45629b64de07d75a4922a5f3d3",
+      "nodes": 30,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 16,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "06d509b53a09134b05dbb5a9",
+      "title": "Предметы: расходуемые",
+      "sourceUrl": "https://pandorasaga.com/gamedata/gamedata4_3.html",
+      "capture": "20101128005009",
+      "sourceRun": "46380381746",
+      "rawSha256": "f0357ae863185836e1f7f8a61acddc366fdaefb77032b625c4907c0818c2eab0",
+      "cleanSha256": "166c592780a70839eb7db997473611414128366272fc506c037dbbbdafad44ed",
+      "translatedSha256": "e2ceab762e2a97faa5e2f2e7f88bb0b7b3df4f2621521b2745fdba0d70acc3a1",
+      "nodes": 49,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 21,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "1c420ce849e6a5953ac4cad3",
+      "title": "Начало игры и создание персонажа",
+      "sourceUrl": "https://pandorasaga.com/beginner/beginner2_3.html",
+      "capture": "20101127220911",
+      "sourceRun": "46380381746",
+      "rawSha256": "5b80386664c4b9ac763445c635509e28e01f78b6c1b46db9d5d933f60bbf7c64",
+      "cleanSha256": "fa17c263e7eacbda3c34e609eee952058a31ef715d90265f64457c0421f983f2",
+      "translatedSha256": "93416c81590964c06b70fee4fcf2dc9e23d2f75a044513bef3e1bbf0b96e40b1",
+      "nodes": 38,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 26,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "publicFullTranslationsAdded": 0,
+  "zipSha256": "e7f126b9626a02ffa1e2d88377e409c056d44c22e3980fd57c737bf33331cbfc",
+  "ciphertextSha256": "b68f31c43db36507627c5fba067acdb1e3781aed3e0d72f07ee6f7f154f4522b",
+  "ciphertextBytes": 4081
+}
