@@ -1,0 +1,52 @@
+import json,sys,tempfile,unittest
+from pathlib import Path
+from types import SimpleNamespace
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from cloud_wayback import *
+from bs4 import BeautifulSoup
+class CloudTests(unittest.TestCase):
+    def test_jp_filter(self):
+        for lang,text,expected in [('ja','パンドラサーガの戦争攻略を説明します。日本語の文章です。',True),('en','Pandora Saga game guide in English',False),('ko','판도라 사가 게임 가이드 안내',False),('','パンドラサーガの戦争攻略を説明します。日本語の文章です。',True),('','你好，這是一個中文遊戲網站，角色技能與攻略。',False)]:
+            s=BeautifulSoup(f'<html lang="{lang}"><body>{text}</body></html>','html.parser')
+            self.assertEqual(language(s)[0],expected)
+    def test_index_cursor(self):
+        rows,cursor=index_parse(b'20101128000000 http://example.jp/a text/html 200\n\nabcdef\n')
+        self.assertEqual(rows,[('20101128000000','http://example.jp/a','text/html')]);self.assertEqual(cursor,'abcdef')
+        self.assertRaises(ValueError,index_parse,b'<html>error</html>')
+    def test_scope_and_queue(self):
+        state=fresh_state()
+        self.assertTrue(queue_add(state,'https://wikiwiki.jp/pandoras/'))
+        self.assertFalse(queue_add(state,'https://wikiwiki.jp/pandoras/'))
+        self.assertFalse(within('https://wikiwiki.jp/other/','wikiwiki.jp/pandoras/'))
+        self.assertTrue(within('https://wikiwiki.jp/common/assets/skin.css','wikiwiki.jp/pandoras/','asset'))
+        self.assertFalse(within('https://wikiwiki.jp/common/assets/skin.css','wikiwiki.jp/pandoras/','page'))
+        self.assertEqual(safe_scope('https://kako.5ch.io/test/read.cgi/net/1321364782'),'kako.5ch.io/test/read.cgi/net/1321364782/')
+        self.assertFalse(within('https://kako.5ch.io/test/read.cgi/net/999','kako.5ch.io/test/read.cgi/net/1321364782/'))
+    def test_private_guard(self):
+        from retain_private_wayback import private_repo
+        from unittest.mock import patch
+        with patch('retain_private_wayback.run',return_value=SimpleNamespace(stdout='{"nameWithOwner":"bonaqu/test","visibility":"PUBLIC"}')):
+            with self.assertRaises(ValueError):private_repo('bonaqu/test')
+        self.assertTrue(skip('https://test.jp/?token=secret'))
+    def test_cloud_end_to_end_and_resume(self):
+        class Fake:
+            requests=0
+            def get(self,url):
+                self.requests+=1
+                _,u=snapshot_parts(url)
+                text='<html lang="ja"><title>パンドラサーガ</title><body>パンドラサーガの戦争攻略を説明します。日本語の文章です。<a href="/more">戦争</a></body></html>'
+                if u.endswith('/en'):text='<html lang="en"><body>English game guide</body></html>'
+                return text.encode(),'text/html','utf-8',url,'20101128000000',u
+            def index(self,params):
+                self.requests+=1
+                return [('20101128000000','https://test.jp/en','text/html')],'cursor'
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='custom',url='https://test.jp/',retain=False,budget=9,index_pages=1,index_limit=10)
+            summary=run(args,Fake())
+            self.assertEqual(summary['acceptedThisRun']['html'],2)
+            self.assertEqual(summary['statusCounts']['rejected-language'],1)
+            self.assertEqual(summary['cleanPages'],2)
+            state=json.loads(args.state.read_text());self.assertEqual(state['index']['test.jp/']['cursor'],'cursor')
+            self.assertNotIn('戦争攻略',args.state.read_text())
+            self.assertTrue(args.package.is_file())
+if __name__=='__main__':unittest.main()

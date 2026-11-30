@@ -1,3 +1,8 @@
+## PR #39 — JP-only cloud pipeline
+
+- Bounded/resumable CDX and internal-link crawling, content language/topic checks, candidate discovery, bootstrap push and scheduled continuation, public metadata-only checkpoint and private-only source retention.
+- Existing local translations are not automatically published.
+
 ## PR #38 — legacy XHTML and Wiki styles
 
 - Preserve head/title descendants of malformed legacy meta, ignore already removed nested tags, handle empty attributes safely.

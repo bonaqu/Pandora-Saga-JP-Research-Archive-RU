@@ -249,4 +249,4 @@ assert 'Не полный перевод' in news and '双乾ヘヴンスソー�
 assert '444' not in ready
 
 provisional=json.loads((root/'provisional-import-terms.json').read_text(encoding='utf-8'))
-assert provisional['status']=='editorial-provisional-not-game-id-confirmed' and len(provisional['rows'])==4
+assert provisional['status']=='editorial-provisional-not-game-id-confirmed' and len(provisional['rows'])==6

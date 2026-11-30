@@ -1,0 +1,150 @@
+name: Wayback JP cloud pipeline
+on:
+  push:
+    branches: [bonaqu_projects]
+    paths:
+      - '.github/workflows/wayback-pipeline.yml'
+      - 'scripts/cloud_wayback.py'
+      - 'data/cloud-discovery-seeds.json'
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: JP source batch
+        type: choice
+        options: [notice_6729, official_portal, fan_sites_55, guilds_and_blogs, forums_and_bbs, discover_new_jp_sites, all_jp_sources, custom, bootstrap]
+        default: all_jp_sources
+      url:
+        description: Domain or URL for custom batch
+        type: string
+        required: false
+      budget:
+        description: Maximum archive requests (1-150)
+        type: number
+        default: 45
+  schedule:
+    - cron: '17 5 * * 2,5'
+concurrency:
+  group: wayback-jp-cloud-state
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  crawl:
+    if: github.ref == 'refs/heads/bonaqu_projects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements-import.txt
+      - name: Restore queue and index cursors
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/wayback-state" "$RUNNER_TEMP/wayback-raw"
+          if git ls-remote --exit-code --heads origin raw-wayback-dump >/dev/null; then
+            git fetch --no-tags origin refs/heads/raw-wayback-dump
+            git show FETCH_HEAD:state.json > "$RUNNER_TEMP/wayback-state/state.json"
+          fi
+      - name: Verify optional private destination
+        id: private
+        env:
+          GH_TOKEN: ${{ secrets.WAYBACK_PRIVATE_TOKEN }}
+          DEST: ${{ vars.WAYBACK_PRIVATE_REPO }}
+        shell: bash
+        run: |
+          if [ -n "$DEST" ] && [ -n "$GH_TOKEN" ]; then
+            python -c 'import sys; sys.path.insert(0,"scripts"); from retain_private_wayback import private_repo; private_repo(sys.argv[1])' "$DEST"
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Crawl Japanese sources and clean retrieved pages
+        env:
+          BATCH: ${{ inputs.batch || (github.event_name == 'schedule' && 'all_jp_sources' || 'bootstrap') }}
+          CUSTOM_URL: ${{ inputs.url }}
+          BUDGET: ${{ inputs.budget || 45 }}
+          PRIVATE_REPO: ${{ github.event.repository.private }}
+          PRIVATE_DEST: ${{ steps.private.outputs.enabled }}
+        shell: bash
+        run: |
+          flags=()
+          if [ "$PRIVATE_REPO" = true ] || [ "$PRIVATE_DEST" = true ]; then flags+=(--retain); fi
+          python scripts/cloud_wayback.py --mode "$BATCH" --url "$CUSTOM_URL" \
+            --budget "$BUDGET" --state "$RUNNER_TEMP/wayback-state/state.json" \
+            --report "$RUNNER_TEMP/wayback-state/report.json" \
+            --output "$RUNNER_TEMP/wayback-raw" --package "$RUNNER_TEMP/wayback-package.zip" "${flags[@]}"
+      - name: Retain source package only in a private repository
+        if: github.event.repository.private == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-wayback-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/wayback-package.zip
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Retain package in verified separate private repository
+        if: steps.private.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.WAYBACK_PRIVATE_TOKEN }}
+          DEST: ${{ vars.WAYBACK_PRIVATE_REPO }}
+        shell: bash
+        run: |
+          python scripts/retain_private_wayback.py --repo "$DEST" --run-id "$GITHUB_RUN_ID" \
+            --package "$RUNNER_TEMP/wayback-package.zip" --state "$RUNNER_TEMP/wayback-state/state.json" --report "$RUNNER_TEMP/wayback-state/report.json"
+      - name: Publish safe cloud report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayback-queue-report-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/wayback-state/state.json
+            ${{ runner.temp }}/wayback-state/report.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Persist queue in isolated raw-wayback-dump branch
+        if: always()
+        shell: bash
+        env:
+          PRIVATE_REPO: ${{ github.event.repository.private }}
+        run: |
+          src="$RUNNER_TEMP/wayback-state"
+          test -s "$src/state.json" || exit 0
+          dump="$RUNNER_TEMP/wayback-dump"
+          if git ls-remote --exit-code --heads origin raw-wayback-dump >/dev/null; then
+            git fetch --no-tags origin refs/heads/raw-wayback-dump
+            git worktree add --detach "$dump" FETCH_HEAD
+          else
+            git worktree add --detach "$dump" HEAD
+            git -C "$dump" switch --orphan raw-wayback-dump
+          fi
+          cp "$src/state.json" "$dump/state.json"
+          if [ -f "$src/report.json" ]; then cp "$src/report.json" "$dump/report.json"; fi
+          printf '%s\n' 'Cloud crawler checkpoint; public branch contains metadata only. No raw HTML, no translation packets, no deploy workflow.' > "$dump/README.md"
+          git -C "$dump" add -- state.json README.md
+          if [ -f "$dump/report.json" ]; then git -C "$dump" add -- report.json; fi
+          if [ "$PRIVATE_REPO" = true ] && [ -f "$RUNNER_TEMP/wayback-package.zip" ]; then
+            mkdir -p "$dump/imports"
+            test "$(stat -c%s "$RUNNER_TEMP/wayback-package.zip")" -lt 94371840
+            cp "$RUNNER_TEMP/wayback-package.zip" "$dump/imports/run-$GITHUB_RUN_ID.zip"
+            git -C "$dump" add -- "imports/run-$GITHUB_RUN_ID.zip"
+          fi
+          if git -C "$dump" diff --cached --quiet; then exit 0; fi
+          git -C "$dump" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Checkpoint Wayback run $GITHUB_RUN_ID"
+          git -C "$dump" push origin HEAD:refs/heads/raw-wayback-dump
+      - name: Report
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/wayback-state/report.json" ]; then
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json,os
+          from pathlib import Path
+          p=json.loads((Path(os.environ['RUNNER_TEMP'])/'wayback-state/report.json').read_text())
+          print('## JP-only cloud pipeline')
+          for k,v in p.items():
+              if k not in ('captures','cleanup'):print(f'- **{k}**: {v}')
+          PY
+          fi
