@@ -287,6 +287,15 @@ previous=assembly.get('previousReview')
 if previous and 'navigation' in previous:
     assert previous['navigation']['cleanedPages']==previous['assembledHtml']
     assert previous['appliedHtml']+previous['notAppliedInThisReview']==previous['assembledHtml']
+if 'reproducibility' in assembly:
+    rep=assembly['reproducibility']
+    assert rep['version']==1
+    assert rep['sourcePackages']==len(assembly['sourceRunIds'])
+    assert rep['editorialBundles']==review['verifiedEditorialBundles']
+    assert rep['assemblyRuns']>=2 and rep['reviewRuns']>=2
+    assert rep['assemblySha256']==assembly['privateArchiveSha256']
+    assert rep['reviewSha256']==review['navigation']['archiveSha256']
+    assert all(rep[k] for k in ('python','zlib','beautifulsoup','note'))
 if 'topicAudit' in assembly:
     topic=assembly['topicAudit']
     evidence=json.loads((Path(__file__).resolve().parents[1]/topic['source']).read_text(encoding='utf-8'))

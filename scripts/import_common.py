@@ -140,3 +140,21 @@ def classify(raw,mime,url,kind):
     if mime=='image/svg+xml' or suffix=='.svg':return 'svg-inert','.svg'
     if kind=='page' and mime.startswith('text/'):return 'unexpected-text',None
     return 'unsupported',None
+
+
+def canonical_zip(source, output):
+    """Normalize derived ZIP member order and metadata, not source captures.
+
+    Byte stability is scoped to the same runtime/compression implementation.
+    Caller supplies a temporary destination, never an original archive.
+    """
+    from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+    with ZipFile(source) as src, ZipFile(output,'x',ZIP_DEFLATED,compresslevel=9) as dst:
+        names=src.namelist()
+        if len(set(names))!=len(names):raise ValueError('Duplicate derived ZIP member')
+        for name in sorted(names):
+            info=ZipInfo(name,date_time=(1980,1,1,0,0,0))
+            info.create_system=3
+            info.external_attr=0o100600<<16
+            info.compress_type=ZIP_DEFLATED
+            dst.writestr(info,src.read(name),compresslevel=9)

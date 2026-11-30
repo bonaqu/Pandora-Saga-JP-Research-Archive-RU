@@ -7,7 +7,7 @@ from zipfile import ZipFile
 from bs4 import BeautifulSoup
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from assemble_wayback import assemble,shared_static_assets,SHARED_STATIC
-from import_common import key,digest
+from import_common import key,digest,canonical_zip
 from clean_wayback_html import rewriter,relative
 
 class TestAssembly(unittest.TestCase):
@@ -80,6 +80,42 @@ class TestAssembly(unittest.TestCase):
             self.assertEqual(r['excluded'],1)
             self.assertEqual(r['scopes'],2)
             self.assertEqual(r['linkComparison'][0]['after'],1)
+    def test_canonical_zip_order_metadata_and_duplicates(self):
+        from zipfile import ZipInfo
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';b=p/'b.zip';x=p/'x.zip';y=p/'y.zip'
+            for path,order,year in ((a,['b','a'],2020),(b,['a','b'],2025)):
+                with ZipFile(path,'w') as z:
+                    for name in order:
+                        info=ZipInfo(name,(year,1,1,0,0,0))
+                        z.writestr(info,name.encode())
+            original=[digest(v.read_bytes()) for v in (a,b)]
+            canonical_zip(a,x);canonical_zip(b,y)
+            self.assertEqual(x.read_bytes(),y.read_bytes())
+            with ZipFile(x) as z:
+                self.assertEqual(z.namelist(),['a','b'])
+                self.assertEqual(z.getinfo('a').date_time,(1980,1,1,0,0,0))
+                self.assertEqual(z.read('b'),b'b')
+            self.assertEqual(original,[digest(v.read_bytes()) for v in (a,b)])
+            with self.assertRaises(FileExistsError):canonical_zip(a,x)
+            from warnings import catch_warnings,simplefilter
+            bad=p/'duplicate.zip'
+            with catch_warnings():
+                simplefilter('ignore',UserWarning)
+                with ZipFile(bad,'w') as z:
+                    z.writestr('duplicate',b'a')
+                    z.writestr('duplicate',b'b')
+            with self.assertRaisesRegex(ValueError,'Duplicate derived ZIP member'):
+                canonical_zip(bad,p/'bad-output.zip')
+
+    def test_repeat_assembly_same_input_bytes(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';x=p/'x.zip';y=p/'y.zip'
+            self.make_archive(a,[('https://example.jp/guide.html','<html><body>日本語</body></html>'.encode(),'html','20100101000000')])
+            before=digest(a.read_bytes())
+            assemble([a],x);assemble([a],y)
+            self.assertEqual(x.read_bytes(),y.read_bytes())
+            self.assertEqual(before,digest(a.read_bytes()))
     def test_virtual_relative_paths_independent_of_cwd(self):
         import os
         from unittest.mock import patch

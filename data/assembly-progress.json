@@ -41,7 +41,7 @@
   "duplicateCaptures": 0,
   "alternateCaptures": 0,
   "rawBytesChecked": 5825769,
-  "privateArchiveSha256": "938ac8f7e59fce4cc9d0b13890d8dce387a1b26937dad24a1b9ae05f5efe40c8",
+  "privateArchiveSha256": "08df5fa88b9abedbab2e1f99b60d323d5cfc8a705e4dc457c60cb2aec2b62e6b",
   "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. Исключены 2 WIKIWIKI HTML, 2 изображения других игр, 6 HTML MMOfan и 5 HTML slmoon, не посвящённых Pandora Saga. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Сборка не считается опубликованным переводом.",
   "privateReview": {
     "appliedHtml": 82,
@@ -59,7 +59,7 @@
       "missingLocalHtmlTargets": 0,
       "conflictingEditions": 0,
       "cleanedPages": 106,
-      "archiveSha256": "7cc2e0be32de8cdbcc2bf572b6a4f9ea13c32bd9831afe3f20985186ea0df784",
+      "archiveSha256": "6c69f5cb7143e3cc9e5d9a5bcfd0f36b652478fa98c12239e2b6951abdf7fbf8",
       "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
     },
     "officialHtmlTranslated": 59,
@@ -139,5 +139,18 @@
     "retainedDiscoveryUrls": 15,
     "source": "data/slmoon-topic-audit.json",
     "note": "Пять снимков вне темы сохранены в исходных пакетах. 305 неподтверждённых обнаружений старой широкой навигации исключаются при миграции, но это не доказывает нетематичность каждого адреса. Сохранены 15 прямых тематических адресов и ресурсов."
+  },
+  "reproducibility": {
+    "version": 1,
+    "sourcePackages": 19,
+    "editorialBundles": 24,
+    "assemblyRuns": 2,
+    "reviewRuns": 2,
+    "assemblySha256": "08df5fa88b9abedbab2e1f99b60d323d5cfc8a705e4dc457c60cb2aec2b62e6b",
+    "reviewSha256": "6c69f5cb7143e3cc9e5d9a5bcfd0f36b652478fa98c12239e2b6951abdf7fbf8",
+    "python": "3.13.5",
+    "zlib": "1.3.1",
+    "beautifulsoup": "4.14.3",
+    "note": "Два повторных запуска с одинаковыми входами в одном окружении дали побайтово одинаковые ZIP. Порядок исходных пакетов остаётся частью выбора снимка; версии Python, zlib и парсера могут влиять на результат. Повторная проверка GitHub-экспорта: 19 исходных ZIP совпали по SHA-256, 24 редакторских ciphertext и JSON-манифеста совпали. Временная метка ZIP унифицирована и не является датой архивного снимка."
   }
 }

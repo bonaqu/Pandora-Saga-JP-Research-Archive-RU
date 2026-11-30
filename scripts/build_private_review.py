@@ -22,7 +22,7 @@ from assemble_wayback import member, file_hash, MAX_RECORD, MAX_TOTAL
 from dom_translation import packet, apply, rebase_packet
 from restore_editorial import restore
 from seal_wayback import PIN, fingerprint
-from import_common import key, css_refs
+from import_common import key, css_refs, canonical_zip
 
 ID = re.compile(r'[0-9a-f]{24}')
 FOLDER = re.compile(r'editorial/batch-(\d+)(?:-[a-z0-9-]+)?')
@@ -42,7 +42,7 @@ def verified_packets(export, source_dir, cert, secret, stage):
             if index.get('status')!='encrypted-editorial-only' or index.get('version')!=1:
                 raise ValueError('Invalid export index')
             names={'index.json'}
-            for i,rec in enumerate(index['bundles']):
+            for i,rec in enumerate(sorted(index['bundles'],key=lambda x:x['folder'])):
                 folder='editorial/'+rec['folder'];match=FOLDER.fullmatch(folder)
                 if not match or match[1]!=rec['sourceRun']:raise ValueError('Invalid overlay folder')
                 mn=folder+'/manifest.json';cn=folder+'/editorial-packets.cms'
@@ -98,7 +98,7 @@ def choose(packets, source, raw_hash, double_cr=False):
     if not matches:return None,'no-compatible-edition'
     variants={tuple((e['ru'],bool(e.get('retainJapanese'))) for e in x[0]['entries']) for x in matches}
     if len(variants)!=1:return None,'conflicting-compatible-editions'
-    return matches[0],'translated'
+    return min(matches,key=lambda x:(x[1],x[3],x[2])),'translated'
 
 def visual_refs(data,path,is_css=False):
     """Report retained resource references, not browser rendering fidelity."""
@@ -222,7 +222,8 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
             out.writestr('OPEN-PRIVATE-REVIEW.html',review_index(rows))
         with ZipFile(stage/'review.zip') as z:
             if z.testzip() is not None:raise ValueError('Review archive damaged')
-        with output.open('xb') as f, (stage/'review.zip').open('rb') as src:
+        canonical_zip(stage/'review.zip',stage/'canonical.zip')
+        with output.open('xb') as f, (stage/'canonical.zip').open('rb') as src:
             import shutil
             shutil.copyfileobj(src,f)
     return report
