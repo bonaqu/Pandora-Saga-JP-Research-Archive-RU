@@ -1,1 +1,1 @@
-Cloud crawler checkpoint; public branch contains metadata only. No raw HTML, no translation packets, no deploy workflow.
+Cloud crawler checkpoint: metadata and authenticated ciphertext only. No plaintext raw HTML, no plaintext translation packets, no private key, no deploy workflow.

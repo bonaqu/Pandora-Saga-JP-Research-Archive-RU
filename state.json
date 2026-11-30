@@ -15,7 +15,9 @@
       "format": "html",
       "bytes": 18529,
       "sha256": "8ef218a76c908ad48fa32f99f74114aa96b50bd404c95c6a841cce31ebed60ae",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "af7fa6b6cb00d1cb896bec74": {
       "url": "https://pandorasaga.com/beginner/beginner1_1.html",
@@ -108,7 +110,9 @@
       "format": "html",
       "bytes": 9652,
       "sha256": "ec53c2e94734c5d163e54ad6447ee53f3a64bee68934dac2e9e6d700004cdc59",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "980a65ab665544f393184f68": {
       "url": "https://pandorasaga.com/gamedata/gamedata2_1.html",
@@ -146,7 +150,9 @@
       "format": "html",
       "bytes": 11868,
       "sha256": "0adab8b776b1da6516c04dfd4dd414ad1572d96aaf45fe41227bbe8584b2e52f",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "dc6c3ca0ddb5ad5969b63331": {
       "url": "https://pandorasaga.com/gamedata/gamedata2_4.html",
@@ -162,7 +168,9 @@
       "format": "html",
       "bytes": 11732,
       "sha256": "96fdc5ee36ee5e0962cb2c209eda10dd5a960e2d50cb273dc30da8ba62645911",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "f84f6c10e4ffb6bd80bd5b43": {
       "url": "https://pandorasaga.com/gamedata/gamedata7_1.html",
@@ -189,7 +197,9 @@
       "format": "html",
       "bytes": 11161,
       "sha256": "43f0d77c9d6eb816ee9568e8e73ee55ceeebf19c580ea0e6cab896b9cb9e7cc4",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "4d3146fde531f643c6307f21": {
       "url": "https://pandorasaga.com/gamedata/gamedata7_3.html",
@@ -205,7 +215,9 @@
       "format": "html",
       "bytes": 20322,
       "sha256": "103965424b9844b63fdc2cbd134e644dce6c76e556f6f38cfacce0be7ec6922c",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "8b9f09030a57e62bc96ceaa5": {
       "url": "https://pandorasaga.com/gamedata/gamedata7_5.html",
@@ -254,7 +266,9 @@
       "format": "html",
       "bytes": 15621,
       "sha256": "76fa33a9e24a46de130baed75af7be021122844ca65e8a6bcaaf187c124986d2",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "0dddfe9fdd18953e2f5d7338": {
       "url": "https://pandorasaga.com/beginner/beginner5_1.html",
@@ -1189,8 +1203,9 @@
       "kind": "page",
       "provenance": "registry:023",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "8008d4ffdd6ffc6f9861d939": {
       "url": "https://ameblo.jp/psdk/",
@@ -1199,8 +1214,9 @@
       "kind": "page",
       "provenance": "registry:024",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "8fa73f961382e69985fb2391": {
       "url": "https://ameblo.jp/psdk/entrylist.html",
@@ -1214,19 +1230,21 @@
     },
     "14e0234880b0f94f1323ba5c": {
       "url": "https://ameblo.jp/psdk/entry-11094674438.html",
-      "stamp": "20101128",
+      "stamp": "20121230164049",
       "scope": "ameblo.jp/psdk/",
       "kind": "page",
       "provenance": "registry:026",
-      "priority": 4,
+      "priority": 2,
       "status": "accepted",
       "attempts": 1,
-      "actual": "http://ameblo.jp/psdk/entry-11094674438.html",
+      "actual": "https://ameblo.jp/psdk/entry-11094674438.html",
       "capture": "20121230164049",
       "format": "html",
       "bytes": 73248,
       "sha256": "a225546de2923029e17f494f5cce7ea9a866f206c89d015121eeb2060243c705",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "c526d1ce8c1010dd2efa5d45": {
       "url": "https://ameblo.jp/psdk/entry-10588590707.html",
@@ -1380,8 +1398,9 @@
       "kind": "page",
       "provenance": "registry:063",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "ebeae69efb358e99018a501b": {
       "url": "http://toki.2ch.net/test/read.cgi/mmo/1310296347/",
@@ -1400,8 +1419,9 @@
       "kind": "page",
       "provenance": "registry:065",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "f404458724063c7f591cdcad": {
       "url": "http://kamome.2ch.net/test/read.cgi/net/1310523749/",
@@ -1493,8 +1513,9 @@
       "kind": "page",
       "provenance": "registry:199",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "946f5cb24b9508006dcba13f": {
       "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1198347213/",
@@ -1513,8 +1534,9 @@
       "kind": "page",
       "provenance": "registry:201",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "rejected-language",
+      "attempts": 1,
+      "reason": "insufficient-japanese"
     },
     "f6ca24b7fc527160921cf6ae": {
       "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1198349609/",
@@ -1543,8 +1565,9 @@
       "kind": "page",
       "provenance": "registry:204",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "abd6a561456738e701c29364": {
       "url": "https://mmofan.blog39.fc2.com/blog-entry-3220.html",
@@ -1558,12 +1581,12 @@
     },
     "481af0de3161b086d4ebb023": {
       "url": "https://slmoon.blog21.fc2.com/blog-entry-596.html",
-      "stamp": "20101128",
+      "stamp": "20130625071338",
       "scope": "slmoon.blog21.fc2.com/",
       "kind": "page",
       "provenance": "registry:206",
-      "priority": 4,
-      "status": "accepted",
+      "priority": 2,
+      "status": "retry",
       "attempts": 1,
       "actual": "http://slmoon.blog21.fc2.com/blog-entry-596.html",
       "capture": "20130625071338",
@@ -1571,7 +1594,8 @@
       "bytes": 150173,
       "sha256": "eff8383e8e5c1f63080c82502e312f4e023058d5326ff5cb1e69f3172d270be8",
       "retained": false,
-      "period": "historical"
+      "period": "historical",
+      "reason": "<urlopen error timed out>"
     },
     "875bb8237bcde4d68074e543": {
       "url": "https://wikiwiki.jp/dowa/",
@@ -1695,8 +1719,9 @@
       "kind": "page",
       "provenance": "registry:235",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "1285d3e079f3d7166b3bb9f0": {
       "url": "http://www2.hp-ez.com/hp/glowmoon/page1",
@@ -1770,8 +1795,9 @@
       "kind": "page",
       "provenance": "registry:242",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "62b5947893914c715ed55b52": {
       "url": "http://mxrx.blog56.fc2.com/",
@@ -1780,8 +1806,9 @@
       "kind": "page",
       "provenance": "registry:243",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     "33464ee46a76f8ef505d0942": {
       "url": "http://perlpink.blog121.fc2.com/",
@@ -1842,8 +1869,9 @@
       "kind": "page",
       "provenance": "registry:249",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "aaedc4169d40b1cc88afa984": {
       "url": "http://mmosansaku.blog.fc2.com/",
@@ -1883,8 +1911,9 @@
       "kind": "page",
       "provenance": "registry:253",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "e21c52b411c870faa5ca48bd": {
       "url": "https://ameblo.jp/pi-ling/",
@@ -1914,8 +1943,9 @@
       "kind": "page",
       "provenance": "registry:256",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "7a98b70eff61311c2a3d8c0d": {
       "url": "http://virginia6.blog41.fc2.com/",
@@ -1924,8 +1954,9 @@
       "kind": "page",
       "provenance": "registry:257",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "73bff697a7d00b97f3a7f5e6": {
       "url": "http://pansagakal.blog62.fc2.com/",
@@ -1934,8 +1965,9 @@
       "kind": "page",
       "provenance": "registry:258",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     "d6735825db549f4fed4dc4df": {
       "url": "http://snkkkkk.blog15.fc2.com/",
@@ -1974,8 +2006,9 @@
       "kind": "page",
       "provenance": "registry:262",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "8306fc991756505054322c8d": {
       "url": "http://teatimeno.blog12.fc2.com/",
@@ -1984,8 +2017,9 @@
       "kind": "page",
       "provenance": "registry:263",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "0236273aea36d16ad7fbb8da": {
       "url": "http://hachisu.blog.shinobi.jp/",
@@ -2015,8 +2049,9 @@
       "kind": "page",
       "provenance": "registry:266",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "ae3edd3faec25df072571a70": {
       "url": "http://yuzuyuzumitu.blog61.fc2.com/",
@@ -2034,7 +2069,7 @@
       "scope": "gccs7051.blog49.fc2.com/",
       "kind": "page",
       "provenance": "registry:268",
-      "priority": 4,
+      "priority": 2,
       "status": "accepted",
       "attempts": 1,
       "actual": "http://gccs7051.blog49.fc2.com/",
@@ -2042,7 +2077,9 @@
       "format": "html",
       "bytes": 88551,
       "sha256": "6eb1885a242308ecaccca6d81d221f9bcb15e5f627499a5168eab0e4a2e19e22",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "4d78558a835126f218b67473": {
       "url": "http://redknights77.blog66.fc2.com/",
@@ -2084,8 +2121,9 @@
       "kind": "page",
       "provenance": "registry:272",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "355e1fd32806f32c7e71eb2d": {
       "url": "http://carori.blog66.fc2.com/",
@@ -2105,8 +2143,9 @@
       "kind": "page",
       "provenance": "registry:274",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "95522bbbde7ac41fd87462c5": {
       "url": "http://ameblo.jp/ougonnoyoakedan",
@@ -2125,8 +2164,9 @@
       "kind": "page",
       "provenance": "registry:276",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "5b625c9b029a0cdc0e224a7d": {
       "url": "http://pandora-saga.net/",
@@ -2135,8 +2175,9 @@
       "kind": "page",
       "provenance": "registry:277",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "39c26333e85e6752529b6d77": {
       "url": "http://mmmonaka.blog63.fc2.com/",
@@ -2229,8 +2270,9 @@
       "kind": "page",
       "provenance": "registry:362",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "b8c9b759426ebe5d71730e7f": {
       "url": "http://guild.mmo-station.com/room/4098",
@@ -2265,11 +2307,11 @@
     },
     "0eab5054c2f25685cc7fcf33": {
       "url": "http://rainac.blog136.fc2.com/",
-      "stamp": "20101128",
+      "stamp": "20130421113223",
       "scope": "rainac.blog136.fc2.com/",
       "kind": "page",
       "provenance": "registry:366",
-      "priority": 4,
+      "priority": 2,
       "status": "accepted",
       "attempts": 1,
       "actual": "http://rainac.blog136.fc2.com/",
@@ -2277,7 +2319,9 @@
       "format": "html",
       "bytes": 52861,
       "sha256": "3d9520c2be9b4a557c2496d68719e05439bb0ca107928592e0b7228de80b3a87",
-      "retained": false
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "6d486903b51586e4611ea813": {
       "url": "http://gamehimeji.blog.fc2.com/",
@@ -2286,8 +2330,9 @@
       "kind": "page",
       "provenance": "registry:367",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "4f20d0edb6a9795ea580b582": {
       "url": "http://safle.blog129.fc2.com/",
@@ -2317,8 +2362,9 @@
       "kind": "page",
       "provenance": "registry:377",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "933488183b29d365fe91767c": {
       "url": "https://pandorasaga.blog.jp/archives/18252539.html",
@@ -4925,8 +4971,16 @@
       "kind": "page",
       "provenance": "user-confirmed-capture",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://wikiwiki.jp/pansaga/",
+      "capture": "20190202172425",
+      "format": "html",
+      "bytes": 35065,
+      "sha256": "885861d080f6517f8fbe28e86144850632e3df747e3b27087b9387030f569e8c",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "4bf21ece25fc94e29873979f": {
       "url": "https://wikiwiki.jp/vippandora/",
@@ -4941,12 +4995,12 @@
     },
     "47057cf33221cd263ac002a0": {
       "url": "https://ash.jp/~tukuyomi/",
-      "stamp": "20101128",
+      "stamp": "20100731034441",
       "scope": "ash.jp/~tukuyomi/",
       "kind": "page",
       "provenance": "registry:028",
-      "priority": 4,
-      "status": "accepted",
+      "priority": 2,
+      "status": "retry",
       "attempts": 1,
       "actual": "http://ash.jp/~tukuyomi/",
       "capture": "20100731034441",
@@ -4954,7 +5008,8 @@
       "bytes": 3567,
       "sha256": "5a8dc10066e565f8901cd33d0d2df4fa21c6e2dafab164811e712280ece9534c",
       "retained": false,
-      "period": "historical"
+      "period": "historical",
+      "reason": "<urlopen error timed out>"
     },
     "abd9789d0b02e61e0a9b8d42": {
       "url": "https://www.kyodemo.net/sdemo/r/net/1265339764/",
@@ -5004,12 +5059,20 @@
       "kind": "page",
       "provenance": "registry:363",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "http://guild.mmo-station.com/room/4098",
+      "capture": "20121130023847",
+      "format": "html",
+      "bytes": 14977,
+      "sha256": "2420e9090e3dab329eab1707caa96afd362a989e990e3bfbef2bdf4d3470a64f",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46334190110"
     },
     "46131c2e61bed8e73070bf85": {
       "url": "https://wikiwiki.jp/pandoras/%E6%94%BB%E5%9F%8E%E6%88%A6/%E6%88%A6%E6%9E%9C",
-      "stamp": "20101227",
+      "stamp": "20210620085724",
       "scope": "wikiwiki.jp/pandoras/",
       "kind": "page",
       "provenance": "search:パンドラサーガ クラン 攻城戦 戦果",
@@ -5021,8 +5084,9 @@
       "format": "html",
       "bytes": 295981,
       "sha256": "0a893c108aaa4571127ef4d57120b8be9ff70f97204825e5cdc970c3228ec2cf",
-      "retained": false,
-      "period": "post-service-capture"
+      "retained": true,
+      "period": "post-service-capture",
+      "retainedRun": "46334190110"
     },
     "1eb996cacc60f9664c89bfe2": {
       "url": "https://wikiwiki.jp/pandoras/%E6%94%BB%E5%9F%8E%E6%88%A6/%E6%88%A6%E6%9E%9C/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%88%A6%E6%9E%9C",
@@ -11038,6 +11102,956 @@
       "priority": 25,
       "status": "pending",
       "attempts": 0
+    },
+    "49d5a92a9ecb4f8cb4d102d0": {
+      "url": "http://guild.mmo-station.com/room/all/guild/",
+      "stamp": "20121130023847",
+      "scope": "guild.mmo-station.com/room/",
+      "kind": "page",
+      "provenance": "internal:b9aa0663b46e646446ceda8f",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "cfe5e019f9803ebe1e242277": {
+      "url": "http://guild.mmo-station.com/room/all/community/",
+      "stamp": "20121130023847",
+      "scope": "guild.mmo-station.com/room/",
+      "kind": "page",
+      "provenance": "internal:b9aa0663b46e646446ceda8f",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "751f280362bbaa1d1832d788": {
+      "url": "http://guild.mmo-station.com/room/chara/4098",
+      "stamp": "20121130023847",
+      "scope": "guild.mmo-station.com/room/",
+      "kind": "page",
+      "provenance": "internal:b9aa0663b46e646446ceda8f",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "19607e045204bbcd0db66c3e": {
+      "url": "http://guild.mmo-station.com/bbs/list/guest/4098",
+      "stamp": "20121130023847",
+      "scope": "guild.mmo-station.com/bbs/",
+      "kind": "page",
+      "provenance": "link:b9aa0663b46e646446ceda8f",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "1f36f24320c33f6045ae9f9d": {
+      "url": "http://guild.mmo-station.com/bbs/list/guild/4098",
+      "stamp": "20121130023847",
+      "scope": "guild.mmo-station.com/bbs/",
+      "kind": "page",
+      "provenance": "link:b9aa0663b46e646446ceda8f",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "aa8c0bafd21845380948e939": {
+      "url": "http://game.mmo-station.com/game/title/pandorasaga",
+      "stamp": "20121130023847",
+      "scope": "game.mmo-station.com/",
+      "kind": "page",
+      "provenance": "link:b9aa0663b46e646446ceda8f",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "71ca8ee50ff874b3e2f85606": {
+      "url": "http://ayan5ps.blog102.fc2.com/",
+      "stamp": "20121130023847",
+      "scope": "ayan5ps.blog102.fc2.com/",
+      "kind": "page",
+      "provenance": "link:b9aa0663b46e646446ceda8f",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "b9328e8d5a1cd3db94af17d1": {
+      "url": "http://image.mmo-station.com/p/11/33/113348ba01798d21f0e04490da442afc.png",
+      "stamp": "20121130023847",
+      "scope": "image.mmo-station.com/",
+      "kind": "page",
+      "provenance": "link:b9aa0663b46e646446ceda8f",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "1ade06a07656289d6d6119ed": {
+      "url": "http://link.mmo-station.com/",
+      "stamp": "20121130023847",
+      "scope": "link.mmo-station.com/",
+      "kind": "page",
+      "provenance": "link:b9aa0663b46e646446ceda8f",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "bbca8559bf21e3f41b6de5e0": {
+      "url": "https://wikiwiki.jp/common/user-favicon.ico?v=2",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "asset",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0
+    },
+    "e6415995bbbfc51354a24942": {
+      "url": "https://wikiwiki.jp/common/assets/dist/css/wikiwiki-base-0b6efcadd8.min.css",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "asset",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0
+    },
+    "a1bbce1e662b249c988d4ba6": {
+      "url": "https://wikiwiki.jp/common/assets/dist/css/wikiwiki-skin-official_z-69e10e6e8d.min.css",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "asset",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0
+    },
+    "4032fa6e04a256ba2af2d489": {
+      "url": "https://wikiwiki.jp/common/assets/local/pukiwiki/css/print.css",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "asset",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0
+    },
+    "ec12ee9965f2c47f424d9268": {
+      "url": "https://wikiwiki.jp/common/assets/local/pukiwiki/js/default.js",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "asset",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0
+    },
+    "53e16e77418ffa0689e34f07": {
+      "url": "https://wikiwiki.jp/common/assets/local/pukiwiki/js/kanzaki.js",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "asset",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0
+    },
+    "83a4eebd4390b8254af8b4c7": {
+      "url": "https://wikiwiki.jp/pansaga/?plugin=ref&page=%3AHeader&src=wikilogo10.png&rev=347b51e539225412a1bd5ba20c33b6be",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "asset",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0
+    },
+    "56c51dd4b45589f8ee08bb91": {
+      "url": "https://wikiwiki.jp/pansaga/?cmd=list",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "64e6e13e6a57e6b608a3f6b3": {
+      "url": "https://wikiwiki.jp/pansaga/RecentChanges",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "aa3ef99f3f9221ad77153ae4": {
+      "url": "https://wikiwiki.jp/pansaga/?cmd=freeze&page=FrontPage",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "4510850567becd00eedba4da": {
+      "url": "https://wikiwiki.jp/pansaga/?cmd=template&refer=FrontPage",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "dcb842aecf3ffd654c960c31": {
+      "url": "https://wikiwiki.jp/pansaga/?cmd=rename&refer=FrontPage",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "815b460b7803395d1cda19fc": {
+      "url": "https://wikiwiki.jp/pansaga/?cmd=help",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "c5045ce059ff3cc530507c95": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%91%E3%83%B3%E3%83%89%E3%83%A9%E3%82%B5%E3%83%BC%E3%82%AC%E3%81%A8%E3%81%AF",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "cb2004bd9988790e3835d861": {
+      "url": "https://wikiwiki.jp/pansaga/%E4%B8%96%E7%95%8C%E8%A6%B3",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "0fe8a05cddfc03ec3ff038ec": {
+      "url": "https://wikiwiki.jp/pansaga/%E8%A6%81%E6%B1%82%E3%82%B9%E3%83%9A%E3%83%83%E3%82%AF",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "d084d4616f7f3474859918d0": {
+      "url": "https://wikiwiki.jp/pansaga/FAQ",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "3d79bc3b000e96225356d727": {
+      "url": "https://wikiwiki.jp/pansaga/%E7%94%A8%E8%AA%9E%E9%9B%86",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "d8e180586bda120753951d3d": {
+      "url": "https://wikiwiki.jp/pansaga/%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "b0ca56c99e8b07a9f35cabe9": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%83%A1%E3%82%A4%E3%82%AD%E3%83%B3%E3%82%B0",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "08f37727491b8859b5879bda": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%B9%E3%83%86%E3%83%BC%E3%82%BF%E3%82%B9",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "9131293bcb536f552ecb6c26": {
+      "url": "https://wikiwiki.jp/pansaga/%E7%8A%B6%E6%85%8B%E7%95%B0%E5%B8%B8",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "ee680cfe796262d26981a0d1": {
+      "url": "https://wikiwiki.jp/pansaga/%E9%8D%9B%E9%8C%AC%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "498126f9821174d774321084": {
+      "url": "https://wikiwiki.jp/pansaga/%E6%88%A6%E9%97%98%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "a5e030d6bca7bfc42a179c72": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "10271ef54a2bf480ef9bc5f4": {
+      "url": "https://wikiwiki.jp/pansaga/%E8%81%96%E3%83%95%E3%82%A7%E3%83%AB%E3%82%B7%E3%83%A5%E3%82%BF%E3%82%A4%E3%83%B3%E7%8E%8B%E5%9B%BD",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "9d8b3ac034fb826ebfc657f6": {
+      "url": "https://wikiwiki.jp/pansaga/%E5%8C%97%E6%96%B9%E6%B0%8F%E6%97%8F%E9%80%A3%E5%90%88%E3%83%B4%E3%82%A1%E3%83%AA%E3%82%AF",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "2356d36c076690ebb6b94798": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%82%AC%E5%B8%9D%E5%9B%BD",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "544d8b619d26b94c86338083": {
+      "url": "https://wikiwiki.jp/pansaga/PvP",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "65e25f19443b169b39cbf29c": {
+      "url": "https://wikiwiki.jp/pansaga/%E6%BC%94%E7%BF%92%E5%A0%B4",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "377dbf5031a194f2ab51003d": {
+      "url": "https://wikiwiki.jp/pansaga/RvR",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "d2751dd7c56e6369f1c1ad1c": {
+      "url": "https://wikiwiki.jp/pansaga/%E7%A8%AE%E6%97%8F",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "f9c827fe6188f5d9fe0f8ef5": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%92%E3%83%A5%E3%83%BC%E3%83%9E%E3%83%B3",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "c9e4049de813fbb72e72476b": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%A8%E3%83%AB%E3%83%95",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "902e3a714b536fe5e4fc58d5": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%89%E3%83%AF%E3%83%BC%E3%83%95",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "12bdbf4f9def11e193630e26": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%9E%E3%82%A4%E3%83%AA%E3%83%BC%E3%83%B3",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "3246942f5111439b6cc265cc": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%A9%E3%83%94%E3%83%B3",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "ab3b946eb1b90ba2f0ad007d": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%A8%E3%83%B3%E3%82%AD%E3%83%89%E3%82%A5",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "089d73e925e9ee157ef918ca": {
+      "url": "https://wikiwiki.jp/pansaga/%E6%88%A6%E5%A3%AB",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "e3d6ab8e3551b9ae8d6ea54c": {
+      "url": "https://wikiwiki.jp/pansaga/%E6%96%A5%E5%80%99",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "6b3d5e3074339ecdf383d659": {
+      "url": "https://wikiwiki.jp/pansaga/%E8%81%96%E8%81%B7%E8%80%85",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "874d2df66354d53d3429d135": {
+      "url": "https://wikiwiki.jp/pansaga/%E9%AD%94%E8%A1%93%E5%B8%AB",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "923cc988f21172249e467041": {
+      "url": "https://wikiwiki.jp/pansaga/%E8%BF%91%E6%8E%A5",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "91d96065b4d7a8a6fe3a6e40": {
+      "url": "https://wikiwiki.jp/pansaga/%E6%8A%80%E5%B7%A7",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "6827b6807c34bba470edaa19": {
+      "url": "https://wikiwiki.jp/pansaga/%E7%A5%88%E7%A5%B7",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "f554731529ac6f9dc18297c4": {
+      "url": "https://wikiwiki.jp/pansaga/%E9%AD%94%E8%A1%93",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "c8838185ce52bb2c4fc40e0d": {
+      "url": "https://wikiwiki.jp/pansaga/%E6%AD%A6%E5%99%A8",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "44a93f0fbe7bbe021cbfce78": {
+      "url": "https://wikiwiki.jp/pansaga/%E9%98%B2%E5%85%B7",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "a5957c5f68efda4a73e46057": {
+      "url": "https://wikiwiki.jp/pansaga/%E8%A3%85%E9%A3%BE%E5%93%81",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "1e8d3608484465bca327c4f6": {
+      "url": "https://wikiwiki.jp/pansaga/%E9%A8%8E%E4%B9%97",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "4c42036e028cda8fa28cbb44": {
+      "url": "https://wikiwiki.jp/pansaga/%E4%B8%AD%E7%AB%8B%E9%A0%98%E3%82%A2%E3%82%B9%E3%83%86%E3%82%A3%E3%82%A2",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "544bcfb600f06f17dd086430": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%BD%E3%83%97%E3%83%A9%E3%83%BC%E3%83%AB%E8%A1%97%E9%81%93%E6%9D%B1",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "8e76d076cc858b44ebab2057": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%BD%E3%83%97%E3%83%A9%E3%83%BC%E3%83%AB%E8%A1%97%E9%81%93%E8%A5%BF",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "1d5aedf648928e7f25b2c0cd": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%BD%E3%83%97%E3%83%A9%E3%83%BC%E3%83%AB%E8%A1%97%E9%81%93%E5%8C%97",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "6481a0ff59d634d9ac358fb7": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%8B%E3%83%BC%E3%83%AB%E3%82%B7%E3%83%A5%E3%82%BF%E3%83%83%E3%83%88%E5%B9%B3%E5%8E%9F",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "6e8ea6f07f366d8efc2da58b": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%92%E3%83%A0%E3%83%A9%E3%83%BC%E3%83%88%E7%A0%82%E6%BC%A0",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "e68068bfb6f321f14d785b3d": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%A8%E3%83%AB%E3%83%86%E3%82%A3%E3%82%AA%E5%B1%B1%E9%BA%93",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "2abb1e1cf46b8e70b9cb1894": {
+      "url": "https://wikiwiki.jp/pansaga/%E6%9C%AA%E9%96%8B%E5%8C%BA%E5%9F%9F%E3%83%9F%E3%83%A5%E3%83%AB%E3%83%87%E3%82%A3%E3%82%A2",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "26c8c849cfc86ed45b8a5bf3": {
+      "url": "https://wikiwiki.jp/pansaga/%E4%B8%AD%E7%AB%8B%E9%A0%98%E3%82%A2%E3%82%B9%E3%83%86%E3%82%A3%E3%82%A2%EF%BC%88Quest%EF%BC%89",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "7927278919e7b854e05e9675": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%B5%E3%83%96%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "be64d2f14769e94e5d77dd32": {
+      "url": "https://wikiwiki.jp/pansaga/%E8%BB%A2%E8%81%B7%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "58fe4d1f38a710564ca252ae": {
+      "url": "https://wikiwiki.jp/pansaga/Lv1%EF%BD%9E10",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "da55f744cb4afd55da345d72": {
+      "url": "https://wikiwiki.jp/pansaga/Lv11%EF%BD%9E20",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "4868dd53257feb23e5fd429d": {
+      "url": "https://wikiwiki.jp/pansaga/Lv21%EF%BD%9E30",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "5c636ae02774a33d044ede67": {
+      "url": "https://wikiwiki.jp/pansaga/Lv31%EF%BD%9E40",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "39159193f1240a2b90d952ce": {
+      "url": "https://wikiwiki.jp/pansaga/Lv41%EF%BD%9E50",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "053947dc31a3f3f98e26383a": {
+      "url": "https://wikiwiki.jp/pansaga/Data%20base",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "cf0810034c521e43f1d5395d": {
+      "url": "https://wikiwiki.jp/pansaga/Monster%20Database/Lv1-10",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "b0cb9bf78ff1fe2fc1a9286f": {
+      "url": "https://wikiwiki.jp/pansaga/Wiki%E3%81%B8%E3%81%AE%E8%A6%81%E6%9C%9B",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "90e7854a832c43ea34812159": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%AA%E3%83%B3%E3%82%AF",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "a6b0398d18daf66680fbb593": {
+      "url": "https://wikiwiki.jp/pansaga/image",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "b2e2ba33f2ff1dfb6b0f5f05": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%83%9E%E3%83%B3%E3%83%88",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "3af1d5bab5be55b08d777886": {
+      "url": "https://wikiwiki.jp/pansaga/RecentDeleted",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "1628a18f7ad30aa28e9c73e7": {
+      "url": "https://wikiwiki.jp/pansaga/%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E6%AD%A6%E5%99%A8",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "511b46d34c4f90fa92453cb5": {
+      "url": "https://wikiwiki.jp/pansaga/%E4%BA%BA%E6%B0%97100",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "2885d8f2da0f64741347d9e7": {
+      "url": "https://wikiwiki.jp/pansaga/%E4%BB%8A%E6%97%A5100",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "1bb91814538927e09488fb0a": {
+      "url": "https://wikiwiki.jp/pansaga/?cmd=mixirss",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "page",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0
+    },
+    "05b3b616c515e50d8477af5a": {
+      "url": "https://wikiwiki.jp/common/assets/dist/js/wikiwiki-36065c0bae.min.js",
+      "stamp": "20190202172425",
+      "scope": "wikiwiki.jp/pansaga/",
+      "kind": "asset",
+      "provenance": "internal:ca4609d5c93a01046ccfed29",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0
+    },
+    "b832d4239f5d642853d77bfb": {
+      "url": "http://picopico2.dip.jp/uploader/upload.do?actionType=1&srvGrp=6",
+      "stamp": "20190202172425",
+      "scope": "picopico2.dip.jp/",
+      "kind": "page",
+      "provenance": "link:ca4609d5c93a01046ccfed29",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "dac17ea9c211a2725aace00d": {
+      "url": "http://www6.uploader.jp/home/psaga/",
+      "stamp": "20190202172425",
+      "scope": "www6.uploader.jp/home/",
+      "kind": "page",
+      "provenance": "link:ca4609d5c93a01046ccfed29",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "051dcd18235cb366fc02d076": {
+      "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1199082745/",
+      "stamp": "20190202172425",
+      "scope": "jbbs.livedoor.jp/game/40362/",
+      "kind": "page",
+      "provenance": "link:ca4609d5c93a01046ccfed29",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "58920fe3fa048283a3f2b45e": {
+      "url": "http://www.4gamer.net/games/042/G004203/20170810130/",
+      "stamp": "20190202172425",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "link:ca4609d5c93a01046ccfed29",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "d0e0bd462baa08020fc2b1f6": {
+      "url": "http://www.4gamer.net/games/042/G004203/20150803019/",
+      "stamp": "20190202172425",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "link:ca4609d5c93a01046ccfed29",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "95d53e8ba84263067abf07c2": {
+      "url": "http://www.4gamer.net/games/042/G004203/20150303056/",
+      "stamp": "20190202172425",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "link:ca4609d5c93a01046ccfed29",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "3ea4259a07d4520badc12f94": {
+      "url": "http://www.4gamer.net/games/042/G004203/20150206090/",
+      "stamp": "20190202172425",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "link:ca4609d5c93a01046ccfed29",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
+    },
+    "ff315d0e26c5148e089e3e3a": {
+      "url": "http://www.4gamer.net/games/042/G004203/20150116091/",
+      "stamp": "20190202172425",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "link:ca4609d5c93a01046ccfed29",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0
     }
   },
   "index": {
@@ -11082,15 +12096,37 @@
       "cursor": null,
       "complete": true,
       "rows": 1
+    },
+    "ameblo.jp/psdk/": {
+      "attempts": 1,
+      "error": "The read operation timed out"
+    },
+    "ash.jp/~tukuyomi/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "gccs7051.blog49.fc2.com/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "rainac.blog136.fc2.com/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "slmoon.blog21.fc2.com/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
     }
   },
   "verifiedScopes": [
     "ameblo.jp/psdk/",
     "ash.jp/~tukuyomi/",
     "gccs7051.blog49.fc2.com/",
+    "guild.mmo-station.com/room/",
     "pandorasaga.com/",
     "rainac.blog136.fc2.com/",
     "slmoon.blog21.fc2.com/",
-    "wikiwiki.jp/pandoras/"
+    "wikiwiki.jp/pandoras/",
+    "wikiwiki.jp/pansaga/"
   ]
 }
