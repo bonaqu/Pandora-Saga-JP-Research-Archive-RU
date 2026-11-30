@@ -22,7 +22,7 @@ from assemble_wayback import member, file_hash, MAX_RECORD, MAX_TOTAL
 from dom_translation import packet, apply, rebase_packet
 from restore_editorial import restore
 from seal_wayback import PIN, fingerprint
-from import_common import key
+from import_common import key, css_refs
 
 ID = re.compile(r'[0-9a-f]{24}')
 FOLDER = re.compile(r'editorial/batch-(\d+)(?:-[a-z0-9-]+)?')
@@ -100,6 +100,38 @@ def choose(packets, source, raw_hash, double_cr=False):
     if len(variants)!=1:return None,'conflicting-compatible-editions'
     return matches[0],'translated'
 
+def visual_refs(data,path,is_css=False):
+    """Report retained resource references, not browser rendering fidelity."""
+    refs=[];stats={'imageElements':0,'placeholderImages':0,'stylesheetLinks':0,'emptyCssReferences':0}
+    def add(value,css=False):
+        if not value:
+            if css:stats['emptyCssReferences']+=1
+            return
+        ref=urlsplit(value)
+        if ref.scheme or ref.netloc or ref.path.startswith('/'):
+            raise ValueError('Unexpected external or absolute review asset reference')
+        if ref.path:refs.append(posixpath.normpath(posixpath.join(posixpath.dirname(path),ref.path)))
+    if is_css:
+        for value in css_refs(data.decode('utf-8')):add(value,True)
+    else:
+        doc=BeautifulSoup(data,'html.parser')
+        for t in doc.find_all(True):
+            if t.name=='img':
+                stats['imageElements']+=1
+                if t.get('data-archive-missing')=='true' or t.get('src','').endswith('/missing.svg'):
+                    stats['placeholderImages']+=1
+            if t.name=='link' and 'stylesheet' in (t.get('rel') or []) and t.get('href'):
+                stats['stylesheetLinks']+=1
+            for attr in ('src','poster','background','href'):
+                if attr in t.attrs and not (attr=='href' and t.name=='a'):add(t[attr])
+            for item in (t.get('srcset') or '').split(','):
+                fields=item.split()
+                if fields:add(fields[0])
+            for value in css_refs(t.get('style') or ''):add(value,True)
+            if t.name=='style':
+                for value in css_refs(t.get_text()):add(value,True)
+    return refs,stats
+
 def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()):
     if output.exists():raise ValueError('Use a new private ZIP output')
     if any(not ID.fullmatch(x) for x in double_cr):raise ValueError('Invalid reviewed ID')
@@ -110,7 +142,7 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                 for n in z.namelist():
                     if re.search(r'/translation-packets/[0-9a-f]{24}\.json$',n):
                         packets[Path(n).stem].append((json.loads(member(z,n,MAX_RECORD)),None,'legacy'))
-        rows=[];total=0;links=[]
+        rows=[];total=0;links=[];asset_refs=[];asset_paths=set();css_empty=0
         with ZipFile(assembly) as z,ZipFile(stage/'review.zip','w',ZIP_DEFLATED) as out:
             ar=json.loads(member(z,'raw_import/assembly-report.json',MAX_RECORD))
             for inp in ar['inputs']:
@@ -138,22 +170,32 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                             dest=stage/'translated.html';apply(src,pack,dest);data=dest.read_bytes()
                             row.update(nodes=len(pack['entries']),edition=label,changedSourceHash=changed,reviewedDoubleCr=used)
                         row['outputSha256']=sha(data);rows.append(row)
+                        refs,visual=visual_refs(data,row['path']);asset_refs.extend(refs);row['visual']=visual
                         for a in BeautifulSoup(data,'html.parser').select('a[href]'):
                             ref=urlsplit(a['href'])
                             if not ref.path:continue
                             if ref.scheme or ref.netloc or ref.path.startswith('/'):
                                 raise ValueError('Unexpected external or absolute review navigation')
                             links.append(posixpath.normpath(posixpath.join(posixpath.dirname(row['path']),ref.path)))
+                    else:
+                        asset_paths.add(prefix+p)
+                        if p.endswith('.css'):
+                            refs,visual=visual_refs(data,prefix+p,True);asset_refs.extend(refs);css_empty+=visual['emptyCssReferences']
                     total+=len(data)
                     if total>MAX_TOTAL:raise ValueError('Review size limit')
                     out.writestr(prefix+p,data)
+                asset_paths.add(prefix+'assets/missing.svg')
                 if 'assets/missing.svg' not in seen:
                     out.writestr(prefix+'assets/missing.svg',member(z,prefix+'assets/missing.svg',MAX_RECORD))
             if len(rows)!=ar['cleanedHtml']:raise ValueError('Assembly page total mismatch')
             targets={r['path'] for r in rows}
             missing=sum(x not in targets for x in links)
             if missing:raise ValueError('Local review HTML targets missing: '+str(missing))
-            report={'version':1,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
+            missing_assets=sum(x not in asset_paths for x in asset_refs)
+            if missing_assets:raise ValueError('Local review asset targets missing: '+str(missing_assets))
+            visuals={k:sum(r['visual'][k] for r in rows) for k in ('imageElements','placeholderImages','stylesheetLinks','emptyCssReferences')}
+            visuals.update(localAssetReferences=len(asset_refs),missingLocalAssetTargets=missing_assets,pagesWithPlaceholders=sum(r['visual']['placeholderImages']>0 for r in rows),emptyCssReferences=visuals['emptyCssReferences']+css_empty)
+            report={'version':1,'visual':visuals,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
             out.writestr('review-manifest.json',json.dumps(report,ensure_ascii=False,indent=2))
             # Separate navigation index; never inject review markup into captures.
             links=[]
