@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "sourceRun": "46380893464",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "publicFullTranslationsAdded": 0,
+  "pages": [
+    {
+      "id": "42c2615ef10a06e05d0eae17",
+      "title": "Грязная маска: событие на арене",
+      "sourceUrl": "https://pandorasaga.blog.jp/archives/16088056.html",
+      "capture": "20190218213337",
+      "sourceRun": "46380893464",
+      "rawSha256": "5bfe515853c6aa3f0f253251514a93abc43ffeff4ee0a878bd43eaf2081de1bb",
+      "cleanSha256": "76d50ab120f5a431b46fcc2a4398c917ea0f19faaed6ea46bceeee140e3bbeeb",
+      "translatedSha256": "f3e427ad21b724f307da6773d1200a15d5d322ff7b59181050d50630abc87f37",
+      "nodes": 84,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 14,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "c635b7d9c1751e3d4ee6fe5f",
+      "title": "Чат",
+      "sourceUrl": "https://pandorasaga.com/beginner/beginner5_5.html",
+      "capture": "20101128000245",
+      "sourceRun": "46380893464",
+      "rawSha256": "44cb3524a85605559649590056ea5329f7bbd0f9865e4653e0183e252efab691",
+      "cleanSha256": "706d5af7045c3141cf1396fe673202dd2a8edadc651bb973d1524f739905aa7b",
+      "translatedSha256": "5cd1273009a325d49055f13b9d918c84688d830d372499dae9ff5d5850399c4e",
+      "nodes": 49,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 14,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "2bc11f554d83322bd2228181",
+      "title": "Набор материалов для фан-сайтов",
+      "sourceUrl": "https://pandorasaga.com/community/community1_6.html",
+      "capture": "20101127232252",
+      "sourceRun": "46380893464",
+      "rawSha256": "309dfb035ae60ed3b2df81ec8760e35b2e73ef91c022078f0e2da531968ab78a",
+      "cleanSha256": "f4984fd14d12b45695d8b306e558de352cfac5db5d5a68932d32c7936e94f0ff",
+      "translatedSha256": "cb1f017dc09d11d10830b1d50b493513a6767cccef3350d1718f12e404a972f1",
+      "nodes": 38,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 10,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "zipSha256": "8fa7bbb5b78044dec5cbc366868e2603dc98be0ebd34997f0c7fb201b44e98df",
+  "ciphertextSha256": "0a8aae29e51eae540bd57e47b3333bd176895525948c72e39ed83e2bcd687b7a",
+  "ciphertextBytes": 5313
+}
