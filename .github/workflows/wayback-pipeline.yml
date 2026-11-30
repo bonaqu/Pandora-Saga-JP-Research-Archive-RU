@@ -32,6 +32,7 @@ on:
         default: 45
   schedule:
     - cron: '17 5 * * *'
+    - cron: '17 17 * * *'
 concurrency:
   group: wayback-jp-cloud-state
   cancel-in-progress: false
