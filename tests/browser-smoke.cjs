@@ -22,6 +22,10 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const {zip,fixture,p1,p2}=require('./private-review.test.cjs');
  await page.locator('main a[href="archive-catalog.html"]').click();
  const catalogTotal=await page.locator('.archive-catalog-entry').count();assert(catalogTotal>0);
+ await page.locator('#archive-catalog-section').selectOption('gamedata');
+ const officialGameData=await page.locator('.archive-catalog-entry:visible').count();assert(officialGameData>0&&officialGameData<catalogTotal);
+ assert.equal(await page.locator('.archive-catalog-entry:visible:not([data-section="gamedata"])').count(),0);
+ await page.locator('#archive-catalog-section').selectOption('');
  await page.locator('#archive-catalog-language').selectOption('ru');
  assert(await page.locator('.archive-catalog-entry:visible').count()>0);
  await page.locator('#archive-catalog-search').fill('нет-такой-страницы-123');

@@ -102,7 +102,7 @@ def main():
     shutil.copyfile(ROOT/'site'/'library.js',OUT/'library.js')
     archive_status=json.loads((ROOT/'data'/'assembly-progress.json').read_text(encoding='utf-8'))
     from archive_catalog import build_catalog
-    build_catalog(json.loads((ROOT/'data'/'archive-catalog.json').read_text(encoding='utf-8')),archive_status,put,page,esc)
+    build_catalog(json.loads((ROOT/'data'/'archive-catalog.json').read_text(encoding='utf-8')),archive_status,put,page,esc,rows)
     shutil.copyfile(ROOT/'site'/'archive-catalog.js',OUT/'archive-catalog.js')
     baseline_sha=archive_status['privateReview']['navigation']['archiveSha256']
     pilot=archive_status.get('localStaticPilot',{})

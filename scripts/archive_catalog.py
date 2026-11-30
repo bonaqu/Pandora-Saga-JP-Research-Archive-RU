@@ -1,12 +1,50 @@
 """Public navigation metadata for a locally opened review ZIP, never a mirror."""
 import json,re
-from collections import Counter
+from collections import Counter,defaultdict
+from urllib.parse import urlsplit
 
 FIELDS={'id','title','scope','capture','status','limited','placeholders'}
 STATES={'translated','no-compatible-edition','conflicting-compatible-editions'}
 
+# Only known public official HTML routes; no login/session/query tokens or fan-post URLs.
+SECTIONS={'gamedata':'Игровые данные','beginner':'Руководство новичка','community':'Сообщество','support':'Поддержка','shop':'Магазин','mypage':'Личный кабинет (справка)','top':'Новости','home':'Главная','other':'Другие сайты'}
+def official_route(url,scope='pandorasaga.com/',limited=False):
+    if limited or scope!='pandorasaga.com/' or not isinstance(url,str) or len(url)>240:
+        return ''
+    if not re.fullmatch(r'https?://pandorasaga\.com/[A-Za-z0-9_./?=]*',url):
+        return ''
+    u=urlsplit(url)
+    p=u.path
+    if p=='/top/information_detail.action':
+        if not re.fullmatch(r'id=[0-9]{1,10}',u.query):return ''
+    elif p in ('/community/fansite_list.action','/community/screen_shot_list.action'):
+        if u.query and not re.fullmatch(r'page=[0-9]{1,10}',u.query):return ''
+    elif u.query or not (p in ('/','/buy_point.action') or re.fullmatch(r'/(?:beginner|gamedata|community|support|shop|mypage)/[A-Za-z0-9_]+\.html',p)):
+        return ''
+    return url
+
+def section_of(route):
+    if not route:return 'other'
+    path=urlsplit(route).path
+    if path=='/':return 'home'
+    if path=='/buy_point.action':return 'shop'
+    return path.split('/')[1]
+
+def route_key(route):
+    u=urlsplit(route)
+    return u.path+('?' + u.query if u.query else '')
+
+def title_index(source_rows):
+    out=defaultdict(set)
+    for row in source_rows:
+        route=official_route(row.get('url'))
+        title=row.get('ru')
+        if route and isinstance(title,str) and title.strip():
+            out[route_key(route)].add(title.strip())
+    return out
+
 def validate_catalog(data,assembly):
-    if set(data)!={'version','status','reviewSha256','pages'} or data['version']!=1 or data['status']!='local-archive-catalog-only':
+    if set(data)!={'version','status','reviewSha256','pages'} or data['version'] not in (1,2) or data['status']!='local-archive-catalog-only':
         raise ValueError('Invalid local archive catalog')
     if not re.fullmatch('[a-f0-9]{64}',data['reviewSha256']):
         raise ValueError('Invalid review SHA-256')
@@ -14,14 +52,18 @@ def validate_catalog(data,assembly):
     if not isinstance(rows,list) or not rows:
         raise ValueError('Empty catalog')
     ids=set()
+    fields=FIELDS|({'officialRoute'} if data['version']==2 else set())
     for r in rows:
-        if set(r)!=FIELDS or not re.fullmatch('[a-f0-9]{24}',r['id']) or r['id'] in ids:
+        if set(r)!=fields or not re.fullmatch('[a-f0-9]{24}',r['id']) or r['id'] in ids:
             raise ValueError('Unexpected fields or ambiguous page ID')
         ids.add(r['id'])
         if any(not isinstance(r[k],str) or not r[k].strip() or len(r[k])>240 or any(ord(c)<32 for c in r[k]) for k in ('title','scope')):
             raise ValueError('Invalid catalog title or scope')
         if not re.fullmatch('[0-9]{14}',r['capture']) or r['status'] not in STATES or type(r['limited']) is not bool or type(r['placeholders']) is not int or r['placeholders']<0:
             raise ValueError('Invalid capture metadata')
+        route=r.get('officialRoute','')
+        if not isinstance(route,str) or (route and official_route(route,r['scope'],r['limited'])!=route):
+            raise ValueError('Unsafe or nonofficial catalog route')
     stats=Counter(r['status'] for r in rows)
     review=assembly['privateReview']
     baseline=review['navigation']['archiveSha256']
@@ -40,20 +82,28 @@ def validate_catalog(data,assembly):
             raise ValueError('Catalog limited capture count mismatch')
     return current,stats
 
-def build_catalog(data,assembly,put,page,esc):
+def build_catalog(data,assembly,put,page,esc,source_rows=()):
     current,stats=validate_catalog(data,assembly)
     rows=sorted(data['pages'],key=lambda r:(r['scope'].lower(),r['capture'],r['id']))
+    titles=title_index(source_rows)
+    sections=sorted({section_of(r.get('officialRoute','')) for r in rows})
+    section_options=''.join('<option value="'+esc(k)+'">'+esc(SECTIONS[k])+'</option>' for k in sections)
     scopes=sorted({r['scope'] for r in rows})
     options=''.join('<option value="'+esc(s)+'">'+esc(s)+'</option>' for s in scopes)
     body='<p><a href="index.html">← Библиотека</a> · <a href="private-review.html">Открыть архивный ZIP</a></p>'
     body+='<p>Это указатель страниц локального архива, а не публикация их полного содержимого. Открытие страницы требует соответствующего ZIP на вашем устройстве.</p>'
     body+='<p id="archive-catalog-version" class="meta">'+('Актуальный указатель расширенной или базовой сборки.' if current else 'Указатель предыдущей сборки: состав нового ZIP может отличаться.')+'</p>'
     body+='<p><strong>'+str(len(rows))+' HTML · '+str(stats['translated'])+' русских редакций · '+str(len(scopes))+' областей</strong></p>'
-    body+='<div class="private-review-controls"><label>Название или сайт <input id="archive-catalog-search" type="search"></label><label>Сайт <select id="archive-catalog-scope"><option value="">Все сайты</option>'+options+'</select></label><label>Язык <select id="archive-catalog-language"><option value="">Все</option><option value="ru">Русские редакции</option><option value="jp">Японские исходники</option></select></label></div><p id="archive-catalog-count" role="status" aria-live="polite"></p><section id="archive-catalog-list">'
+    body+='<div class="private-review-controls"><label>Название, раздел или адрес <input id="archive-catalog-search" type="search"></label><label>Сайт <select id="archive-catalog-scope"><option value="">Все сайты</option>'+options+'</select></label><label>Раздел <select id="archive-catalog-section"><option value="">Все разделы</option>'+section_options+'</select></label><label>Язык <select id="archive-catalog-language"><option value="">Все</option><option value="ru">Русские редакции</option><option value="jp">Японские исходники</option></select></label></div><p id="archive-catalog-count" role="status" aria-live="polite"></p><section id="archive-catalog-list">'
     for r in rows:
         lang='ru' if r['status']=='translated' else 'jp'
         date=r['capture']; date=date[:4]+'-'+date[4:6]+'-'+date[6:8]
-        body+='<article class="archive-catalog-entry" data-scope="'+esc(r['scope'])+'" data-language="'+lang+'"><h3>'+esc(r['title'])+'</h3><p class="meta">'+esc(r['scope'])+' · '+date+' · '+('Русская редакция' if lang=='ru' else 'Японский исходник')+(' · Ограниченный снимок' if r['limited'] else '')+' · Заглушек: '+str(r['placeholders'])+'</p><p><a class="read-primary" href="private-review.html#page='+r['id']+'">Открыть из своего ZIP</a></p></article>'
+        route=r.get('officialRoute','')
+        section=section_of(route)
+        names=titles.get(route_key(route),set()) if route else set()
+        title=next(iter(names)) if len(names)==1 else r['title']
+        route_meta=('<p class="meta">'+esc(SECTIONS[section])+' · '+esc(route)+'</p>') if route else ''
+        body+='<article class="archive-catalog-entry" data-scope="'+esc(r['scope'])+'" data-language="'+lang+'" data-section="'+esc(section)+'"><h3>'+esc(title)+'</h3>'+route_meta+'<p class="meta">'+esc(r['scope'])+' · '+date+' · '+('Русская редакция' if lang=='ru' else 'Японский исходник')+(' · Ограниченный снимок' if r['limited'] else '')+' · Заглушек: '+str(r['placeholders'])+'</p><p><a class="read-primary" href="private-review.html#page='+r['id']+'">Открыть из своего ZIP</a></p></article>'
     body+='</section><script src="archive-catalog.js"></script>'
     put('archive-catalog.html',page('Указатель подготовленных архивных страниц',body))
     put('archive-catalog.json',json.dumps(data,ensure_ascii=False,indent=2))
