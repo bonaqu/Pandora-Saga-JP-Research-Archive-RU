@@ -34,6 +34,7 @@ def snapshot(directory,ready,editorial):
     cloud['pendingAssetLanes']=dict(Counter(visual_asset_lane(q) for q in queue if q['status']=='pending' and q['kind']=='asset'))
     cloud['retryWithScheduledTime']=sum(q['status']=='retry' and bool(q.get('retryAfter')) for q in queue)
     cloud['navigationPrioritized']=sum(q['kind']=='page' and q['status'] in ('pending','retry') and bool(q.get('navigationReferenceCount')) for q in queue)
+    cloud['fanVisualPrioritized']=sum(q['kind']=='asset' and q['status'] in ('pending','retry') and bool(q.get('fanVisualReferenceCount')) for q in queue)
     until=state.get('serviceRetryAfter')
     if type(until) in (int,float) and until>0 and state.get('serviceStopCode') in (403,429,503):
         cloud['serviceStopCode']=state['serviceStopCode']
