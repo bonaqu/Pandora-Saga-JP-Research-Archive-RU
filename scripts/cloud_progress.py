@@ -105,6 +105,8 @@ def build_cloud_progress(root,ready,put,page,esc):
         body+='<h2>Восстановление оригинального оформления</h2>'
         body+=table([('Проверено HTML официального портала',visual['officialHtmlChecked']),('HTML с подключённым сохранённым main.css',visual['officialHtmlWithRestoredMainCss']),('Приоритетные недостающие ресурсы',visual['eligiblePriorityUrls']),('Из них через зависимости CSS',visual['priorityUrlsThroughCss'])])
         body+='<p>'+esc(visual['note'])+'</p>'
+    fv=data['fanVisualPriorities']
+    body+=table([('Проверено HTML других сайтов',fv['nonOfficialHtmlChecked']),('Проверено областей других сайтов',fv['nonOfficialScopesChecked']),('Приоритетные общие ресурсы других сайтов',fv['eligibleResources']),('Из них через зависимости CSS',fv['cssDependentResources'])])
     previous=assembly.get('previousReview')
     if previous:
         body+='<p>Предыдущая независимая проверка: '+esc(previous['appliedHtml'])+' из '+esc(previous['assembledHtml'])+' HTML; '+esc(previous['nodes'])+' узлов. Не суммировать проверки разных сборок.</p>'
