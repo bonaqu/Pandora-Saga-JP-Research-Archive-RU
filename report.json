@@ -21,62 +21,133 @@
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 64,
-  "fanVisualPrioritized": 53,
+  "fanVisualPrioritized": 48,
   "navigationPrioritized": 17,
-  "requests": 14,
+  "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 0,
+  "availabilityChecks": 3,
   "availabilityHits": 0,
-  "stop": "CDX HTTP 503; stopped safely",
+  "stop": "request budget reached",
   "queueBefore": 2674,
   "queueAfter": 2674,
   "statusCounts": {
-    "accepted": 185,
-    "retry": 491,
-    "rejected-language": 3,
+    "accepted": 193,
+    "retry": 518,
+    "rejected-language": 4,
     "unresolved": 15,
     "rejected-topic": 13,
-    "pending": 1967
+    "pending": 1931
   },
   "acceptedThisRun": {
-    "image": 2
+    "image": 7,
+    "html": 1
   },
-  "cleanPages": 0,
+  "cleanPages": 1,
   "verifiedScopes": 39,
   "cdxComplete": 11,
-  "cdxChecked": 93,
+  "cdxChecked": 95,
   "cleanup": [
     {
-      "site": "pandorasaga.blog.jp--a1650c45",
+      "site": "feireng.blog.fc2.com--63531915",
       "status": "cleaned",
       "pages": 0,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 1,
       "files": 2,
+      "generation": "clean"
+    },
+    {
+      "site": "sassimasen.blog43.fc2.com--2210ff04",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "tsukivoice.blog66.fc2.com--a3f390db",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 3,
+      "generation": "clean"
+    },
+    {
+      "site": "www.4gamer.net-games-042-G004203--1897d4da",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/bg_side.png",
+      "url": "https://static.fc2cn.com/share/fc2footermenu/blank.gif",
       "format": "image",
-      "capture": "20201219103701",
-      "sha256": "1879fc5ba41fc907b3418992c75ac93b5e66bcc48ae19b0ad99758922e92f0d7",
-      "bytes": 87
+      "capture": "20190720173725",
+      "sha256": "b1442e85b03bdcaf66dc58c7abb98745dd2687d86350be9a298a1d9382ac849b",
+      "bytes": 43
     },
     {
-      "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/to_pagetop.png",
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_eby001.gif",
       "format": "image",
-      "capture": "20201219153344",
-      "sha256": "a9d74d652e8ecd4d113a941ce2449f1e8ae1441a6378555c6f81ea486df6254f",
-      "bytes": 1944
+      "capture": "20121012035840",
+      "sha256": "362bb1d8db70e42c016954686a625029dc96b7440c0e25ea4a2751d8973bfb53",
+      "bytes": 134
+    },
+    {
+      "url": "https://pandorasaga.com/img/sub/ber_guide05.jpg",
+      "format": "image",
+      "capture": "20101127224322",
+      "sha256": "622a97e47c43cd38917b5006f972fd8dc1f1b1b2785b9e38604940beb987bdc4",
+      "bytes": 6138
+    },
+    {
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_ebm001.gif",
+      "format": "image",
+      "capture": "20121012035824",
+      "sha256": "be54b4bf9686affadfdaaecbf6d28463c45d461945dd6fa3e01399d1bea96b3f",
+      "bytes": 399
+    },
+    {
+      "url": "http://blog43.fc2.com/image/powered2.gif",
+      "format": "image",
+      "capture": "20100522003810",
+      "sha256": "a3e729e1eef9578c576982ca3965c4911570ea52c1355e388a1626ccca029841",
+      "bytes": 1661
+    },
+    {
+      "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "format": "image",
+      "capture": "20121127050647",
+      "sha256": "599cd89dc73617ed2deb33ce9cd107ce234e82dadc89cfcdebdab5a38b2b21b6",
+      "bytes": 693
+    },
+    {
+      "url": "http://www.4gamer.net/image/as_point.gif",
+      "format": "image",
+      "capture": "20100511050440",
+      "sha256": "fa677ea5ed89121728d00e84db37f053417f149483de68845b249629d5e73805",
+      "bytes": 108
+    },
+    {
+      "url": "http://pandorasaga.com/community/community3_4c.html",
+      "format": "html",
+      "capture": "20101128040617",
+      "sha256": "b8ee86f29a0e381cb4ac86be6ca36ce53757bdbba077c87f87c9c555807bfcb7",
+      "bytes": 8918
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
-  "serviceCooldownActive": true,
-  "sealedRun": "46507977573",
+  "serviceCooldownActive": false,
+  "sealedRun": "46519054743",
   "sealedParts": 1,
-  "sealedBytes": 6925,
+  "sealedBytes": 37089,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "ccf870af9ef5a5ea54a7ebc380049585755b3fbedde695b7ecbc9285d879e273"
+  "stateSha256": "6b81aebaf690a6f6d21f0e195fb7d840b7181fc2f9235ed9e6f61ed2955bc9f2"
 }
