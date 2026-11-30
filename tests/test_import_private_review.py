@@ -22,6 +22,15 @@ class ReviewTests(unittest.TestCase):
         self.assertIn('Изображения без явной заглушки: 1 / 3',s)
         self.assertIn('Русских редакций: 1 / 2',s)
         self.assertIn('Японский исходник',s)
+    def test_fragment_audit_preserves_missing_targets(self):
+        from build_private_review import fragment_info,audit_fragments
+        one='raw_import/example/clean/pages/a.html';two='raw_import/example/clean/pages/b.html'
+        data=b'<div id="local"></div><a href="#local">yes</a><a href="b.html#old">old</a><a href="#missing">missing</a><a href="#TOP">top</a><a href="#:~:text=foo">text directive</a><a href="b.html#%E3%81%82">unicode</a>'
+        info={one:fragment_info(data,one),two:fragment_info('<a name="old"></a><p id="あ"></p>'.encode(),two)}
+        result,missing=audit_fragments(info)
+        self.assertEqual(result,{'fragmentLinks':6,'resolvedFragments':4,'missingFragments':1,'textFragmentDirectives':1,'pagesWithMissingFragments':1})
+        self.assertEqual(missing,{one:[{'target':one,'fragment':'missing'}]})
+        with self.assertRaises(ValueError):fragment_info(b'<a href="https://example.jp/#x">external</a>',one)
     def test_pending_workload_and_capture_evidence(self):
         record={'requested':'http://kamome.2ch.net/test/read.cgi/net/1311407571/','sha256':'963fe99be61cb37faa4a09e7e4cb92277ea858879850937a15e7ac13f21a728e'}
         self.assertEqual(source_limit(record),'first-post-only-archive-gate')
@@ -89,7 +98,7 @@ class ReviewTests(unittest.TestCase):
             with patch('build_private_review.verified_packets',return_value=(packets,[])):
                 report=build(*args,out)
                 self.assertEqual([x['status'] for x in report['pages']],['translated','no-compatible-edition'])
-                self.assertEqual(report['navigation'],{'localHtmlLinks':1,'missingLocalHtmlTargets':0,'conflictingEditions':0})
+                self.assertEqual(report['navigation'],{'localHtmlLinks':1,'missingLocalHtmlTargets':0,'conflictingEditions':0,'fragmentLinks':0,'resolvedFragments':0,'missingFragments':0,'textFragmentDirectives':0,'pagesWithMissingFragments':0})
                 self.assertEqual(report['visual']['localAssetReferences'],1)
                 self.assertEqual(report['visual']['missingLocalAssetTargets'],0)
                 self.assertEqual(report['visual']['imageElements'],1)
