@@ -1,3 +1,7 @@
+## PR #48 — historical honor reference
+
+- Publish structured historical honor thresholds, passive effects, exchanges and rank-cloak data from the retrieved Japanese page; verify 13 skill names against the terminology crosswalk. Keep publication status separate from complete translations.
+
 ## PR #47 — live publication status and precise shared-site scopes
 
 - Migrate overly broad scopes, preserve valid retained captures, reset incompatible index cursors, and protect retry attempts after rate-limit stops. Add 11 targeted JP source seeds and four new registry records; exclude WIKIWIKI.
