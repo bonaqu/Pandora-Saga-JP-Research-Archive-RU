@@ -45,6 +45,12 @@ class SourceRecoveryTests(unittest.TestCase):
                 dest=root/'restored';self.assertEqual(restore(out,root/'cert',root/'key',dest),index)
                 self.assertEqual(sorted(p.name for p in dest.iterdir()),['123.zip','456.zip'])
                 with self.assertRaises(ValueError):restore(out,root/'cert',root/'key',dest)
+                outer=root/'artifact.zip'
+                with ZipFile(outer,'w') as z:z.write(out,'source-recovery.zip')
+                wrapped=root/'wrapped'
+                self.assertEqual(restore(outer,root/'cert',root/'key',wrapped),index)
+                self.assertEqual(sorted(p.name for p in wrapped.iterdir()),['123.zip','456.zip'])
+
     def test_reject_bad_part_and_extra_tree_entry(self):
         with TemporaryDirectory() as td:
             root=Path(td);repo,commit=self.make_repo(root)
