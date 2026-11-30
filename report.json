@@ -11,6 +11,10 @@
     "resetIndexes": 0
   },
   "unrelatedGameRemoved": 0,
+  "mixedTopicAudit": {
+    "quarantined": 6,
+    "removedUnverifiedDiscoveries": 361
+  },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 71,
   "navigationPrioritized": 16,
@@ -18,15 +22,15 @@
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "archive service cooldown (HTTP 503); no requests before epoch 1796044230.0",
-  "queueBefore": 3044,
-  "queueAfter": 3044,
+  "queueBefore": 2683,
+  "queueAfter": 2683,
   "statusCounts": {
-    "accepted": 154,
-    "retry": 352,
+    "accepted": 148,
+    "retry": 331,
     "rejected-language": 3,
     "unresolved": 14,
-    "rejected-topic": 2,
-    "pending": 2519
+    "rejected-topic": 8,
+    "pending": 2179
   },
   "acceptedThisRun": {},
   "cleanPages": 0,
