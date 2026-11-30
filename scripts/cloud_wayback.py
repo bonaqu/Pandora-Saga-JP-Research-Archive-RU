@@ -326,10 +326,27 @@ def visual_reference_priorities(state, rows):
             matched+=1
     return matched
 
-def capture_order(item):
+def navigation_reference_priorities(state, rows):
+    """Rank existing eligible official page targets only; never seed or revive."""
+    weights={}
+    for row in rows:
+        u=row['url'];n=row['referenceCount']
+        if (urlsplit(u).hostname!='pandorasaga.com' or original(u)!=u or skip(u) or
+            not within(u,'pandorasaga.com/','page') or type(n) is not int or n<1 or u in weights):
+            raise ValueError('invalid navigation priority record')
+        weights[u]=n
+    matched=0;private=set(state.get('privateTargets',[]))
+    for q in state['queue'].values():
+        q.pop('navigationReferenceCount',None)
+        if q['kind']=='page' and q['scope']=='pandorasaga.com/' and q['status'] in ('pending','retry') and q['url'] in weights and q['url'] not in private:
+            q['navigationReferenceCount']=weights[q['url']]
+            matched+=1
+    return matched
+
+def capture_order(item,page_bonus=True):
     ident,q=item
     # A bounded four-point bonus is no stronger than one prior failed attempt.
-    bonus=min(4,q.get('visualReferenceCount',0)//5) if q['kind']=='asset' else 0
+    bonus=min(4,q.get('visualReferenceCount',0)//5) if q['kind']=='asset' else min(4,q.get('navigationReferenceCount',0)//5) if page_bonus else 0
     return (q['priority']+min(q['attempts'],3)*4-bonus,q['attempts'],ident)
 
 def choose_capture(pending,processed,roots=False):
@@ -351,7 +368,7 @@ def choose_capture(pending,processed,roots=False):
             primary=[(i,q) for i,q in pending if visual_asset_lane(q)==preferred]
             secondary=[(i,q) for i,q in pending if visual_asset_lane(q) in ('layout','image')]
             pending=primary or secondary or pending
-    return min(pending,key=capture_order)
+    return min(pending,key=lambda item:capture_order(item,page_bonus=not roots))
 
 def pin_confirmed_capture(q,stamp):
     """Preserve verified dates even when the existing registry date matches."""
@@ -650,11 +667,14 @@ def run(args,fetch):
     priority_doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
     if priority_doc.get('version')!=1:raise ValueError('unsupported visual priority version')
     visual_prioritized=visual_reference_priorities(state,priority_doc['rows'])
+    nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
+    if nav_doc.get('version')!=1:raise ValueError('unsupported navigation priority version')
+    navigation_prioritized=navigation_reference_priorities(state,nav_doc['rows'])
     if not stop:fetch_pending(args.budget)
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     if state.get('serviceRetryAfter'):
         summary.update(serviceRetryAfter=state['serviceRetryAfter'],serviceStopCode=state.get('serviceStopCode'),serviceCooldownActive=bool(active_service_cooldown(state,time.time())))
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
