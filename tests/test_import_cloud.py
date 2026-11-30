@@ -62,6 +62,36 @@ class CloudTests(unittest.TestCase):
         self.assertIsNone(availability_capture(payload('http://web.archive.org/web/20101128000000/http://other.jp/a?id=1'),request))
         self.assertIsNone(availability_capture({},request))
         self.assertIsNone(availability_capture(payload('http://web.archive.org/web/20101128000000/http://example.jp/a?id=1','20120101000000'),request))
+    def test_confirmed_capture_migration(self):
+        q={'status':'retry','stamp':'20101128000000','priority':5,'attempts':2,'provenance':'registry:213'}
+        pin_confirmed_capture(q,'20101128000000')
+        self.assertEqual(q['provenance'],'user-confirmed-capture')
+        self.assertEqual(q['attempts'],2)
+        q.update(availabilityChecked=True,availabilityHint='20120101000000',availabilityError='timeout',reason='404')
+        pin_confirmed_capture(q,'20101129000000')
+        self.assertEqual((q['stamp'],q['status'],q['attempts']),('20101129000000','pending',0))
+        for field in ('availabilityChecked','availabilityHint','availabilityError','reason'):
+            self.assertNotIn(field,q)
+        q.update(status='accepted',retained=True)
+        before=dict(q)
+        pin_confirmed_capture(q,'20101130000000')
+        self.assertEqual(q,before)
+    def test_cdx_backoff_preserves_cursor_and_allows_legacy_recovery(self):
+        old={'attempts':12,'cursor':'resume-here','rows':1200,'error':'timeout','complete':False}
+        self.assertTrue(index_retry_ready(old,100))
+        fail=index_failure(old,'timeout',100)
+        self.assertEqual(fail['attempts'],13)
+        self.assertEqual(fail['consecutiveFailures'],1)
+        self.assertEqual((fail['cursor'],fail['rows']),('resume-here',1200))
+        self.assertFalse(index_retry_ready(fail,100))
+        self.assertTrue(index_retry_ready(fail,86500))
+        fail2=index_failure(fail,'timeout',86500)
+        self.assertEqual(fail2['retryAfter'],86500+2*86400)
+        self.assertFalse(index_retry_ready({'complete':True},10**10))
+        for _ in range(10):fail2=index_failure(fail2,'timeout',fail2['retryAfter'])
+        self.assertLessEqual(fail2['retryAfter']-fail['retryAfter'],100*86400)
+        capped=index_failure({'consecutiveFailures':100},'timeout',0)
+        self.assertEqual(capped['retryAfter'],7*86400)
     def test_wall_clock_budget(self):
         f=CloudFetcher(2.5,12,1000,45,wall_seconds=1)
         with self.assertRaises(StopImport):f.check_budget()
