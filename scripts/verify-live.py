@@ -19,6 +19,9 @@ for attempt in range(6):
             wrapper=get('localized/'+rid+'.html')
             content=get('local-content/wikipedia/'+slug+'.html')
             assert 'iframe' in wrapper and 'lang="ru"' in content and 'CC BY-SA 4.0' in content
+        reader=get('private-review.html')
+        assert all(x in reader for x in ('private-review-save','private-review-forget','private-review-language','private-review-prev','private-review-next'))
+        assert 'indexedDB.open' in get('private-review.js')
         assert 'Русские сайты' in home
         assert 'href="private-review.html"' in home
         reader=get('private-review.html')
