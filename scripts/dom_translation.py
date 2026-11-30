@@ -19,12 +19,16 @@ def structure(soup):
 def packet(path):
     raw=path.read_bytes();soup=BeautifulSoup(raw.decode('utf-8'),'html.parser')
     return {'version':1,'sha256':digest(raw),'entries':[{'id':i,'kind':k,'attribute':a,'source':v,'ru':None} for i,(k,t,a,v) in enumerate(nodes(soup))]}
-def rebase_packet(old,path):
+def rebase_packet(old,path,allow_double_cr=False):
     """Reuse reviewed text only if ordered sources differ solely in CRLF/LF.
     The returned packet binds to the new HTML hash; apply still verifies DOM.
     This does not certify publication rights or matching original graphics.
     """
-    def newline(v):return v.replace('\r\n','\n').replace('\r','\n')
+    def newline(v):
+        # CRCRLF can be a duplicated CR from a legacy Windows text write.
+        # Only accept this additional normalization by explicit reviewer opt-in.
+        if allow_double_cr:v=v.replace('\r\r\n','\r\n')
+        return v.replace('\r\n','\n').replace('\r','\n')
     if old.get('version')!=1 or not re.fullmatch(r'[0-9a-f]{64}',old.get('sha256','')):
         raise ValueError('invalid prior packet')
     fresh=packet(path)
@@ -64,11 +68,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='mode',required=True)
     e=sub.add_parser('extract');e.add_argument('html',type=Path);e.add_argument('json',type=Path)
     a=sub.add_parser('apply');a.add_argument('html',type=Path);a.add_argument('json',type=Path);a.add_argument('output',type=Path)
-    r=sub.add_parser('rebase');r.add_argument('old_json',type=Path);r.add_argument('html',type=Path);r.add_argument('output',type=Path)
+    r=sub.add_parser('rebase');r.add_argument('old_json',type=Path);r.add_argument('html',type=Path);r.add_argument('output',type=Path);r.add_argument('--reviewed-double-cr',action='store_true')
     args=p.parse_args()
     if args.mode=='rebase':
         if args.output.exists():raise ValueError('use a new packet output')
-        args.output.write_text(json.dumps(rebase_packet(json.loads(args.old_json.read_text(encoding='utf-8')),args.html),ensure_ascii=False,indent=2),encoding='utf-8')
+        args.output.write_text(json.dumps(rebase_packet(json.loads(args.old_json.read_text(encoding='utf-8')),args.html,allow_double_cr=args.reviewed_double_cr),ensure_ascii=False,indent=2),encoding='utf-8')
     elif args.mode=='extract':args.json.write_text(json.dumps(packet(args.html),ensure_ascii=False,indent=2),encoding='utf-8')
     else:apply(args.html,json.loads(args.json.read_text(encoding='utf-8')),args.output)
 if __name__=='__main__':main()
