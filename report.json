@@ -21,33 +21,62 @@
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 64,
-  "fanVisualPrioritized": 56,
+  "fanVisualPrioritized": 53,
   "navigationPrioritized": 17,
-  "requests": 0,
-  "priorityReplayBeforeIndex": 0,
+  "requests": 14,
+  "priorityReplayBeforeIndex": 9,
   "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "archive service cooldown (HTTP 503); no requests before epoch 1796064447.0503478",
+  "stop": "CDX HTTP 503; stopped safely",
   "queueBefore": 2674,
   "queueAfter": 2674,
   "statusCounts": {
-    "accepted": 183,
-    "retry": 486,
+    "accepted": 185,
+    "retry": 491,
     "rejected-language": 3,
-    "unresolved": 14,
+    "unresolved": 15,
     "rejected-topic": 13,
-    "pending": 1975
+    "pending": 1967
   },
-  "acceptedThisRun": {},
+  "acceptedThisRun": {
+    "image": 2
+  },
   "cleanPages": 0,
   "verifiedScopes": 39,
   "cdxComplete": 11,
-  "cdxChecked": 89,
-  "cleanup": [],
-  "captures": [],
-  "storage": "private-retention-requested",
-  "serviceRetryAfter": 1796064447.0503478,
+  "cdxChecked": 93,
+  "cleanup": [
+    {
+      "site": "pandorasaga.blog.jp--a1650c45",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 2,
+      "generation": "clean"
+    }
+  ],
+  "captures": [
+    {
+      "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/bg_side.png",
+      "format": "image",
+      "capture": "20201219103701",
+      "sha256": "1879fc5ba41fc907b3418992c75ac93b5e66bcc48ae19b0ad99758922e92f0d7",
+      "bytes": 87
+    },
+    {
+      "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/to_pagetop.png",
+      "format": "image",
+      "capture": "20201219153344",
+      "sha256": "a9d74d652e8ecd4d113a941ce2449f1e8ae1441a6378555c6f81ea486df6254f",
+      "bytes": 1944
+    }
+  ],
+  "storage": "authenticated-encrypted-cms",
+  "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": true,
-  "stateSha256": "77a56814267daefb659bb1b9582d6cab5fda23f440ff2f27f49f26c814a8f00e"
+  "sealedRun": "46507977573",
+  "sealedParts": 1,
+  "sealedBytes": 6925,
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "stateSha256": "ccf870af9ef5a5ea54a7ebc380049585755b3fbedde695b7ecbc9285d879e273"
 }
