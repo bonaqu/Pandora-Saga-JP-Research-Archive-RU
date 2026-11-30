@@ -368,6 +368,9 @@ if 'localStaticPilot' in assembly:
         assert pilot['stylesheetBefore']==review['visual']['stylesheetLinks']
         assert pilot['emptyCssBefore']==review['visual']['emptyCssReferences']
         assert pilot['baseDecodedAssets']==review['assetDecodeAudit']['assets']
+    assert len(pilot['retainedCommit'])==40 and all(ch in '0123456789abcdef' for ch in pilot['retainedCommit'])
+    assert len(pilot['ciphertextSha256'])==64 and all(ch in '0123456789abcdef' for ch in pilot['ciphertextSha256'])
+    assert pilot['ciphertextBytes']>0 and pilot['encryptedParts']==(pilot['ciphertextBytes']+262143)//262144
     assert pilot['note']
 if 'topicAudit' in assembly:
     topic=assembly['topicAudit']

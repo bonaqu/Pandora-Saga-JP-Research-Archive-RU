@@ -5,6 +5,7 @@ on:
     branches: [bonaqu_projects]
     paths:
       - 'scripts/export_source_packages.py'
+      - 'scripts/export_local_static.py'
       - '.github/workflows/source-recovery.yml'
       - 'data/assembly-progress.json'
 concurrency:
@@ -25,9 +26,18 @@ jobs:
         run: |
           git fetch --depth=1 --no-tags origin refs/heads/raw-wayback-dump
           python scripts/export_source_packages.py export --ref FETCH_HEAD --expected data/assembly-progress.json --output "$RUNNER_TEMP/source-recovery.zip"
+      - name: Export verified encrypted local static supplement
+        run: python scripts/export_local_static.py export --ref FETCH_HEAD --expected data/assembly-progress.json --output "$RUNNER_TEMP/local-static-recovery.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: encrypted-source-recovery
           path: ${{ runner.temp }}/source-recovery.zip
           if-no-files-found: error
           retention-days: 3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-local-static-recovery
+          path: ${{ runner.temp }}/local-static-recovery.zip
+          if-no-files-found: error
+          retention-days: 7
