@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceRunId": "46533055753",
-  "assemblySha256": "a1f48a9867c79f7034c1bc4b220fd0f13ac8c5639e85cd6d257146572be47b6b",
+  "sourceRunId": "46535808834",
+  "assemblySha256": "72c30e9bc1bb6b7012e9a10700cbe47d9f146f4d5b966a7431e6df92c08a8495",
   "method": "Distinct official HTML pages with an exact missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles are visited once. Eligible pending/retry URLs only, minimum five pages.",
   "officialHtmlChecked": 71,
   "rows": [
@@ -264,19 +264,7 @@
       "cssDependentPages": 49
     },
     {
-      "url": "https://pandorasaga.com/img/index/index_diary.gif",
-      "referenceCount": 49,
-      "directPages": 49,
-      "cssDependentPages": 0
-    },
-    {
       "url": "https://pandorasaga.com/img/index/index_guide.gif",
-      "referenceCount": 49,
-      "directPages": 49,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "https://pandorasaga.com/img/index/index_mainte.gif",
       "referenceCount": 49,
       "directPages": 49,
       "cssDependentPages": 0
@@ -289,12 +277,6 @@
     },
     {
       "url": "https://pandorasaga.com/img/index/index_tutorial.gif",
-      "referenceCount": 49,
-      "directPages": 49,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "https://pandorasaga.com/img/index/index_whats_pnd.gif",
       "referenceCount": 49,
       "directPages": 49,
       "cssDependentPages": 0
@@ -315,12 +297,6 @@
       "url": "https://pandorasaga.com/img/sub/go_next.jpg",
       "referenceCount": 29,
       "directPages": 29,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/index_start_game.gif",
-      "referenceCount": 21,
-      "directPages": 21,
       "cssDependentPages": 0
     },
     {
