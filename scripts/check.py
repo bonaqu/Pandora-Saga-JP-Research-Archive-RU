@@ -283,6 +283,12 @@ assert review['changedSourceHash']<=review['appliedHtml']
 assert review['manualLineEndingReviewHtml']<=review['changedSourceHash']
 assert review['nodes']<=progress['privatePrepared']['nodes']
 assert review['failedEditorialBundles']==0
+if 'workload' in review:
+    w=review['workload']
+    assert w['sourceNodes']==review['nodes']+w['untranslatedNodes']
+    assert w['untranslatedHtml']==review['notAppliedInThisReview']
+    assert 0<=w['limitedUntranslatedHtml']<=w['untranslatedHtml']
+    assert 0<=w['limitedUntranslatedNodes']<=w['untranslatedNodes']
 previous=assembly.get('previousReview')
 if previous and 'navigation' in previous:
     assert previous['navigation']['cleanedPages']==previous['assembledHtml']

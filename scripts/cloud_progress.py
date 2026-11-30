@@ -77,6 +77,10 @@ def build_cloud_progress(root,ready,put,page,esc):
         if 'officialHtmlTranslated' in review:
             body+=table([('Официальные HTML с русской редакцией в этой сборке',str(review['officialHtmlTranslated'])+' / '+str(review['officialHtmlTotal']))])
             body+='<p>Только уже полученные официальные страницы этой сборки; не весь исторический портал и не публичные копии.</p>'
+        workload=review.get('workload')
+        if workload:
+            body+=table([('Японские узлы в доступных исходниках сборки',workload['sourceNodes']),('Узлы без применённой русской редакции',workload['untranslatedNodes']),('Из них на проверенных ограниченных снимках',workload['limitedUntranslatedNodes']),('Ограниченные снимки без редакции',workload['limitedUntranslatedHtml'])])
+            body+='<p>Узлы считаются в полученных HTML, включая навигацию и текстовые атрибуты. Это объём доступного текста, а не процент восстановления всего исторического сайта; отсутствующий в снимке текст не учитывается.</p>'
         visuals=review.get('visual')
         if visuals:
             body+=table([('Элементы изображений в HTML',visuals['imageElements']),('Из них с заглушкой',visuals['placeholderImages']),('HTML с заглушками',visuals['pagesWithPlaceholders']),('Подключения CSS в HTML',visuals['stylesheetLinks']),('Проверено локальных ссылок на ресурсы',visuals['localAssetReferences']),('Отсутствующие локальные цели ресурсов',visuals['missingLocalAssetTargets']),('Пустые ссылки CSS',visuals['emptyCssReferences'])])

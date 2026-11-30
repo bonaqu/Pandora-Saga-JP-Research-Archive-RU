@@ -132,11 +132,33 @@ def visual_refs(data,path,is_css=False):
                 for value in css_refs(t.get_text()):add(value,True)
     return refs,stats
 
+def source_limit(record):
+    """Explicit reviewed capture evidence, not inferred completeness of other pages."""
+    if (record.get('requested')=='http://kamome.2ch.net/test/read.cgi/net/1311407571/' and
+        record.get('sha256')=='963fe99be61cb37faa4a09e7e4cb92277ea858879850937a15e7ac13f21a728e'):
+        return 'first-post-only-archive-gate'
+    return None
+
+def edition_workload(rows):
+    pending=[r for r in rows if r['status']!='translated']
+    limited=[r for r in pending if r.get('sourceLimit')]
+    return {'sourceNodes':sum(r['sourceNodes'] for r in rows),
+            'untranslatedNodes':sum(r['sourceNodes'] for r in pending),
+            'untranslatedHtml':len(pending),
+            'limitedUntranslatedHtml':len(limited),
+            'limitedUntranslatedNodes':sum(r['sourceNodes'] for r in limited)}
+
 def review_index(rows):
     """Static scope navigation with distinct text and visual coverage."""
     groups=defaultdict(list)
     for row in rows:groups[row['scope']].append(row)
     sections=[]
+    pending=[r for r in rows if r['status']!='translated']
+    queue=[]
+    for row in sorted(pending,key=lambda r:(bool(r.get('sourceLimit')),r.get('sourceNodes',0),r['url'])):
+        limit=' · Снимок содержит только первое сообщение и архивное ограничение доступа' if row.get('sourceLimit') else ''
+        queue.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+html.escape(row.get('title') or row['url'])+'</a><small>Узлов к переводу: '+str(row.get('sourceNodes',0))+' · Снимок: '+html.escape(row.get('capture','') or 'не указан')+limit+'</small></li>')
+    queue_html='<details id="pending" open><summary>Без русской редакции — '+str(len(pending))+' HTML</summary><p>Сортировка по количеству доступных японских узлов; известные ограниченные снимки в конце. Число узлов не равно объёму всей исторической страницы.</p><ol>'+''.join(queue)+'</ol></details>'
     for scope,items in sorted(groups.items(),key=lambda x:(x[0]!='pandorasaga.com/',x[0])):
         done=sum(x['status']=='translated' for x in items)
         links=[]
@@ -145,10 +167,10 @@ def review_index(rows):
             v=row['visual']
             name=html.escape(row.get('title') or row['url'])
             url=html.escape(row['url'])
-            links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+name+'</a> <span class="status">'+label+'</span><small>'+url+' · Изображения без явной заглушки: '+str(v['imageElements']-v['placeholderImages'])+' / '+str(v['imageElements'])+'</small></li>')
+            links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+name+'</a> <span class="status">'+label+'</span><small>'+url+' · Изображения без явной заглушки: '+str(v['imageElements']-v['placeholderImages'])+' / '+str(v['imageElements'])+' · Снимок: '+html.escape(row.get('capture','') or 'не указан')+' · Исходных японских узлов: '+str(row.get('sourceNodes',0))+'</small></li>')
         sections.append('<details'+(' open' if scope=='pandorasaga.com/' else '')+'><summary>'+html.escape(scope)+' — '+str(done)+' / '+str(len(items))+' HTML с редакцией</summary><ul>'+''.join(links)+'</ul></details>')
     done=sum(x['status']=='translated' for x in rows)
-    return ('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Закрытая проверка Pandora Saga</title><style>body{font:16px/1.6 sans-serif;max-width:1000px;margin:2em auto;padding:0 1em;color:#20242a}details{border:1px solid #ccc;border-radius:8px;margin:.75em 0;padding:.6em 1em}summary{cursor:pointer;font-weight:bold}li{overflow-wrap:anywhere;margin:.7em 0}small{display:block;color:#555}.status{font-size:.85em;color:#4a4a4a}</style><h1>Закрытая проверка Pandora Saga</h1><p>Это индекс локальной проверки, не опубликованные копии. Русских редакций: '+str(done)+' / '+str(len(rows))+' HTML. Отсутствие заглушки не подтверждает полное восстановление оформления.</p>'+''.join(sections)+'</html>')
+    return ('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Закрытая проверка Pandora Saga</title><style>body{font:16px/1.6 sans-serif;max-width:1000px;margin:2em auto;padding:0 1em;color:#20242a}details{border:1px solid #ccc;border-radius:8px;margin:.75em 0;padding:.6em 1em}summary{cursor:pointer;font-weight:bold}li{overflow-wrap:anywhere;margin:.7em 0}small{display:block;color:#555}.status{font-size:.85em;color:#4a4a4a}</style><h1>Закрытая проверка Pandora Saga</h1><p>Это индекс локальной проверки, не опубликованные копии. Русских редакций: '+str(done)+' / '+str(len(rows))+' HTML. Отсутствие заглушки не подтверждает полное восстановление оформления.</p><p><a href="#pending">К очереди редакций</a></p>'+queue_html+''.join(sections)+'</html>')
 
 def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()):
     if output.exists():raise ValueError('Use a new private ZIP output')
@@ -182,7 +204,9 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                     if PAGE.fullmatch(p):
                         pid=Path(p).stem;src=stage/'source.html';src.write_bytes(data)
                         match,status=choose(packets[pid],src,records[p]['sha256'],pid in double_cr)
-                        row={'path':prefix+p,'url':r['url'],'status':status,'sourceSha256':sha(data),'nodes':0}
+                        row={'path':prefix+p,'url':r['url'],'status':status,'sourceSha256':sha(data),'nodes':0,'sourceNodes':len(packet(src)['entries']),'capture':records[p].get('timestamp','')}
+                        limit=source_limit(records[p])
+                        if limit:row['sourceLimit']=limit
                         if match:
                             pack,used,label,changed,_=match
                             dest=stage/'translated.html';apply(src,pack,dest);data=dest.read_bytes()
@@ -217,6 +241,7 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
             visuals={k:sum(r['visual'][k] for r in rows) for k in ('imageElements','placeholderImages','stylesheetLinks','emptyCssReferences')}
             visuals.update(localAssetReferences=len(asset_refs),missingLocalAssetTargets=missing_assets,pagesWithPlaceholders=sum(r['visual']['placeholderImages']>0 for r in rows),emptyCssReferences=visuals['emptyCssReferences']+css_empty)
             report={'version':1,'visual':visuals,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
+            report['workload']=edition_workload(rows)
             out.writestr('review-manifest.json',json.dumps(report,ensure_ascii=False,indent=2))
             # Keep review navigation separate from the archived pages.
             out.writestr('OPEN-PRIVATE-REVIEW.html',review_index(rows))
