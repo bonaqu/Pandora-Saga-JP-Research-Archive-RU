@@ -15,7 +15,8 @@ PRIVATE_LINK=re.compile(r'メンバー(?:専用)?掲示板|メンバー専用|�
 PRIVATE_HOSTS={'iktusn0124.bbs.fc2.com'}
 def known_private(url):
     u=urlsplit(url)
-    return u.hostname in PRIVATE_HOSTS or u.hostname=='ash.jp' and bool(re.match(r'^/~tukuyomi/cgi-bin/gate(?:/|$)',u.path))
+    return (u.hostname in PRIVATE_HOSTS or u.hostname=='ash.jp' and bool(re.match(r'^/~tukuyomi/cgi-bin/gate(?:/|$)',u.path))
+            or u.hostname=='guild.mmo-station.com' and bool(re.match(r'^/bbs/(?:list|read)/(?:guild|member)(?:/|$)',u.path,re.I)))
 PLATFORM={'wikiwiki.jp','atwiki.jp','gamerch.com','seesaawiki.jp','ameblo.jp','blog.goo.ne.jp','blog.livedoor.jp','plaza.rakuten.co.jp','jbbs.livedoor.jp','jbbs.shitaraba.net','mmo-station.com','geocities.jp','1st.geocities.jp','www.geocities.jp','kakuyomu.jp'}
 OFFICIAL=['444','213','283','296','298','300','302','304','306','308','310','312','313','307','309','311','314','214','215','188','282','285','287','290','293','294']
 LAST_YEAR=str(datetime.now(timezone.utc).year)
@@ -30,7 +31,9 @@ def narrowed_scope(url):
         return h+'/'+m[1]+'/' if m else None
     if h=='guild.mmo-station.com':
         m=re.match(r'^/room/(\d+)(?:/|$)',u.path)
-        return h+'/room/'+m[1]+'/' if m else None
+        if m:return h+'/room/'+m[1]+'/'
+        guest=re.match(r'^/bbs/list/guest/(\d+)(?:/|$)',u.path)
+        return h+'/bbs/list/guest/'+guest[1]+'/' if guest else None
     if h=='kakuyomu.jp':
         m=re.fullmatch(r'/works/\d+/episodes/\d+',path)
         return h+path if m else None
@@ -47,6 +50,7 @@ def safe_scope(url):
     if h in NO_CRAWL or excluded_source_host(h):return None
     narrow=narrowed_scope(url)
     if narrow is not False:return narrow
+    if h=='wiki.livedoor.jp' and (not parts or parts[0] in ('tag_guide','staff_wiki')):return None
     if h=='w.atwiki.jp' and u.path.startswith('/netgame/'):return h+u.path.rstrip('/')
     if h=='pandorasaga.com' or h.endswith('.pandorasaga.com'):return 'pandorasaga.com/'
     if h in MULTITOPIC:
@@ -90,6 +94,7 @@ def within(url,sc,kind='page'):
 def skip(url):
     if excluded(url) or excluded_source(url) or known_private(url):return True
     u=urlsplit(url)
+    if u.hostname=='wiki.livedoor.jp' and re.match(r'^/[^/]+/(?:e|hist|r)(?:/|$)',u.path):return True
     return bool(re.search(r'(?:^|[&])(?:token|access_token|auth|session|sessionid|sid|key|password|passwd|email|code)=',u.query,re.I) or re.search(r'(?:^|[?&])(?:cmd|plugin|action)=(?:edit|diff|upload|attach|login|search|new|backup|delete|rss|trackback)',u.query,re.I)
         or re.search(r'(?:^|/)(?:edit|login|admin|wp-admin|feed|rss|config/plugin)(?:/|$)',u.path,re.I))
 def language(soup):
@@ -350,11 +355,22 @@ def migrate_scopes(state):
     """Narrow old broad shared-host scopes without discarding encrypted history."""
     def broad(sc):
         return (sc in ('ash.jp/','guild.mmo-station.com/room/','blog.livedoor.jp/botnews/','blog.livedoor.jp/mmo_matome/','plaza.rakuten.co.jp/seiryuweb/','game.watch.impress.co.jp/','noskill.blog113.fc2.com/','walkure.seesaa.net/')
+                or sc in ('wiki.livedoor.jp/','www2.tbb.t-com.ne.jp/','www11.atpages.jp/','www.kyodemo.net/','guild.mmo-station.com/','guild.mmo-station.com/bbs/','ash.jp/~tukuyomi')
                 or bool(re.fullmatch(r'kakuyomu\.jp/works/\d+/',sc)))
     old=state['queue'];new={};mapping={};by_parent={}
+    # For broad legacy wiki scopes, only accepted or explicitly seeded accounts
+    # may anchor a migrated scope. A platform footer is not a new game source.
+    wiki_anchors={safe_scope(q['url']) for q in old.values()
+                  if q['kind']=='page' and q['scope']=='wiki.livedoor.jp/' and
+                  (q['status']=='accepted' or q.get('provenance','').startswith(('registry:','search:','custom','user-confirmed-capture')))}
+    def target_for(q):
+        if skip(q['url']):return None
+        sc=safe_scope(q['url'])
+        if q['scope']=='wiki.livedoor.jp/' and sc not in wiki_anchors:return None
+        return sc
     for q in old.values():
         if q['kind']=='page' and broad(q['scope']):
-            sc=safe_scope(q['url'])
+            sc=target_for(q)
             if sc and not broad(sc):
                 mapping.setdefault(q['scope'],set()).add(sc)
                 by_parent[key(q['url'])]=sc
@@ -363,7 +379,7 @@ def migrate_scopes(state):
     for ident,q in old.items():
         sc=q['scope']
         if broad(sc):
-            if q['kind']=='page':target=safe_scope(q['url'])
+            if q['kind']=='page':target=target_for(q)
             else:
                 parent=q.get('provenance','').split(':',1)[-1]
                 target=by_parent.get(parent)
