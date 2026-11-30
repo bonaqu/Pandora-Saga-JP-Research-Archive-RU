@@ -21,30 +21,125 @@
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 72,
+  "fanVisualPrioritized": 28,
   "navigationPrioritized": 19,
-  "requests": 0,
+  "requests": 45,
   "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "archive service cooldown (HTTP 503); no requests before epoch 1796049860.933182",
+  "stop": "request budget reached",
   "queueBefore": 2399,
-  "queueAfter": 2399,
+  "queueAfter": 2468,
   "statusCounts": {
-    "accepted": 148,
-    "retry": 355,
+    "accepted": 157,
+    "retry": 389,
     "rejected-language": 3,
     "unresolved": 14,
     "rejected-topic": 13,
-    "pending": 1866
+    "pending": 1892
   },
-  "acceptedThisRun": {},
-  "cleanPages": 0,
+  "acceptedThisRun": {
+    "html": 7,
+    "css": 1,
+    "image": 1
+  },
+  "cleanPages": 7,
   "verifiedScopes": 38,
-  "cdxComplete": 8,
-  "cdxChecked": 72,
-  "cleanup": [],
-  "captures": [],
-  "storage": "private-retention-requested",
+  "cdxComplete": 9,
+  "cdxChecked": 74,
+  "cleanup": [
+    {
+      "site": "pandorasaga.blog.jp--a1650c45",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 6,
+      "files": 7,
+      "generation": "clean"
+    },
+    {
+      "site": "wiki.livedoor.jp-bandaidyu--6460cdc5",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
+    }
+  ],
+  "captures": [
+    {
+      "url": "http://pandorasaga.com/community/screen_shot_list.action",
+      "format": "html",
+      "capture": "20130507125417",
+      "sha256": "973876f5ca07bcdf5fd3138251d2552423bf244886be42eaa439546fd366e80e",
+      "bytes": 17267
+    },
+    {
+      "url": "http://image01.wiki.livedoor.jp/css/usr/ads.css",
+      "format": "css",
+      "capture": "20101016090515",
+      "sha256": "6ceb18cfa2530069b7b7338ff4f376065ace5ce96dfa2386b887f58c44e88a17",
+      "bytes": 3244
+    },
+    {
+      "url": "http://pandorasaga.com/community/community3_4a.html",
+      "format": "html",
+      "capture": "20130523133149",
+      "sha256": "f7295ad9e04fddb794d2eb150dd9725a7fac76869de85cbc762a9bef5f512e83",
+      "bytes": 12321
+    },
+    {
+      "url": "https://pandorasaga.com/beginner/beg_guide02.html",
+      "format": "html",
+      "capture": "20101127204847",
+      "sha256": "0d4e1692f66576d39df826d711eec48f4686328ac8b6b566d9a88797b4a90c0e",
+      "bytes": 21102
+    },
+    {
+      "url": "http://pandorasaga.com/img/sub/h2_back.jpg",
+      "format": "image",
+      "capture": "20101127212815",
+      "sha256": "ad79a6b7946970aced16caa72563a123771c45876c0847975db35b26ab495455",
+      "bytes": 5236
+    },
+    {
+      "url": "http://pandorasaga.com/beginner/beg_guide02.html",
+      "format": "html",
+      "capture": "20101127204847",
+      "sha256": "0d4e1692f66576d39df826d711eec48f4686328ac8b6b566d9a88797b4a90c0e",
+      "bytes": 21102
+    },
+    {
+      "url": "http://pandorasaga.com/support/support1_4.html",
+      "format": "html",
+      "capture": "20101128043253",
+      "sha256": "5a893ff40238e65d7ac0f40f34726d7844d53d0153b87447ebc5d493cd1cda37",
+      "bytes": 16305
+    },
+    {
+      "url": "http://pandorasaga.com/beginner/beginner5_3.html",
+      "format": "html",
+      "capture": "20101128012603",
+      "sha256": "212589496da1edf3491d656731c1e7a51c08a3ecd27a3b4829dc1b2d84ce1f9a",
+      "bytes": 20828
+    },
+    {
+      "url": "http://pandorasaga.blog.jp/archives/2015-11.html",
+      "format": "html",
+      "capture": "20190216092740",
+      "sha256": "7038cabb0a9d8c1cdf076dec1dcc0fb8013c703af94101664deb7e352989c8ea",
+      "bytes": 21587
+    }
+  ],
+  "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796049860.933182,
   "serviceStopCode": 503,
-  "serviceCooldownActive": true
+  "serviceCooldownActive": false,
+  "sealedRun": "46445807009",
+  "sealedParts": 1,
+  "sealedBytes": 118646,
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }
