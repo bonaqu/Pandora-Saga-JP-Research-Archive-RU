@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "sourceRun": "46336687878",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "zipSha256": "d3b104d2d8275533d40ea2182ddeb32fd5f6fca01b32a946d9123c12a2c555b7",
+  "ciphertextSha256": "705c530e3a649615f2027c3c51fa227ed1d9cec21af29b7cd287f701aa1aa1b0",
+  "ciphertextBytes": 6871,
+  "pages": [
+    {
+      "id": "83520e9d0470b3b6f1fe91c8",
+      "title": "Развитие персонажа",
+      "sourceUrl": "https://pandorasaga.com/beginner/beginner5_3.html",
+      "capture": "20101128012603",
+      "sourceRun": "46336687878",
+      "rawSha256": "212589496da1edf3491d656731c1e7a51c08a3ecd27a3b4829dc1b2d84ce1f9a",
+      "cleanSha256": "25dced3de6335311654d2bfda04f255dff5da64efbfdcae88c42b45e9a2ebf38",
+      "translatedSha256": "ea96979bc7308ef1e64c99805689d3b8dc53a87012c872e5735c5314428cb45f",
+      "nodes": 184,
+      "structureVerified": true,
+      "residualJapaneseNodes": 0,
+      "missingImageElements": 15,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "12c9a1ba74b4de67bd5df5f7",
+      "title": "Неофициальный блог: май 2015",
+      "sourceUrl": "http://pandorasaga.blog.jp/archives/2015-05.html",
+      "capture": "20190218212010",
+      "sourceRun": "46336687878",
+      "rawSha256": "0dab31569bec9f3c4c37b6a76392dd0580ad0083720aaaa7a62f19ae19cfcb03",
+      "cleanSha256": "2e36bbfb58a91a50eb1f587665b5c4c5be6116edc020696797281a656e4f56ba",
+      "translatedSha256": "f72c7a4f4444d1fb95928ee970e8661e3a0e74c17af9a3805da8a5fafff55e94",
+      "nodes": 52,
+      "structureVerified": true,
+      "residualJapaneseNodes": 0,
+      "missingImageElements": 2,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "0843661233b4d6855c891d78",
+      "title": "Неофициальный блог: сентябрь 2014",
+      "sourceUrl": "http://pandorasaga.blog.jp/archives/2014-09.html",
+      "capture": "20190219194544",
+      "sourceRun": "46336687878",
+      "rawSha256": "36917f6576ad2d141849854b80c906ae838fa299252eb60290c822e443b0fb52",
+      "cleanSha256": "1154e97440f1d70c295c0793440955bc7a8ccdacc3458bfaa8aa9dcaf31ea",
+      "translatedSha256": "4cb4ce2baf8ac65e987799d5944207be9eb714623d484c52d93c488a49c97ef2",
+      "nodes": 84,
+      "structureVerified": true,
+      "residualJapaneseNodes": 0,
+      "missingImageElements": 5,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "publicFullTranslationsAdded": 0
+}
