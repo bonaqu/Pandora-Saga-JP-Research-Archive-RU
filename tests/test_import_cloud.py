@@ -39,6 +39,20 @@ class CloudTests(unittest.TestCase):
         with self.assertRaises(ValueError):seed_mode(state,'custom','wikiwiki.jp/pandoras/')
         seed_mode(state,'all_jp_sources')
         self.assertFalse(any(excluded_source(q['url']) for q in state['queue'].values()))
+    def test_discovery_new_sources_and_redirect(self):
+        from fetch_wayback_site import ArchiveRedirect
+        from urllib.request import Request
+        with self.assertRaises(ValueError):
+            ArchiveRedirect().redirect_request(Request('https://web.archive.org/web/2010/http://test.jp'),None,302,'',{},'https://web.archive.org/web/2010/http://wikiwiki.jp/pandoras/')
+        u='https://www.mmoinfo.net/ranking/votec.cgi?item=6886&kako=2011&no=1'
+        sc=safe_scope(u)
+        self.assertTrue(within(u,sc))
+        self.assertFalse(within('https://www.mmoinfo.net/ranking/votec.cgi?item=99',sc))
+        self.assertTrue(within('https://www.onlinegamer.jp/game/1000000347/',safe_scope('https://www.onlinegamer.jp/game/1000000347/')))
+        self.assertFalse(within('https://www.onlinegamer.jp/game/1000000347/other',safe_scope('https://www.onlinegamer.jp/game/1000000347/')))
+        state=fresh_state();seed_mode(state,'discover_new_jp_sites')
+        self.assertTrue(any('dainsleif.nobody.jp' in q['url'] for q in state['queue'].values()))
+        self.assertTrue(any('seesaawiki.jp/w/caster5mg2007/' in q['url'] for q in state['queue'].values()))
     def test_confirmed_captures_and_multitopic_scope(self):
         state=fresh_state();seed_mode(state,'bootstrap')
         captures=json.loads((ROOT/'data/confirmed-import-captures.json').read_text(encoding='utf-8'))['rows']

@@ -1,3 +1,7 @@
+## PR #44 — alternative Japanese sources
+
+- Add 12 non-WIKIWIKI search candidates and precise shared-site/query scopes; block excluded redirects before network; prioritize high-value retries and protect verified capture dates.
+
 ## PR #43 — exclude WIKIWIKI from active cloud selection
 
 - Drop wikiwiki.jp and subdomains from seeds, active checkpoints, discovery, external resource links and CDX scopes. Preserve existing source registry and encrypted archive history; keep all other Japanese platforms.
