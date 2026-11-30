@@ -234,7 +234,11 @@ def main():
     for f in ('style.css','search.js','nav.js','media.js','reader-links.js'): shutil.copyfile(ROOT/'site'/f,OUT/f)
     assert len(list((OUT/'pages').glob('*.html')))==len(rows)+1
     import os
-    put('release.json',json.dumps({'commit':os.environ.get('GITHUB_SHA','local-build'),'localizedPages':len(ready)},ensure_ascii=False))
+    from publication_manifest import build_manifest,digest
+    commit=os.environ.get('GITHUB_SHA','local-build')
+    publication=build_manifest(lambda p:(OUT/p).read_bytes(),commit)
+    (OUT/'publication-manifest.json').write_bytes(publication)
+    put('release.json',json.dumps({'commit':commit,'localizedPages':len(ready),'publicationManifestSha256':digest(publication)},ensure_ascii=False))
     with zipfile.ZipFile(OUT/'archive.zip','w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(OUT.rglob('*')):
             if p.is_file() and p.name!='archive.zip': z.write(p,p.relative_to(OUT))

@@ -1,24 +1,30 @@
 """Check actual public Pages bytes after deploy; no external translation or source crawling."""
 import json, os, sys, time
+from publication_manifest import verify_publication
 from urllib.request import Request, urlopen
 from urllib.parse import urljoin, urlsplit
 base=sys.argv[1].rstrip('/')+'/'
 assert urlsplit(base).scheme=='https'
 expected=os.environ['GITHUB_SHA']
-def get(path):
+def get_bytes(path):
     with urlopen(Request(urljoin(base,path),headers={'User-Agent':'PandoraArchive-CI/1.0','Cache-Control':'no-cache'}),timeout=15) as res:
         assert res.status==200
         assert urlsplit(res.url).hostname==urlsplit(base).hostname
-        return res.read().decode('utf-8')
+        assert urlsplit(res.url).path.startswith(urlsplit(base).path)
+        return res.read()
+def get(path):
+    return get_bytes(path).decode('utf-8')
 for attempt in range(6):
     try:
         release=json.loads(get('release.json?commit='+expected))
         assert release['commit']==expected,release
+        publication=verify_publication(lambda p:get_bytes(p+'?commit='+expected),release)
+        print('Live publication hashes verified:',publication['localizedPages'],len(publication['files']))
         home=get('index.html')
-        for rid,slug in [('428','pandora'),('429','willoo'),('430','rosso')]:
-            wrapper=get('localized/'+rid+'.html')
-            content=get('local-content/wikipedia/'+slug+'.html')
-            assert 'iframe' in wrapper and 'lang="ru"' in content and 'CC BY-SA 4.0' in content
+        for entry in json.loads(get('localization-index.json'))['pages']:
+            wrapper=get('localized/'+entry['sourceId']+'.html')
+            content=get('local-content/'+entry['file'])
+            assert 'iframe' in wrapper and 'lang="ru"' in content
         reader=get('private-review.html')
         assert all(x in reader for x in ('private-review-save','private-review-forget','private-review-language','private-review-prev','private-review-next'))
         assert 'indexedDB.open' in get('private-review.js')
