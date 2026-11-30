@@ -47,6 +47,67 @@
   "privateArchiveSha256": "3c78afcb7485cd373101b65459e8d7f70fa73f288d63aeb8dbab83a91a3a3941",
   "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. Исключены 2 WIKIWIKI HTML, 2 изображения других игр, 6 HTML MMOfan и 5 HTML slmoon, не посвящённых Pandora Saga. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Пачки 46452342980 и 46453778106 добавили четыре HTML, четыре изображения и один WOFF. Сборка не считается опубликованным переводом.",
   "privateReview": {
+    "appliedHtml": 98,
+    "nodes": 8691,
+    "changedSourceHash": 84,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 19,
+    "verifiedEditorialBundles": 32,
+    "verifiedEditorialPages": 63,
+    "verifiedEditorialNodes": 6023,
+    "failedEditorialBundles": 0,
+    "note": "В тематической сборке восстановлены 32 редакторских пакета. 98 из 117 HTML получили русскую редакцию, включая все 66 официальных HTML; 19 остаются японскими исходниками. Новая редакция содержит три записи Магоми (191 узел) о выборах GM, событиях и наградном титуле; десять узлов с эмотиконами сохраняют графические символы, текст переведён. Недоступные встроенные изображения не заменены вымышленными символами. FAQ по установке содержит исторические инструкции, страницы списка блога — доступные отрывки, не полные тексты всех записей. Это не весь портал, не подтверждение сохранности оригинальной графики и не публичные копии. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Один проверенный снимок 2ch содержит только первое сообщение и архивное ограничение доступа.",
+    "navigation": {
+      "localHtmlLinks": 738,
+      "missingLocalHtmlTargets": 0,
+      "conflictingEditions": 0,
+      "cleanedPages": 117,
+      "archiveSha256": "6b9988687aaa6fc00c228d28f6d32091508a0f439a953f202a96c5704031320d",
+      "note": "Проверены существующие href на локальные HTML и отдельно якорные фрагменты; редакции сохраняют якоря и фрагментные ссылки очищенного исходника. Семь отсутствующих фрагментов проверены по сырым снимкам: шесть #favor на официальной странице и один #end на Game Watch отсутствуют уже в оригиналах. Не означает полной сохранности внешних сайтов.",
+      "fragmentLinks": 263,
+      "resolvedFragments": 256,
+      "missingFragments": 7,
+      "textFragmentDirectives": 0,
+      "pagesWithMissingFragments": 2
+    },
+    "officialHtmlTranslated": 66,
+    "officialHtmlTotal": 66,
+    "visual": {
+      "imageElements": 2407,
+      "placeholderImages": 2281,
+      "pagesWithPlaceholders": 116,
+      "stylesheetLinks": 66,
+      "localAssetReferences": 2591,
+      "missingLocalAssetTargets": 0,
+      "emptyCssReferences": 252,
+      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
+    },
+    "workload": {
+      "sourceNodes": 18109,
+      "untranslatedNodes": 9418,
+      "untranslatedHtml": 19,
+      "limitedUntranslatedHtml": 1,
+      "limitedUntranslatedNodes": 41
+    },
+    "assetDecodeAudit": {
+      "version": 1,
+      "status": "offline-asset-decode-only",
+      "assemblySha256": "3c78afcb7485cd373101b65459e8d7f70fa73f288d63aeb8dbab83a91a3a3941",
+      "reviewSha256": "6b9988687aaa6fc00c228d28f6d32091508a0f439a953f202a96c5704031320d",
+      "pillow": "12.3.0",
+      "fontTools": "4.63.0",
+      "pages": 117,
+      "assets": 42,
+      "images": 30,
+      "onePixelImages": 1,
+      "fonts": 2,
+      "css": 10,
+      "placeholderFiles": 39,
+      "bytesChecked": 1121825,
+      "note": "Проверено декодирование всех полученных растровых изображений и ICO, всех кадров/размеров, обоих WOFF и сохранённые цели CSS; байты ресурсов совпали с очищенной исходной сборкой. Отдельно проверены 39 файлов заглушек и инвентарь 117 HTML. Один файл имеет размер 1×1 пиксель. При декодировании одного шрифта отмечено предупреждение о двух лишних байтах post.stringData; проверка завершилась успешно. Это не браузерная проверка отрисовки или визуальное сравнение с оригиналами."
+    }
+  },
+  "previousReview": {
     "appliedHtml": 97,
     "nodes": 8500,
     "changedSourceHash": 84,
@@ -105,70 +166,9 @@
       "placeholderFiles": 39,
       "bytesChecked": 1121825,
       "note": "Проверено декодирование всех полученных растровых изображений и ICO, всех кадров/размеров, обоих WOFF и сохранённые цели CSS; байты ресурсов совпали с очищенной исходной сборкой. Отдельно проверены 39 файлов заглушек и инвентарь 117 HTML. Один файл имеет размер 1×1 пиксель. При декодировании одного шрифта отмечено предупреждение о двух лишних байтах post.stringData; проверка завершилась успешно. Это не браузерная проверка отрисовки или визуальное сравнение с оригиналами."
-    }
-  },
-  "previousReview": {
-    "appliedHtml": 93,
-    "nodes": 7881,
-    "changedSourceHash": 79,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 20,
-    "verifiedEditorialBundles": 29,
-    "verifiedEditorialPages": 58,
-    "verifiedEditorialNodes": 5213,
-    "failedEditorialBundles": 0,
-    "note": "В тематической сборке после пачки 46445807009 восстановлены все 29 редакторских пакетов. 93 из 113 HTML получили русскую редакцию, включая все 65 официальных HTML; 20 остаются японскими исходниками. Семь новых HTML-адресов содержат 688 узлов (127 повторены в HTTP/HTTPS-версии руководства). Это не весь портал, не подтверждение сохранности оригинальной графики и не публичные копии. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Один проверенный снимок 2ch содержит только первое сообщение и архивное ограничение доступа.",
-    "navigation": {
-      "localHtmlLinks": 708,
-      "missingLocalHtmlTargets": 0,
-      "conflictingEditions": 0,
-      "cleanedPages": 113,
-      "archiveSha256": "4c94af087c3bee874162be2014bd041301edadfe936a59681a2f6109c724553d",
-      "note": "Проверены существующие href на локальные HTML и отдельно якорные фрагменты; редакции сохраняют якоря и фрагментные ссылки очищенного исходника. Семь отсутствующих фрагментов проверены по сырым снимкам: шесть #favor на официальной странице и один #end на Game Watch отсутствуют уже в оригиналах. Не означает полной сохранности внешних сайтов.",
-      "fragmentLinks": 229,
-      "resolvedFragments": 222,
-      "missingFragments": 7,
-      "textFragmentDirectives": 0,
-      "pagesWithMissingFragments": 2
     },
-    "officialHtmlTranslated": 65,
-    "officialHtmlTotal": 65,
-    "visual": {
-      "imageElements": 2378,
-      "placeholderImages": 2257,
-      "pagesWithPlaceholders": 112,
-      "stylesheetLinks": 65,
-      "localAssetReferences": 2556,
-      "missingLocalAssetTargets": 0,
-      "emptyCssReferences": 255,
-      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
-    },
-    "workload": {
-      "sourceNodes": 17490,
-      "untranslatedNodes": 9609,
-      "untranslatedHtml": 20,
-      "limitedUntranslatedHtml": 1,
-      "limitedUntranslatedNodes": 41
-    },
-    "assetDecodeAudit": {
-      "version": 1,
-      "status": "offline-asset-decode-only",
-      "assemblySha256": "50b3196671104272f4015551acecb35ffb1be40421af93f32dc634033415cb06",
-      "reviewSha256": "4c94af087c3bee874162be2014bd041301edadfe936a59681a2f6109c724553d",
-      "pillow": "12.3.0",
-      "fontTools": "4.63.0",
-      "pages": 113,
-      "assets": 37,
-      "images": 26,
-      "onePixelImages": 1,
-      "fonts": 1,
-      "css": 10,
-      "placeholderFiles": 39,
-      "bytesChecked": 975913,
-      "note": "Проверены декодирование всех полученных растровых изображений и ICO, всех кадров/размеров, WOFF и сохранённые цели CSS; байты ресурсов совпали с очищенной исходной сборкой. Отдельно проверены 39 файлов заглушек и инвентарь 113 HTML. Один файл имеет размер 1×1 пиксель. Это не браузерная проверка отрисовки или визуальное сравнение с оригиналами."
-    },
-    "assembledHtml": 113,
-    "sourceRunId": "46445807009"
+    "assembledHtml": 117,
+    "sourceRunId": "46453778106"
   },
   "visualRecovery": {
     "officialHtmlChecked": 66,
@@ -204,14 +204,14 @@
   "reproducibility": {
     "version": 1,
     "sourcePackages": 22,
-    "editorialBundles": 31,
+    "editorialBundles": 32,
     "assemblyRuns": 2,
     "reviewRuns": 2,
     "assemblySha256": "3c78afcb7485cd373101b65459e8d7f70fa73f288d63aeb8dbab83a91a3a3941",
-    "reviewSha256": "24db505155278accec33bb33b0412811b234f0b407b495a97f856ecb20bdbac9",
+    "reviewSha256": "6b9988687aaa6fc00c228d28f6d32091508a0f439a953f202a96c5704031320d",
     "python": "3.13.5",
     "zlib": "1.3.1",
     "beautifulsoup": "4.14.3",
-    "note": "Два повторных запуска с одинаковыми входами в одном окружении дали побайтово одинаковые ZIP. Порядок исходных пакетов остаётся частью выбора снимка; версии Python, zlib и парсера могут влиять на результат. 22 исходных ZIP проверены по SHA-256; 31 редакторский пакет успешно восстановлен. Временная метка ZIP унифицирована и не является датой архивного снимка."
+    "note": "Два повторных запуска с одинаковыми входами в одном окружении дали побайтово одинаковые ZIP. Порядок исходных пакетов остаётся частью выбора снимка; версии Python, zlib и парсера могут влиять на результат. 22 исходных ZIP проверены по SHA-256; 32 редакторских пакета успешно восстановлены. После добавления Магоми исходная сборка не изменена, две сборки редакций совпали. Временная метка ZIP унифицирована и не является датой архивного снимка."
   }
 }
