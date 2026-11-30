@@ -2,7 +2,7 @@
 import argparse,hashlib,json,re,zipfile
 from pathlib import Path
 from bs4 import BeautifulSoup
-from archive_catalog import validate_catalog
+from archive_catalog import validate_catalog,official_route
 
 PAGE=re.compile(r'raw_import/[A-Za-z0-9._-]+/clean/pages/[a-f0-9]{24}\.html')
 def digest(data):
@@ -45,10 +45,11 @@ def extract(review_path,assembly):
                 title=' '.join(h.get_text(' ',strip=True).split()) if h else ''
             rows.append({'id':Path(path).stem,'title':(title or row['url'] or row['scope'])[:240],
                          'scope':row['scope'],'capture':row['capture'],'status':row['status'],
-                         'limited':bool(row.get('sourceLimit')),'placeholders':row['visual']['placeholderImages']})
+                         'limited':bool(row.get('sourceLimit')),'placeholders':row['visual']['placeholderImages'],
+                         'officialRoute':official_route(row['url'],row['scope'],bool(row.get('sourceLimit')))})
         if paths!={n for n in names if PAGE.fullmatch(n)}:
             raise ValueError('Review page inventory mismatch')
-    data={'version':1,'status':'local-archive-catalog-only','reviewSha256':sha,'pages':rows}
+    data={'version':2,'status':'local-archive-catalog-only','reviewSha256':sha,'pages':rows}
     if not validate_catalog(data,assembly)[0]:
         raise ValueError('Catalog is not current')
     return data
