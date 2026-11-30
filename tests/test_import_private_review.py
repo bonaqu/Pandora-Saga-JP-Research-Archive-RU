@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from build_private_review import build,choose,sha,visual_refs,review_index
+from build_private_review import build,choose,sha,visual_refs,review_index,source_limit,edition_workload
 from dom_translation import packet
 from assemble_wayback import file_hash
 
@@ -22,6 +22,21 @@ class ReviewTests(unittest.TestCase):
         self.assertIn('Изображения без явной заглушки: 1 / 3',s)
         self.assertIn('Русских редакций: 1 / 2',s)
         self.assertIn('Японский исходник',s)
+    def test_pending_workload_and_capture_evidence(self):
+        record={'requested':'http://kamome.2ch.net/test/read.cgi/net/1311407571/','sha256':'963fe99be61cb37faa4a09e7e4cb92277ea858879850937a15e7ac13f21a728e'}
+        self.assertEqual(source_limit(record),'first-post-only-archive-gate')
+        self.assertIsNone(source_limit({**record,'sha256':'different'}))
+        self.assertIsNone(source_limit({**record,'requested':'https://example.jp/'}))
+        def row(name,n,status,**extra):
+            return {'scope':'example.jp/','title':name,'url':'https://example.jp/'+name,'path':'raw_import/example/clean/pages/'+name+'.html','status':status,'sourceNodes':n,'capture':'20111122203815','visual':{'imageElements':0,'placeholderImages':0},**extra}
+        rows=[row('finished',10,'translated'),row('large',90,'no-compatible-edition'),row('small',5,'no-compatible-edition'),row('limited',1,'no-compatible-edition',sourceLimit=source_limit(record))]
+        self.assertEqual(edition_workload(rows),{'sourceNodes':106,'untranslatedNodes':96,'untranslatedHtml':3,'limitedUntranslatedHtml':1,'limitedUntranslatedNodes':1})
+        from bs4 import BeautifulSoup
+        doc=BeautifulSoup(review_index(rows),'html.parser')
+        self.assertEqual([x.get_text() for x in doc.select('#pending li a')],['small','large','limited'])
+        self.assertIn('20111122203815',doc.select_one('#pending').get_text())
+        self.assertIn('только первое сообщение',doc.select_one('#pending').get_text())
+        self.assertNotIn('finished',doc.select_one('#pending').get_text())
     def test_visual_refs(self):
         path='raw_import/example/clean/pages/a.html'
         data=b'<img src="../assets/missing.svg" data-archive-missing="true"><img src="../assets/real.png" srcset="../assets/real.png 2x"><link rel="stylesheet" href="../assets/main.css"><div style="background:url(\'\')"></div>'
@@ -79,6 +94,7 @@ class ReviewTests(unittest.TestCase):
                 self.assertEqual(report['visual']['missingLocalAssetTargets'],0)
                 self.assertEqual(report['visual']['imageElements'],1)
                 self.assertEqual(report['visual']['placeholderImages'],0)
+                self.assertEqual(report['workload'],{'sourceNodes':2,'untranslatedNodes':0,'untranslatedHtml':1,'limitedUntranslatedHtml':0,'limitedUntranslatedNodes':0})
                 with ZipFile(out) as z:
                     self.assertIn('Перевод',z.read(prefix+f'pages/{a}.html').decode())
                     self.assertIn('href="'+b+'.html"',z.read(prefix+f'pages/{a}.html').decode())
