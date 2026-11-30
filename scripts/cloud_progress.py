@@ -81,6 +81,10 @@ def build_cloud_progress(root,ready,put,page,esc):
         if workload:
             body+=table([('Японские узлы в доступных исходниках сборки',workload['sourceNodes']),('Узлы без применённой русской редакции',workload['untranslatedNodes']),('Из них на проверенных ограниченных снимках',workload['limitedUntranslatedNodes']),('Ограниченные снимки без редакции',workload['limitedUntranslatedHtml'])])
             body+='<p>Узлы считаются в полученных HTML, включая навигацию и текстовые атрибуты. Это объём доступного текста, а не процент восстановления всего исторического сайта; отсутствующий в снимке текст не учитывается.</p>'
+        asset_audit=review.get('assetDecodeAudit')
+        if asset_audit:
+            body+=table([('Полученные изображения и ICO с проверенным декодированием',asset_audit['images']),('Из них 1×1 пиксель',asset_audit['onePixelImages']),('Декодированные шрифты',asset_audit['fonts']),('Проверенные CSS',asset_audit['css']),('Файлы заглушек',asset_audit['placeholderFiles'])])
+            body+='<p>'+esc(asset_audit['note'])+'</p>'
         visuals=review.get('visual')
         if visuals:
             body+=table([('Элементы изображений в HTML',visuals['imageElements']),('Из них с заглушкой',visuals['placeholderImages']),('HTML с заглушками',visuals['pagesWithPlaceholders']),('Подключения CSS в HTML',visuals['stylesheetLinks']),('Проверено локальных ссылок на ресурсы',visuals['localAssetReferences']),('Отсутствующие локальные цели ресурсов',visuals['missingLocalAssetTargets']),('Пустые ссылки CSS',visuals['emptyCssReferences'])])

@@ -80,6 +80,23 @@
       "untranslatedHtml": 21,
       "limitedUntranslatedHtml": 1,
       "limitedUntranslatedNodes": 41
+    },
+    "assetDecodeAudit": {
+      "version": 1,
+      "status": "offline-asset-decode-only",
+      "assemblySha256": "08df5fa88b9abedbab2e1f99b60d323d5cfc8a705e4dc457c60cb2aec2b62e6b",
+      "reviewSha256": "44ddc9fa18ce693132832581787763418b7b94de95cf640676b7a921674dab42",
+      "pillow": "12.3.0",
+      "fontTools": "4.63.0",
+      "pages": 106,
+      "assets": 35,
+      "images": 25,
+      "onePixelImages": 1,
+      "fonts": 1,
+      "css": 9,
+      "placeholderFiles": 38,
+      "bytesChecked": 967410,
+      "note": "Проверены декодирование всех полученных растровых изображений и ICO, всех кадров/размеров, WOFF и сохранённые цели CSS; байты ресурсов совпали с очищенной исходной сборкой. Отдельно проверены 38 файлов заглушек и инвентарь 106 HTML. Один файл имеет размер 1×1 пиксель. Это не браузерная проверка отрисовки или визуальное сравнение с оригиналами."
     }
   },
   "previousReview": {
