@@ -92,6 +92,8 @@ def build_cloud_progress(root,ready,put,page,esc):
         navigation=review.get('navigation')
         if navigation:
             body+=table([('Проверено локальных переходов HTML',navigation['localHtmlLinks']),('Отсутствующие локальные цели',navigation['missingLocalHtmlTargets']),('Конфликтующие редакции',navigation['conflictingEditions'])])
+            if 'fragmentLinks' in navigation:
+                body+=table([('Якорные переходы',navigation['fragmentLinks']),('Разрешённые фрагменты',navigation['resolvedFragments']),('Отсутствующие фрагменты',navigation['missingFragments']),('HTML с отсутствующими фрагментами',navigation['pagesWithMissingFragments']),('Текстовые директивы без проверки',navigation['textFragmentDirectives'])])
             body+='<p>'+esc(navigation['note'])+'</p>'
         if 'verifiedEditorialBundles' in review:
             body+=table([('Проверено зашифрованных редакторских пакетов',review['verifiedEditorialBundles']),('Восстановлено страниц из этих пакетов',review['verifiedEditorialPages']),('Проверено узлов в пакетах',review['verifiedEditorialNodes']),('Ошибок восстановления пакетов',review['failedEditorialBundles'])])
