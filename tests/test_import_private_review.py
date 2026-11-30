@@ -39,13 +39,23 @@ class ReviewTests(unittest.TestCase):
         def row(name,n,status,**extra):
             return {'scope':'example.jp/','title':name,'url':'https://example.jp/'+name,'path':'raw_import/example/clean/pages/'+name+'.html','status':status,'sourceNodes':n,'capture':'20111122203815','visual':{'imageElements':0,'placeholderImages':0},**extra}
         rows=[row('finished',10,'translated'),row('large',90,'no-compatible-edition'),row('small',5,'no-compatible-edition'),row('limited',1,'no-compatible-edition',sourceLimit=source_limit(record))]
-        self.assertEqual(edition_workload(rows),{'sourceNodes':106,'untranslatedNodes':96,'untranslatedHtml':3,'limitedUntranslatedHtml':1,'limitedUntranslatedNodes':1})
+        self.assertEqual(edition_workload(rows),{'sourceNodes':106,'untranslatedNodes':96,'untranslatedHtml':3,'limitedUntranslatedHtml':1,'limitedUntranslatedNodes':1,'limitedTranslatedHtml':0,'limitedTranslatedNodes':0})
         from bs4 import BeautifulSoup
         doc=BeautifulSoup(review_index(rows),'html.parser')
         self.assertEqual([x.get_text() for x in doc.select('#pending li a')],['small','large','limited'])
         self.assertIn('20111122203815',doc.select_one('#pending').get_text())
         self.assertIn('только первое сообщение',doc.select_one('#pending').get_text())
         self.assertNotIn('finished',doc.select_one('#pending').get_text())
+        gated={'requested':'http://eritto.blog25.fc2.com/','sha256':'aaeae179d7836c7d319d40ad5f770d0935019cafd64e215cd0d79c5d0fab2df3'}
+        self.assertEqual(source_limit(gated),'password-gated-entry')
+        self.assertIsNone(source_limit({**gated,'sha256':'other'}))
+        translated=[row('archive-gate',41,'translated',sourceLimit=source_limit(record)),row('password-gate',216,'translated',sourceLimit=source_limit(gated))]
+        self.assertEqual(edition_workload(translated),{'sourceNodes':257,'untranslatedNodes':0,'untranslatedHtml':0,'limitedUntranslatedHtml':0,'limitedUntranslatedNodes':0,'limitedTranslatedHtml':2,'limitedTranslatedNodes':257})
+        index=BeautifulSoup(review_index(translated),'html.parser')
+        self.assertEqual(index.get_text().count('Русская редакция доступного текста — ограниченный снимок'),2)
+        self.assertIn('закрытый паролем',index.get_text())
+        self.assertIn('только первое сообщение',index.get_text())
+        self.assertFalse(index.select('#pending li'))
     def test_visual_refs(self):
         path='raw_import/example/clean/pages/a.html'
         data=b'<img src="../assets/missing.svg" data-archive-missing="true"><img src="../assets/real.png" srcset="../assets/real.png 2x"><link rel="stylesheet" href="../assets/main.css"><div style="background:url(\'\')"></div>'
@@ -103,7 +113,7 @@ class ReviewTests(unittest.TestCase):
                 self.assertEqual(report['visual']['missingLocalAssetTargets'],0)
                 self.assertEqual(report['visual']['imageElements'],1)
                 self.assertEqual(report['visual']['placeholderImages'],0)
-                self.assertEqual(report['workload'],{'sourceNodes':2,'untranslatedNodes':0,'untranslatedHtml':1,'limitedUntranslatedHtml':0,'limitedUntranslatedNodes':0})
+                self.assertEqual(report['workload'],{'sourceNodes':2,'untranslatedNodes':0,'untranslatedHtml':1,'limitedUntranslatedHtml':0,'limitedUntranslatedNodes':0,'limitedTranslatedHtml':0,'limitedTranslatedNodes':0})
                 with ZipFile(out) as z:
                     self.assertIn('Перевод',z.read(prefix+f'pages/{a}.html').decode())
                     self.assertIn('href="'+b+'.html"',z.read(prefix+f'pages/{a}.html').decode())

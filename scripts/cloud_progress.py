@@ -119,6 +119,9 @@ def build_cloud_progress(root,ready,put,page,esc):
         workload=review.get('workload')
         if workload:
             body+=table([('Японские узлы в доступных исходниках сборки',workload['sourceNodes']),('Узлы без применённой русской редакции',workload['untranslatedNodes']),('Из них на проверенных ограниченных снимках',workload['limitedUntranslatedNodes']),('Ограниченные снимки без редакции',workload['limitedUntranslatedHtml'])])
+            if 'limitedTranslatedHtml' in workload:
+                body+=table([('Ограниченные снимки с редакцией доступного текста',workload['limitedTranslatedHtml']),('Обработанные узлы этих снимков',workload['limitedTranslatedNodes'])])
+                body+='<p>Редактура доступного текста не восстанавливает скрытые записи, недоступные ответы или полную тему.</p>'
             body+='<p>Узлы считаются в полученных HTML, включая навигацию и текстовые атрибуты. Это объём доступного текста, а не процент восстановления всего исторического сайта; отсутствующий в снимке текст не учитывается.</p>'
         asset_audit=review.get('assetDecodeAudit')
         if asset_audit:
