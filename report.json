@@ -22,10 +22,10 @@
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 72,
   "navigationPrioritized": 19,
-  "requests": 2,
+  "requests": 0,
   "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "CDX HTTP 503; stopped safely",
+  "stop": "archive service cooldown (HTTP 503); no requests before epoch 1796049860.933182",
   "queueBefore": 2399,
   "queueAfter": 2399,
   "statusCounts": {
