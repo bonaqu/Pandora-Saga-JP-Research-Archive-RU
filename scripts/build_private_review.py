@@ -16,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote
 from bs4 import BeautifulSoup
 from assemble_wayback import member, file_hash, MAX_RECORD, MAX_TOTAL
 from dom_translation import packet, apply, rebase_packet
@@ -132,6 +132,39 @@ def visual_refs(data,path,is_css=False):
                 for value in css_refs(t.get_text()):add(value,True)
     return refs,stats
 
+def fragment_info(data,path):
+    """Ordinary HTML fragment navigation; do not invent missing anchor IDs."""
+    doc=BeautifulSoup(data,'html.parser')
+    anchors={str(t['id']) for t in doc.find_all(id=True)}
+    anchors.update(str(t['name']) for t in doc.select('a[name]'))
+    links=[]
+    for tag in doc.select('a[href]'):
+        ref=urlsplit(tag['href'])
+        if not ref.fragment:continue
+        if ref.scheme or ref.netloc or ref.path.startswith('/'):
+            raise ValueError('Unexpected external fragment navigation')
+        target=posixpath.normpath(posixpath.join(posixpath.dirname(path),ref.path)) if ref.path else path
+        links.append((target,unquote(ref.fragment)))
+    return anchors,links
+
+def audit_fragments(info):
+    result={'fragmentLinks':0,'resolvedFragments':0,'missingFragments':0,'textFragmentDirectives':0,'pagesWithMissingFragments':0}
+    missing={}
+    for page,(_,links) in sorted(info.items()):
+        unresolved=[]
+        for target,frag in links:
+            result['fragmentLinks']+=1
+            if ':~:' in frag:
+                result['textFragmentDirectives']+=1
+            elif target in info and (frag in info[target][0] or frag.lower()=='top'):
+                result['resolvedFragments']+=1
+            else:
+                unresolved.append({'target':target,'fragment':frag})
+                result['missingFragments']+=1
+        if unresolved:missing[page]=unresolved
+    result['pagesWithMissingFragments']=len(missing)
+    return result,missing
+
 def source_limit(record):
     """Explicit reviewed capture evidence, not inferred completeness of other pages."""
     if (record.get('requested')=='http://kamome.2ch.net/test/read.cgi/net/1311407571/' and
@@ -167,7 +200,7 @@ def review_index(rows):
             v=row['visual']
             name=html.escape(row.get('title') or row['url'])
             url=html.escape(row['url'])
-            links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+name+'</a> <span class="status">'+label+'</span><small>'+url+' · Изображения без явной заглушки: '+str(v['imageElements']-v['placeholderImages'])+' / '+str(v['imageElements'])+' · Снимок: '+html.escape(row.get('capture','') or 'не указан')+' · Исходных японских узлов: '+str(row.get('sourceNodes',0))+'</small></li>')
+            links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+name+'</a> <span class="status">'+label+'</span><small>'+url+' · Изображения без явной заглушки: '+str(v['imageElements']-v['placeholderImages'])+' / '+str(v['imageElements'])+' · Снимок: '+html.escape(row.get('capture','') or 'не указан')+' · Исходных японских узлов: '+str(row.get('sourceNodes',0))+(' · Отсутствующих фрагментов переходов: '+str(len(row['missingFragments'])) if row.get('missingFragments') else '')+'</small></li>')
         sections.append('<details'+(' open' if scope=='pandorasaga.com/' else '')+'><summary>'+html.escape(scope)+' — '+str(done)+' / '+str(len(items))+' HTML с редакцией</summary><ul>'+''.join(links)+'</ul></details>')
     done=sum(x['status']=='translated' for x in rows)
     return ('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Закрытая проверка Pandora Saga</title><style>body{font:16px/1.6 sans-serif;max-width:1000px;margin:2em auto;padding:0 1em;color:#20242a}details{border:1px solid #ccc;border-radius:8px;margin:.75em 0;padding:.6em 1em}summary{cursor:pointer;font-weight:bold}li{overflow-wrap:anywhere;margin:.7em 0}small{display:block;color:#555}.status{font-size:.85em;color:#4a4a4a}</style><h1>Закрытая проверка Pandora Saga</h1><p>Это индекс локальной проверки, не опубликованные копии. Русских редакций: '+str(done)+' / '+str(len(rows))+' HTML. Отсутствие заглушки не подтверждает полное восстановление оформления.</p><p><a href="#pending">К очереди редакций</a></p>'+queue_html+''.join(sections)+'</html>')
@@ -182,7 +215,7 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                 for n in z.namelist():
                     if re.search(r'/translation-packets/[0-9a-f]{24}\.json$',n):
                         packets[Path(n).stem].append((json.loads(member(z,n,MAX_RECORD)),None,'legacy'))
-        rows=[];total=0;links=[];asset_refs=[];asset_paths=set();css_empty=0
+        rows=[];total=0;links=[];asset_refs=[];asset_paths=set();css_empty=0;fragment_data={}
         with ZipFile(assembly) as z,ZipFile(stage/'review.zip','w',ZIP_DEFLATED) as out:
             ar=json.loads(member(z,'raw_import/assembly-report.json',MAX_RECORD))
             for inp in ar['inputs']:
@@ -211,6 +244,9 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                             pack,used,label,changed,_=match
                             dest=stage/'translated.html';apply(src,pack,dest);data=dest.read_bytes()
                             row.update(nodes=len(pack['entries']),edition=label,changedSourceHash=changed,reviewedDoubleCr=used)
+                        fragment_data[row['path']]=fragment_info(data,row['path'])
+                        if fragment_data[row['path']]!=fragment_info(src.read_bytes(),row['path']):
+                            raise ValueError('Edition changed source fragment navigation')
                         row['outputSha256']=sha(data);rows.append(row)
                         refs,visual=visual_refs(data,row['path']);asset_refs.extend(refs);row['visual']=visual
                         row['scope']=m.get('scope') or urlsplit(row['url']).netloc
@@ -241,6 +277,10 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
             visuals={k:sum(r['visual'][k] for r in rows) for k in ('imageElements','placeholderImages','stylesheetLinks','emptyCssReferences')}
             visuals.update(localAssetReferences=len(asset_refs),missingLocalAssetTargets=missing_assets,pagesWithPlaceholders=sum(r['visual']['placeholderImages']>0 for r in rows),emptyCssReferences=visuals['emptyCssReferences']+css_empty)
             report={'version':1,'visual':visuals,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
+            fragments,missing_fragments=audit_fragments(fragment_data)
+            report['navigation'].update(fragments)
+            for row in rows:
+                if row['path'] in missing_fragments:row['missingFragments']=missing_fragments[row['path']]
             report['workload']=edition_workload(rows)
             out.writestr('review-manifest.json',json.dumps(report,ensure_ascii=False,indent=2))
             # Keep review navigation separate from the archived pages.
