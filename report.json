@@ -20,56 +20,35 @@
     "removedUnverifiedDiscoveries": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 61,
+  "visualPrioritized": 57,
   "fanVisualPrioritized": 39,
   "navigationPrioritized": 17,
   "requests": 45,
-  "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 4,
+  "priorityReplayBeforeIndex": 2,
+  "availabilityChecks": 3,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 2728,
-  "queueAfter": 2821,
+  "queueBefore": 2821,
+  "queueAfter": 2972,
   "statusCounts": {
-    "accepted": 216,
-    "retry": 587,
+    "accepted": 221,
+    "retry": 618,
     "rejected-language": 6,
     "unresolved": 17,
     "rejected-topic": 14,
-    "pending": 1981
+    "pending": 2096
   },
   "acceptedThisRun": {
-    "image": 9,
-    "html": 1
+    "image": 2,
+    "html": 3
   },
-  "cleanPages": 1,
+  "cleanPages": 3,
   "verifiedScopes": 43,
   "cdxComplete": 11,
-  "cdxChecked": 101,
+  "cdxChecked": 103,
   "cleanup": [
     {
-      "site": "feireng.blog.fc2.com--63531915",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "pandorasaga.blog.jp--a1650c45",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
       "site": "pandorasaga.com--3a38b18f",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 5,
-      "generation": "clean"
-    },
-    {
-      "site": "www.4gamer.net-games-042-G004203--1897d4da",
       "status": "cleaned",
       "pages": 0,
       "files": 2,
@@ -78,90 +57,55 @@
     {
       "site": "www.zoome.jp--8bc02114",
       "status": "cleaned",
-      "pages": 1,
-      "files": 1,
+      "pages": 3,
+      "files": 3,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://pandorasaga.com/img/index/index_whats_pnd.gif",
+      "url": "https://pandorasaga.com/img/fansite_img/180.gif",
       "format": "image",
-      "capture": "20101127094459",
-      "sha256": "c35a2a9616884ed0df291f66f5a71df51cbf4d0cf88fba5398febcecc8b229ae",
-      "bytes": 8533
+      "capture": "20101128010006",
+      "sha256": "7d5c98505ea62c6fb545eb74338bfa3ddfb65bd88a95e7dd6b81ee99acb88bf9",
+      "bytes": 6655
     },
     {
-      "url": "https://pandorasaga.com/img/index/index_mainte.gif",
-      "format": "image",
-      "capture": "20101127093657",
-      "sha256": "cb96dc30ca36bbef5ef92e4781c00e9765b49c8b9bc614a11f7615088e469ccb",
-      "bytes": 14329
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/index_start_game.gif",
-      "format": "image",
-      "capture": "20130501125935",
-      "sha256": "6984e90db2cbdad741768a578cd0754a0b551e8d80ac8b72339fd54fb9e00a70",
-      "bytes": 7378
-    },
-    {
-      "url": "https://pandorasaga.com/img/index/index_diary.gif",
-      "format": "image",
-      "capture": "20101127094204",
-      "sha256": "875c9db4d47dcbc1c2375610536cd7bba7262d1051f014b8b5be682a916b8dfa",
-      "bytes": 7735
-    },
-    {
-      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
-      "format": "image",
-      "capture": "20140901102258",
-      "sha256": "b376d71d90353d118e7396b4312c1136cb0fe9a06b2b6587f5ce75a279eb5ab8",
-      "bytes": 3071
-    },
-    {
-      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/b/2/b2e612dc.jpg",
-      "format": "image",
-      "capture": "20210115083722",
-      "sha256": "909f9b32f7c7d50e1e6ef836132028e07af0f8b32a02a12bf561db61dcc4fa12",
-      "bytes": 24610
-    },
-    {
-      "url": "http://www.4gamer.net/image/line_solid_786.gif",
-      "format": "image",
-      "capture": "20071003144016",
-      "sha256": "f0c2c90cc002a8369d8ac61682c785746ebeb32d76fdf301127c6d7ed26e8fb0",
-      "bytes": 111
-    },
-    {
-      "url": "http://www.4gamer.net/image/bg_leftmenu_score_title_off.gif",
-      "format": "image",
-      "capture": "20100511050446",
-      "sha256": "f78db0a0fb9dd7501da744c6bfac9d4825599a0c7eaf464703b072ce7cc4189f",
-      "bytes": 2572
-    },
-    {
-      "url": "http://pandorasaga.com/img/beginner/beginner_ha.jpg",
-      "format": "image",
-      "capture": "20101127205351",
-      "sha256": "5ec4e276cd6bdff730c8e34d93a26ba1c0038ccd85355a5eabe341d6098a5a5a",
-      "bytes": 10674
-    },
-    {
-      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga",
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23",
       "format": "html",
-      "capture": "20100226132955",
-      "sha256": "9aa3f361e197d678f1c1dbb7526083dc378f3e2c32a829cdba7f7f463c5ff43d",
-      "bytes": 47587
+      "capture": "20100308202938",
+      "sha256": "a0bde3b32c38103a11f07450059d3862aeee00a938f343b571b46f746fd819d0",
+      "bytes": 57528
+    },
+    {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23&tag_id=897&order=1",
+      "format": "html",
+      "capture": "20110823133732",
+      "sha256": "71d4a582959d46371f9d13807f40d1d0446217e3567150901f1fbccab219c2f0",
+      "bytes": 36060
+    },
+    {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23&tag_id=846&order=1",
+      "format": "html",
+      "capture": "20110907092633",
+      "sha256": "1562f29db9b24b27b429a63c35d4f14ad718a762d6d4a5ca6bada6869ce197c3",
+      "bytes": 187659
+    },
+    {
+      "url": "https://pandorasaga.com/img/screen_shot_img/113.jpg",
+      "format": "image",
+      "capture": "20101127142442",
+      "sha256": "34ff5b65f5c457fd6db328b52db76b55fa42624d5eba70e16261d6afeb6b5da3",
+      "bytes": 125638
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "46535808834",
+  "sealedRun": "46539286842",
   "sealedParts": 1,
-  "sealedBytes": 187699,
+  "sealedBytes": 346034,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "6c5c2a898967dd5e7456d97e0a1678ae6d79a77eb0c03cd3e55e258cadbd21ee"
+  "stateSha256": "144cafe778d62d135376f292532c54c7ed8e17882481128e9ff06f7c2749ada1"
 }
