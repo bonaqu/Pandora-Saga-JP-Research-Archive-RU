@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "sourceRun": "46426144618",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "publicFullTranslationsAdded": 0,
+  "pages": [
+    {
+      "id": "8a2b80c36fce946c9ba46638",
+      "title": "Концепт-арт: доспехи",
+      "sourceUrl": "http://pandorasaga.com/community/community3_4c.html",
+      "capture": "20101128040617",
+      "sourceRun": "46426144618",
+      "rawSha256": "b8ee86f29a0e381cb4ac86be6ca36ce53757bdbba077c87f87c9c555807bfcb7",
+      "cleanSha256": "5a4ff9fae845e186b0a8e4d595b23f1457129fb24918b32cae07f3e70c42593f",
+      "translatedSha256": "5034c6cf47767675d62320de2d8b79164215574e016ba648c298d89496ffaf02",
+      "nodes": 30,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 15,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "228143f979edae1a1af2633c",
+      "title": "Часто задаваемые вопросы — платные услуги",
+      "sourceUrl": "http://pandorasaga.com/support/support1_5.html",
+      "capture": "20101128043051",
+      "sourceRun": "46426144618",
+      "rawSha256": "13b7500d90e82d44854843a3dfbcac97b4a73ace7fa8b91fc2e1bff2d8211a3d",
+      "cleanSha256": "1d2848c5cc95624521d8f7d2dc7b72a0a0bc37710698118d423c435141195a46",
+      "translatedSha256": "0cd355ada7b0898fce1928522f516faebc7b8728b2d9d3a23fb7a5939c372f8a",
+      "nodes": 84,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 11,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "zipSha256": "eba9da97ca5c16f2acf76e539a259efc36c082435bd995bf618f60ee26fd711b",
+  "ciphertextSha256": "6b4b65609ae7a16df55f7b14bb3c9d705684c5d14e54bf7de72c6524eb118c60",
+  "ciphertextBytes": 3915
+}
