@@ -7,6 +7,8 @@ on:
       - 'scripts/cloud_wayback.py'
       - 'data/cloud-discovery-seeds.json'
       - 'data/confirmed-import-captures.json'
+      - 'scripts/seal_wayback.py'
+      - 'data/cloud-recipient-cert.pem'
   workflow_dispatch:
     inputs:
       batch:
@@ -47,7 +49,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/wayback-state" "$RUNNER_TEMP/wayback-raw"
           if git ls-remote --exit-code --heads origin raw-wayback-dump >/dev/null; then
-            git fetch --no-tags origin refs/heads/raw-wayback-dump
+            git fetch --depth=1 --no-tags origin refs/heads/raw-wayback-dump
             git show FETCH_HEAD:state.json > "$RUNNER_TEMP/wayback-state/state.json"
           fi
       - name: Verify optional private destination
@@ -73,11 +75,24 @@ jobs:
         shell: bash
         run: |
           flags=()
-          if [ "$PRIVATE_REPO" = true ] || [ "$PRIVATE_DEST" = true ]; then flags+=(--retain); fi
+          flags+=(--retain)
           python scripts/cloud_wayback.py --mode "$BATCH" --url "$CUSTOM_URL" \
             --budget "$BUDGET" --state "$RUNNER_TEMP/wayback-state/state.json" \
             --report "$RUNNER_TEMP/wayback-state/report.json" \
             --output "$RUNNER_TEMP/wayback-raw" --package "$RUNNER_TEMP/wayback-package.zip" "${flags[@]}"
+      - name: Seal source ZIP for ChatGPT recipient (public key only)
+        shell: bash
+        run: |
+          python scripts/seal_wayback.py seal --package "$RUNNER_TEMP/wayback-package.zip" --cert data/cloud-recipient-cert.pem \
+            --output "$RUNNER_TEMP/wayback-sealed" --run-id "$GITHUB_RUN_ID" \
+            --state "$RUNNER_TEMP/wayback-state/state.json" --report "$RUNNER_TEMP/wayback-state/report.json"
+      - name: Upload authenticated encrypted source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayback-sealed-${{ github.run_id }}
+          path: ${{ runner.temp }}/wayback-sealed/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Retain source package only in a private repository
         if: github.event.repository.private == true
         uses: actions/upload-artifact@v4
@@ -123,9 +138,14 @@ jobs:
           fi
           cp "$src/state.json" "$dump/state.json"
           if [ -f "$src/report.json" ]; then cp "$src/report.json" "$dump/report.json"; fi
-          printf '%s\n' 'Cloud crawler checkpoint; public branch contains metadata only. No raw HTML, no translation packets, no deploy workflow.' > "$dump/README.md"
+          printf '%s\n' 'Cloud crawler checkpoint: metadata and authenticated ciphertext only. No plaintext raw HTML, no plaintext translation packets, no private key, no deploy workflow.' > "$dump/README.md"
           git -C "$dump" add -- state.json README.md
           if [ -f "$dump/report.json" ]; then git -C "$dump" add -- report.json; fi
+          if [ -f "$RUNNER_TEMP/wayback-sealed/manifest.json" ]; then
+            mkdir -p "$dump/imports/run-$GITHUB_RUN_ID"
+            cp "$RUNNER_TEMP/wayback-sealed/"* "$dump/imports/run-$GITHUB_RUN_ID/"
+            git -C "$dump" add -- "imports/run-$GITHUB_RUN_ID"
+          fi
           if [ "$PRIVATE_REPO" = true ] && [ -f "$RUNNER_TEMP/wayback-package.zip" ]; then
             mkdir -p "$dump/imports"
             test "$(stat -c%s "$RUNNER_TEMP/wayback-package.zip")" -lt 94371840

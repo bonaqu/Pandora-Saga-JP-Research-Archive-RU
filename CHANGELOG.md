@@ -1,3 +1,8 @@
+## PR #41 — encrypted cloud handoff without PC
+
+- Seal full source ZIPs with a pinned public recipient certificate (CMS AES-256-GCM, RSA OAEP SHA-256); persist authenticated ciphertext in raw-wayback-dump and Actions artifacts. Private key never committed.
+- Requeue successful but previously ephemeral captures, enforce 64 MiB raw batch budget, verify decrypt/tamper regression.
+
 ## PR #40 — confirmed snapshots and scope isolation
 
 - Reuse 47 exact capture dates supplied by the user; 8 additional search-derived candidate addresses; isolate multi-topic sites and forum threads; allow post-service Japanese archive captures with separate label.

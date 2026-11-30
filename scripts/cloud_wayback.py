@@ -167,7 +167,7 @@ def run(args,fetch):
     seed_mode(state,args.mode,args.url)
     if args.retain:
         for q in state['queue'].values():
-            if q['status']=='accepted' and not q.get('retained'):q['status']='pending'
+            if q['status']=='accepted' and not q.get('retained'):q.update(status='pending',attempts=0,stamp=q.get('capture',q['stamp']),priority=min(q['priority'],2))
     initial=len(state['queue']);verified=set(state['verifiedScopes']);reports=[]
     # Persist all modes in one queue but constrain a targeted run to its selected scopes.
     selection=fresh_state();seed_mode(selection,args.mode,args.url)
@@ -185,6 +185,7 @@ def run(args,fetch):
     def capture(q):
         q['attempts']+=1
         raw,mime,charset,final,stamp,actual=fetch.get(replay(q))
+        if sum(x['bytes'] for x in reports)+len(raw)>64*1024*1024:raise StopImport('raw byte budget reached')
         if not within(actual,q['scope'],q['kind']):raise ValueError('redirect outside intended site')
         fmt,ext=classify(raw,mime,actual,q['kind'])
         if not ext:raise ValueError(fmt)
