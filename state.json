@@ -649,8 +649,11 @@
       "kind": "page",
       "provenance": "registry:284",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122130.355053
     },
     "fbd32924dc5925700fb45f16": {
       "url": "https://pandorasaga.com/beginner/beginner2_2.html",
@@ -659,8 +662,16 @@
       "kind": "page",
       "provenance": "registry:286",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/beginner/beginner2_2.html",
+      "capture": "20101127220451",
+      "format": "html",
+      "bytes": 12568,
+      "sha256": "bc86182f6b72b21cd137dc0bffb26348e0a4abe009919971b1babe7eefb0871c",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "1c2c0a9d9168d41db9993b31": {
       "url": "https://pandorasaga.com/beginner/beginner2_3.html",
@@ -762,8 +773,11 @@
       "kind": "page",
       "provenance": "registry:299",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122154.523072
     },
     "0a0d10d7352a95f25b91d45b": {
       "url": "https://pandorasaga.com/gamedata/gamedata4_3.html",
@@ -821,8 +835,16 @@
       "kind": "page",
       "provenance": "registry:315",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/gamedata/gamedata3_1.html",
+      "capture": "20101127224024",
+      "format": "html",
+      "bytes": 40504,
+      "sha256": "a5d7abd00ee3bfeb6435c1f9d7de13820e7425786e6fbe7d63df98bf8c2f3181",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "737ed9335f13fc73f259c783": {
       "url": "https://pandorasaga.com/gamedata/gamedata8_1.html",
@@ -966,8 +988,11 @@
       "kind": "page",
       "provenance": "registry:326",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122166.5957882
     },
     "f33bcd6c1c0ed7465253e629": {
       "url": "https://pandorasaga.com/gamedata/gamedata9_3.html",
@@ -976,8 +1001,11 @@
       "kind": "page",
       "provenance": "registry:327",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122268.0699291
     },
     "299fe7851156fe0f4401e424": {
       "url": "https://pandorasaga.com/buy_point.action",
@@ -1017,8 +1045,16 @@
       "kind": "page",
       "provenance": "registry:330",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/shop/shop1_2.html",
+      "capture": "20101127234747",
+      "format": "html",
+      "bytes": 8491,
+      "sha256": "cc9a5faa8e652f4f343c75c7a436299eb093fa7cbeecf5799cc8de196e24c28b",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "a3359aaae9450afae1e1632e": {
       "url": "https://pandorasaga.com/shop/shop1_3.html",
@@ -1053,8 +1089,16 @@
       "kind": "page",
       "provenance": "registry:333",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/mypage/mypage1_1.html",
+      "capture": "20101127232010",
+      "format": "html",
+      "bytes": 7928,
+      "sha256": "bf7d4541f1e5e373c47682bc9dd415460e5a1489e83d4edaeac9c637d4b57b2a",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "b0e4beea8c09ca8d1c2751a7": {
       "url": "https://pandorasaga.com/mypage/itembox_list.action",
@@ -1161,8 +1205,11 @@
       "kind": "page",
       "provenance": "registry:344",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122118.2757678
     },
     "5596be30ba869faf821de12f": {
       "url": "http://pandorasaga.com/community/enquete_list.action",
@@ -1184,8 +1231,16 @@
       "kind": "page",
       "provenance": "registry:346",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/support/support1_1.html",
+      "capture": "20101127220043",
+      "format": "html",
+      "bytes": 23077,
+      "sha256": "503dd79ea20e040b6a3b7429935eba2cbec935f11bfe7b7adab58d943a671644",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "91eefe5495cbbdee0d16644e": {
       "url": "https://pandorasaga.com/support/support5_1.html",
@@ -1282,8 +1337,11 @@
       "kind": "page",
       "provenance": "registry:379",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122255.9257717
     },
     "860a1bef45240939dbf9cc84": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=343",
@@ -1305,8 +1363,16 @@
       "kind": "page",
       "provenance": "registry:381",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "https://pandorasaga.com/top/information_detail.action?id=1674",
+      "capture": "20101128042434",
+      "format": "html",
+      "bytes": 20008,
+      "sha256": "f222142974a1ae0e953b16692e608da870482ecffc1d6e05d802b862ebadcb89",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "66200a18ac668adac040768e": {
       "url": "http://pandorasaga.com/gamedata/gamedata9_4.html",
@@ -1411,8 +1477,16 @@
       "kind": "page",
       "provenance": "registry:389",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "http://pandorasaga.com/community/screen_shot_list.action?page=7",
+      "capture": "20101127195029",
+      "format": "html",
+      "bytes": 10925,
+      "sha256": "19daec485ae9827c4cba7fd02e3851030bdca0b77c03a1ebbcdfec21d37d197a",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "263d994dbf6dd88dcebf7a9a": {
       "url": "http://pandorasaga.com/community/community3_4.html",
@@ -1447,8 +1521,11 @@
       "kind": "page",
       "provenance": "registry:392",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122292.2934763
     },
     "11a4d8b9a6088d288641b348": {
       "url": "http://pandorasaga.com/community/screen_shot_list.action?page=1",
@@ -1496,8 +1573,9 @@
       "kind": "page",
       "provenance": "registry:408",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "bf411b0f61d2a8de70d06990": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=124",
@@ -1519,8 +1597,11 @@
       "kind": "page",
       "provenance": "registry:410",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122202.825008
     },
     "bdcb37853975e58cc3ecfe8e": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=121",
@@ -1542,8 +1623,11 @@
       "kind": "page",
       "provenance": "registry:412",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122304.4508228
     },
     "e08457cbb814b65a1d0c0b17": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=117",
@@ -1552,8 +1636,11 @@
       "kind": "page",
       "provenance": "registry:413",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122190.7459435
     },
     "6b281698da6f3dd3c0b5a80f": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=114",
@@ -1619,8 +1706,9 @@
       "kind": "page",
       "provenance": "registry:443",
       "priority": 10,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "61f1a9a7948ebd73e37014fc": {
       "url": "https://pansagasinan.blog57.fc2.com/",
@@ -1872,11 +1960,18 @@
       "kind": "page",
       "provenance": "registry:063",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
+      "status": "accepted",
+      "attempts": 3,
       "availabilityChecked": true,
-      "availabilityHint": "20111008120406"
+      "availabilityHint": "20111008120406",
+      "actual": "http://yuzuru.2ch.net/test/read.cgi/mmoqa/1303439478/",
+      "capture": "20111008120406",
+      "format": "html",
+      "bytes": 193338,
+      "sha256": "95abc9a84bdf48e41b81d4bd8cbbeb26e87117cb6b8b45e03625336336920821",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "ebeae69efb358e99018a501b": {
       "url": "http://toki.2ch.net/test/read.cgi/mmo/1310296347/",
@@ -1896,11 +1991,18 @@
       "kind": "page",
       "provenance": "registry:065",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
+      "status": "accepted",
+      "attempts": 3,
       "availabilityChecked": true,
-      "availabilityHint": "20111122203815"
+      "availabilityHint": "20111122203815",
+      "actual": "http://kamome.2ch.net/test/read.cgi/net/1311407571/",
+      "capture": "20111122203815",
+      "format": "html",
+      "bytes": 4433,
+      "sha256": "963fe99be61cb37faa4a09e7e4cb92277ea858879850937a15e7ac13f21a728e",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "f404458724063c7f591cdcad": {
       "url": "http://kamome.2ch.net/test/read.cgi/net/1310523749/",
@@ -2283,8 +2385,12 @@
       "provenance": "registry:235",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796122040.688967
     },
     "1285d3e079f3d7166b3bb9f0": {
       "url": "http://www2.hp-ez.com/hp/glowmoon/page1",
@@ -2393,9 +2499,9 @@
       "kind": "page",
       "provenance": "registry:243",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "status": "rejected-topic",
+      "attempts": 3,
+      "reason": "no game evidence"
     },
     "33464ee46a76f8ef505d0942": {
       "url": "http://perlpink.blog121.fc2.com/",
@@ -2493,8 +2599,12 @@
       "provenance": "registry:249",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
-      "reason": "HTTP Error 404: Not Found"
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796122014.0437174
     },
     "aaedc4169d40b1cc88afa984": {
       "url": "http://mmosansaku.blog.fc2.com/",
@@ -2605,8 +2715,12 @@
       "provenance": "registry:256",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796121999.4699256
     },
     "7a98b70eff61311c2a3d8c0d": {
       "url": "http://virginia6.blog41.fc2.com/",
@@ -2616,10 +2730,12 @@
       "provenance": "registry:257",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
-      "reason": "HTTP Error 404: NOT FOUND",
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
       "availabilityChecked": true,
-      "availabilityHint": null
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796122026.1223645
     },
     "73bff697a7d00b97f3a7f5e6": {
       "url": "http://pansagakal.blog62.fc2.com/",
@@ -2809,11 +2925,13 @@
       "provenance": "registry:270",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
-      "reason": "HTTP Error 404: NOT FOUND",
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
       "availabilityChecked": true,
       "availabilityHint": null,
-      "externalAsset": false
+      "externalAsset": false,
+      "networkFailures": 1,
+      "retryAfter": 1796122052.7657585
     },
     "0918b3a844bce52dc250718b": {
       "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/",
@@ -2873,9 +2991,9 @@
       "kind": "page",
       "provenance": "registry:274",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
+      "status": "unresolved",
+      "attempts": 3,
+      "reason": "HTTP Error 404: NOT FOUND",
       "availabilityChecked": true,
       "availabilityHint": null
     },
@@ -2899,9 +3017,16 @@
       "kind": "page",
       "provenance": "registry:276",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 3,
+      "actual": "http://eritto.blog25.fc2.com/",
+      "capture": "20100218005756",
+      "format": "html",
+      "bytes": 31842,
+      "sha256": "aaeae179d7836c7d319d40ad5f770d0935019cafd64e215cd0d79c5d0fab2df3",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "5b625c9b029a0cdc0e224a7d": {
       "url": "http://pandora-saga.net/",
@@ -3069,9 +3194,9 @@
       "kind": "page",
       "provenance": "registry:367",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
+      "status": "unresolved",
+      "attempts": 3,
+      "reason": "HTTP Error 404: NOT FOUND",
       "availabilityChecked": true,
       "availabilityHint": null
     },
@@ -3108,11 +3233,18 @@
       "kind": "page",
       "provenance": "registry:377",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
+      "status": "accepted",
+      "attempts": 3,
       "availabilityChecked": true,
-      "availabilityHint": "20221204204735"
+      "availabilityHint": "20221204204735",
+      "actual": "https://pandorasaga.blog.jp/archives/18327328.html",
+      "capture": "20221204204735",
+      "format": "html",
+      "bytes": 44728,
+      "sha256": "feb73e6bcc9df8f152dd22c0c1601f770e4b13cfcb795914f4fdb2de887101eb",
+      "retained": true,
+      "period": "post-service-capture",
+      "retainedRun": "46403008043"
     },
     "933488183b29d365fe91767c": {
       "url": "https://pandorasaga.blog.jp/archives/18252539.html",
@@ -3182,7 +3314,8 @@
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "visualReferenceCount": 5
     },
     "08fa931d4125ea5ddc1e588e": {
       "url": "http://pandorasaga.com/img/main.css",
@@ -3193,7 +3326,8 @@
       "priority": 8,
       "status": "retry",
       "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "reason": "<urlopen error timed out>",
+      "visualReferenceCount": 5
     },
     "3eab2123eeb8e12cd338c190": {
       "url": "http://pandorasaga.com/img/other.css",
@@ -3206,7 +3340,8 @@
       "attempts": 1,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796120052.7066736
+      "retryAfter": 1796120052.7066736,
+      "visualReferenceCount": 5
     },
     "3195f5f372db994005ec1a9f": {
       "url": "http://pandorasaga.com/Scripts/AC_RunActiveContent.js",
@@ -3305,7 +3440,8 @@
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "visualReferenceCount": 5
     },
     "9414a79c1a4c79f62b51a4b0": {
       "url": "http://pandorasaga.com/beginner/beginner2_1.html",
@@ -3335,7 +3471,8 @@
       "priority": 8,
       "status": "retry",
       "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "reason": "<urlopen error timed out>",
+      "visualReferenceCount": 5
     },
     "47236472a947d5597c97cb00": {
       "url": "http://pandorasaga.com/community/community3_2.html",
@@ -3364,7 +3501,8 @@
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "visualReferenceCount": 5
     },
     "2dbee4ba05c728b179ff377e": {
       "url": "http://pandorasaga.com/beginner/beg_guide01.html",
@@ -3384,7 +3522,8 @@
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "visualReferenceCount": 5
     },
     "f8b0e208761fab2799bc41bc": {
       "url": "http://pandorasaga.com/img/index/index_mainte.gif",
@@ -3635,7 +3774,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796113718.6989813,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "59e540befd7c5b66ebdd3963": {
       "url": "https://pandorasaga.com/Scripts/AC_RunActiveContent.js",
@@ -3697,7 +3836,7 @@
       "status": "retry",
       "attempts": 1,
       "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "614b62d0568245d7c7410ec7": {
       "url": "https://pandorasaga.com/img/index/index_start_game.gif",
@@ -3711,7 +3850,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796113679.2705033,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "ac5f121f438e69701a88bc6a": {
       "url": "https://pandorasaga.com/img/index/index_tutorial.gif",
@@ -3725,7 +3864,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796113803.063495,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "e732a5cb3caf9791b2048409": {
       "url": "https://pandorasaga.com/img/index/index_guide.gif",
@@ -3739,7 +3878,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796113948.6399899,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "223b6f6e30d6a9e4f34c1a52": {
       "url": "https://pandorasaga.com/img/index/index_diary.gif",
@@ -3751,7 +3890,7 @@
       "status": "retry",
       "attempts": 1,
       "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "17c6402a57836ce60ba3dee0": {
       "url": "https://pandorasaga.com/img/index/index_mainte.gif",
@@ -3763,7 +3902,7 @@
       "status": "retry",
       "attempts": 1,
       "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "82f07e7a65fadb8b05664be4": {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata07.jpg",
@@ -3858,7 +3997,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796113747.6584334,
-      "visualReferenceCount": 25
+      "visualReferenceCount": 26
     },
     "f24e36349b9ad64d17bd4bc5": {
       "url": "https://pandorasaga.com/img/sub/go_back.jpg",
@@ -3869,7 +4008,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 25
+      "visualReferenceCount": 26
     },
     "bb38968cbe174edbb4062938": {
       "url": "https://pandorasaga.com/img/sub/go_next.jpg",
@@ -3883,7 +4022,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796113876.200534,
-      "visualReferenceCount": 25
+      "visualReferenceCount": 26
     },
     "21703122c9898ad66e2ad3ec": {
       "url": "https://pandorasaga.com/img/index/spacer.gif",
@@ -12597,9 +12736,12 @@
       "kind": "asset",
       "provenance": "internal:98145c679e2663889e587a24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122243.8514862
     },
     "b49a2f3a6e78aac0e9b8d72a": {
       "url": "https://stat100.ameba.jp/p_skin/ur_std_pf_default/css/skin.css",
@@ -12833,9 +12975,17 @@
       "kind": "asset",
       "provenance": "internal:0a00aad0dbd2513e915d8601",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://pandorasaga.blog.jp/site.css?_=20180802181445",
+      "capture": "20201219150946",
+      "format": "css",
+      "bytes": 10347,
+      "sha256": "d3227d7af4c4cfe9fe9b7624f1ea55d7f259409a2b60fb80f1a51d6941ce0474",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "0724234268ae807c43ca395f": {
       "url": "http://parts.blog.livedoor.jp/js/jquery-1.11.1.min.js",
@@ -16214,9 +16364,12 @@
       "kind": "asset",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122316.5544558
     },
     "e364e75753af5edc52a1a088": {
       "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.woff",
@@ -17713,9 +17866,12 @@
       "kind": "asset",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122214.9270477
     },
     "c0fc18e762358946dddacace": {
       "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
@@ -28182,7 +28338,6 @@
       "status": "accepted",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 38,
       "actual": "http://pandorasaga.com/img/sub.css",
       "capture": "20101127130313",
       "format": "css",
@@ -28224,10 +28379,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 38,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796120016.462225
+      "retryAfter": 1796120016.462225,
+      "visualReferenceCount": 42
     },
     "cc3a14760d58364820a912b5": {
       "url": "http://pandorasaga.com/Scripts/iepngfix.htc",
@@ -28250,7 +28405,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "f3bf41cce1e4c6097a96563a": {
       "url": "http://pandorasaga.com/img/index/bg_line.png",
@@ -28262,7 +28417,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "d45cedc0e3fff705fc96870f": {
       "url": "http://pandorasaga.com/img/index/bg_line.gif",
@@ -28274,7 +28429,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "394c3a468cfbb979e091b399": {
       "url": "http://pandorasaga.com/img/index/index_head_bg.gif",
@@ -28286,7 +28441,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "cc313fa500e3bace440ea0cb": {
       "url": "http://pandorasaga.com/img/index/index_top_bg.jpg",
@@ -28298,7 +28453,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "37e8518f4c5745104c0aa3f5": {
       "url": "http://pandorasaga.com/img/index/index_bottom_bg.jpg",
@@ -28310,7 +28465,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "e60e3d155738d7002ebf2d9b": {
       "url": "http://pandorasaga.com/img/index/main_left.jpg",
@@ -28322,7 +28477,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "b5c8a859bbad8405f9807128": {
       "url": "http://pandorasaga.com/img/index/index_info_main.gif",
@@ -28334,7 +28489,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "6e428b888d131c6d55b88223": {
       "url": "http://pandorasaga.com/img/index/index_info_top.gif",
@@ -28346,7 +28501,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "0e8e90d6624809ee2eea1c70": {
       "url": "http://pandorasaga.com/img/index/index_info_bottom.gif",
@@ -28358,7 +28513,6 @@
       "status": "accepted",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 38,
       "actual": "http://pandorasaga.com/img/index/index_info_bottom.gif",
       "capture": "20101127214113",
       "format": "image",
@@ -28378,7 +28532,6 @@
       "status": "accepted",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 38,
       "actual": "http://pandorasaga.com/img/index/logined_top.png",
       "capture": "20101127213645",
       "format": "image",
@@ -28398,7 +28551,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "2414603545b596c2fec596ab": {
       "url": "http://pandorasaga.com/img/index/right_top.png",
@@ -28410,10 +28563,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 38,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796120168.536138
+      "retryAfter": 1796120168.536138,
+      "visualReferenceCount": 42
     },
     "9442793dd9d482c9b83311b4": {
       "url": "http://pandorasaga.com/img/index/right_top.gif",
@@ -28425,7 +28578,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "0b340b925e327d9b6ea63491": {
       "url": "http://pandorasaga.com/img/index/right_chain.png",
@@ -28437,7 +28590,6 @@
       "status": "accepted",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 38,
       "actual": "http://pandorasaga.com/img/index/right_chain.png",
       "capture": "20101127214021",
       "format": "image",
@@ -28457,7 +28609,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "b8388aafa113257e6b5c133c": {
       "url": "http://pandorasaga.com/img/index/index_rightbn_head.gif",
@@ -28469,7 +28621,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "824efe0458202eb7deb2e60a": {
       "url": "http://pandorasaga.com/img/index/index_rightbn_foot.gif",
@@ -28481,7 +28633,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "7dab192dd92b9d10bdbc6087": {
       "url": "http://pandorasaga.com/img/index/index_rightbn_main.gif",
@@ -28493,7 +28645,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "e7c29fbf8de111c49df6ffc7": {
       "url": "http://pandorasaga.com/img/index/index_news_ber.jpg",
@@ -28505,7 +28657,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "34311128e8282392b473e581": {
       "url": "http://pandorasaga.com/img/index/index_event_ber.jpg",
@@ -28517,7 +28669,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "ca8b46e24d03956a219a5597": {
       "url": "http://pandorasaga.com/img/index/index_ss_ber.jpg",
@@ -28529,7 +28681,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "333994e803dfc8000ee3f5f1": {
       "url": "http://pandorasaga.com/img/sub/sub_mainbg.jpg",
@@ -28541,7 +28693,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "8a63b95fa4d711032dd3f49d": {
       "url": "http://pandorasaga.com/img/index/rss_info.gif",
@@ -28553,7 +28705,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "3a0cd0610a8433082d05895f": {
       "url": "http://pandorasaga.com/img/gungho/gu_menu_top.gif",
@@ -28565,7 +28717,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "a4e03dc3eabe968beae719dc": {
       "url": "http://pandorasaga.com/img/gungho/gu_menu_bg.jpg",
@@ -28577,7 +28729,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "aa8076161509295fce080074": {
       "url": "http://pandorasaga.com/img/gungho/gu_menu_bottom.jpg",
@@ -28589,7 +28741,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "visualReferenceCount": 38
+      "visualReferenceCount": 42
     },
     "d749894abd28c9e8d37a96f0": {
       "url": "http://pandorasaga.com/img/index/touroku.jpg",
@@ -28952,7 +29104,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "7e675adcdc22478ac78da99f": {
       "url": "http://pandorasaga.com/img/sub/sub_main_bottom.gif",
@@ -28963,7 +29116,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "c9c2f5903722d0b31faf6867": {
       "url": "http://pandorasaga.com/img/sub/sub_main_head.gif",
@@ -28974,7 +29128,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "d3fb82ae77f96c1ff336477c": {
       "url": "http://pandorasaga.com/img/sub/bg-breadcrumb.png",
@@ -28985,7 +29140,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "669d889f8082e8a532dcb702": {
       "url": "http://pandorasaga.com/img/sub/menu_under.gif",
@@ -28996,7 +29152,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "a2c4c8c2735839fb704b981a": {
       "url": "http://pandorasaga.com/img/sub/h2_back.jpg",
@@ -29007,7 +29164,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "aed3025665fb2ca73e758995": {
       "url": "http://pandorasaga.com/img/sub/topics_border.gif",
@@ -29018,7 +29176,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "19f16e5f00a4e7308745aba1": {
       "url": "http://pandorasaga.com/img/sub/topics_foot.gif",
@@ -29027,9 +29186,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "visualReferenceCount": 42,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122178.6801064
     },
     "77924b540f87000806ad7ed8": {
       "url": "http://pandorasaga.com/img/sub/attention.jpg",
@@ -29040,7 +29203,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "4f9c969e7d908c50a8fae69c": {
       "url": "http://pandorasaga.com/img/beginner/mainte.jpg",
@@ -29051,7 +29215,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "e27a9b4e21ba1c6007e0c028": {
       "url": "http://pandorasaga.com/img/beginner/q.jpg",
@@ -29062,7 +29227,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "e8e338390d112ca0d741fc2f": {
       "url": "http://pandorasaga.com/img/gamedata/race_human2.jpg",
@@ -29073,7 +29239,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "bfb81d84ff2a767c305c0159": {
       "url": "http://pandorasaga.com/img/gamedata/race_elf.jpg",
@@ -29084,7 +29251,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "33a70c50b3da2e21ada8eee3": {
       "url": "http://pandorasaga.com/img/gamedata/race_dwarf.jpg",
@@ -29095,7 +29263,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "8a4b1fd7104dde7e9012c230": {
       "url": "http://pandorasaga.com/img/gamedata/race_myrine.jpg",
@@ -29106,7 +29275,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "3064197853881ab21ddf9a69": {
       "url": "http://pandorasaga.com/img/gamedata/race_enkidu.jpg",
@@ -29115,9 +29285,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "visualReferenceCount": 42,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122280.1557379
     },
     "97f7b08cfc5ce96ee151d258": {
       "url": "http://pandorasaga.com/img/gamedata/race_lapin.jpg",
@@ -29128,7 +29302,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "41e1897f27f66d26ab0b0866": {
       "url": "http://pandorasaga.com/img/gamedata/job_warrior.jpg",
@@ -29139,7 +29314,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "c3f026b1e1366dd5a1d15f9a": {
       "url": "http://pandorasaga.com/img/gamedata/job_acolyte.jpg",
@@ -29150,7 +29326,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "558aac6003ff5af89202a55e": {
       "url": "http://pandorasaga.com/img/gamedata/job_scout.jpg",
@@ -29161,7 +29338,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "a97f93ae55655dccddd0a386": {
       "url": "http://pandorasaga.com/img/gamedata/job_mage.jpg",
@@ -29172,7 +29350,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "590d0c61aab499f6fd51aff0": {
       "url": "http://pandorasaga.com/img/whats/bg_story.jpg",
@@ -29183,7 +29362,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "a4ea29eab0b7766e9160e97f": {
       "url": "http://pandorasaga.com/img/beginner/beginner_top.jpg",
@@ -29194,7 +29374,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "1dd8e9d14b6c8acd28af684e": {
       "url": "http://pandorasaga.com/img/beginner/beginner_menu00.jpg",
@@ -29203,9 +29384,18 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "visualReferenceCount": 42,
+      "actual": "http://pandorasaga.com/img/beginner/beginner_menu00.jpg",
+      "capture": "20101127212420",
+      "format": "image",
+      "bytes": 22949,
+      "sha256": "f7491c772ea906a76a8a02757fdd207f46c95162639cab7b28b599f3ad9e756b",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46403008043"
     },
     "899a2b63b83d7255adadbf35": {
       "url": "http://pandorasaga.com/img/beginner/beginner_icon.jpg",
@@ -29216,7 +29406,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "165e12e2bc46b11976bb399f": {
       "url": "http://pandorasaga.com/img/beginner/beginner_come_top.jpg",
@@ -29225,9 +29416,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "visualReferenceCount": 42,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122106.2028332
     },
     "6cd5f83c02c21f6ad25c62f5": {
       "url": "http://pandorasaga.com/img/beginner/beginner_come.jpg",
@@ -29238,7 +29433,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "c54c23de519db1b66403ef3a": {
       "url": "http://pandorasaga.com/img/beginner/beginner_come_bottom.jpg",
@@ -29249,7 +29445,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "63cea93ad65253f592ae2bf8": {
       "url": "http://pandorasaga.com/img/beginner/beg_course_middle.jpg",
@@ -29260,7 +29457,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "a1db3671dc77f5e45c153014": {
       "url": "http://pandorasaga.com/img/beginner/beg_course_bottom.jpg",
@@ -29271,7 +29469,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "5736a9c9a0ea74be6e94f398": {
       "url": "http://pandorasaga.com/img/gamedata/soulSS.jpg",
@@ -29282,7 +29481,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 42
     },
     "09ae0607c03a9fb22043a8f2": {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata06.jpg",
@@ -29433,6 +29633,1461 @@
       "scope": "pandorasaga.com/",
       "kind": "asset",
       "provenance": "internal:51abdb9f5610ccebd40d3198",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bbb8eeea6d6cc263cb2e1f2a": {
+      "url": "http://eritto.blog25.fc2.com/template/armychain/style.css",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b6762ddfbe6646b16a20b424": {
+      "url": "http://eritto.blog25.fc2.com/style.css",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fc06619dd15a546d414bd450": {
+      "url": "http://eritto.blog25.fc2.com/blog-entry-99.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8f7f8c8363d130bdb2d395dd": {
+      "url": "http://blog-imgs-1-origin.fc2.com/image/clap/number/white/1.gif",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "390764536288ec91cb9622d2": {
+      "url": "http://eritto.blog25.fc2.com/blog-category-0.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2d349bfa1417a4fb16e18543": {
+      "url": "http://eritto.blog25.fc2.com/blog-entry-98.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "30df440c5a56b73a04a7025a": {
+      "url": "http://eritto.blog25.fc2.com/?entrypass&no=98",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bb7d8c907d3bf1ddcf826fab": {
+      "url": "http://eritto.blog25.fc2.com/?mode=friends",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b5de9816ecc96cc41ee062ce": {
+      "url": "http://eritto.blog25.fc2.com/blog-entry-97.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e9907638f1eb15d4c1183de5": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20100101_000108.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "da8eb2f520962977de7bbbf7": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20100101_000108s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f8977a5509156ad716cb8270": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_200235.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "81c9ec19d7bf6d0e88e966ce": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_200235s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3392b18859b545372312cedb": {
+      "url": "http://eritto.blog25.fc2.com/blog-entry-96.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "77bf9b9fb37d3e8cb16b50cf": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_033304.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "68ea5b4471550e4a943a753e": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_033304s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e7966f886e9a840cc56e7544": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091219_163741.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8f9304d00e082b89e0705e0e": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091219_163741s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a74d9ee51cd4e317e75f9a4f": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_025932.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "20b0603c26d6858e0449c7c4": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_025932s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2246fa595535ef8f4bc89a9b": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_025938.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "79dae9801c128f095fa99ec1": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_025938s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1fac486b5c414984c3972eb1": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_034257.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7b6b7be384ab0f27321c9d14": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_034257s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "32d912c6cbb78001bdae1ef5": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_032318.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "be74314f5cfd94698d03c1e5": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091231_032318s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6aac6e5c4d69302b62724458": {
+      "url": "http://blog-imgs-1-origin.fc2.com/image/clap/number/white/3.gif",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c402c578178a73988fe17b60": {
+      "url": "http://eritto.blog25.fc2.com/blog-entry-95.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7e180bdf7a76aaa04f3a6079": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091204_223333.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "69e2efbf26b9d0ac52a0955e": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091204_223333s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ef3225863f926f923af7e1e4": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091024_025626.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d17d90f2cf7f2100e19f983a": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091024_025626s.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "52a48e4582d7d5555dc64f4a": {
+      "url": "http://eritto.blog25.fc2.com/page-1.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "64ffdbf086160284519de501": {
+      "url": "http://blog-imgs-26.fc2.com/e/r/i/eritto/20080713163005.jpg",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3df8131439ce8c11b33a3acf": {
+      "url": "http://eritto.blog25.fc2.com/blog-date-201001.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d9e6e73687f551111a1192df": {
+      "url": "http://eritto.blog25.fc2.com/blog-date-201003.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "36a0f42cc8e879dd437dd6d1": {
+      "url": "http://eritto.blog25.fc2.com/blog-category-1.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b9411f663a3924dbf23024f4": {
+      "url": "http://eritto.blog25.fc2.com/blog-category-2.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cb0598eab51466afa90e44d7": {
+      "url": "http://eritto.blog25.fc2.com/blog-entry-19.html",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f4c636f02bf6ca44a3e101c1": {
+      "url": "http://eritto.blog25.fc2.com/i/image/janre.js",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "eb15a1d3922b17b0b1c7c029": {
+      "url": "http://search.fc2.com/fc2se.js",
+      "stamp": "20100218005756",
+      "scope": "eritto.blog25.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e33564ca7a2a27807d7c2373",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d6248694400f6bf30b0c3a5b": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091204_223333.jpg",
+      "stamp": "20100218005756",
+      "scope": "blog-imgs-32-origin.fc2.com/",
+      "kind": "page",
+      "provenance": "link:e33564ca7a2a27807d7c2373",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "68b3269f79020559b726af52": {
+      "url": "http://blog-imgs-32-origin.fc2.com/e/r/i/eritto/s-pnd_20091024_025626.jpg",
+      "stamp": "20100218005756",
+      "scope": "blog-imgs-32-origin.fc2.com/",
+      "kind": "page",
+      "provenance": "link:e33564ca7a2a27807d7c2373",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5d2a2d86dbf253bb0bd4347c": {
+      "url": "http://law0823.blog7.fc2.com/",
+      "stamp": "20100218005756",
+      "scope": "law0823.blog7.fc2.com/",
+      "kind": "page",
+      "provenance": "link:e33564ca7a2a27807d7c2373",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c162b9213812e6fce035ec35": {
+      "url": "http://touchychan.blog60.fc2.com/",
+      "stamp": "20100218005756",
+      "scope": "touchychan.blog60.fc2.com/",
+      "kind": "page",
+      "provenance": "link:e33564ca7a2a27807d7c2373",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1ee53f1fe0d3b4aa7a68d29b": {
+      "url": "http://pandorasaga.progoo.com/bbs/",
+      "stamp": "20100218005756",
+      "scope": "pandorasaga.progoo.com/",
+      "kind": "page",
+      "provenance": "link:e33564ca7a2a27807d7c2373",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cd6439d6e27f3af42dd29503": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/favicon.ico",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d20dc40537cc5126a264977e": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "725ea8bff4e9503d16b91eb3": {
+      "url": "https://parts.blog.livedoor.jp/css/template.css?v=2022022218",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e2fe7dfc1805c02293d86cc7": {
+      "url": "https://parts.blog.livedoor.jp/css/comment2/heart.css?v=20180704",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7e882d4505289d53d3130266": {
+      "url": "https://parts.blog.livedoor.jp/css/comment2/icon.css?v=20180704",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "95b3f164cbf0cf2b2e61cd33": {
+      "url": "http://pandorasaga.blog.jp/site.css?_=20200409120944",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d0ac77de5d806d2a2820b019": {
+      "url": "https://parts.blog.livedoor.jp/js/jquery-1.11.1.min.js",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4f91173f993eb4e31bdd47b5": {
+      "url": "https://parts.blog.livedoor.jp/js/emoji.js",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "cc795b4ee1508fa983bc053b": {
+      "url": "https://parts.blog.livedoor.jp/js/misc.js?v=20190710",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "671326dee6e98fa0a3e62c96": {
+      "url": "https://parts.blog.livedoor.jp/js/usr/import.js",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "799e3ddc27cdb668635231f0": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/3/3/33a480f5.jpg",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4a06b600bee90d13ea786f6f": {
+      "url": "https://parts.blog.livedoor.jp/js/c2.js?v=20191010",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "95d240b6978f8d5c5d091188": {
+      "url": "https://parts.blog.livedoor.jp/js/smartphone.js?v=20200824",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "603cfeccb5eb1f635f4a9ae7": {
+      "url": "http://pandorasaga.blog.jp/settings/header.js?v=20190705",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cceafb3a0c901b8e18ce4a37": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/c/0/c0eaeafc.jpg",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9f6ef6497a0a4d4b4032cd97": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/c/0/c0eaeafc-s.jpg",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "84d5b2fb0d2ada11cef1fef4": {
+      "url": "https://parts.blog.livedoor.jp/js/related_articles.js?t=20180221",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5f22e1a0dfbdacf33949fc17": {
+      "url": "https://parts.blog.livedoor.jp/js/comment_loop.js?t=20190710",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9f23f61e41a3fc784f856dc4": {
+      "url": "https://parts.blog.livedoor.jp/js/comment.0.2.js?v=20130430",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ea86719587164dc8462e1ed6": {
+      "url": "https://parts.blog.livedoor.jp/plugin/ldblog_calendar_plugin.js",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2396ad1561ea246bc0c685ae": {
+      "url": "https://parts.blog.livedoor.jp/img/usr/cmn/logo_blog_premium.png",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "96406d3c814698e5a92ebe47": {
+      "url": "https://t.blog.livedoor.jp/u.gif",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "54b43fd5058f1ede6738631e": {
+      "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e8612123ce889a6f5226d9d3": {
+      "url": "https://pdn.adingo.jp/p.js",
+      "stamp": "20221204204735",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:56dc2ebc526b33f96388a51f",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0e1049a5dc24ddab80d7d02c": {
+      "url": "http://www2.2ch.net/snow/index.js",
+      "stamp": "20111122203815",
+      "scope": "kamome.2ch.net/test/read.cgi/net/1311407571/",
+      "kind": "asset",
+      "provenance": "internal:e3e974753821ba60930e9546",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d9046728473219a87f379419": {
+      "url": "http://e.ofuda.cc/disp/1001000000010000/00813400.gif",
+      "stamp": "20111122203815",
+      "scope": "kamome.2ch.net/test/read.cgi/net/1311407571/",
+      "kind": "asset",
+      "provenance": "internal:e3e974753821ba60930e9546",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1d104250aaaa23805b322da4": {
+      "url": "http://ofuda.cc/",
+      "stamp": "20111122203815",
+      "scope": "ofuda.cc/",
+      "kind": "page",
+      "provenance": "link:e3e974753821ba60930e9546",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "71cf15122d4b0dbe0367a731": {
+      "url": "http://tubo.80.kg/tubo_and_maru.html",
+      "stamp": "20111122203815",
+      "scope": "tubo.80.kg/",
+      "kind": "page",
+      "provenance": "link:e3e974753821ba60930e9546",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b5d81c1b6e1ade2deae05c3d": {
+      "url": "http://www.monazilla.org/",
+      "stamp": "20111122203815",
+      "scope": "www.monazilla.org/",
+      "kind": "page",
+      "provenance": "link:e3e974753821ba60930e9546",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c1935a50f6ac59030c48200f": {
+      "url": "http://2ch.tora3.net/",
+      "stamp": "20111122203815",
+      "scope": "2ch.tora3.net/",
+      "kind": "page",
+      "provenance": "link:e3e974753821ba60930e9546",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5abb6d190ec9d246ebcee3b7": {
+      "url": "http://ime.nu/pandorasaga.com/",
+      "stamp": "20111122203815",
+      "scope": "ime.nu/",
+      "kind": "page",
+      "provenance": "link:e3e974753821ba60930e9546",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d40ac346725cde70e1b5ebf0": {
+      "url": "http://ime.nu/www6.uploader.jp/home/psaga/",
+      "stamp": "20111122203815",
+      "scope": "ime.nu/",
+      "kind": "page",
+      "provenance": "link:e3e974753821ba60930e9546",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "672bb6f3052ddc42ff252ff4": {
+      "url": "http://ime.nu/pandoras.wikiwiki.jp/",
+      "stamp": "20111122203815",
+      "scope": "ime.nu/",
+      "kind": "page",
+      "provenance": "link:e3e974753821ba60930e9546",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "39f8dfa74b5d9dd18ea2ccaf": {
+      "url": "http://kamome.2ch.net/test/read.cgi/net/1310196317/",
+      "stamp": "20111122203815",
+      "scope": "kamome.2ch.net/test/read.cgi/net/1310196317/",
+      "kind": "page",
+      "provenance": "link:e3e974753821ba60930e9546",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "88478f4da7cff4b3cd19d533": {
+      "url": "http://server.maido3.com/dso/",
+      "stamp": "20111122203815",
+      "scope": "server.maido3.com/",
+      "kind": "page",
+      "provenance": "link:e3e974753821ba60930e9546",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b73bd9a737918ce667c4b689": {
+      "url": "http://www2.2ch.net/snow/index.js",
+      "stamp": "20111008120406",
+      "scope": "yuzuru.2ch.net/test/read.cgi/mmoqa/1303439478/",
+      "kind": "asset",
+      "provenance": "internal:2adf336d7cddcaa9974acc5d",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1f816f3340e08de82b8feaee": {
+      "url": "http://e.ofuda.cc/disp/1001000000010000/00813400.gif",
+      "stamp": "20111008120406",
+      "scope": "yuzuru.2ch.net/test/read.cgi/mmoqa/1303439478/",
+      "kind": "asset",
+      "provenance": "internal:2adf336d7cddcaa9974acc5d",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1695b58cec20fb45a9b47992": {
+      "url": "http://ime.nu/www.rmtbrt.com/moneylist.php?gameid=49",
+      "stamp": "20111008120406",
+      "scope": "ime.nu/",
+      "kind": "page",
+      "provenance": "link:2adf336d7cddcaa9974acc5d",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c34b7d6e7b05c0888b5cae4f": {
+      "url": "https://pandorasaga.com/img/sub/ber_out07.jpg",
+      "stamp": "20101128042434",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:397b1a82b8053aeb4a805dd0",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6649dd430c77814c1b04d610": {
+      "url": "https://pandorasaga.com/img/info_type_img/3.gif",
+      "stamp": "20101128042434",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:397b1a82b8053aeb4a805dd0",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "afc3dfb8c6245c9f365c84a9": {
+      "url": "https://pandorasaga.com/img/sub/ber_shop04.jpg",
+      "stamp": "20101127234747",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:19b1f18a7c826deedebe78af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7a882e39a71f1507336e8b8d": {
+      "url": "https://pandorasaga.com/img/shop/p_buy0.jpg",
+      "stamp": "20101127234747",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:19b1f18a7c826deedebe78af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5a0e0f9476ac1c7f9aea52fd": {
+      "url": "https://pandorasaga.com/mileage_item_list.action",
+      "stamp": "20101127234747",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:19b1f18a7c826deedebe78af",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0e8aa834d4f0fda703fe83b0": {
+      "url": "https://parts.blog.livedoor.jp/css/template_6thgen.css",
+      "stamp": "20201219150946",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "css:94d2126586bf5262582e92e1",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796122142.4498787
+    },
+    "aec00fb18fbbf267f3b92e83": {
+      "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/bg_side.png",
+      "stamp": "20201219150946",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "css:94d2126586bf5262582e92e1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ebfdb9ea99e28fd4f9846077": {
+      "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/to_pagetop.png",
+      "stamp": "20201219150946",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "css:94d2126586bf5262582e92e1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "28fb54f4948abdaf28047f97": {
+      "url": "http://pandorasaga.com/img/screen_shot_img/48.JPG",
+      "stamp": "20101127195029",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d26ba21c91baacb58c0c9f74",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d0130426f59b27a56490ea48": {
+      "url": "http://pandorasaga.com/img/screen_shot_img/47.JPG",
+      "stamp": "20101127195029",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d26ba21c91baacb58c0c9f74",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4aee166af8c14a92507d3d31": {
+      "url": "http://pandorasaga.com/img/screen_shot_img/46.JPG",
+      "stamp": "20101127195029",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d26ba21c91baacb58c0c9f74",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7b287591eb3ba1da71c6e603": {
+      "url": "http://pandorasaga.com/img/screen_shot_img/45.JPG",
+      "stamp": "20101127195029",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d26ba21c91baacb58c0c9f74",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b79fcf4363d20fc4002d6166": {
+      "url": "http://pandorasaga.com/img/screen_shot_img/44.JPG",
+      "stamp": "20101127195029",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d26ba21c91baacb58c0c9f74",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fe0e00fd3741b94b66ad0dd5": {
+      "url": "http://pandorasaga.com/img/screen_shot_img/43.JPG",
+      "stamp": "20101127195029",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d26ba21c91baacb58c0c9f74",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6b61135ee1a3930c6cfc5617": {
+      "url": "http://pandorasaga.com/img/screen_shot_img/42.JPG",
+      "stamp": "20101127195029",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d26ba21c91baacb58c0c9f74",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6d05a6a93f73496f8e45aee9": {
+      "url": "http://pandorasaga.com/img/shop_2b.gif",
+      "stamp": "20101127195029",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d26ba21c91baacb58c0c9f74",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "33fd7635e0d456bca68e8791": {
+      "url": "http://pandorasaga.com/img/shop_7.gif",
+      "stamp": "20101127195029",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:d26ba21c91baacb58c0c9f74",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f29ca379ec9dcc636de95ee3": {
+      "url": "https://pandorasaga.com/img/sub/ber_mypage01.jpg",
+      "stamp": "20101127232010",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:100ee891a839086db3a27211",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "641ffb95eedc165068059081": {
+      "url": "https://pandorasaga.com/img/sub/mypage_01.jpg",
+      "stamp": "20101127232010",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:100ee891a839086db3a27211",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "af17476b5fab499570e1fe67": {
+      "url": "https://pandorasaga.com/img/sub/mypage_02.jpg",
+      "stamp": "20101127232010",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:100ee891a839086db3a27211",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ad5cf41df36493fe5551c2b6": {
+      "url": "https://pandorasaga.com/img/sub/mypage_03.jpg",
+      "stamp": "20101127232010",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:100ee891a839086db3a27211",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "567145eb5daa46f18826b156": {
+      "url": "https://pandorasaga.com/img/sub/mypage_04.jpg",
+      "stamp": "20101127232010",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:100ee891a839086db3a27211",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "12f880ac31d8ae2eb072057c": {
+      "url": "https://pandorasaga.com/img/sub/mypage_06.jpg",
+      "stamp": "20101127232010",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:100ee891a839086db3a27211",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4bd8f2bf231af27a26cd6cda": {
+      "url": "https://pandorasaga.com/resign/resign_outline.action",
+      "stamp": "20101127232010",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:100ee891a839086db3a27211",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "27522696015a398ef45ae102": {
+      "url": "https://pandorasaga.com/img/sub/mypage_05.jpg",
+      "stamp": "20101127232010",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:100ee891a839086db3a27211",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3d44df421b3be0b9d06e1b66": {
+      "url": "https://pandorasaga.com/img/sub/ber_gamedata02.jpg",
+      "stamp": "20101127224024",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:85ea817ae067971da7e77a7d",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6d2851ff99d9d60108bc5aee": {
+      "url": "https://pandorasaga.com/img/gamedata/skill_t3.jpg",
+      "stamp": "20101127224024",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:85ea817ae067971da7e77a7d",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0db56cd4353d7c2921a8acb8": {
+      "url": "https://pandorasaga.com/img/gamedata/skill_t1.jpg",
+      "stamp": "20101127224024",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:85ea817ae067971da7e77a7d",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ba68a176a73f625e6e69c467": {
+      "url": "https://pandorasaga.com/img/gamedata/skill_t2.jpg",
+      "stamp": "20101127224024",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:85ea817ae067971da7e77a7d",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "76e40d66d63374291c38b1d0": {
+      "url": "https://pandorasaga.com/img/sub/ber_support01.jpg",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "09f8db9fced899c2bbcdc515": {
+      "url": "https://pandorasaga.com/support/support1_2.html",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "579f8db3271826315cd75620": {
+      "url": "https://pandorasaga.com/support/support1_3.html",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "30a7fe86cd9e1477279afab9": {
+      "url": "https://pandorasaga.com/support/support1_4.html",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "252aca4265fa2de26de2dbd4": {
+      "url": "https://pandorasaga.com/support/support1_5.html",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2cec78c6e5115aa2e1a5cd5f": {
+      "url": "https://pandorasaga.com/support/support1_6.html",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6b641c16c0af2194807a0de4": {
+      "url": "https://pandorasaga.com/support/support1_7.html",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3bba4dad3702b795465fdf80": {
+      "url": "https://pandorasaga.com/support/support1_8.html",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2ce5978a933602419363e9f2": {
+      "url": "https://pandorasaga.com/img/support/A.jpg",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ac97e63828bbc0649d87702d": {
+      "url": "https://pandorasaga.com/img/support/bt_support.jpg",
+      "stamp": "20101127220043",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:6873b1034ade36b9db83eeb7",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "04e24188a1b05e19e91600d2": {
+      "url": "https://pandorasaga.com/img/beginner/ftp_dl1.jpg",
+      "stamp": "20101127220451",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:890986fd92583d702e7a581b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a677064d0758cea85cbc2b2b": {
+      "url": "https://pandorasaga.com/img/beginner/start01.jpg",
+      "stamp": "20101127220451",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:890986fd92583d702e7a581b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "67dbfb0385a11a7eac3c04bc": {
+      "url": "https://pandorasaga.com/img/beginner/start02.jpg",
+      "stamp": "20101127220451",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:890986fd92583d702e7a581b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ff017c519907072475608feb": {
+      "url": "https://pandorasaga.com/img/beginner/start03.jpg",
+      "stamp": "20101127220451",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:890986fd92583d702e7a581b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "27ca5ef57ac4a280afee58fa": {
+      "url": "https://pandorasaga.com/img/beginner/start04.jpg",
+      "stamp": "20101127220451",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:890986fd92583d702e7a581b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b3cb04e4f745038213f6f405": {
+      "url": "https://pandorasaga.com/img/beginner/start05.jpg",
+      "stamp": "20101127220451",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:890986fd92583d702e7a581b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3c4dfd3dfa69e2cf8031a128": {
+      "url": "https://pandorasaga.com/img/beginner/start06.jpg",
+      "stamp": "20101127220451",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:890986fd92583d702e7a581b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bc4d274827be94c65aeeb84f": {
+      "url": "https://pandorasaga.com/img/beginner/start07.jpg",
+      "stamp": "20101127220451",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:890986fd92583d702e7a581b",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fbd197e087855d2d1108425d": {
+      "url": "https://pandorasaga.com/img/beginner/icon.jpg",
+      "stamp": "20101127220451",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:890986fd92583d702e7a581b",
       "priority": 8,
       "status": "pending",
       "attempts": 0,
@@ -29699,6 +31354,18 @@
       "consecutiveFailures": 1,
       "error": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "retryAfter": 1796119938.4845855
+    },
+    "koume528.blog29.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796122064.8621304
+    },
+    "kunkungoodsmell.blog92.fc2.com/": {
+      "attempts": 1,
+      "cursor": null,
+      "complete": true,
+      "rows": 0
     }
   },
   "verifiedScopes": [
@@ -29710,6 +31377,7 @@
     "blog.livedoor.jp/botnews/archives/2008-02.html",
     "bosansai.blog.fc2.com/",
     "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+    "eritto.blog25.fc2.com/",
     "feireng.blog.fc2.com/",
     "game.watch.impress.co.jp/docs/20081031/on1031.htm",
     "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
@@ -29719,6 +31387,7 @@
     "iktusn0124.web.fc2.com/",
     "jbbs.livedoor.jp/game/40362/",
     "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
+    "kamome.2ch.net/test/read.cgi/net/1311407571/",
     "ma2dairake.web.fc2.com/",
     "mmofan.blog39.fc2.com/",
     "mmosansaku.blog.fc2.com/",
@@ -29736,11 +31405,12 @@
     "www.4gamer.net/games/042/G004203/",
     "www.inside-games.jp/article/2007/12/10/25626.html",
     "www.onlinegamer.jp/game/1000000347",
+    "yuzuru.2ch.net/test/read.cgi/mmoqa/1303439478/",
     "zenosan.blog9.fc2.com/"
   ],
   "privateTargets": [],
   "lastIndexResult": {
     "attempted": 2,
-    "succeeded": 0
+    "succeeded": 1
   }
 }
