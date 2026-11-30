@@ -20,106 +20,134 @@
     "removedUnverifiedDiscoveries": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 63,
-  "fanVisualPrioritized": 45,
+  "visualPrioritized": 61,
+  "fanVisualPrioritized": 42,
   "navigationPrioritized": 17,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 2,
+  "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 2674,
-  "queueAfter": 2704,
+  "queueBefore": 2704,
+  "queueAfter": 2728,
   "statusCounts": {
-    "accepted": 198,
-    "retry": 547,
-    "rejected-language": 4,
-    "unresolved": 15,
-    "rejected-topic": 13,
-    "pending": 1927
+    "accepted": 206,
+    "retry": 574,
+    "rejected-language": 5,
+    "unresolved": 16,
+    "rejected-topic": 14,
+    "pending": 1913
   },
   "acceptedThisRun": {
     "image": 4,
-    "html": 1
+    "html": 4
   },
-  "cleanPages": 1,
-  "verifiedScopes": 40,
+  "cleanPages": 4,
+  "verifiedScopes": 42,
   "cdxComplete": 11,
-  "cdxChecked": 97,
+  "cdxChecked": 99,
   "cleanup": [
     {
-      "site": "pandorasaga.com--3a38b18f",
+      "site": "chibicon.net-slink-e021801-700e4bc7",
       "status": "cleaned",
-      "pages": 0,
-      "files": 2,
+      "pages": 1,
+      "files": 1,
       "generation": "clean"
     },
     {
-      "site": "tsukivoice.blog66.fc2.com--a3f390db",
+      "site": "market2.info--5ca5c42b",
       "status": "cleaned",
-      "pages": 0,
+      "pages": 1,
       "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.blog.jp--a1650c45",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 2,
       "generation": "clean"
     },
     {
       "site": "www.4gamer.net-games-042-G004203--1897d4da",
       "status": "cleaned",
       "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "www.gameoo.jp-0095-3f99e5bb",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
+      "files": 3,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://pandorasaga.com/img/sub/ber_gamedata07.jpg",
+      "url": "http://www.4gamer.net/image/bottom_keyword_news.gif",
       "format": "image",
-      "capture": "20101127223721",
-      "sha256": "b87e27a1aafc63531219e12e6b18834b05bb70ec691745aa3e6d11d7928dbc68",
-      "bytes": 6254
+      "capture": "20100511050732",
+      "sha256": "3a2583a56e41997be69071dab66e29cf61f409db763b18b2d38abbf35297422a",
+      "bytes": 272
     },
     {
-      "url": "http://www.4gamer.net/image/4gamer_logo.gif",
+      "url": "http://www.4gamer.net/image/frame_leftmenu_pc_end.gif",
       "format": "image",
-      "capture": "20100511050707",
-      "sha256": "cc3bf976d6a81291fdf74b3ffeb78ae1b30d13e9f10f2fd6a6ba62a6d3ee3eca",
-      "bytes": 6306
+      "capture": "20100511051348",
+      "sha256": "d5a34a59fd281262cf42707a5ea3456f462918108dc63f44911b004b1788e48d",
+      "bytes": 125
     },
     {
-      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_li001.jpg",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_platform_pc.gif",
       "format": "image",
-      "capture": "20121012035836",
-      "sha256": "cae92750b108f13465838069a4eeac87030adf495347b7913781b396dbb6937c",
-      "bytes": 778
+      "capture": "20100511051341",
+      "sha256": "c0058ecc5eb2424a60bb42415fc250ea7a25a12fc298d857bc99679e5f280e64",
+      "bytes": 2704
     },
     {
-      "url": "http://pandorasaga.com/img/sub/ber_community03.jpg",
-      "format": "image",
-      "capture": "20130512204446",
-      "sha256": "f007d2354d49b1ca329d92f9a4cc3d93bb977221d9aa1eb61f36217a06cd4453",
-      "bytes": 5791
-    },
-    {
-      "url": "http://www.gameoo.jp/0095/",
+      "url": "https://pandorasaga.blog.jp/archives/29106971.html",
       "format": "html",
-      "capture": "20090427130317",
-      "sha256": "53d8f91d0b801343fc942978f80ed6cc03810f260992cab360508a7beb256350",
-      "bytes": 17079
+      "capture": "20150912092650",
+      "sha256": "186a502ae17e337b31be10d4b3cfcc723bef80bafa6abe0efadaf21d66b0c72d",
+      "bytes": 29083
+    },
+    {
+      "url": "http://pandorasaga.com/img/beginner/beg_ss_s01.jpg",
+      "format": "image",
+      "capture": "20101127204910",
+      "sha256": "b3edb8a91c740fb4f34559dda13a7424941f2761083274ddf126559467cbae38",
+      "bytes": 43463
+    },
+    {
+      "url": "http://market2.info/market.php?marketID=0008",
+      "format": "html",
+      "capture": "20090218124057",
+      "sha256": "963c08a7714d749cf83b1bb1d8bbdb7a268f40e88f5c33d87db35f5c4c39084c",
+      "bytes": 15550
+    },
+    {
+      "url": "https://chibicon.net/slink/e021801/",
+      "format": "html",
+      "capture": "20101122105944",
+      "sha256": "005a350827a2628b3da56705d2a4a75e8385f4df580867fe843de05427db2237",
+      "bytes": 6719
+    },
+    {
+      "url": "http://pandorasaga.com/top/information_detail.action?id=1075",
+      "format": "html",
+      "capture": "20090926222430",
+      "sha256": "615ae7a7cacd5af52b39d477720d0260b08e6ea4fc5894e847f04c5357749c74",
+      "bytes": 13180
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "46521750479",
+  "sealedRun": "46533055753",
   "sealedParts": 1,
-  "sealedBytes": 58788,
+  "sealedBytes": 146796,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "2067546201b789f8d138ddeed90631e33e43d2ab5abe98740c344f96b4f35799"
+  "stateSha256": "75d168280096b7230ed90e11bfb101db5d397a626beb01f8cf4050f33afb793f"
 }
