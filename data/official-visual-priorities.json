@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceRunId": "46519054743",
-  "assemblySha256": "bae72f8f7670b69f9864b8234aa8ebf3fb86c9dbc7b471c3a01f99e54a4d5478",
+  "sourceRunId": "46521750479",
+  "assemblySha256": "4a51e18752831e6834d7ff438160037fd96ad3f1a21b878c2bab7a836d95168e",
   "method": "Distinct official HTML pages with an exact missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles are visited once. Eligible pending/retry URLs only, minimum five pages.",
   "officialHtmlChecked": 70,
   "rows": [
@@ -342,12 +342,6 @@
       "cssDependentPages": 0
     },
     {
-      "url": "http://pandorasaga.com/img/sub/ber_community03.jpg",
-      "referenceCount": 8,
-      "directPages": 8,
-      "cssDependentPages": 0
-    },
-    {
       "url": "http://pandorasaga.com/img/sub/go_next.jpg",
       "referenceCount": 8,
       "directPages": 8,
@@ -373,12 +367,6 @@
     },
     {
       "url": "http://pandorasaga.com/img/shop_mae.gif",
-      "referenceCount": 5,
-      "directPages": 5,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "https://pandorasaga.com/img/sub/ber_gamedata07.jpg",
       "referenceCount": 5,
       "directPages": 5,
       "cssDependentPages": 0
