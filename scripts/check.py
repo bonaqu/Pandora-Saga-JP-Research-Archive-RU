@@ -323,6 +323,16 @@ if 'workload' in review:
         assert 0<=w['limitedTranslatedHtml']<=review['appliedHtml']
         assert 0<=w['limitedTranslatedNodes']<=review['nodes']
         assert (w['limitedTranslatedHtml']==0)==(w['limitedTranslatedNodes']==0)
+if 'editorialReuse' in review:
+    reuse=review['editorialReuse']
+    assert reuse['version']==1 and reuse['status']=='private-suggestions-only'
+    assert reuse['reviewSha256']==review['navigation']['archiveSha256']
+    assert reuse['authenticatedBundles']==review['verifiedEditorialBundles']
+    assert reuse['pageCount']==review['notAppliedInThisReview']
+    assert reuse['nodes']==review['workload']['untranslatedNodes']
+    assert all(type(reuse[k]) is int and reuse[k]>=0 for k in ('unanimous','conflicting','unmatched'))
+    assert reuse['nodes']==reuse['unanimous']+reuse['conflicting']+reuse['unmatched']
+    assert reuse['note']
 previous=assembly.get('previousReview')
 if previous and 'navigation' in previous:
     assert previous['navigation']['cleanedPages']==previous['assembledHtml']
