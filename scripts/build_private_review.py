@@ -132,6 +132,24 @@ def visual_refs(data,path,is_css=False):
                 for value in css_refs(t.get_text()):add(value,True)
     return refs,stats
 
+def review_index(rows):
+    """Static scope navigation with distinct text and visual coverage."""
+    groups=defaultdict(list)
+    for row in rows:groups[row['scope']].append(row)
+    sections=[]
+    for scope,items in sorted(groups.items(),key=lambda x:(x[0]!='pandorasaga.com/',x[0])):
+        done=sum(x['status']=='translated' for x in items)
+        links=[]
+        for row in sorted(items,key=lambda x:(x['status']!='translated',x['url'])):
+            label={'translated':'Русская редакция','conflicting-compatible-editions':'Конфликт редакций'}.get(row['status'],'Японский исходник — редакция не применена')
+            v=row['visual']
+            name=html.escape(row.get('title') or row['url'])
+            url=html.escape(row['url'])
+            links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+name+'</a> <span class="status">'+label+'</span><small>'+url+' · Изображения без явной заглушки: '+str(v['imageElements']-v['placeholderImages'])+' / '+str(v['imageElements'])+'</small></li>')
+        sections.append('<details'+(' open' if scope=='pandorasaga.com/' else '')+'><summary>'+html.escape(scope)+' — '+str(done)+' / '+str(len(items))+' HTML с редакцией</summary><ul>'+''.join(links)+'</ul></details>')
+    done=sum(x['status']=='translated' for x in rows)
+    return ('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Закрытая проверка Pandora Saga</title><style>body{font:16px/1.6 sans-serif;max-width:1000px;margin:2em auto;padding:0 1em;color:#20242a}details{border:1px solid #ccc;border-radius:8px;margin:.75em 0;padding:.6em 1em}summary{cursor:pointer;font-weight:bold}li{overflow-wrap:anywhere;margin:.7em 0}small{display:block;color:#555}.status{font-size:.85em;color:#4a4a4a}</style><h1>Закрытая проверка Pandora Saga</h1><p>Это индекс локальной проверки, не опубликованные копии. Русских редакций: '+str(done)+' / '+str(len(rows))+' HTML. Отсутствие заглушки не подтверждает полное восстановление оформления.</p>'+''.join(sections)+'</html>')
+
 def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()):
     if output.exists():raise ValueError('Use a new private ZIP output')
     if any(not ID.fullmatch(x) for x in double_cr):raise ValueError('Invalid reviewed ID')
@@ -171,6 +189,9 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                             row.update(nodes=len(pack['entries']),edition=label,changedSourceHash=changed,reviewedDoubleCr=used)
                         row['outputSha256']=sha(data);rows.append(row)
                         refs,visual=visual_refs(data,row['path']);asset_refs.extend(refs);row['visual']=visual
+                        row['scope']=m.get('scope') or urlsplit(row['url']).netloc
+                        doc=BeautifulSoup(data,'html.parser')
+                        row['title']=doc.title.get_text(' ',strip=True) if doc.title else ''
                         for a in BeautifulSoup(data,'html.parser').select('a[href]'):
                             ref=urlsplit(a['href'])
                             if not ref.path:continue
@@ -197,12 +218,8 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
             visuals.update(localAssetReferences=len(asset_refs),missingLocalAssetTargets=missing_assets,pagesWithPlaceholders=sum(r['visual']['placeholderImages']>0 for r in rows),emptyCssReferences=visuals['emptyCssReferences']+css_empty)
             report={'version':1,'visual':visuals,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
             out.writestr('review-manifest.json',json.dumps(report,ensure_ascii=False,indent=2))
-            # Separate navigation index; never inject review markup into captures.
-            links=[]
-            for row in rows:
-                label='Русская редакция' if row['status']=='translated' else 'Японский исходник — редакция не применена'
-                links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+html.escape(row['url'])+'</a> — '+label+'</li>')
-            out.writestr('OPEN-PRIVATE-REVIEW.html','<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Закрытая проверка Pandora Saga</title><style>body{font:16px/1.6 sans-serif;max-width:1000px;margin:2em auto;padding:0 1em}li{overflow-wrap:anywhere}</style><h1>Закрытая проверка Pandora Saga</h1><p>Это индекс локальной проверки, не опубликованные копии. Японские страницы без применённой редакции отмечены отдельно.</p><ul>'+''.join(links)+'</ul></html>')
+            # Keep review navigation separate from the archived pages.
+            out.writestr('OPEN-PRIVATE-REVIEW.html',review_index(rows))
         with ZipFile(stage/'review.zip') as z:
             if z.testzip() is not None:raise ValueError('Review archive damaged')
         with output.open('xb') as f, (stage/'review.zip').open('rb') as src:
