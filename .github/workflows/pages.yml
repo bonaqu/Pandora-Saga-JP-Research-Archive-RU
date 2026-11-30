@@ -50,6 +50,7 @@ jobs:
           name: offline-recovery-toolkit
           path: |
             scripts/assemble_wayback.py
+            scripts/visual_dependency_report.py
             scripts/cloud_wayback.py
             scripts/fetch_wayback_site.py
             scripts/import_common.py

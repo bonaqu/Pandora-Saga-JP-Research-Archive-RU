@@ -287,6 +287,15 @@ assert 0<review['verifiedEditorialBundles']<=review['verifiedEditorialPages']<=r
 assert 0<review['verifiedEditorialNodes']<=review['nodes']
 assert review['verifiedEditorialPages']==sum(g['html'] for g in groups if g['report'].startswith('raw-wayback-dump/editorial/'))
 assert review['verifiedEditorialNodes']==sum(g['nodes'] for g in groups if g['report'].startswith('raw-wayback-dump/editorial/'))
+visual=assembly['visualRecovery']
+priority=json.loads((Path(__file__).resolve().parents[1]/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
+assert priority['sourceRunId']==visual['sourceRunId']==assembly['sourceRunIds'][-1]
+assert priority['assemblySha256']==assembly['privateArchiveSha256']
+assert 0<=visual['officialHtmlWithRestoredMainCss']<=visual['officialHtmlChecked']<=assembly['formats']['html']
+assert priority['officialHtmlChecked']==visual['officialHtmlChecked']
+assert len(priority['rows'])==visual['eligiblePriorityUrls']==len({r['url'] for r in priority['rows']})
+assert sum(r['cssDependentPages']>0 for r in priority['rows'])==visual['priorityUrlsThroughCss']
+assert all(5<=r['referenceCount']<=visual['officialHtmlChecked'] and max(r['directPages'],r['cssDependentPages'])<=r['referenceCount']<=r['directPages']+r['cssDependentPages'] for r in priority['rows'])
 assert 'Объединение уже полученных исходников' in (root/'cloud-progress.html').read_text(encoding='utf-8')
 assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
