@@ -51,6 +51,7 @@ jobs:
           path: |
             scripts/assemble_wayback.py
             scripts/visual_dependency_report.py
+            scripts/fan_visual_dependency_report.py
             scripts/navigation_dependency_report.py
             scripts/build_private_review.py
             scripts/audit_private_assets.py
