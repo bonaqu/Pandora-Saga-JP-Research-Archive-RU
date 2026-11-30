@@ -634,7 +634,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796120144.3743558,
-      "navigationReferenceCount": 20
+      "navigationReferenceCount": 21
     },
     "0be6d2fc30d18d22c041e758": {
       "url": "https://pandorasaga.com/beginner/beginner4_1.html",
@@ -3365,7 +3365,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796145362.5115266,
-      "visualReferenceCount": 20
+      "visualReferenceCount": 21
     },
     "3eab2123eeb8e12cd338c190": {
       "url": "http://pandorasaga.com/img/other.css",
@@ -3379,7 +3379,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796120052.7066736,
-      "visualReferenceCount": 20
+      "visualReferenceCount": 21
     },
     "3195f5f372db994005ec1a9f": {
       "url": "http://pandorasaga.com/Scripts/AC_RunActiveContent.js",
@@ -3472,7 +3472,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796131037.3101742,
-      "navigationReferenceCount": 20
+      "navigationReferenceCount": 21
     },
     "d6a52624bc1fe0666ba7d588": {
       "url": "http://pandorasaga.com/img/index/index_whats_pnd.gif",
@@ -3518,10 +3518,17 @@
       "kind": "asset",
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 20
+      "status": "accepted",
+      "attempts": 2,
+      "actual": "http://pandorasaga.com/img/index/index_start_game.gif",
+      "capture": "20130501125935",
+      "format": "image",
+      "bytes": 7378,
+      "sha256": "6984e90db2cbdad741768a578cd0754a0b551e8d80ac8b72339fd54fb9e00a70",
+      "retained": true,
+      "period": "historical",
+      "visualReferenceCount": 21,
+      "retainedRun": "46535808834"
     },
     "47236472a947d5597c97cb00": {
       "url": "http://pandorasaga.com/community/community3_2.html",
@@ -3572,7 +3579,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796130891.4649026,
-      "navigationReferenceCount": 20
+      "navigationReferenceCount": 21
     },
     "2c7fa7c1060a2d24023edecd": {
       "url": "http://pandorasaga.com/img/index/index_guide.gif",
@@ -3776,7 +3783,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796130964.5001557,
-      "navigationReferenceCount": 20
+      "navigationReferenceCount": 21
     },
     "51be65b6dedc0b26381ad7e4": {
       "url": "http://pandorasaga.com/support/support5_2.html",
@@ -3790,7 +3797,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796130927.7500846,
-      "navigationReferenceCount": 20
+      "navigationReferenceCount": 21
     },
     "7e9ffeea849a1f875f80e942": {
       "url": "http://pandorasaga.com/support/support5_4.html",
@@ -3804,7 +3811,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796131001.0649562,
-      "navigationReferenceCount": 20
+      "navigationReferenceCount": 21
     },
     "26d1cba4d4228a5adec0f587": {
       "url": "http://pandorasaga.com/img/index/spacer.gif",
@@ -3931,10 +3938,17 @@
       "kind": "asset",
       "provenance": "internal:dcc93070bb4907b5890a0910",
       "priority": 8,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 49
+      "status": "accepted",
+      "attempts": 2,
+      "actual": "https://pandorasaga.com/img/index/index_whats_pnd.gif",
+      "capture": "20101127094459",
+      "format": "image",
+      "bytes": 8533,
+      "sha256": "c35a2a9616884ed0df291f66f5a71df51cbf4d0cf88fba5398febcecc8b229ae",
+      "retained": true,
+      "period": "historical",
+      "visualReferenceCount": 49,
+      "retainedRun": "46535808834"
     },
     "614b62d0568245d7c7410ec7": {
       "url": "https://pandorasaga.com/img/index/index_start_game.gif",
@@ -3985,10 +3999,17 @@
       "kind": "asset",
       "provenance": "internal:dcc93070bb4907b5890a0910",
       "priority": 8,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 49
+      "status": "accepted",
+      "attempts": 2,
+      "actual": "https://pandorasaga.com/img/index/index_diary.gif",
+      "capture": "20101127094204",
+      "format": "image",
+      "bytes": 7735,
+      "sha256": "875c9db4d47dcbc1c2375610536cd7bba7262d1051f014b8b5be682a916b8dfa",
+      "retained": true,
+      "period": "historical",
+      "visualReferenceCount": 49,
+      "retainedRun": "46535808834"
     },
     "17c6402a57836ce60ba3dee0": {
       "url": "https://pandorasaga.com/img/index/index_mainte.gif",
@@ -3997,10 +4018,17 @@
       "kind": "asset",
       "provenance": "internal:dcc93070bb4907b5890a0910",
       "priority": 8,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 49
+      "status": "accepted",
+      "attempts": 2,
+      "actual": "https://pandorasaga.com/img/index/index_mainte.gif",
+      "capture": "20101127093657",
+      "format": "image",
+      "bytes": 14329,
+      "sha256": "cb96dc30ca36bbef5ef92e4781c00e9765b49c8b9bc614a11f7615088e469ccb",
+      "retained": true,
+      "period": "historical",
+      "visualReferenceCount": 49,
+      "retainedRun": "46535808834"
     },
     "82f07e7a65fadb8b05664be4": {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata07.jpg",
@@ -6600,7 +6628,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796145638.0971255,
-      "fanVisualReferenceCount": 8
+      "fanVisualReferenceCount": 9
     },
     "b3253f55c565d2e8b2b63600": {
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
@@ -6615,7 +6643,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796140098.2898278,
-      "fanVisualReferenceCount": 8
+      "fanVisualReferenceCount": 9
     },
     "1ef6b88481f93eb040cbb03e": {
       "url": "http://parts.blog.livedoor.jp/css/template.css?v=20130404",
@@ -6630,7 +6658,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796145389.036126,
-      "fanVisualReferenceCount": 3
+      "fanVisualReferenceCount": 4
     },
     "1f3a94c73dea980f8bc92d96": {
       "url": "http://pandorasaga.blog.jp/site.css?_=20140425152133",
@@ -6645,7 +6673,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796145413.1589446,
-      "fanVisualReferenceCount": 3
+      "fanVisualReferenceCount": 4
     },
     "3a8accdb6821e276f708068d": {
       "url": "http://parts.blog.livedoor.jp/js/emoji.js",
@@ -6693,7 +6721,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796140026.3728175,
-      "fanVisualReferenceCount": 8
+      "fanVisualReferenceCount": 9
     },
     "61404672f4401fa08cd8bd3f": {
       "url": "http://parts.blog.livedoor.jp/js/c2.js",
@@ -9337,10 +9365,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": true,
-      "fanVisualReferenceCount": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796166364.3060045
+      "retryAfter": 1796166364.3060045,
+      "fanVisualReferenceCount": 3
     },
     "5ba603ec46c90a4ddb43bd7a": {
       "url": "http://sassimasen.blog43.fc2.com/blog-category-0.html",
@@ -10720,9 +10748,11 @@
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": true,
       "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167311.146097,
       "fanVisualReferenceCount": 3
     },
     "0eaf8a46b4c443fa83f9924c": {
@@ -10732,11 +10762,17 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "retry",
-      "attempts": 1,
+      "status": "accepted",
+      "attempts": 2,
       "externalAsset": true,
-      "reason": "<urlopen error timed out>",
-      "fanVisualReferenceCount": 2
+      "actual": "http://www.4gamer.net/image/line_solid_786.gif",
+      "capture": "20071003144016",
+      "format": "image",
+      "bytes": 111,
+      "sha256": "f0c2c90cc002a8369d8ac61682c785746ebeb32d76fdf301127c6d7ed26e8fb0",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46535808834"
     },
     "3bedd807b8305e7aacd7cd05": {
       "url": "http://www.4gamer.net/image/icon_search_middle_pc.gif",
@@ -10872,11 +10908,17 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "retry",
-      "attempts": 1,
+      "status": "accepted",
+      "attempts": 2,
       "externalAsset": true,
-      "reason": "<urlopen error timed out>",
-      "fanVisualReferenceCount": 3
+      "actual": "http://www.4gamer.net/image/bg_leftmenu_score_title_off.gif",
+      "capture": "20100511050446",
+      "format": "image",
+      "bytes": 2572,
+      "sha256": "f78db0a0fb9dd7501da744c6bfac9d4825599a0c7eaf464703b072ce7cc4189f",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46535808834"
     },
     "65521844c6b368babe11216c": {
       "url": "http://www.4gamer.net/games/042/G004203/index_news.html",
@@ -11250,9 +11292,10 @@
       "kind": "page",
       "provenance": "link:6bf061f03f4cc94a6cabdd24",
       "priority": 25,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "ef3597f155ea0e26961e201a": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=1075",
@@ -11410,10 +11453,17 @@
       "kind": "asset",
       "provenance": "internal:12c9a1ba74b4de67bd5df5f7",
       "priority": 8,
-      "status": "retry",
-      "attempts": 1,
+      "status": "accepted",
+      "attempts": 2,
       "externalAsset": true,
-      "reason": "<urlopen error timed out>"
+      "actual": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/b/2/b2e612dc.jpg",
+      "capture": "20210115083722",
+      "format": "image",
+      "bytes": 24610,
+      "sha256": "909f9b32f7c7d50e1e6ef836132028e07af0f8b32a02a12bf561db61dcc4fa12",
+      "retained": true,
+      "period": "post-service-capture",
+      "retainedRun": "46535808834"
     },
     "062f158aa2e72474b5ad5428": {
       "url": "http://pandorasaga.blog.jp/archives/13151418.html",
@@ -12497,8 +12547,8 @@
       "kind": "page",
       "provenance": "internal:437ecd92988e8fa2052e21aa",
       "priority": 15,
-      "status": "retry",
-      "attempts": 2,
+      "status": "unresolved",
+      "attempts": 3,
       "externalAsset": false,
       "reason": "file exceeds byte limit"
     },
@@ -14641,11 +14691,17 @@
       "kind": "asset",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 8,
-      "status": "retry",
-      "attempts": 1,
+      "status": "accepted",
+      "attempts": 2,
       "externalAsset": true,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-      "fanVisualReferenceCount": 3
+      "actual": "http://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
+      "capture": "20140901102258",
+      "format": "image",
+      "bytes": 3071,
+      "sha256": "b376d71d90353d118e7396b4312c1136cb0fe9a06b2b6587f5ce75a279eb5ab8",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46535808834"
     },
     "1a7a9baa3b0cc07045572e6e": {
       "url": "http://admin.blog.fc2.com/i/image/janre.js",
@@ -20845,9 +20901,13 @@
       "provenance": "link:9469311a1d98bf1347f68868",
       "priority": 25,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796167482.2987368
     },
     "fae68b43a506f7ec856da48e": {
       "url": "http://blog.goo.ne.jp/css/user_template/static.css",
@@ -24243,7 +24303,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796131073.561984,
-      "navigationReferenceCount": 15
+      "navigationReferenceCount": 16
     },
     "fa1672a7f3e83b8c2ab1c10e": {
       "url": "http://pandorasaga.com/img/index/index_diary.gif",
@@ -24258,7 +24318,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796157441.3451586,
-      "visualReferenceCount": 15
+      "visualReferenceCount": 16
     },
     "777dc5947c992bb9e2877db8": {
       "url": "http://pandorasaga.com/img/screen_shot_img/91.JPG",
@@ -26199,9 +26259,12 @@
       "kind": "asset",
       "provenance": "internal:4c4b06557119b629460d7043",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167576.1826086
     },
     "bdc826ea564f26ea125f871f": {
       "url": "https://pandorasaga.com/img/gamedata/guide_img_01.jpg",
@@ -28535,9 +28598,12 @@
       "kind": "asset",
       "provenance": "internal:71313c0fc035bfeaac1a9088",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167522.8741636
     },
     "4be96dc6d405d936652d55f0": {
       "url": "http://jbbs.livedoor.jp/netgame/9792/",
@@ -29094,9 +29160,12 @@
       "kind": "asset",
       "provenance": "internal:47e64e4510ded4b496232f27",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167654.3461964
     },
     "ea53368490c340ed7e1c5c1d": {
       "url": "http://pandorasaga.com/img/screen_shot_img/126.jpg",
@@ -29697,9 +29766,12 @@
       "kind": "asset",
       "provenance": "internal:40258bf0323bc4803c27231a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167467.7252474
     },
     "562310e0952994eecfda4a37": {
       "url": "http://pandorasaga.com/img/beginner/beg_ss_15.jpg",
@@ -30101,9 +30173,12 @@
       "kind": "page",
       "provenance": "registry:042",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167455.632712
     },
     "d0e555879c9424c6463a3671": {
       "url": "https://onlinegamech.com/contents/review/reviewlist.html?gameID=74",
@@ -30112,9 +30187,12 @@
       "kind": "page",
       "provenance": "registry:043",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167552.0124755
     },
     "2d6c0a061c26a9378bb04a87": {
       "url": "https://www.onlinegamer.jp/review/8039/",
@@ -30254,9 +30332,17 @@
       "kind": "page",
       "provenance": "registry:071",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga",
+      "capture": "20100226132955",
+      "format": "html",
+      "bytes": 47587,
+      "sha256": "9aa3f361e197d678f1c1dbb7526083dc378f3e2c32a829cdba7f7f463c5ff43d",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46535808834"
     },
     "1cbfee9a5760f5c227aa3906": {
       "url": "https://www.ngbm.netgamebm.com/fansites/game/353",
@@ -30384,9 +30470,10 @@
       "kind": "page",
       "provenance": "registry:176",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "redirect outside intended site"
     },
     "82622469f59130000d38fe60": {
       "url": "https://game-layred.jp/games/230",
@@ -30423,9 +30510,12 @@
       "kind": "page",
       "provenance": "registry:181",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167630.1802824
     },
     "ecb1767e05253b140b4c323c": {
       "url": "https://pandorasaga.blog.jp/archives/15181366.html",
@@ -30459,9 +30549,10 @@
       "kind": "page",
       "provenance": "registry:193",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "rejected-language",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "explicit-non-japanese"
     },
     "615715141870a69097c8a2cb": {
       "url": "http://www2.atpaint.jp/pandora/index.htm",
@@ -30557,9 +30648,12 @@
       "kind": "page",
       "provenance": "registry:208",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167642.2489436
     },
     "54bfca52be3312616a4e8287": {
       "url": "http://ps.ggs.jp/",
@@ -30622,9 +30716,12 @@
       "kind": "page",
       "provenance": "registry:370",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167600.3327985
     },
     "bded6eb3c5d0135d07797dd0": {
       "url": "https://onlinegamer.jp/review/3539/",
@@ -30633,9 +30730,12 @@
       "kind": "page",
       "provenance": "registry:371",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167494.366162
     },
     "68f8e439ceec236994ebb210": {
       "url": "https://pandorasaga.blog.jp/archives/49014680.html",
@@ -30719,9 +30819,12 @@
       "kind": "page",
       "provenance": "registry:399",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167359.4201627
     },
     "511d5ed2f2633865d16e8468": {
       "url": "https://www.inside-games.jp/article/2008/02/27/27374.html",
@@ -30758,9 +30861,12 @@
       "kind": "page",
       "provenance": "registry:420",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167414.3976839
     },
     "c7d187bf499cfb24eac867bf": {
       "url": "https://mmoinfo.net/news/press/pandorasaga/2013/index.shtml",
@@ -30769,9 +30875,10 @@
       "kind": "page",
       "provenance": "registry:424",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "redirect outside intended site"
     },
     "0111266118cddcd46b99134a": {
       "url": "https://www.4gamer.net/games/042/G004203/20130808088/",
@@ -30839,9 +30946,12 @@
       "kind": "page",
       "provenance": "registry:435",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167397.2990973
     },
     "05f1bd7b7f9906f74bc222ad": {
       "url": "https://www.mmoinfo.net/news/press/pandorasaga/2013/130411.shtml",
@@ -30875,9 +30985,12 @@
       "kind": "page",
       "provenance": "registry:440",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167564.0849092
     },
     "d70c62422e8c2bf6b1505cdf": {
       "url": "https://www.4gamer.net/games/042/G004203/20130704054/",
@@ -30886,9 +30999,12 @@
       "kind": "page",
       "provenance": "registry:441",
       "priority": 12,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167588.259833
     },
     "2c8b492e5c30ce74a116bf8d": {
       "url": "http://blog-imgs-46-origin.fc2.com/t/s/u/tsukivoice/css/c6dfc.css",
@@ -32014,9 +32130,17 @@
       "kind": "asset",
       "provenance": "internal:24b5bdff79329afc5a9b0140",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://pandorasaga.com/img/beginner/beginner_ha.jpg",
+      "capture": "20101127205351",
+      "format": "image",
+      "bytes": 10674,
+      "sha256": "5ec4e276cd6bdff730c8e34d93a26ba1c0038ccd85355a5eabe341d6098a5a5a",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46535808834"
     },
     "2e6ed44a345bea3d20907491": {
       "url": "http://pandorasaga.com/img/beginner/beg_ss_a01.jpg",
@@ -32246,9 +32370,13 @@
       "provenance": "link:e62271bbc0219cdc7ebe8f11",
       "priority": 25,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796167443.5613904
     },
     "e06cdac265d7046b484770ab": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=6964",
@@ -32401,9 +32529,11 @@
       "provenance": "internal:e1725f315533235737b8dc75",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": true,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "d1cbd52ea6c74b775fd0cb57": {
       "url": "http://www.gameoo.jp/favicon.ico",
@@ -32796,9 +32926,13 @@
       "provenance": "internal:a6243e93aeb8f78292ae9014",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "<urlopen error timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796167428.9899113
     },
     "7ded6db53bec8af7c51c19fb": {
       "url": "http://market2.info/js/tablesort.js",
@@ -32840,9 +32974,12 @@
       "kind": "asset",
       "provenance": "internal:d073896f95b58dad11e15abb",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167371.5120766
     },
     "4bf4e917122a470db98bdcc6": {
       "url": "http://chibicon.net/mug.js",
@@ -32983,6 +33120,1038 @@
       "kind": "page",
       "provenance": "internal:891c88698b5f512f24ed7554",
       "priority": 15,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167347.3480256
+    },
+    "d1cdd3ddee474457f9e1aaaf": {
+      "url": "http://www.zoome.jp/css/zoome.css",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167618.1071093
+    },
+    "63ca435f06f13f4d5cb019d9": {
+      "url": "http://www.zoome.jp/js/lib/prototype.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3be2f530ac7cc54199da2c2f": {
+      "url": "http://www.zoome.jp/js/common.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "68e2d1e391bab1fa6b864bd4": {
+      "url": "http://www.zoome.jp/js/zoome.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a019f08cb705f7ffbe9a8e6a": {
+      "url": "http://www.zoome.jp/js/zoome/page.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a5a69077260db96e188eb554": {
+      "url": "http://www.zoome.jp/css/style_common.css",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796167539.9461725
+    },
+    "f4eee21fe5a9af4518e27773": {
+      "url": "http://www.zoome.jp/js/zoome/data/www/PickupMovie.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3a9d4d8193ea35c2c92b64f6": {
+      "url": "http://www.zoome.jp/js/zoome/page/www/index.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dfe940b1434ba8452312e117": {
+      "url": "http://www.zoome.jp/",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d40e9aed85b3590844595de6": {
+      "url": "http://www.zoome.jp/img/www/logo_m.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8985493c47644415f50320fe": {
+      "url": "http://www.zoome.jp/img/www/li_faq.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9207b199e9e58670d2ffeac0": {
+      "url": "http://www.zoome.jp/faq",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "29ecbd412912f52c8b506e31": {
+      "url": "http://www.zoome.jp/img/www/li_new.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7804c957688729e9d0e751ce": {
+      "url": "http://www.zoome.jp/prepare",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "93617f77cb88a7edddb25111": {
+      "url": "http://www.zoome.jp/rank_myclip_daily_list",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "86b0fd21cf6c9ab7ba24ed22": {
+      "url": "http://www.zoome.jp/img/www/btn_ranking.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "75a0f388f0b36e2277d4cc16": {
+      "url": "http://www.zoome.jp/new_list",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3cc52df834679af0616778e1": {
+      "url": "http://www.zoome.jp/img/www/btn_new.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f364c0130e6c3ac4c98e5e43": {
+      "url": "http://www.zoome.jp/header_ad.html",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b9321770aaa404a5cf5b92f2": {
+      "url": "http://www.zoome.jp/?tp_index",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7a85ed3e654c20c7e216d410": {
+      "url": "http://www.zoome.jp/apptown?tp_index",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2d960c758464cde15b61352d": {
+      "url": "http://www.zoome.jp/rank_myclip_daily_list?tp_index",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "547b7b85433c73d228a7499d": {
+      "url": "http://www.zoome.jp/new_list?tp_index",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ddfe216626c94dfb5a8cbb9f": {
+      "url": "http://www.zoome.jp/help21",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2bfcfc1938e628a2f30fb8af": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=6",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "902aa2789537cd23bb282662": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=12",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "827d959c7e3ebcb239f66204": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=13",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8f6ad3ebc666df206445247c": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=14",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "365ee5ba59c010607bb7ad13": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=15",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9124242ff553acc148382426": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=16",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1e72b3953eee5524fc609efb": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=3",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "df84034f4533f328081c30ff": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bce5065fd2ac333b7ef59b97": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=17",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "18f6f9a9c60a2b27a9da6d48": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=18",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "02f3c814a35e4870a73d247d": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=19",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1974c5aeafcd921bed616dd7": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=20",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7cc8270b29a8630c8d170c56": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=21",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c9413f0543d75c3eb4d30738": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=11",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f599413e9071191bfe863e29": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=4",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7a402125aeaec26c21791bf4": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=9",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "00cf68a61b99f1699f03bd40": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=2",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b606e40b31513761e4c354fb": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=22",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "12ce171f52e3d655bc0ca5e8": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a65f90412c828a27d1168284": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=24",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2221caacc11d0d82d6500351": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=25",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0ec20c6dc1fccd9d3bf9ce13": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=10",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bbcff21a9b19343fcba37902": {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=26",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f649f2a9705218d6acf6f74a": {
+      "url": "http://www.zoome.jp/img/www/zoome_mobile.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "473dcc2a7e88ba61cb17b02d": {
+      "url": "http://www.zoome.jp/about",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "611da76dc28639884ae467da": {
+      "url": "http://www.zoome.jp/help07",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3b4b379ce0e582dce35bf9db": {
+      "url": "http://www.zoome.jp/img/www/wakaba.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "102837a3abf581a87b1c0221": {
+      "url": "http://www.zoome.jp/help10",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b506abc1e2e3863df498c668": {
+      "url": "http://www.zoome.jp/info",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5562f9868a679baf0d27628e": {
+      "url": "http://www.zoome.jp/img/www/sponsor_bg2.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "310a05276429b988887fc2f0": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga&order=2",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b78688871c9eb06fe041039d": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga&order=3",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "58c1f126ef49bea9acc5407a": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga&order=4",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5ba3dc3fdceedf9f9db1ecc6": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=MMORPG&order=1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "59e1642390da0a2af7681d2e": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=%A5%B2%A1%BC%A5%E0&order=1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "239b5260a2a669aa0a62b1f4": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=%B1%E9%BD%AC&order=1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "43d611d6bb7929219e228a91": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=%B8%C7%C4%EA%B1%E9%BD%AC&order=1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bdd9ac995e1e4afc37a7e3dd": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=PK&order=1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cbd1f4c57f9dd21751009217": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=pandora&order=1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0073661a9407ef656c35a2a3": {
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=%A5%D1%A5%F3%A5%C9%A5%E9%A5%B5%A1%BC%A5%AC&order=1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7834e3c0f55917d14f1c884e": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=15&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "489c1da1a867e29e98576ebd": {
+      "url": "http://www.zoome.jp/img/materials/icon_mypage.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "368c68e5b018bf9a3b7b2ba6": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=43&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0b74f0255fe96905db62b6a3": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=42&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "94254a874810d525feec8b3c": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=12&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7ce8c2c3c01a1211b2670b58": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=11&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "33df766582fefcf3e00922eb": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=227380&id2=3&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5c55a91dc95f79933656e7a4": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=5&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5f0c12d82f73303cc781bd3b": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=227380&id2=2&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "198f011a9446a496930d4f61": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=39&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3832769da923234c584c5680": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=227293&id2=7&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dff164b5cf8b8c505a60a020": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=227293&id2=6&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9d926bca62947f846009e21e": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=227293&id2=5&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e1568626784af32ab2b53f09": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=4&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fd01fe83ef47138fdff4b68a": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=34&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b8647423429d58538e22ccc3": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=23&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5d86cc205639c7528b7109b0": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=1&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1426bacd5bc9c6e098316b99": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=176018&id2=10&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5dcfdff6a05d6c3bd3ccf28f": {
+      "url": "http://www.zoome.jp/mcthumb?service=diary&id1=138947&id2=1&t=t2_1",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5ed4f7b86a6a93f9b0287054": {
+      "url": "http://ads.zoome.jp/adx.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1eb2203fe0ec725806100e40": {
+      "url": "http://cache.microad.jp/js/zoome_728x90_search_param.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6caeccca9396200dad20bb53": {
+      "url": "http://www.zoome.jp/js/ads/ad_timer.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cae0bf67e8abb5ce5fadd487": {
+      "url": "http://pagead2.googlesyndication.com/pagead/show_ads.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1834e4314c0832d0b99a5153": {
+      "url": "http://cache.microad.jp/js/zoome_728x90_footer_param.js",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "915db3d585e047dafbe15d02": {
+      "url": "http://www.zoome.jp/img/logo_f.gif",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "asset",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "39b8a2f32c133ef01ac7d64d": {
+      "url": "http://www.zoome.jp/kiyaku",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d893162874866dfc74def8e7": {
+      "url": "http://www.zoome.jp/privacy",
+      "stamp": "20100226132955",
+      "scope": "www.zoome.jp/",
+      "kind": "page",
+      "provenance": "internal:53b66b5607c1ec06cc63a785",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bd43a186b4ce9bf845bc0407": {
+      "url": "http://zoome.jp/babelun/diary/43",
+      "stamp": "20100226132955",
+      "scope": "zoome.jp/",
+      "kind": "page",
+      "provenance": "link:53b66b5607c1ec06cc63a785",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "49e3219169855aad04525555": {
+      "url": "http://zoome.jp/d-zoome/diary/1",
+      "stamp": "20100226132955",
+      "scope": "zoome.jp/",
+      "kind": "page",
+      "provenance": "link:53b66b5607c1ec06cc63a785",
+      "priority": 25,
       "status": "pending",
       "attempts": 0,
       "externalAsset": false
@@ -33518,6 +34687,18 @@
       "consecutiveFailures": 1,
       "error": "<urlopen error timed out>",
       "retryAfter": 1796166320.380008
+    },
+    "yuzuru.2ch.net/test/read.cgi/mmoqa/1289993769/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796167323.2311893
+    },
+    "yuzuru.2ch.net/test/read.cgi/mmoqa/1303439478/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796167335.2693968
     }
   },
   "verifiedScopes": [
@@ -33561,6 +34742,7 @@
     "www.gameoo.jp/0095",
     "www.inside-games.jp/article/2007/12/10/25626.html",
     "www.onlinegamer.jp/game/1000000347",
+    "www.zoome.jp/",
     "yuzuru.2ch.net/test/read.cgi/mmoqa/1303439478/",
     "zenosan.blog9.fc2.com/"
   ],
