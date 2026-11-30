@@ -231,6 +231,26 @@ class CloudTests(unittest.TestCase):
         self.assertEqual(visual_reference_priorities(state,[]),0)
         self.assertNotIn('visualReferenceCount',state['queue']['b'])
         with self.assertRaises(ValueError):visual_reference_priorities(state,[{'url':'https://example.jp/img/main.css','referenceCount':29}])
+    def test_fan_visual_priority_exact_scope_and_retry(self):
+        state=fresh_state()
+        u='https://static.example.jp/style.css'
+        def q(scope,status='pending',kind='asset',url=u):
+            return {'url':url,'scope':scope,'status':status,'kind':kind,'priority':12,'attempts':1,'retryAfter':987}
+        state['queue']={'target':q('fan.example.jp/'),'other':q('other.example.jp/'),'accepted':q('fan.example.jp/','accepted'),'page':q('fan.example.jp/',kind='page')}
+        rows=[{'scope':'fan.example.jp/','url':u,'referenceCount':8}]
+        self.assertEqual(fan_visual_reference_priorities(state,rows),1)
+        self.assertEqual(state['queue']['target']['fanVisualReferenceCount'],8)
+        self.assertEqual(state['queue']['target']['retryAfter'],987)
+        self.assertEqual(state['queue']['target']['attempts'],1)
+        self.assertEqual(len(state['queue']),4)
+        self.assertEqual(capture_order(('target',state['queue']['target']))[0],12)
+        for k in ('other','accepted','page'):self.assertNotIn('fanVisualReferenceCount',state['queue'][k])
+        state['privateTargets']=[u]
+        self.assertEqual(fan_visual_reference_priorities(state,rows),0)
+        self.assertNotIn('fanVisualReferenceCount',state['queue']['target'])
+        for bad in ('https://ecx.images-amazon.com/a.jpg','https://www.4gamer.net/tags/TS/TS001/screenshot.jpg','https://www.4gamer.net/image/button_affiliate_amazon.gif','https://www.4gamer.net/games/042/G009999/screenshot.jpg'):
+            with self.assertRaises(ValueError):fan_visual_reference_priorities(state,[{'scope':'fan.example.jp/','url':bad,'referenceCount':2}])
+        with self.assertRaises(ValueError):fan_visual_reference_priorities(state,rows+rows)
     def test_navigation_priorities_only_existing_public_pages(self):
         state=fresh_state()
         official='https://pandorasaga.com/index.action'
