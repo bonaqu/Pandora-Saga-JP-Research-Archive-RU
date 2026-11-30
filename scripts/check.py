@@ -265,11 +265,25 @@ assert 'Автоматически' in (root/'portal-preview/wars.html').read_te
 
 progress=json.loads((root/'cloud-progress.json').read_text(encoding='utf-8'))
 assert progress['publication']['gameArticles']+progress['publication']['relatedArticles']==len(ready)
-assert progress['privatePrepared']['html']==54 and progress['privatePrepared']['nodes']==7009
+expected_editorial=json.loads((Path(__file__).resolve().parents[1]/'data/editorial-progress.json').read_text(encoding='utf-8'))
+groups=expected_editorial['groups']
+assert len({g['report'] for g in groups})==len(groups)
+assert all(type(g[k]) is int and g[k]>=0 for g in groups for k in ('html','nodes'))
+assert progress['privatePrepared']['html']==sum(g['html'] for g in groups)
+assert progress['privatePrepared']['nodes']==sum(g['nodes'] for g in groups)
+assembly=progress['offlineAssembly']
+assert assembly['status']=='private-offline-assembly-not-publication'
+assert len(assembly['sourceRunIds'])==len(set(assembly['sourceRunIds']))
+assert all(x.isdigit() for x in assembly['sourceRunIds'])
+assert assembly['comparedHtml']<=assembly['formats']['html']
+assert assembly['improvedHtml']+assembly['worsenedHtml']<=assembly['comparedHtml']
+assert 'Объединение уже полученных исходников' in (root/'cloud-progress.html').read_text(encoding='utf-8')
 assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
     cp=progress['cloud'];assert sum(cp['statusCounts'].values())==cp['queue']
     assert sum(cp['acceptedFormats'].values())==cp['statusCounts'].get('accepted',0)
+    assert cp['pendingHtml']+cp['pendingAssets']==cp['statusCounts'].get('pending',0)
+    assert cp['retryWithScheduledTime']<=cp['statusCounts'].get('retry',0)
 
 # Verify source facts and exact honor terminology without promoting to a full mirror.
 honor=json.loads((root/'portal-preview/honor-tables.json').read_text(encoding='utf-8'))
