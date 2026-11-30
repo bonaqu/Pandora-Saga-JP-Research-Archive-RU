@@ -204,7 +204,7 @@ assert set(notice_probe)=={'442','443','444'}
 assert all(notice_probe[i]['status']=='no-snapshot-reported' and len(notice_probe[i]['attempts'])==3 for i in ('442','443'))
 assert notice_probe['444']['snapshot']['timestamp']=='20130507123015' and notice_probe['444']['htmlRetrieved']
 
-# Reader-facing navigation contains only released editions and a link to the library.
+# Reader-facing navigation contains released editions and clearly marked local archive entry points.
 for p in [root/'index.html',root/'library.html',*(root/'localized').glob('*.html')]:
     content=p.read_text(encoding='utf-8')
     nav=content.split('<nav aria-label="Основная навигация">',1)[1].split('</nav>',1)[0]
@@ -216,9 +216,13 @@ assert 'Связанных исторических статей: '+str(sum(x.ge
 assert 'id="research-tools"' in (root/'queue.html').read_text(encoding='utf-8')
 assert 'href="private-review.html"' in home
 assert 'href="archive-catalog.html"' in home
-from archive_catalog import validate_catalog
+assert 'id="site-chooser"' in home and 'Публичные переводы' in home and 'личный архив' in home
+from archive_catalog import validate_catalog,reader_site_groups
 catalog=json.loads((root/'archive-catalog.json').read_text(encoding='utf-8'))
 validate_catalog(catalog,json.loads((Path(__file__).resolve().parents[1]/'data'/'assembly-progress.json').read_text(encoding='utf-8')))
+for label,sites in reader_site_groups(catalog):
+    assert all('private-review.html#site='+x['id'] in home for x in sites)
+assert all(x['status']=='translated' for x in catalog['pages'] if 'private-review.html#site='+x['id'] in home)
 catalog_html=(root/'archive-catalog.html').read_text(encoding='utf-8')
 assert catalog_html.count('class="archive-catalog-entry"')==len(catalog['pages'])
 assert all('private-review.html#page='+r['id'] in catalog_html for r in catalog['pages'])

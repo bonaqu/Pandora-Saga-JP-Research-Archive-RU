@@ -20,6 +20,12 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await page.locator('header a[href="queue.html"],header a[href="catalog.html"]').count(),0);
  if(local.length){await page.locator('header .nav-menu summary').first().click();assert.equal(await page.locator('.nav-menu[open]').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('.nav-menu[open]').count(),0);}
  const {zip,fixture,p1,p2}=require('./private-review.test.cjs');
+ const archiveMenu=page.locator('#site-chooser');await archiveMenu.locator('summary').click();
+ const officialEntry=archiveMenu.locator('a').filter({hasText:'Официальный сайт Pandora Saga'});assert.equal(await officialEntry.count(),1);
+ const menuCatalog=JSON.parse(await fs.readFile(path.join(root,'archive-catalog.json'),'utf8'));const officialHomes=menuCatalog.pages.filter(x=>x.scope==='pandorasaga.com/'&&x.status==='translated'&&!x.limited&&/^https?:\/\/pandorasaga\.com\/$/.test(x.officialRoute));
+ const officialHref=await officialEntry.getAttribute('href');assert(officialHomes.some(x=>'private-review.html#site='+x.id===officialHref));
+ await officialEntry.click();await page.waitForURL('**/private-review.html#site=*');assert((await page.locator('#private-review-bookmark-status').textContent()).includes('Откройте актуальный ZIP один раз'));
+ await page.goto(base+'/index.html');
  await page.locator('main a[href="archive-catalog.html"]').click();
  const catalogTotal=await page.locator('.archive-catalog-entry').count();assert(catalogTotal>0);
  await page.locator('#archive-catalog-section').selectOption('gamedata');
@@ -98,6 +104,13 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.waitForFunction(()=>!document.getElementById('private-review-forget').disabled);
  await page.reload();await page.locator('#private-review-controls').waitFor({state:'visible'});await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page option').count(),2);
+ await page.goto(base+'/private-review.html#site='+ '1'.repeat(24));await privateFrame.locator('#one').waitFor();
+ await page.waitForFunction(()=>document.getElementById('private-review-language').value==='ru');
+ assert.equal(await page.locator('#private-review-scope').inputValue(),'example.jp/');
+ assert.equal(await page.locator('#private-review-page option').count(),1);
+ await page.goto(base+'/private-review.html#site='+ '2'.repeat(24));await page.waitForFunction(()=>document.getElementById('private-review-bookmark-status').textContent.includes('отсутствует'));
+ await page.goto(base+'/private-review.html');await privateFrame.locator('#one').waitFor();
+ await page.locator('#private-review-language').selectOption('');
  await page.locator('#private-review-next').click();await privateFrame.locator('#target').waitFor();
  const pageHash='#page='+ '2'.repeat(24);
  assert.equal(await page.locator('#private-review-bookmark').getAttribute('href'),pageHash);
