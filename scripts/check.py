@@ -215,6 +215,13 @@ assert 'Полных локальных страниц об игре: '+str(sum(
 assert 'Связанных исторических статей: '+str(sum(x.get('topic')=='publisher-history' for x in local)) in home
 assert 'id="research-tools"' in (root/'queue.html').read_text(encoding='utf-8')
 assert 'href="private-review.html"' in home
+assert 'href="archive-catalog.html"' in home
+from archive_catalog import validate_catalog
+catalog=json.loads((root/'archive-catalog.json').read_text(encoding='utf-8'))
+validate_catalog(catalog,json.loads((Path(__file__).resolve().parents[1]/'data'/'assembly-progress.json').read_text(encoding='utf-8')))
+catalog_html=(root/'archive-catalog.html').read_text(encoding='utf-8')
+assert catalog_html.count('class="archive-catalog-entry"')==len(catalog['pages'])
+assert all('private-review.html#page='+r['id'] in catalog_html for r in catalog['pages'])
 private_reader=(root/'private-review.html').read_text(encoding='utf-8')
 assert 'id="private-review-file"' in private_reader and 'sandbox="allow-same-origin"' in private_reader
 assert 'allow-scripts' not in private_reader and 'не отправляется на сервер' in private_reader

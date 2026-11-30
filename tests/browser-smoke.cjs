@@ -20,7 +20,18 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await page.locator('header a[href="queue.html"],header a[href="catalog.html"]').count(),0);
  if(local.length){await page.locator('header .nav-menu summary').first().click();assert.equal(await page.locator('.nav-menu[open]').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('.nav-menu[open]').count(),0);}
  const {zip,fixture,p1,p2}=require('./private-review.test.cjs');
- await page.locator('main a[href="private-review.html"]').click();
+ await page.locator('main a[href="archive-catalog.html"]').click();
+ const catalogTotal=await page.locator('.archive-catalog-entry').count();assert(catalogTotal>0);
+ await page.locator('#archive-catalog-language').selectOption('ru');
+ assert(await page.locator('.archive-catalog-entry:visible').count()>0);
+ await page.locator('#archive-catalog-search').fill('нет-такой-страницы-123');
+ assert.equal(await page.locator('.archive-catalog-entry:visible').count(),0);
+ await page.locator('#archive-catalog-search').fill('');
+ const catalogLink=await page.locator('.archive-catalog-entry:visible a').first().getAttribute('href');
+ assert(/^private-review\.html#page=[a-f0-9]{24}$/.test(catalogLink));
+ await page.locator('.archive-catalog-entry:visible a').first().click();
+ assert(new URL(page.url()).hash.startsWith('#page='));
+ await page.goto(base+'/private-review.html');
  let unexpected=0;await page.route('https://untrusted.invalid/**',async route=>{unexpected++;await route.abort()});
  await page.locator('#private-review-file').setInputFiles({name:'synthetic-review.zip',mimeType:'application/zip',buffer:zip(fixture())});
  await page.locator('#private-review-controls').waitFor({state:'visible'});
