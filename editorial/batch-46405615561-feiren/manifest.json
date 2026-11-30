@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "sourceRun": "46405615561",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "pages": [
+    {
+      "id": "9b9ce7b4b09e9e0794db3e0b",
+      "title": "Записки Фэйрена: случайные учения",
+      "sourceUrl": "http://feireng.blog.fc2.com/blog-entry-16.html",
+      "capture": "20190721044417",
+      "sourceRun": "46405615561",
+      "rawSha256": "9372fe815e45101c6a321f081c22ee2117b0ea2ccf3b4e1c5cdecb72827be38d",
+      "cleanSha256": "446ec77b76285a9e735181b12fd73fc4c88f50f23cf00a17ca242ebb44574473",
+      "translatedSha256": "6d9c4be63946ff38930b584caa173a03f921b148b2e059b009de3b4b0e90dff4",
+      "nodes": 128,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 5,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "publicFullTranslationsAdded": 0,
+  "zipSha256": "bba923577cc14be3d352da6c4a2ac088cdd09777be19e3841c2d77fb3cfa2b95",
+  "ciphertextSha256": "2150ac78a4b8339d60372077bd5ed02b90ae2d095deb8e1daede8852b68a77f3",
+  "ciphertextBytes": 3010
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "sourceRun": "46380381746",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "pages": [
+    {
+      "id": "3b22aa5a6e03888b38ec121b",
+      "title": "Третий Pandora Japan Cup",
+      "sourceUrl": "https://ms-onlinegame.com/press/201207/pandorasaga20120713.html",
+      "capture": "20121024115356",
+      "sourceRun": "46380381746",
+      "rawSha256": "3ed9ba483eb4f817cb8ea93fbfc85a1853797c2d375bc2d21860cefa04233b96",
+      "cleanSha256": "98c38bb60ed624b5b16ce2464090e0b087204e9d0fdeb2a44a6b2ee671c7e626",
+      "translatedSha256": "57d3297a263f9d25ad77c936d4abb4f802c7361f657ba92463ccc4cfb49b40cd",
+      "nodes": 101,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 14,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "publicFullTranslationsAdded": 0,
+  "zipSha256": "504e08a737b5628f8a97afe9db135cd125166da5f12da35d45eeef39f818d12f",
+  "ciphertextSha256": "64f4fa0718068711367eefd51569a2b3e9b0f460223dcac93712c722ecd28ea4",
+  "ciphertextBytes": 2945
+}
