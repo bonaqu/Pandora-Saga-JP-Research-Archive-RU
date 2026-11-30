@@ -26,6 +26,17 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#private-review-controls').waitFor({state:'visible'});
  const privateFrame=page.frameLocator('#private-review-frame');
  await privateFrame.locator('#one').waitFor();
+ assert((await page.locator('#private-review-version').textContent()).includes('Другая версия ZIP'));
+ await page.locator('#private-review-search').fill('Русский текст');
+ assert.equal(await page.locator('#private-review-page option').count(),0);
+ await page.locator('#private-review-body-search').check();
+ await privateFrame.locator('#one').waitFor();
+ assert.equal(await page.locator('#private-review-page option').count(),1);
+ await page.locator('#private-review-search').fill('parent.document.body');
+ assert.equal(await page.locator('#private-review-page option').count(),0);
+ await page.locator('#private-review-search').fill('');
+ await page.locator('#private-review-body-search').uncheck();
+ await privateFrame.locator('#one').waitFor();
  assert.equal(await privateFrame.locator('#one').evaluate(e=>getComputedStyle(e).color),'rgb(17, 34, 51)');
  await privateFrame.locator('#image').evaluate(e=>e.decode());
  assert.equal(await privateFrame.locator('#image').evaluate(e=>e.naturalWidth),1);
