@@ -5,6 +5,12 @@ from urllib.parse import urlsplit, urlunsplit, urljoin, urldefrag, quote
 from bs4 import BeautifulSoup, UnicodeDammit
 
 ARCHIVE = 'web.archive.org'
+EXCLUDED_SOURCE_DOMAINS = frozenset({'wikiwiki.jp'})
+def excluded_source_host(host):
+    host=(host or '').lower().rstrip('.')
+    return any(host==d or host.endswith('.'+d) for d in EXCLUDED_SOURCE_DOMAINS)
+def excluded_source(url):
+    return excluded_source_host(urlsplit(url).hostname)
 REPLAY = re.compile(r'^/web/(\d{4,14})(?:[a-z_]+)?/(https?://.+)$', re.I)
 JP = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]')
 CSS_URL = re.compile(r'''url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*?))\s*\)''', re.I)
