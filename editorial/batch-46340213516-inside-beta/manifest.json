@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "sourceRun": "46340213516",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "publicFullTranslationsAdded": 0,
+  "pages": [
+    {
+      "id": "b23a05f830dd6658953d886e",
+      "title": "Inside: набор тестировщиков закрытой беты",
+      "sourceUrl": "https://www.inside-games.jp/article/2007/12/10/25626.html",
+      "capture": "20091223210518",
+      "sourceRun": "46340213516",
+      "rawSha256": "091d7c94cf5f77f4030ab1a9a7be2ca2e306add60472f063372be1ea120fea67",
+      "cleanSha256": "5601b69ffa032d7017f85b13e77a9a6cc0e34728c77b29cc75cd8e16b12d4daa",
+      "translatedSha256": "466c41d5e510394eac7904cf593a81a5cf32ff430dbc48949894996781dfb6be",
+      "nodes": 189,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 29,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "zipSha256": "aa4a3bbad3e35c93fb37e8a4f6938d37a6af4ecdf8a846bcb654d2d3b583c938",
+  "ciphertextSha256": "4547f58cea61119761620967926449cca39db623d374725583a82f511d677333",
+  "ciphertextBytes": 4614
+}
