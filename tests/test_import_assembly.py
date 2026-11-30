@@ -28,6 +28,21 @@ class TestAssembly(unittest.TestCase):
             for name,raw in files.items():
                 z.writestr(prefix+name,raw)
             z.writestr(prefix+'clean/clean-manifest.json',json.dumps({'files':[{'url':u,'unresolvedLinks':['https://example.jp/icon.gif']} for u,r in records.items() if r['format']=='html']}))
+    def test_mmofan_assembly_keeps_only_thematic_html(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';out=p/'out.zip'
+            good='https://mmofan.blog39.fc2.com/blog-entry-3220.html'
+            bad='http://mmofan.blog39.fc2.com/blog-category-332.html'
+            def page(title):
+                return ('<html><title>'+title+'</title><body><aside>パンドラサーガ</aside><div id="box_main"><div class="entry_title">'+title+'</div></div></body></html>').encode()
+            self.make_archive(a,[(good,page('パンドラサーガ'),'html','20100101000000'),(bad,page('別のゲーム'),'html','20100101000000')],scope='mmofan.blog39.fc2.com/')
+            before=digest(a.read_bytes())
+            r=assemble([a],out)
+            self.assertEqual(r['formats'],{'html':1})
+            self.assertEqual(r['excluded'],1)
+            self.assertEqual(r['excludedMixedTopicCaptures'][0]['url'],bad)
+            self.assertEqual(r['excludedMixedTopicCaptures'][0]['sha256'],digest(page('別のゲーム')))
+            self.assertEqual(before,digest(a.read_bytes()))
     def test_merge_and_restore_links_keep_conflicts(self):
         with TemporaryDirectory() as td:
             p=Path(td);a=p/'a.zip';b=p/'b.zip';out=p/'out.zip'
