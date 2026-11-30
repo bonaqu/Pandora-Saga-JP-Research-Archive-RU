@@ -49,6 +49,9 @@ class ReviewTests(unittest.TestCase):
         gated={'requested':'http://eritto.blog25.fc2.com/','sha256':'aaeae179d7836c7d319d40ad5f770d0935019cafd64e215cd0d79c5d0fab2df3'}
         self.assertEqual(source_limit(gated),'password-gated-entry')
         self.assertIsNone(source_limit({**gated,'sha256':'other'}))
+        comment={'requested':'http://tsukivoice.blog66.fc2.com/blog-entry-204.html','sha256':'5be5ec98e164819fec2db669b40849e976c69faaff60fce8c656c45879a6b6b3'}
+        self.assertEqual(source_limit(comment),'administrator-only-comment')
+        self.assertIsNone(source_limit({**comment,'sha256':'other'}))
         translated=[row('archive-gate',41,'translated',sourceLimit=source_limit(record)),row('password-gate',216,'translated',sourceLimit=source_limit(gated))]
         self.assertEqual(edition_workload(translated),{'sourceNodes':257,'untranslatedNodes':0,'untranslatedHtml':0,'limitedUntranslatedHtml':0,'limitedUntranslatedNodes':0,'limitedTranslatedHtml':2,'limitedTranslatedNodes':257})
         index=BeautifulSoup(review_index(translated),'html.parser')

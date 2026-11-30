@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "sourceRunId": "46453778106",
-  "assemblySha256": "3c78afcb7485cd373101b65459e8d7f70fa73f288d63aeb8dbab83a91a3a3941",
+  "sourceRunId": "46471243000",
+  "assemblySha256": "dc4cb28f4b1c4e9d21604ea65bc271b7ab8402976a3fa36e4c05f13d648a4587",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
-  "nonOfficialHtmlChecked": 51,
-  "nonOfficialScopesChecked": 37,
+  "nonOfficialHtmlChecked": 56,
+  "nonOfficialScopesChecked": 38,
   "rows": [
     {
       "scope": "pandorasaga.blog.jp/",
@@ -119,6 +119,132 @@
       "cssDependentPages": 0
     },
     {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://blog-imgs-24.fc2.com/s/a/s/sassimasen/200db887.jpg",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://blog-imgs-40.fc2.com/s/a/s/sassimasen/(harituke.jpg",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://blog43.fc2.com/image/powered.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://blog43.fc2.com/image/powered2.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://blog43.fc2.com/image/w-black.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://sassimasen.blog43.fc2.com/template/cool_black/style.css",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/games/042/G004203/screenshot_2.jpg",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/4gamer_logo.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/as_point.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_platform_pc.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_right_arrow.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_score_title_off.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bottom_keyword_news.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/button_leftmenu_official.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/button_leftmenu_review.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/icon_print.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/line_dotted_180.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/line_solid_bold_568.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://static.fc2.com/css/blog/entry_adult.css",
       "referenceCount": 2,
@@ -154,64 +280,106 @@
       "cssDependentPages": 2
     },
     {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/screenshot_2.jpg",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_ebm001.gif",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/4gamer_logo.gif",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_eby001.gif",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/as_point.gif",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_etp001.gif",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/bg_leftmenu_platform_pc.gif",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_li001.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/bg_leftmenu_right_arrow.gif",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_re01.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/bg_leftmenu_score_title_off.gif",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_su01.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/bottom_keyword_news.gif",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_tp01.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/button_leftmenu_official.gif",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-30-origin.fc2.com/t/s/u/tsukivoice/8c5cbc23.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/button_leftmenu_review.gif",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-31.fc2.com/t/s/u/tsukivoice/blog3.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-38-origin.fc2.com/t/s/u/tsukivoice/1273837953.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-46-origin.fc2.com/t/s/u/tsukivoice/20121108224506c77.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://blog-imgs-46-origin.fc2.com/t/s/u/tsukivoice/css/c6dfc.css",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://control.blog.fc2.com/image/w-white.gif",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
@@ -225,13 +393,6 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/icon_print.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/icon_search_middle_pc.gif",
       "referenceCount": 2,
       "directPages": 2,
@@ -239,21 +400,7 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/line_dotted_180.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/line_solid_786.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/line_solid_bold_568.gif",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
