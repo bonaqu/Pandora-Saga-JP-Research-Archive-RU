@@ -283,6 +283,11 @@ assert review['changedSourceHash']<=review['appliedHtml']
 assert review['manualLineEndingReviewHtml']<=review['changedSourceHash']
 assert review['nodes']<=progress['privatePrepared']['nodes']
 assert review['failedEditorialBundles']==0
+nav=review.get('navigation',{})
+if 'fragmentLinks' in nav:
+    assert all(type(nav[k]) is int and nav[k]>=0 for k in ('fragmentLinks','resolvedFragments','missingFragments','textFragmentDirectives','pagesWithMissingFragments'))
+    assert nav['fragmentLinks']==nav['resolvedFragments']+nav['missingFragments']+nav['textFragmentDirectives']
+    assert nav['pagesWithMissingFragments']<=min(assembly['formats']['html'],nav['missingFragments'])
 if 'assetDecodeAudit' in review:
     asset_audit=review['assetDecodeAudit']
     assert asset_audit['version']==1 and asset_audit['status']=='offline-asset-decode-only'
