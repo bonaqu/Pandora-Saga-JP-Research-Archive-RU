@@ -2,44 +2,38 @@
   "mode": "bootstrap",
   "requests": 45,
   "stop": "request budget reached",
-  "queueBefore": 226,
-  "queueAfter": 476,
+  "queueBefore": 493,
+  "queueAfter": 1089,
   "statusCounts": {
-    "accepted": 10,
-    "retry": 30,
-    "pending": 436
+    "accepted": 13,
+    "retry": 66,
+    "pending": 1009,
+    "rejected-language": 1
   },
   "acceptedThisRun": {
-    "html": 10
+    "html": 3
   },
-  "cleanPages": 10,
-  "verifiedScopes": 4,
-  "cdxComplete": 0,
-  "cdxChecked": 5,
+  "cleanPages": 3,
+  "verifiedScopes": 7,
+  "cdxComplete": 1,
+  "cdxChecked": 10,
   "cleanup": [
     {
-      "site": "ameblo.jp-psdk--af6418f0",
+      "site": "ash.jp-tukuyomi--c6216a5e",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
       "generation": "clean"
     },
     {
-      "site": "gccs7051.blog49.fc2.com--e11f1a0f",
+      "site": "slmoon.blog21.fc2.com--888704a1",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
       "generation": "clean"
     },
     {
-      "site": "pandorasaga.com--3a38b18f",
-      "status": "cleaned",
-      "pages": 7,
-      "files": 7,
-      "generation": "clean"
-    },
-    {
-      "site": "rainac.blog136.fc2.com--a7b6e0e9",
+      "site": "wikiwiki.jp-pandoras--bb3c9388",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -48,74 +42,25 @@
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/top/information_detail.action?id=6729",
+      "url": "https://wikiwiki.jp/pandoras/%E6%94%BB%E5%9F%8E%E6%88%A6/%E6%88%A6%E6%9E%9C",
       "format": "html",
-      "capture": "20130507123015",
-      "sha256": "8ef218a76c908ad48fa32f99f74114aa96b50bd404c95c6a841cce31ebed60ae",
-      "bytes": 18529
+      "capture": "20210620085724",
+      "sha256": "0a893c108aaa4571127ef4d57120b8be9ff70f97204825e5cdc970c3228ec2cf",
+      "bytes": 295981
     },
     {
-      "url": "https://pandorasaga.com/gamedata/gamedata7_2.html",
+      "url": "https://ash.jp/~tukuyomi/",
       "format": "html",
-      "capture": "20101128002108",
-      "sha256": "43f0d77c9d6eb816ee9568e8e73ee55ceeebf19c580ea0e6cab896b9cb9e7cc4",
-      "bytes": 11161
+      "capture": "20100731034441",
+      "sha256": "5a8dc10066e565f8901cd33d0d2df4fa21c6e2dafab164811e712280ece9534c",
+      "bytes": 3567
     },
     {
-      "url": "https://pandorasaga.com/gamedata/gamedata2_3.html",
+      "url": "https://slmoon.blog21.fc2.com/blog-entry-596.html",
       "format": "html",
-      "capture": "20101127224805",
-      "sha256": "0adab8b776b1da6516c04dfd4dd414ad1572d96aaf45fe41227bbe8584b2e52f",
-      "bytes": 11868
-    },
-    {
-      "url": "https://pandorasaga.com/gamedata/gamedata7_3.html",
-      "format": "html",
-      "capture": "20101127223639",
-      "sha256": "103965424b9844b63fdc2cbd134e644dce6c76e556f6f38cfacce0be7ec6922c",
-      "bytes": 20322
-    },
-    {
-      "url": "https://pandorasaga.com/top/information_detail.action?id=3577",
-      "format": "html",
-      "capture": "20101128023209",
-      "sha256": "76fa33a9e24a46de130baed75af7be021122844ca65e8a6bcaaf187c124986d2",
-      "bytes": 15621
-    },
-    {
-      "url": "https://pandorasaga.com/gamedata/gamedata1_6.html",
-      "format": "html",
-      "capture": "20101128012255",
-      "sha256": "ec53c2e94734c5d163e54ad6447ee53f3a64bee68934dac2e9e6d700004cdc59",
-      "bytes": 9652
-    },
-    {
-      "url": "https://pandorasaga.com/gamedata/gamedata2_4.html",
-      "format": "html",
-      "capture": "20101127225524",
-      "sha256": "96fdc5ee36ee5e0962cb2c209eda10dd5a960e2d50cb273dc30da8ba62645911",
-      "bytes": 11732
-    },
-    {
-      "url": "http://rainac.blog136.fc2.com/",
-      "format": "html",
-      "capture": "20130421113223",
-      "sha256": "3d9520c2be9b4a557c2496d68719e05439bb0ca107928592e0b7228de80b3a87",
-      "bytes": 52861
-    },
-    {
-      "url": "http://gccs7051.blog49.fc2.com/",
-      "format": "html",
-      "capture": "20130413235407",
-      "sha256": "6eb1885a242308ecaccca6d81d221f9bcb15e5f627499a5168eab0e4a2e19e22",
-      "bytes": 88551
-    },
-    {
-      "url": "https://ameblo.jp/psdk/entry-11094674438.html",
-      "format": "html",
-      "capture": "20121230164049",
-      "sha256": "a225546de2923029e17f494f5cce7ea9a866f206c89d015121eeb2060243c705",
-      "bytes": 73248
+      "capture": "20130625071338",
+      "sha256": "eff8383e8e5c1f63080c82502e312f4e023058d5326ff5cb1e69f3172d270be8",
+      "bytes": 150173
     }
   ],
   "storage": "ephemeral-source-metadata-only"
