@@ -383,6 +383,35 @@ def visual_reference_priorities(state, rows):
             matched+=1
     return matched
 
+def fan_visual_eligible(q,private):
+    url=q['url'];p=urlsplit(url);host=p.hostname or ''
+    if (q['scope']=='pandorasaga.com/' or q['kind']!='asset' or q['status'] not in ('pending','retry') or
+        url in private or original(url)!=url or skip(url) or unrelated_game_asset(url) or
+        visual_asset_lane(q) not in ('layout','image')):return False
+    # Do not award extra priority for storefront images, affiliate buttons or
+    # generic game-category screenshots on mixed-topic news pages.
+    if host=='images-amazon.com' or host.endswith('.images-amazon.com'):return False
+    if host in ('4gamer.net','www.4gamer.net') and (p.path.startswith('/tags/') or re.search(r'affiliate|amazon',p.path,re.I)):return False
+    return True
+
+def fan_visual_reference_priorities(state, rows):
+    """Apply bounded boosts only to existing exact scope+URL visual tasks."""
+    weights={}
+    for row in rows:
+        sc=row['scope'];url=row['url'];n=row['referenceCount'];identity=(sc,url)
+        q={'scope':sc,'url':url,'kind':'asset','status':'pending'}
+        if (not isinstance(sc,str) or '/' not in sc or type(n) is not int or n<2 or
+            identity in weights or not fan_visual_eligible(q,set())):
+            raise ValueError('invalid fan visual priority record')
+        weights[identity]=n
+    matched=0;private=set(state.get('privateTargets',[]))
+    for q in state['queue'].values():
+        q.pop('fanVisualReferenceCount',None)
+        identity=(q['scope'],q['url'])
+        if identity in weights and fan_visual_eligible(q,private):
+            q['fanVisualReferenceCount']=weights[identity];matched+=1
+    return matched
+
 def navigation_reference_priorities(state, rows):
     """Rank existing eligible official page targets only; never seed or revive."""
     weights={}
@@ -403,7 +432,7 @@ def navigation_reference_priorities(state, rows):
 def capture_order(item,page_bonus=True):
     ident,q=item
     # A bounded four-point bonus is no stronger than one prior failed attempt.
-    bonus=min(4,q.get('visualReferenceCount',0)//5) if q['kind']=='asset' else min(4,q.get('navigationReferenceCount',0)//5) if page_bonus else 0
+    bonus=min(4,max(q.get('visualReferenceCount',0)//5,q.get('fanVisualReferenceCount',0)//2)) if q['kind']=='asset' else min(4,q.get('navigationReferenceCount',0)//5) if page_bonus else 0
     return (q['priority']+min(q['attempts'],3)*4-bonus,q['attempts'],ident)
 
 def choose_capture(pending,processed,roots=False):
@@ -729,6 +758,9 @@ def run(args,fetch):
     priority_doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
     if priority_doc.get('version')!=1:raise ValueError('unsupported visual priority version')
     visual_prioritized=visual_reference_priorities(state,priority_doc['rows'])
+    fan_doc=json.loads((ROOT/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
+    if fan_doc.get('version')!=1:raise ValueError('unsupported fan visual priority version')
+    fan_visual_prioritized=fan_visual_reference_priorities(state,fan_doc['rows'])
     nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
     if nav_doc.get('version')!=1:raise ValueError('unsupported navigation priority version')
     navigation_prioritized=navigation_reference_priorities(state,nav_doc['rows'])
@@ -736,7 +768,7 @@ def run(args,fetch):
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'fanVisualPrioritized':fan_visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     if state.get('serviceRetryAfter'):
         summary.update(serviceRetryAfter=state['serviceRetryAfter'],serviceStopCode=state.get('serviceStopCode'),serviceCooldownActive=bool(active_service_cooldown(state,time.time())))
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
