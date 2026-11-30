@@ -33,10 +33,20 @@ def restore(source_zip, overlay_zip, manifest_path, output):
     if output.exists():
         raise ValueError("Use a new private output directory")
     with ZipFile(source_zip) as source, ZipFile(overlay_zip) as overlay, TemporaryDirectory() as tmp:
-        doc = json.loads(read_member(overlay, "translations.json"))
-        if doc.get("version") != 1:
-            raise ValueError("Unsupported overlay version")
-        pages = doc["pages"]
+        if manifest.get("format") == "ordered-ru-nodes-v1":
+            pages = []
+            for pid in rows:
+                if not ID.fullmatch(pid):
+                    raise ValueError("Invalid page ID")
+                page = json.loads(read_member(overlay, pid + ".json"))
+                if page.get("version") != 1 or page.get("format") != "ordered-ru-nodes-v1" or page.get("id") != pid:
+                    raise ValueError("Unexpected compact page packet")
+                pages.append(page)
+        else:
+            doc = json.loads(read_member(overlay, "translations.json"))
+            if doc.get("version") != 1:
+                raise ValueError("Unsupported overlay version")
+            pages = doc["pages"]
         if len(pages) != len(rows) or {p["id"] for p in pages} != set(rows):
             raise ValueError("Overlay and manifest page IDs differ")
         staged = {}
@@ -64,8 +74,18 @@ def restore(source_zip, overlay_zip, manifest_path, output):
             ru = page["ru"]
             if not isinstance(ru,list) or len(ru) != len(pack["entries"]) or len(ru) != expected["nodes"]:
                 raise ValueError("Translation node count mismatch")
-            for entry, text in zip(pack["entries"],ru):
+            retained = page.get("retainJapanese", [])
+            if (not isinstance(retained, list) or
+                any(type(i) is not int or not 0 <= i < len(ru) for i in retained) or
+                len(set(retained)) != len(retained)):
+                raise ValueError("Invalid retained Japanese node IDs")
+            if expected.get("retainedJapaneseNameNodes",len(retained)) != len(retained):
+                raise ValueError("Retained Japanese count mismatch")
+            retained = set(retained)
+            for i,(entry, text) in enumerate(zip(pack["entries"],ru)):
                 entry["ru"] = text
+                if i in retained:
+                    entry["retainJapanese"] = True
             apply(src,pack,dest)
             rendered = dest.read_bytes()
             if sha(rendered) != expected["translatedSha256"]:
