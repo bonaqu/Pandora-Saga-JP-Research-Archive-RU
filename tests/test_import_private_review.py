@@ -47,6 +47,7 @@ class ReviewTests(unittest.TestCase):
             with patch('build_private_review.verified_packets',return_value=(packets,[])):
                 report=build(*args,out)
                 self.assertEqual([x['status'] for x in report['pages']],['translated','no-compatible-edition'])
+                self.assertEqual(report['navigation'],{'localHtmlLinks':1,'missingLocalHtmlTargets':0,'conflictingEditions':0})
                 with ZipFile(out) as z:
                     self.assertIn('Перевод',z.read(prefix+f'pages/{a}.html').decode())
                     self.assertIn('href="'+b+'.html"',z.read(prefix+f'pages/{a}.html').decode())
@@ -55,6 +56,20 @@ class ReviewTests(unittest.TestCase):
                     self.assertIn('OPEN-PRIVATE-REVIEW.html',z.namelist())
                     self.assertFalse(any('/raw/' in n for n in z.namelist()))
                 with self.assertRaises(ValueError):build(*args,out)
+                # A manifest-valid but missing local link must fail before output.
+                broken=root/'broken.zip'
+                with ZipFile(zpath) as z:
+                    members={n:z.read(n) for n in z.namelist()}
+                p=prefix+f'pages/{b}.html'
+                members[p]=b'<a href="missing.html">missing</a>'
+                cm=json.loads(members[prefix+'clean-manifest.json'])
+                next(r for r in cm['files'] if r['path']==f'pages/{b}.html')['sha256']=sha(members[p])
+                members[prefix+'clean-manifest.json']=json.dumps(cm).encode()
+                with ZipFile(broken,'w') as z:
+                    for n,v in members.items():z.writestr(n,v)
+                with self.assertRaisesRegex(ValueError,'Local review HTML targets missing'):
+                    build(broken,*args[1:],root/'broken-review.zip')
+                self.assertFalse((root/'broken-review.zip').exists())
                 source.write_bytes(b'changed source')
                 with self.assertRaises(ValueError):build(*args,root/'bad.zip')
                 self.assertFalse((root/'bad.zip').exists())
