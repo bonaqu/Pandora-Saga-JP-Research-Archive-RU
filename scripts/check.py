@@ -287,6 +287,16 @@ previous=assembly.get('previousReview')
 if previous and 'navigation' in previous:
     assert previous['navigation']['cleanedPages']==previous['assembledHtml']
     assert previous['appliedHtml']+previous['notAppliedInThisReview']==previous['assembledHtml']
+if 'topicAudit' in assembly:
+    topic=assembly['topicAudit']
+    evidence=json.loads((Path(__file__).resolve().parents[1]/topic['source']).read_text(encoding='utf-8'))
+    assert evidence['version']==1 and evidence['scope']=='mmofan.blog39.fc2.com/'
+    assert topic['quarantinedCaptures']==len(evidence['reviewedUnrelated'])
+    assert topic['retainedDiscoveryUrls']==len(set(evidence['retainedDiscoveryUrls']))
+    assert topic['quarantinedCaptures']<=assembly['excludedCaptures']
+    assert topic['removedUnverifiedDiscoveries']>=0
+    assert len({r['url'] for r in evidence['reviewedUnrelated']})==topic['quarantinedCaptures']
+    assert all(len(r['sha256'])==64 for r in evidence['reviewedUnrelated'])
 if 'sharedStaticRecovery' in assembly:
     shared=assembly['sharedStaticRecovery']
     assert 0<shared['scopeCount']<=assembly['scopes']
