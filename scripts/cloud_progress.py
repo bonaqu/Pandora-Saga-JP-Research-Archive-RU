@@ -51,6 +51,9 @@ def build_cloud_progress(root,ready,put,page,esc):
     if review:
         body+=table([('Повторно применённые русские редакции',review['appliedHtml']),('Текстовые узлы этих редакций',review['nodes']),('Изменившиеся хэши исходного HTML',review['changedSourceHash']),('Ручная проверка окончаний строк',review['manualLineEndingReviewHtml']),('Без применённого перевода в этой сборке',review['notAppliedInThisReview'])])
         body+='<p>'+esc(review['note'])+'</p>'
+        if 'officialHtmlTranslated' in review:
+            body+=table([('Официальные HTML с русской редакцией в этой сборке',str(review['officialHtmlTranslated'])+' / '+str(review['officialHtmlTotal']))])
+            body+='<p>Только уже полученные официальные страницы этой сборки; не весь исторический портал и не публичные копии.</p>'
         navigation=review.get('navigation')
         if navigation:
             body+=table([('Проверено локальных переходов HTML',navigation['localHtmlLinks']),('Отсутствующие локальные цели',navigation['missingLocalHtmlTargets']),('Конфликтующие редакции',navigation['conflictingEditions'])])

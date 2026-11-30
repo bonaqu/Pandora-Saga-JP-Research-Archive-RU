@@ -283,6 +283,10 @@ assert review['changedSourceHash']<=review['appliedHtml']
 assert review['manualLineEndingReviewHtml']<=review['changedSourceHash']
 assert review['nodes']<=progress['privatePrepared']['nodes']
 assert review['failedEditorialBundles']==0
+if 'officialHtmlTranslated' in review:
+    assert 0<=review['officialHtmlTranslated']<=review['officialHtmlTotal']<=assembly['formats']['html']
+    assert review['officialHtmlTranslated']<=review['appliedHtml']
+    assert review['officialHtmlTotal']==assembly['visualRecovery']['officialHtmlChecked']
 if 'navigation' in review:
     navigation=review['navigation']
     assert navigation['cleanedPages']==assembly['formats']['html']
