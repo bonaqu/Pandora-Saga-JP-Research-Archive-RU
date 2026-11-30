@@ -264,12 +264,25 @@ def restore_network_retries(state):
             count+=1
     return count
 
+def visual_asset_lane(q):
+    """Prefer resources that can actually participate in the static review."""
+    suffix=Path(urlsplit(q.get('url','')).path).suffix.lower()
+    if suffix in ('.css','.woff','.woff2','.ttf'):return 'layout'
+    if suffix in IMAGE_SUFFIXES:return 'image'
+    return 'inert-or-unknown'
+
 def choose_capture(pending,processed,roots=False):
-    """Two page slots for each asset slot; fall back if either lane is empty."""
+    """Two page slots per asset slot; alternate styles/fonts and images."""
     if not roots:
+        has_pages=any(q['kind']=='page' for _,q in pending)
         kind='asset' if processed%3==2 else 'page'
         lane=[(i,q) for i,q in pending if q['kind']==kind]
         if lane:pending=lane
+        if all(q['kind']=='asset' for _,q in pending):
+            preferred='layout' if (processed//3 if has_pages else processed)%2==0 else 'image'
+            primary=[(i,q) for i,q in pending if visual_asset_lane(q)==preferred]
+            secondary=[(i,q) for i,q in pending if visual_asset_lane(q) in ('layout','image')]
+            pending=primary or secondary or pending
     return min(pending,key=lambda x:(x[1]['priority']+min(x[1]['attempts'],3)*4,x[1]['attempts'],x[0]))
 
 def pin_confirmed_capture(q,stamp):
