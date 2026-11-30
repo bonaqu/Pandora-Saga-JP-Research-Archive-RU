@@ -5,6 +5,30 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from cloud_wayback import *
 from bs4 import BeautifulSoup
 class CloudTests(unittest.TestCase):
+    def test_news_discovery_isolates_pandora_assets(self):
+        src='https://www.4gamer.net/games/042/G004203/20090416008/'
+        soup=BeautifulSoup('<html><head><link rel="stylesheet" href="/style.css"></head><body><div class="maintxt">パンドラサーガの攻略<img src="/games/042/G004203/20090416008/TN/007.jpg"></div><aside><img src="/games/040/G004099/20090418003/TN/018.gif"></aside></body></html>','html.parser')
+        view=discovery_view(soup,src)
+        assets={u for u,k in links(view,src)}
+        self.assertIn('https://www.4gamer.net/style.css',assets)
+        self.assertIn('https://www.4gamer.net/games/042/G004203/20090416008/TN/007.jpg',assets)
+        self.assertFalse(any('G004099' in u for u in assets))
+        state=fresh_state()
+        bad='https://www.4gamer.net/games/040/G004099/20090418003/TN/018.gif'
+        self.assertFalse(queue_add(state,bad,'20090419','asset',safe_scope(src),'internal:test'))
+        state['queue']['old']={'url':bad,'status':'accepted'}
+        self.assertEqual(prune_unrelated_game_assets(state),1)
+        self.assertTrue(relevant(soup,src,False))
+        unrelated=BeautifulSoup('<body><div class="maintxt">別のゲームです。</div><aside>パンドラサーガ</aside></body>','html.parser')
+        self.assertFalse(relevant(unrelated,src,True))
+    def test_weekly_report_discovery_isolates_game_table(self):
+        src='https://game.watch.impress.co.jp/docs/updateinfo/online/316732.html'
+        soup=BeautifulSoup('<html><head><title>オンラインゲーム</title></head><body><table><tr><td><table><tr><td>■ パンドラサーガ <a href="https://pandorasaga.com/news">更新</a><img src="/pandora.jpg"></td></tr></table><table><tr><td>別のゲーム<img src="/other.jpg"></td></tr></table></td></tr></table></body></html>','html.parser')
+        view=discovery_view(soup,src);urls={u for u,k in links(view,src)}
+        self.assertIn('https://game.watch.impress.co.jp/pandora.jpg',urls)
+        self.assertNotIn('https://game.watch.impress.co.jp/other.jpg',urls)
+        self.assertTrue(relevant(soup,src,False))
+        self.assertIn('other.jpg',str(soup))
     def test_jp_filter(self):
         for lang,text,expected in [('ja','パンドラサーガの戦争攻略を説明します。日本語の文章です。',True),('en','Pandora Saga game guide in English',False),('ko','판도라 사가 게임 가이드 안내',False),('','パンドラサーガの戦争攻略を説明します。日本語の文章です。',True),('','你好，這是一個中文遊戲網站，角色技能與攻略。',False)]:
             s=BeautifulSoup(f'<html lang="{lang}"><body>{text}</body></html>','html.parser')

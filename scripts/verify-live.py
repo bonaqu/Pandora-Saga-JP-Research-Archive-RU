@@ -40,6 +40,7 @@ for attempt in range(6):
         honor=json.loads(get('portal-preview/honor-tables.json'))
         assert len(honor['blocks'][2]['rows'])==13
         assert 'Пфальцграф' in get('portal-preview/honor.html')
+        assert '25–26.04.2009' in get('portal-preview/news.html')
         progress=json.loads(get('cloud-progress.json'))
         assert progress['publication']['gameArticles']+progress['publication']['relatedArticles']==release['localizedPages']
         assert 'Состояние облачного восстановления' in get('cloud-progress.html')

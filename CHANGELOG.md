@@ -1,3 +1,8 @@
+## PR #50 — topic-specific news discovery and historical dates
+
+- Isolate Pandora Saga article links and weekly report blocks; reject unrelated 4Gamer game resources in active queue; preserve raw archive captures.
+- Publish dated historical testing, update and PJC announcement facts with explicit plan labels.
+
 ## PR #48 — historical honor reference
 
 - Publish structured historical honor thresholds, passive effects, exchanges and rank-cloak data from the retrieved Japanese page; verify 13 skill names against the terminology crosswalk. Keep publication status separate from complete translations.

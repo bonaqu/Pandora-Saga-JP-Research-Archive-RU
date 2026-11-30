@@ -100,10 +100,44 @@ def language(soup):
     if lang and not (lang=='ja' or lang.startswith(('ja-','ja_'))):return False,'explicit-non-japanese'
     if ko>kana or kana<12 or (not lang.startswith('ja') and kana+han<latin*.35):return False,'insufficient-japanese'
     return True,'japanese-content'
+def unrelated_game_asset(url):
+    u=urlsplit(url)
+    if u.hostname not in ('4gamer.net','www.4gamer.net'):return False
+    m=re.match(r'^/games/\d+/(G\d+)(?:/|$)',u.path,re.I)
+    return bool(m and m[1].upper()!='G004203')
+
+def discovery_view(soup,url):
+    """Use article content for discovery only; original captured HTML is untouched."""
+    h=urlsplit(url).hostname or ''
+    if h in ('4gamer.net','www.4gamer.net'):
+        main=soup.select_one('.maintxt')
+    elif h=='game.watch.impress.co.jp':
+        # Weekly multi-game reports contain one separate table per game.
+        matches=[t for t in soup.find_all('table') if GAME.search(t.get_text(' ',strip=True))]
+        leaf=[t for t in matches if not any(x is not t and x in t.descendants for x in matches)]
+        if leaf:
+            body=''.join(str(t) for t in leaf)
+            main=BeautifulSoup(body,'html.parser')
+        else:
+            main=soup.select_one('article:not(body), #main')
+    elif h in ('www.inside-games.jp','inside-games.jp'):
+        main=soup.select_one('#article, article')
+    else:return soup
+    if main is None:return soup
+    # Retain stylesheet/icon declarations but not global ad scripts and menus.
+    head=''.join(str(t) for t in soup.find_all('link') if set(t.get('rel') or []) & {'stylesheet','icon','shortcut','apple-touch-icon'})
+    title=str(soup.title) if soup.title else ''
+    return BeautifulSoup('<html><head>'+title+head+'</head><body>'+str(main)+'</body></html>','html.parser')
+
 def relevant(soup,url,verified):
     title=soup.title.get_text(' ',strip=True) if soup.title else ''
     body=(soup.body or soup).get_text(' ',strip=True)
-    return bool(GAME.search(title+' '+body[:150000]) or verified or (urlsplit(url).hostname or '')=='pandorasaga.com' or (urlsplit(url).hostname or '').endswith('.pandorasaga.com'))
+    h=urlsplit(url).hostname or ''
+    if h in ('4gamer.net','www.4gamer.net','game.watch.impress.co.jp','www.inside-games.jp','inside-games.jp'):
+        view=discovery_view(soup,url)
+        content=(view.body or view).get_text(' ',strip=True)
+        return bool(GAME.search(title+' '+content[:150000]))
+    return bool(GAME.search(title+' '+body[:150000]) or verified or h=='pandorasaga.com' or h.endswith('.pandorasaga.com'))
 def private_targets(soup,url):
     for t in soup.find_all('a',href=True):
         label=t.get_text(' ',strip=True)+' '+ ' '.join(str(x.get('alt') or '') for x in t.find_all('img'))
@@ -186,7 +220,7 @@ class CloudFetcher(Fetcher):
             raise
 def queue_add(state,url,stamp='20101128',kind='page',scope_hint=None,provenance='registry',priority=20):
     ts,u=snapshot_parts(url)
-    if not u or skip(u) or u in state.get('privateTargets',[]):return False
+    if not u or skip(u) or u in state.get('privateTargets',[]) or unrelated_game_asset(u):return False
     sc=scope_hint or safe_scope(u)
     if not sc or excluded_source_host(sc.split('/',1)[0]):return False
     external=not within(u,sc,kind)
@@ -294,6 +328,10 @@ def migrate_scopes(state):
     for sc in indexes:del state['index'][sc]
     state['queue']=new;state['verifiedScopes']=sorted(verified)
     return {'moved':moved,'removed':removed,'resetIndexes':len(indexes)}
+def prune_unrelated_game_assets(state):
+    removed=[i for i,q in state['queue'].items() if unrelated_game_asset(q['url']) or q.get('actual') and unrelated_game_asset(q['actual'])]
+    for i in removed:del state['queue'][i]
+    return len(removed)
 def fresh_state():return {'version':1,'queue':{},'index':{},'verifiedScopes':[],'privateTargets':[]}
 def save(path,obj):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(path)
@@ -305,6 +343,7 @@ def run(args,fetch):
     removed=prune_excluded(state)
     private_removed=prune_private(state)
     scope_migration=migrate_scopes(state)
+    unrelated_removed=prune_unrelated_game_assets(state)
     seed_mode(state,args.mode,args.url)
     if args.retain:
         for q in state['queue'].values():
@@ -331,6 +370,7 @@ def run(args,fetch):
         raw,mime,charset,final,stamp,actual=fetch.get(replay(q))
         if sum(x['bytes'] for x in reports)+len(raw)>64*1024*1024:raise StopImport('raw byte budget reached')
         if excluded_source(actual):raise ValueError('redirect to excluded domain')
+        if unrelated_game_asset(actual):raise ValueError('redirect to unrelated game resource')
         if known_private(actual) or actual in state.get('privateTargets',[]):raise ValueError('redirect to member-only resource')
         if q.get('externalAsset'):
             if urlsplit(actual)[1:]!=urlsplit(q['url'])[1:]:raise ValueError('external asset redirected to a different resource')
@@ -346,9 +386,10 @@ def run(args,fetch):
             verified.add(q['scope'])
             state['privateTargets']=sorted(set(state.get('privateTargets',[]))|set(private_targets(soup,actual)))
             private_removed+=prune_private(state)
-            for u,k in links(soup,actual):
+            view=discovery_view(soup,actual)
+            for u,k in links(view,actual):
                 queue_add(state,u,stamp,k,q['scope'],'internal:'+key(q['url']),15 if k=='page' else 8)
-            for u in candidates(soup,actual):
+            for u in candidates(view,actual):
                 queue_add(state,u,stamp,provenance='link:'+key(q['url']),priority=25)
         elif q['scope'] not in verified:
             q.update(status='pending',reason='wait for JP page');return
@@ -451,7 +492,7 @@ def run(args,fetch):
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():

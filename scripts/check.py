@@ -280,3 +280,6 @@ assert honor['blocks'][0]['rows'][7][2:4]==['129 000','640 000']
 assert honor['blocks'][2]['rows'][5][2]=='Физический урон оружием +15'
 assert 'honor.html' in (root/'portal-preview/wars.html').read_text(encoding='utf-8')
 assert '379' not in ready
+
+assert '25–26.04.2009' in (root/'portal-preview/news.html').read_text(encoding='utf-8')
+assert '14.12.2007, 19:00' in (root/'portal-preview/news.html').read_text(encoding='utf-8')
