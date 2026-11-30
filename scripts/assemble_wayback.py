@@ -15,7 +15,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
 from import_common import classify, digest, key, original, excluded_source, excluded_source_host, parse
-from cloud_wayback import known_private, unrelated_game_asset, relevant, MMOFAN_SCOPE
+from cloud_wayback import known_private, unrelated_game_asset, relevant, MIXED_BLOG_SCOPES
 from import_wayback import recover
 
 MAX_RECORD = 10 * 1024 * 1024
@@ -124,7 +124,7 @@ def assemble(inputs, output):
                         fmt, ext = classify(raw,rec['mime'],actual,'page' if rec['format']=='html' else 'asset')
                         if fmt!=rec['format'] or not ext:
                             raise ValueError('Source format mismatch')
-                        if fmt=='html' and scope==MMOFAN_SCOPE:
+                        if fmt=='html' and scope in MIXED_BLOG_SCOPES:
                             soup,_=parse(raw,rec.get('charset'))
                             if not relevant(soup,actual,False):
                                 report['excluded']+=1

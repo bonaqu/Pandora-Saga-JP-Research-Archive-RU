@@ -5,6 +5,32 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from cloud_wayback import *
 from bs4 import BeautifulSoup
 class CloudTests(unittest.TestCase):
+    def test_slmoon_mixed_blog_title_and_discovery(self):
+        u='https://slmoon.blog21.fc2.com/blog-entry-596.html'
+        wrong=BeautifulSoup('<html><title>別のゲーム</title><body><aside>パンドラサーガ</aside><div id="center"><div class="ently_outline"><h2 class="ently_title">別のゲーム</h2></div></div></body></html>','html.parser')
+        self.assertFalse(relevant(wrong,u,True))
+        good=BeautifulSoup('<html><head><title>パンドラサーガ</title><link rel="stylesheet" href="https://static.fc2.com/style.css"></head><body><aside><a href="/blog-category-999.html">パンドラサーガ</a></aside><div id="center"><div class="ently_outline"><h2 class="ently_title">パンドラサーガ</h2><a href="/blog-category-95.html">パンドラサーガ</a><a href="/blog-entry-597.html">別のゲーム</a><img src="http://blog-imgs-24-origin.fc2.com/pandora.jpg"><script src="https://static.fc2.com/ad.js"></script><img src="https://ads.example.jp/ad.png"></div><div class="ently_outline"><h2 class="ently_title">別のゲーム</h2><img src="http://blog-imgs-24-origin.fc2.com/other.jpg"></div></div></body></html>','html.parser')
+        self.assertTrue(relevant(good,u,False))
+        v=discovery_view(good,u)
+        urls={x for x,_ in slmoon_links(v,u)}
+        self.assertEqual(urls,{'https://slmoon.blog21.fc2.com/blog-category-95.html','https://static.fc2.com/style.css','http://blog-imgs-24-origin.fc2.com/pandora.jpg'})
+        good.select_one('#center').decompose()
+        self.assertFalse(relevant(good,u,True))
+    def test_slmoon_audit_independent_version(self):
+        state=fresh_state();state['mmofanAuditVersion']=1
+        root='https://slmoon.blog21.fc2.com/blog-entry-596.html'
+        wrong='http://slmoon.blog21.fc2.com/blog-entry-536.html'
+        pending='https://slmoon.blog21.fc2.com/blog-category-62.html'
+        state['queue']={'bad':{'scope':SLMOON_SCOPE,'url':wrong,'status':'accepted','format':'html','sha256':'a','retained':True,'provenance':'internal:'+key(root)},
+            'old':{'scope':SLMOON_SCOPE,'url':pending,'status':'pending','provenance':'internal:'+key(root)},
+            'new':{'scope':SLMOON_SCOPE,'url':pending,'status':'pending','provenance':'registry:other'}}
+        d={'version':1,'scope':SLMOON_SCOPE,'retainedSource':root,'reviewedUnrelated':[{'url':wrong,'sha256':'a'}],'retainedDiscoveryUrls':[]}
+        self.assertEqual(slmoon_topic_audit(state,d),{'quarantined':1,'removedUnverifiedDiscoveries':1})
+        self.assertTrue(state['queue']['bad']['retained'])
+        self.assertIn('new',state['queue'])
+        self.assertEqual(slmoon_topic_audit(state,d),{'quarantined':0,'removedUnverifiedDiscoveries':0})
+        self.assertEqual(state['slmoonAuditVersion'],1)
+        self.assertEqual(state['mmofanAuditVersion'],1)
     def test_mmofan_title_not_sidebar_and_main_only(self):
         u='https://mmofan.blog39.fc2.com/blog-entry-3220.html'
         wrong=BeautifulSoup('<html><title>別のゲーム</title><body><aside>パンドラサーガ</aside><div id="box_main"><div class="entry_title">別のゲーム</div></div></body></html>','html.parser')
