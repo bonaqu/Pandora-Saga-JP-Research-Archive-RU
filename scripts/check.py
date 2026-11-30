@@ -283,6 +283,13 @@ assert review['changedSourceHash']<=review['appliedHtml']
 assert review['manualLineEndingReviewHtml']<=review['changedSourceHash']
 assert review['nodes']<=progress['privatePrepared']['nodes']
 assert review['failedEditorialBundles']==0
+if 'visual' in review:
+    v=review['visual']
+    assert 0<=v['placeholderImages']<=v['imageElements']
+    assert 0<=v['pagesWithPlaceholders']<=min(assembly['formats']['html'],v['placeholderImages'])
+    assert 0<=v['missingLocalAssetTargets']<=v['localAssetReferences']
+    assert v['missingLocalAssetTargets']==0
+    assert v['emptyCssReferences']>=0 and v['stylesheetLinks']>=0
 if 'officialHtmlTranslated' in review:
     assert 0<=review['officialHtmlTranslated']<=review['officialHtmlTotal']<=assembly['formats']['html']
     assert review['officialHtmlTranslated']<=review['appliedHtml']
