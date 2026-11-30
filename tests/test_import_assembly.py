@@ -98,6 +98,16 @@ class TestAssembly(unittest.TestCase):
                 self.assertEqual(z.read('b'),b'b')
             self.assertEqual(original,[digest(v.read_bytes()) for v in (a,b)])
             with self.assertRaises(FileExistsError):canonical_zip(a,x)
+            from warnings import catch_warnings,simplefilter
+            bad=p/'duplicate.zip'
+            with catch_warnings():
+                simplefilter('ignore',UserWarning)
+                with ZipFile(bad,'w') as z:
+                    z.writestr('duplicate',b'a')
+                    z.writestr('duplicate',b'b')
+            with self.assertRaisesRegex(ValueError,'Duplicate derived ZIP member'):
+                canonical_zip(bad,p/'bad-output.zip')
+
     def test_repeat_assembly_same_input_bytes(self):
         with TemporaryDirectory() as td:
             p=Path(td);a=p/'a.zip';x=p/'x.zip';y=p/'y.zip'
