@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceRunId": "46471243000",
-  "assemblySha256": "dc4cb28f4b1c4e9d21604ea65bc271b7ab8402976a3fa36e4c05f13d648a4587",
+  "sourceRunId": "46477050600",
+  "assemblySha256": "61d37da26e40835ea90dbbfd3e2fc81ff824002d87f1e96d840105aa6a04ff71",
   "method": "Distinct official HTML pages with an exact missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles are visited once. Eligible pending/retry URLs only, minimum five pages.",
   "officialHtmlChecked": 69,
   "rows": [
@@ -210,12 +210,6 @@
       "cssDependentPages": 49
     },
     {
-      "url": "http://pandorasaga.com/img/index/right_chain.gif",
-      "referenceCount": 49,
-      "directPages": 0,
-      "cssDependentPages": 49
-    },
-    {
       "url": "http://pandorasaga.com/img/index/right_top.gif",
       "referenceCount": 49,
       "directPages": 0,
@@ -324,31 +318,7 @@
       "cssDependentPages": 0
     },
     {
-      "url": "http://pandorasaga.com/favicon.ico",
-      "referenceCount": 19,
-      "directPages": 19,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/index_guide.gif",
-      "referenceCount": 19,
-      "directPages": 19,
-      "cssDependentPages": 0
-    },
-    {
       "url": "http://pandorasaga.com/img/index/index_start_game.gif",
-      "referenceCount": 19,
-      "directPages": 19,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/index_tutorial.gif",
-      "referenceCount": 19,
-      "directPages": 19,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/index_whats_pnd.gif",
       "referenceCount": 19,
       "directPages": 19,
       "cssDependentPages": 0
@@ -363,18 +333,6 @@
       "url": "http://pandorasaga.com/img/other.css",
       "referenceCount": 19,
       "directPages": 19,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/index_mainte.gif",
-      "referenceCount": 18,
-      "directPages": 18,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/spacer.gif",
-      "referenceCount": 18,
-      "directPages": 18,
       "cssDependentPages": 0
     },
     {

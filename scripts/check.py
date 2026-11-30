@@ -358,7 +358,11 @@ if 'localStaticPilot' in assembly:
     assert all(len(pilot[k])==64 and all(ch in '0123456789abcdef' for ch in pilot[k]) for k in ('sourceSha256','supplementSha256','baseAssemblySha256','baseReviewSha256','assemblySha256','reviewSha256'))
     assert pilot['localSourcePackages']==1 and pilot['cloudSourcePackages']>0
     assert pilot['addedImages']+pilot['addedCss']==pilot['secondSourceMatches']
-    assert pilot['rawBytes']>0 and pilot['decodedAssets']==pilot['baseDecodedAssets']+pilot['addedImages']+pilot['addedCss']
+    overlap_images=pilot.get('overlapImages',0)
+    overlap_css=pilot.get('overlapCss',0)
+    assert type(overlap_images) is int and 0<=overlap_images<=pilot['addedImages']
+    assert type(overlap_css) is int and 0<=overlap_css<=pilot['addedCss']
+    assert pilot['rawBytes']>0 and pilot['decodedAssets']==pilot['baseDecodedAssets']+pilot['addedImages']+pilot['addedCss']-overlap_images-overlap_css
     assert 0<=pilot['translatedHtml']<=pilot['html']
     assert 0<=pilot['officialPlaceholderAfter']<=pilot['officialPlaceholderBefore']<=pilot['placeholderBefore']
     assert 0<=pilot['placeholderAfter']<=pilot['placeholderBefore']
