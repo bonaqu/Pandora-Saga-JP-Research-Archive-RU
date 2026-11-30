@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceRunId": "46405615561",
-  "assemblySha256": "989d1cd90cfa255f283b9651b60e25c7dc59e9ebb4fd475d5bfa4d5a0547ca04",
+  "sourceRunId": "46408490355",
+  "assemblySha256": "e75aef5f48e3d34522560509876aaa256d54a9bdb5f632548263157c0cf24518",
   "method": "Distinct official HTML pages with an exact missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles are visited once. Eligible pending/retry URLs only, minimum five pages.",
   "officialHtmlChecked": 56,
   "rows": [
@@ -67,12 +67,6 @@
     },
     {
       "url": "http://pandorasaga.com/img/gamedata/job_mage.jpg",
-      "referenceCount": 48,
-      "directPages": 0,
-      "cssDependentPages": 48
-    },
-    {
-      "url": "http://pandorasaga.com/img/gamedata/job_scout.jpg",
       "referenceCount": 48,
       "directPages": 0,
       "cssDependentPages": 48
@@ -163,12 +157,6 @@
     },
     {
       "url": "http://pandorasaga.com/img/index/index_bottom_bg.jpg",
-      "referenceCount": 48,
-      "directPages": 0,
-      "cssDependentPages": 48
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/index_head_bg.gif",
       "referenceCount": 48,
       "directPages": 0,
       "cssDependentPages": 48
