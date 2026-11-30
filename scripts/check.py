@@ -277,6 +277,11 @@ assert len(assembly['sourceRunIds'])==len(set(assembly['sourceRunIds']))
 assert all(x.isdigit() for x in assembly['sourceRunIds'])
 assert assembly['comparedHtml']<=assembly['formats']['html']
 assert assembly['improvedHtml']+assembly['worsenedHtml']<=assembly['comparedHtml']
+review=assembly['privateReview']
+assert review['appliedHtml']+review['notAppliedInThisReview']==assembly['formats']['html']
+assert review['changedSourceHash']<=review['appliedHtml']
+assert review['manualLineEndingReviewHtml']<=review['changedSourceHash']
+assert review['nodes']<=progress['privatePrepared']['nodes']
 assert 'Объединение уже полученных исходников' in (root/'cloud-progress.html').read_text(encoding='utf-8')
 assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
