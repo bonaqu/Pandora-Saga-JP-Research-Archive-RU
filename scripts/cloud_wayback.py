@@ -1,6 +1,7 @@
 """Resumable JP-only archival crawl. Public output is metadata only."""
 import argparse,csv,json,re,time,urllib.error,urllib.request
 from datetime import datetime,timezone
+from email.utils import parsedate_to_datetime
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlencode,quote,urlsplit
@@ -239,6 +240,43 @@ def reset_capture_date(q,stamp):
     for field in ('availabilityChecked','availabilityHint','availabilityError','reason','retryAfter','networkFailures'):
         q.pop(field,None)
 
+def service_stop_code(reason):
+    match=re.match(r'^(?:(?:CDX|Availability) )?HTTP (403|429|503)(?:;|$)',str(reason))
+    return int(match[1]) if match else None
+
+def record_service_stop(state,error,now):
+    """Persist a service-wide pause; respect a longer Retry-After."""
+    code=service_stop_code(error)
+    if code is None:return False
+    until=now+(3600 if code==503 else 86400)
+    cause=getattr(error,'__cause__',None)
+    header=cause.headers.get('Retry-After') if isinstance(cause,urllib.error.HTTPError) and cause.headers else None
+    if not header:
+        _,sep,value=str(error).partition('; Retry-After=')
+        header=value.strip() if sep else None
+    if header:
+        try:
+            if re.fullmatch(r'\d{1,12}',header):until=max(until,now+int(header))
+            else:
+                date=parsedate_to_datetime(header)
+                if date.tzinfo is None:date=date.replace(tzinfo=timezone.utc)
+                until=max(until,date.timestamp())
+        except (ValueError,TypeError,OverflowError,OSError):pass
+    if until>=state.get('serviceRetryAfter',0):
+        state.update(serviceRetryAfter=until,serviceStopCode=code)
+    return True
+
+def migrate_service_stop(state,report,checkpoint_time):
+    """One-time migration of a pre-cooldown checkpoint using its Git timestamp."""
+    if 'serviceRetryAfter' in state:return False
+    if type(checkpoint_time) not in (int,float) or checkpoint_time<=0:return False
+    return record_service_stop(state,report.get('stop',''),checkpoint_time)
+
+def active_service_cooldown(state,now):
+    until=state.get('serviceRetryAfter',0)
+    if until<=now:return None
+    return 'archive service cooldown (HTTP '+str(state.get('serviceStopCode','unknown'))+'); no requests before epoch '+str(until)
+
 def transient_capture_error(reason):
     reason=str(reason).lower()
     return any(s in reason for s in ('timed out','timeout','connection refused','connection reset','temporary failure','remote end closed','network is unreachable','http error 500','http error 502','http error 504'))
@@ -453,6 +491,10 @@ def replay(q):
 def run(args,fetch):
     state=json.loads(args.state.read_text(encoding='utf-8')) if args.state.exists() else fresh_state()
     assert state['version']==1
+    previous=getattr(args,'previous_report',None)
+    checkpoint_time=getattr(args,'previous_checkpoint_time',None)
+    if previous and previous.is_file():
+        migrate_service_stop(state,json.loads(previous.read_text(encoding='utf-8')),checkpoint_time)
     removed=prune_excluded(state)
     private_removed=prune_private(state)
     scope_migration=migrate_scopes(state)
@@ -474,7 +516,7 @@ def run(args,fetch):
         if selected_urls is not None:return q['url'] in selected_urls or q['kind']=='asset' and q['scope'] in selected_scopes
         return q['scope'] in selected_scopes
     args.output.mkdir(parents=True,exist_ok=True)
-    stop=None
+    stop=active_service_cooldown(state,time.time())
     run_seen=set();availability_checks=0;availability_hits=0
     def checkpoint():
         state['verifiedScopes']=sorted(verified);save(args.state,state)
@@ -554,6 +596,7 @@ def run(args,fetch):
                 capture(q)
             except StopImport as e:
                 stop=str(e)
+                record_service_stop(state,e,time.time())
                 q['attempts']=prior_attempts
             except Exception as e:
                 capture_failure(q,e,time.time())
@@ -598,6 +641,7 @@ def run(args,fetch):
                 # Preserve the global rate-limit stop. A single CDX failure must
                 # not cause lost progress; the next run resumes the same cursor.
                 stop=str(e)
+                record_service_stop(state,e,time.time())
             except Exception as e:
                 state['index'][sc]=index_failure(old,e,time.time())
                 print('CDX error',sc,str(e)[:150],flush=True)
@@ -611,12 +655,15 @@ def run(args,fetch):
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
     summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    if state.get('serviceRetryAfter'):
+        summary.update(serviceRetryAfter=state['serviceRetryAfter'],serviceStopCode=state.get('serviceStopCode'),serviceCooldownActive=bool(active_service_cooldown(state,time.time())))
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--mode',choices=MODES,default='bootstrap');p.add_argument('--url')
     for k in ('state','report','output','package'):p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--budget',type=int,default=45);p.add_argument('--index-pages',type=int,default=5);p.add_argument('--index-limit',type=int,default=100)
+    p.add_argument('--previous-report',type=Path);p.add_argument('--previous-checkpoint-time',type=float)
     p.add_argument('--retain',action='store_true');a=p.parse_args()
     if not 1<=a.budget<=150 or not 1<=a.index_pages<=15 or not 1<=a.index_limit<=500:p.error('invalid bounded budget')
     run(a,CloudFetcher(2.5,12,10*1024*1024,a.budget))

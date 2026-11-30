@@ -52,6 +52,10 @@ jobs:
           if git ls-remote --exit-code --heads origin raw-wayback-dump >/dev/null; then
             git fetch --depth=1 --no-tags origin refs/heads/raw-wayback-dump
             git show FETCH_HEAD:state.json > "$RUNNER_TEMP/wayback-state/state.json"
+            if git cat-file -e FETCH_HEAD:report.json 2>/dev/null; then
+              git show FETCH_HEAD:report.json > "$RUNNER_TEMP/wayback-state/previous-report.json"
+              git show -s --format=%ct FETCH_HEAD > "$RUNNER_TEMP/wayback-state/previous-checkpoint-time.txt"
+            fi
           fi
       - name: Verify optional private destination
         id: private
@@ -77,6 +81,9 @@ jobs:
         run: |
           flags=()
           flags+=(--retain)
+          if [ -s "$RUNNER_TEMP/wayback-state/previous-checkpoint-time.txt" ]; then
+            flags+=(--previous-report "$RUNNER_TEMP/wayback-state/previous-report.json" --previous-checkpoint-time "$(cat "$RUNNER_TEMP/wayback-state/previous-checkpoint-time.txt")")
+          fi
           python scripts/cloud_wayback.py --mode "$BATCH" --url "$CUSTOM_URL" \
             --budget "$BUDGET" --state "$RUNNER_TEMP/wayback-state/state.json" \
             --report "$RUNNER_TEMP/wayback-state/report.json" \
