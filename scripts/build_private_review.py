@@ -9,12 +9,15 @@ import hashlib
 import html
 import io
 import json
+import posixpath
 import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
+from urllib.parse import urlsplit
+from bs4 import BeautifulSoup
 from assemble_wayback import member, file_hash, MAX_RECORD, MAX_TOTAL
 from dom_translation import packet, apply, rebase_packet
 from restore_editorial import restore
@@ -107,7 +110,7 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                 for n in z.namelist():
                     if re.search(r'/translation-packets/[0-9a-f]{24}\.json$',n):
                         packets[Path(n).stem].append((json.loads(member(z,n,MAX_RECORD)),None,'legacy'))
-        rows=[];total=0
+        rows=[];total=0;links=[]
         with ZipFile(assembly) as z,ZipFile(stage/'review.zip','w',ZIP_DEFLATED) as out:
             ar=json.loads(member(z,'raw_import/assembly-report.json',MAX_RECORD))
             for inp in ar['inputs']:
@@ -135,13 +138,22 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                             dest=stage/'translated.html';apply(src,pack,dest);data=dest.read_bytes()
                             row.update(nodes=len(pack['entries']),edition=label,changedSourceHash=changed,reviewedDoubleCr=used)
                         row['outputSha256']=sha(data);rows.append(row)
+                        for a in BeautifulSoup(data,'html.parser').select('a[href]'):
+                            ref=urlsplit(a['href'])
+                            if not ref.path:continue
+                            if ref.scheme or ref.netloc or ref.path.startswith('/'):
+                                raise ValueError('Unexpected external or absolute review navigation')
+                            links.append(posixpath.normpath(posixpath.join(posixpath.dirname(row['path']),ref.path)))
                     total+=len(data)
                     if total>MAX_TOTAL:raise ValueError('Review size limit')
                     out.writestr(prefix+p,data)
                 if 'assets/missing.svg' not in seen:
                     out.writestr(prefix+'assets/missing.svg',member(z,prefix+'assets/missing.svg',MAX_RECORD))
             if len(rows)!=ar['cleanedHtml']:raise ValueError('Assembly page total mismatch')
-            report={'version':1,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows}
+            targets={r['path'] for r in rows}
+            missing=sum(x not in targets for x in links)
+            if missing:raise ValueError('Local review HTML targets missing: '+str(missing))
+            report={'version':1,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
             out.writestr('review-manifest.json',json.dumps(report,ensure_ascii=False,indent=2))
             # Separate navigation index; never inject review markup into captures.
             links=[]
