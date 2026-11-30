@@ -1,80 +1,80 @@
 {
   "version": 1,
-  "sourceRunId": "46426144618",
-  "assemblySha256": "08df5fa88b9abedbab2e1f99b60d323d5cfc8a705e4dc457c60cb2aec2b62e6b",
+  "sourceRunId": "46445807009",
+  "assemblySha256": "50b3196671104272f4015551acecb35ffb1be40421af93f32dc634033415cb06",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
-  "nonOfficialHtmlChecked": 47,
+  "nonOfficialHtmlChecked": 48,
   "nonOfficialScopesChecked": 37,
   "rows": [
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
-      "referenceCount": 7,
-      "directPages": 7,
+      "referenceCount": 8,
+      "directPages": 8,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/favicon.ico",
-      "referenceCount": 7,
-      "directPages": 7,
+      "referenceCount": 8,
+      "directPages": 8,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/3/3/33a480f5.jpg",
+      "referenceCount": 8,
+      "directPages": 8,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://parts.blog.livedoor.jp/img/usr/cmn/logo_blog_premium.png",
       "referenceCount": 7,
       "directPages": 7,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
-      "url": "http://parts.blog.livedoor.jp/img/usr/cmn/logo_blog_premium.png",
-      "referenceCount": 6,
-      "directPages": 6,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
       "url": "http://parts.blog.livedoor.jp/css/comment2/heart.css?v=20180704",
-      "referenceCount": 4,
-      "directPages": 4,
+      "referenceCount": 5,
+      "directPages": 5,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://parts.blog.livedoor.jp/css/template.css?v=201811061019",
-      "referenceCount": 4,
-      "directPages": 4,
+      "referenceCount": 5,
+      "directPages": 5,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://parts.blog.livedoor.jp/fonts/comment2/icon.ttf?1he83s",
-      "referenceCount": 4,
+      "referenceCount": 5,
       "directPages": 0,
-      "cssDependentPages": 4
+      "cssDependentPages": 5
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "https://parts.blog.livedoor.jp/css/template_6thgen.css",
-      "referenceCount": 4,
+      "referenceCount": 5,
       "directPages": 0,
-      "cssDependentPages": 4
+      "cssDependentPages": 5
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/bg_side.png",
-      "referenceCount": 4,
+      "referenceCount": 5,
       "directPages": 0,
-      "cssDependentPages": 4
+      "cssDependentPages": 5
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/to_pagetop.png",
-      "referenceCount": 4,
+      "referenceCount": 5,
       "directPages": 0,
-      "cssDependentPages": 4
+      "cssDependentPages": 5
     },
     {
       "scope": "pandorasaga.blog.jp/",

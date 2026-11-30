@@ -169,12 +169,12 @@
     "sourceRunId": "46426144618"
   },
   "visualRecovery": {
-    "officialHtmlChecked": 59,
-    "officialHtmlWithRestoredMainCss": 48,
-    "eligiblePriorityUrls": 72,
-    "priorityUrlsThroughCss": 49,
-    "sourceRunId": "46426144618",
-    "note": "Получены main.css, top.css, sub.css. В пачке 24 восстановлена иллюстрация расы race_myrine.jpg, один дополнительный CSS и один WOFF-шрифт для блога. other.css и многие изображения ещё отсутствуют. Зависимость CSS не доказывает фактическую отрисовку конкретного ресурса."
+    "officialHtmlChecked": 65,
+    "officialHtmlWithRestoredMainCss": 49,
+    "eligiblePriorityUrls": 73,
+    "priorityUrlsThroughCss": 48,
+    "sourceRunId": "46445807009",
+    "note": "Получены main.css, top.css, sub.css. В новой пачке сохранено изображение h2_back.jpg; 49 из 65 HTML подключают сохранённый main.css. other.css и многие изображения ещё отсутствуют. Зависимость CSS не доказывает фактическую отрисовку конкретного ресурса."
   },
   "sharedStaticRecovery": {
     "uniqueFiles": 2,
