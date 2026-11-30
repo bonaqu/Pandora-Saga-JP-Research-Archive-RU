@@ -102,6 +102,22 @@ def export(repo,ref,output,expected=None,runs=None):
     return index
 
 def restore(archive,cert,secret,output):
+    # GitHub Actions downloads wrap the exported ZIP in a one-member ZIP.
+    # Accept both forms without extracting arbitrary paths or nested wrappers.
+    if output.exists():raise ValueError('Use a new private output directory')
+    if fingerprint(cert)!=PIN:raise ValueError('Wrong pinned recipient')
+    with ZipFile(archive) as outer:
+        if outer.namelist()==['source-recovery.zip']:
+            info=outer.getinfo('source-recovery.zip')
+            if not 1<=info.file_size<=MAX_TOTAL+MAX_MANIFEST*2:
+                raise ValueError('Wrapped source export size limit')
+            with TemporaryDirectory(prefix='source-wrapper-',dir=output.parent) as td:
+                inner=Path(td)/'source-recovery.zip'
+                with outer.open(info) as src,inner.open('xb') as dest:shutil.copyfileobj(src,dest)
+                return restore_inner(inner,cert,secret,output)
+    return restore_inner(archive,cert,secret,output)
+
+def restore_inner(archive,cert,secret,output):
     if output.exists():raise ValueError('Use a new private output directory')
     if fingerprint(cert)!=PIN:raise ValueError('Wrong pinned recipient')
     with TemporaryDirectory(prefix='source-restore-',dir=output.parent) as td,ZipFile(archive) as z:
