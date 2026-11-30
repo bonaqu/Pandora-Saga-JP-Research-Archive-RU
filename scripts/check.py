@@ -282,6 +282,11 @@ assert review['appliedHtml']+review['notAppliedInThisReview']==assembly['formats
 assert review['changedSourceHash']<=review['appliedHtml']
 assert review['manualLineEndingReviewHtml']<=review['changedSourceHash']
 assert review['nodes']<=progress['privatePrepared']['nodes']
+assert review['failedEditorialBundles']==0
+assert 0<review['verifiedEditorialBundles']<=review['verifiedEditorialPages']<=review['appliedHtml']
+assert 0<review['verifiedEditorialNodes']<=review['nodes']
+assert review['verifiedEditorialPages']==sum(g['html'] for g in groups if g['report'].startswith('raw-wayback-dump/editorial/'))
+assert review['verifiedEditorialNodes']==sum(g['nodes'] for g in groups if g['report'].startswith('raw-wayback-dump/editorial/'))
 assert 'Объединение уже полученных исходников' in (root/'cloud-progress.html').read_text(encoding='utf-8')
 assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
