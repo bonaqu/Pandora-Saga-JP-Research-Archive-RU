@@ -58,6 +58,13 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await privateFrame.locator('#image').evaluate(e=>e.naturalWidth),1);
  assert.equal(await privateFrame.locator('#external').getAttribute('href'),null);
  assert.equal(await privateFrame.locator('#external-image').getAttribute('src'),null);
+ assert((await privateFrame.locator('body').getAttribute('background')).startsWith('blob:'));
+ assert((await privateFrame.locator('#legacy-bg').getAttribute('background')).startsWith('blob:'));
+ assert.equal(await privateFrame.locator('#external-bg').getAttribute('background'),null);
+ assert((await privateFrame.locator('#legacy-bg').evaluate(e=>getComputedStyle(e).backgroundImage)).includes('blob:'));
+ const srcset=await privateFrame.locator('#responsive').getAttribute('srcset');assert(srcset.startsWith('blob:')&&srcset.endsWith(' 1x')&&!srcset.includes('untrusted'));
+ await privateFrame.locator('#responsive').evaluate(e=>e.decode());
+ await privateFrame.locator('#top-link').click();assert(!(await page.locator('#private-review-details').textContent()).includes('Якорь отсутствует'));
  assert.equal(await privateFrame.locator('script,iframe,meta[http-equiv="refresh"]').count(),0);
  await privateFrame.locator('#next').click();await privateFrame.locator('#target').waitFor();
  assert.equal(await page.locator('#private-review-page').inputValue(),p2);
