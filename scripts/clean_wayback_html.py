@@ -1,4 +1,5 @@
 """Clean a local import without altering its raw originals. Static, offline preview only."""
+import posixpath
 import argparse, json, os, shutil, tempfile, time
 from pathlib import Path
 from bs4 import Comment
@@ -7,7 +8,9 @@ from import_common import *
 CSP="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; frame-src 'none'"
 PLACEHOLDER='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><rect width="320" height="180" fill="#29251f"/><rect x="5" y="5" width="310" height="170" fill="none" stroke="#a78b57"/><path d="M142 67l18-14 18 14v25l-18 17-18-17z" fill="#806b47" stroke="#d4ba7d"/><text x="160" y="137" text-anchor="middle" fill="#e2c491" font-family="sans-serif" font-size="12">Изображение не сохранено</text></svg>'
 def relative(src,dest):
-    return os.path.relpath(dest,Path(src).parent).replace(os.sep,'/')
+    # Anchor both virtual ZIP paths, independent of the process working directory.
+    root='/archive/scope/clean/'
+    return posixpath.relpath(root+dest,root+posixpath.dirname(src))
 def rewriter(records,rec,missing,shared=None,reused=None):
     aliases=dict(records)
     redirects={}

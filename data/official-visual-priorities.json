@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "sourceRunId": "46410135174",
-  "assemblySha256": "3cc73860c903b639c0ca1622e16a7ad75e385ed819c093e852b41be028c99907",
+  "sourceRunId": "46426144618",
+  "assemblySha256": "938ac8f7e59fce4cc9d0b13890d8dce387a1b26937dad24a1b9ae05f5efe40c8",
   "method": "Distinct official HTML pages with an exact missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles are visited once. Eligible pending/retry URLs only, minimum five pages.",
-  "officialHtmlChecked": 57,
+  "officialHtmlChecked": 59,
   "rows": [
     {
       "url": "http://pandorasaga.com/img/beginner/beg_course_bottom.jpg",
@@ -103,12 +103,6 @@
     },
     {
       "url": "http://pandorasaga.com/img/gamedata/race_lapin.jpg",
-      "referenceCount": 48,
-      "directPages": 0,
-      "cssDependentPages": 48
-    },
-    {
-      "url": "http://pandorasaga.com/img/gamedata/race_myrine.jpg",
       "referenceCount": 48,
       "directPages": 0,
       "cssDependentPages": 48
@@ -367,60 +361,72 @@
     },
     {
       "url": "http://pandorasaga.com/favicon.ico",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_guide.gif",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_start_game.gif",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_tutorial.gif",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_whats_pnd.gif",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/main.css",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/other.css",
-      "referenceCount": 8,
-      "directPages": 8,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_mainte.gif",
-      "referenceCount": 7,
-      "directPages": 7,
+      "referenceCount": 9,
+      "directPages": 9,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/spacer.gif",
+      "referenceCount": 9,
+      "directPages": 9,
+      "cssDependentPages": 0
+    },
+    {
+      "url": "http://pandorasaga.com/img/index/index_diary.gif",
       "referenceCount": 7,
       "directPages": 7,
       "cssDependentPages": 0
     },
     {
-      "url": "http://pandorasaga.com/img/index/index_diary.gif",
+      "url": "http://pandorasaga.com/img/sub/ber_community03.jpg",
+      "referenceCount": 5,
+      "directPages": 5,
+      "cssDependentPages": 0
+    },
+    {
+      "url": "http://pandorasaga.com/img/sub/go_back.jpg",
       "referenceCount": 5,
       "directPages": 5,
       "cssDependentPages": 0
