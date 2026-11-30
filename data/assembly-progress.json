@@ -50,6 +50,555 @@
   "privateArchiveSha256": "963c5b7b6c9e018f735b0b4dbef0be777417775ebb7c2f4f53a7874ce9400192",
   "note": "Объединены 25 расшифрованных облачных пакетов. Пачка 46507977573 добавила два изображения оформления блога Livedoor; новых HTML нет. Прежние 15 исключённых снимков сохранены в исходных пакетах. 125 HTML в 40 областях. Числа учитывают уникальные URL в пределах каждой HTML. Это не публичный перевод.",
   "privateReview": {
+    "appliedHtml": 121,
+    "nodes": 14251,
+    "changedSourceHash": 95,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 4,
+    "verifiedEditorialBundles": 49,
+    "verifiedEditorialPages": 86,
+    "verifiedEditorialNodes": 11596,
+    "failedEditorialBundles": 0,
+    "navigation": {
+      "localHtmlLinks": 795,
+      "missingLocalHtmlTargets": 0,
+      "conflictingEditions": 0,
+      "fragmentLinks": 289,
+      "resolvedFragments": 278,
+      "missingFragments": 11,
+      "textFragmentDirectives": 0,
+      "pagesWithMissingFragments": 3,
+      "cleanedPages": 125,
+      "archiveSha256": "85989335b4ccc603a06c5327059fbf731c0082ef071d3dcc265150249d373730",
+      "note": "Проверены существующие href и якорные ссылки. Одиннадцать отсутствующих фрагментов проверены по сырым снимкам: шесть #favor, один #end и четыре фрагмента 4Gamer (twitter_comment, quick_bookmark, CALENDER_TOP, 閉じる) отсутствуют уже в оригиналах. Редакции сохраняют навигацию очищенного исходника."
+    },
+    "officialHtmlTranslated": 69,
+    "officialHtmlTotal": 69,
+    "visual": {
+      "imageElements": 2844,
+      "placeholderImages": 2584,
+      "stylesheetLinks": 66,
+      "emptyCssReferences": 246,
+      "localAssetReferences": 3087,
+      "missingLocalAssetTargets": 0,
+      "pagesWithPlaceholders": 124,
+      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
+    },
+    "workload": {
+      "sourceNodes": 19414,
+      "untranslatedNodes": 5163,
+      "untranslatedHtml": 4,
+      "limitedUntranslatedHtml": 0,
+      "limitedUntranslatedNodes": 0,
+      "limitedTranslatedHtml": 3,
+      "limitedTranslatedNodes": 422
+    },
+    "assetDecodeAudit": {
+      "version": 1,
+      "status": "offline-asset-decode-only",
+      "assemblySha256": "963c5b7b6c9e018f735b0b4dbef0be777417775ebb7c2f4f53a7874ce9400192",
+      "reviewSha256": "85989335b4ccc603a06c5327059fbf731c0082ef071d3dcc265150249d373730",
+      "pillow": "12.3.0",
+      "fontTools": "4.63.0",
+      "pages": 125,
+      "assets": 53,
+      "images": 41,
+      "onePixelImages": 2,
+      "fonts": 2,
+      "css": 10,
+      "placeholderFiles": 40,
+      "bytesChecked": 1184798,
+      "files": [
+        {
+          "path": "raw_import/ameblo.jp-mazka-klein--b4a651e7/clean/assets/ecea22382a9e9a7a06c998f7.woff",
+          "sha256": "bd865746ad27f4c9069e58181ad6f65ccbd3504926199c63c1d545b8556dce1f",
+          "bytes": 26204,
+          "format": "woff",
+          "glyphs": 193,
+          "tables": 12
+        },
+        {
+          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/51408643af06b2fd01a782cc.jpg",
+          "sha256": "ced5a529d7e2270663d6c79424c571e2b1db97b8f1a3b97580385f1661ac8ba5",
+          "bytes": 3257,
+          "format": "JPEG",
+          "width": 93,
+          "height": 120,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/39188086572f435166277793.css",
+          "sha256": "b0defbc64b862449d7787f5983420faed1c552632ed3440b493fcbe4002d2cdd",
+          "bytes": 4984,
+          "cssReferences": 0,
+          "emptyCssReferences": 2
+        },
+        {
+          "path": "raw_import/game.watch.impress.co.jp-docs-20081031-on1031.htm-d4a23b39/clean/assets/933b952ad752f42b8340ba66.gif",
+          "sha256": "68d4d47b04d127de8333a3e4b6ae9a44abbe12d5766c905a00977b3277144f62",
+          "bytes": 15876,
+          "format": "GIF",
+          "width": 160,
+          "height": 120,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/mmosansaku.blog.fc2.com--d4071b84/clean/assets/96417e0c4a84a2903d0bfd9c.png",
+          "sha256": "1280ad5bd8e17fbf5e47f741b2815f7a090daecc3bcd8fe600d998693d69ada0",
+          "bytes": 1066,
+          "format": "PNG",
+          "width": 107,
+          "height": 8,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/ce52a5ae31ec6e26d595057a.gif",
+          "sha256": "d735d05b2300e3acbad670ae6d94da06196ce615733d4d9d30a0f96e5b05846e",
+          "bytes": 236,
+          "format": "GIF",
+          "width": 15,
+          "height": 15,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/94d2126586bf5262582e92e1.css",
+          "sha256": "8e8c5d0481c13677755a960cedb042ed927319558dfc2a8ac0acf44f8e9e13f3",
+          "bytes": 10195,
+          "cssReferences": 2,
+          "emptyCssReferences": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/5b7f0ef565d3f1580372a883.css",
+          "sha256": "33248e250a21493b8d2d9f495207d25bab97dff473263516b856bce72d87abbb",
+          "bytes": 957,
+          "cssReferences": 0,
+          "emptyCssReferences": 5
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/bbd018a73f7c266611eadfdc.css",
+          "sha256": "1a47fc938f654c3fc0e5f52c155c07521246318bb876a551160e570540a8758b",
+          "bytes": 986,
+          "cssReferences": 1,
+          "emptyCssReferences": 4
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/534176ff4e6e586da4c0176c.woff",
+          "sha256": "76564e94eb191d6bd75bf6b9c5c68c35b4fe1aa9cb34ccc3d20b8354f9b0f811",
+          "bytes": 2088,
+          "format": "woff",
+          "glyphs": 9,
+          "tables": 12
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/d13f5158b2e02c3d40041c5c.png",
+          "sha256": "191b32d6cc4ed29b6e2d9e7f6d922bbd6ce1515840d0674e8297cf72dd0433ad",
+          "bytes": 3769,
+          "format": "PNG",
+          "width": 114,
+          "height": 24,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/37b32a2b628519b32b905559.png",
+          "sha256": "1879fc5ba41fc907b3418992c75ac93b5e66bcc48ae19b0ad99758922e92f0d7",
+          "bytes": 87,
+          "format": "PNG",
+          "width": 240,
+          "height": 20,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/6c976e04fbde7719bd524f93.png",
+          "sha256": "a9d74d652e8ecd4d113a941ce2449f1e8ae1441a6378555c6f81ea486df6254f",
+          "bytes": 1944,
+          "format": "PNG",
+          "width": 70,
+          "height": 70,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/cf8021346cb97802a1da0210.ico",
+          "sha256": "09b4503eaf6c18c8b174b296cd4f536db9db6a687e6266326f84837e0760380e",
+          "bytes": 4662,
+          "format": "ICO",
+          "width": 32,
+          "height": 32,
+          "framesOrIconSizes": 2
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/9d8e6bd40f377930e5c90db7.jpg",
+          "sha256": "fa391e3445a92d3171c6d30b48f3ad315c7aece477be407351345021f82be082",
+          "bytes": 72834,
+          "format": "JPEG",
+          "width": 560,
+          "height": 438,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/83df03b6212f26690632900a.gif",
+          "sha256": "37cce6c4cae76860856b919174dac367befbdc244cbffb7365b4437d084fcb2c",
+          "bytes": 35556,
+          "format": "GIF",
+          "width": 506,
+          "height": 98,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/58707ae5356f576111c7ff65.gif",
+          "sha256": "9459c92a12d260f0598c11bc898f885d6ad2a27bae9c86a7ccda655fab513abd",
+          "bytes": 33109,
+          "format": "GIF",
+          "width": 506,
+          "height": 98,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/cf51e28c448f9d0dff427dcf.gif",
+          "sha256": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
+          "bytes": 43,
+          "format": "GIF",
+          "width": 1,
+          "height": 1,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/b458e82fbf6446951a7c5fe5.jpg",
+          "sha256": "2e64975c14b3a0c6e91e88b74901ae3e998adcb87d136b1c41976b78f05eafa4",
+          "bytes": 68688,
+          "format": "JPEG",
+          "width": 338,
+          "height": 263,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/868942551dc19251c0b11186.jpg",
+          "sha256": "c72c7899c908a3446def858e9f1146eb3f0425837a7026f4628671b072bb0526",
+          "bytes": 6442,
+          "format": "JPEG",
+          "width": 175,
+          "height": 88,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/afaedc16536a2752545f25f4.css",
+          "sha256": "c9c3fc6b1383d73ea1895179189a3bd29d6fc30759b343b9e5db622614d58d50",
+          "bytes": 102,
+          "cssReferences": 2,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/a030fc04977ec992a4f679f3.css",
+          "sha256": "a32ebeccdf82813993f84fecf632a0818cb1799f5a54c66203b8a01673b4fc3c",
+          "bytes": 9842,
+          "cssReferences": 8,
+          "emptyCssReferences": 36
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/414560c3d3583cf911d85be9.css",
+          "sha256": "8609a5a605dad373191c0ce2ec269f4f8265a5841df6b7dbcff2c99327e3bac4",
+          "bytes": 11422,
+          "cssReferences": 9,
+          "emptyCssReferences": 24
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/76ef9895daceac1d8f560f47.png",
+          "sha256": "a2b8f395bc811642005c9466a2be6ec338774e7490f1169d714e9de0689b0a64",
+          "bytes": 1069,
+          "format": "PNG",
+          "width": 175,
+          "height": 12,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/4c194c755d7377bf663ade66.gif",
+          "sha256": "e59adc921a30bf7a7e5dc43ce8611a9570e89c7a49c7798f1987bf818d63cfd6",
+          "bytes": 7556,
+          "format": "GIF",
+          "width": 495,
+          "height": 20,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/b6fd36a2f4a9f59c1a27d6b4.png",
+          "sha256": "fb9f1865dea0a5b58793c93e5b6854e5a06e93612b2e7b8d0f10650aebccb7fa",
+          "bytes": 4413,
+          "format": "PNG",
+          "width": 175,
+          "height": 36,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/9bd6d153ab033b7e880e39fa.jpg",
+          "sha256": "f7491c772ea906a76a8a02757fdd207f46c95162639cab7b28b599f3ad9e756b",
+          "bytes": 22949,
+          "format": "JPEG",
+          "width": 669,
+          "height": 92,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/ae71483599cacc5d88f7bdc3.jpg",
+          "sha256": "3f0138193efa9a9ec3a10b61008fd6d57a68bffb344de4344d65e972914e0f03",
+          "bytes": 13941,
+          "format": "JPEG",
+          "width": 700,
+          "height": 230,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/10341197d7c4670cf890bdac.jpg",
+          "sha256": "cd14b414988a3021bddffc533f56765577c284d8f65e30a382a5ac5a915f75f1",
+          "bytes": 5962,
+          "format": "JPEG",
+          "width": 481,
+          "height": 33,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/236e92c859381b4d33b5b983.gif",
+          "sha256": "d3f8e576c0e5ceb1d3e6efd43fea40892fbe623c8b4199f59e714dc1c780090c",
+          "bytes": 155629,
+          "format": "GIF",
+          "width": 1060,
+          "height": 340,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/71427499e23d1288d6137a3d.jpg",
+          "sha256": "98cf2229d24a04d0365037a972d05b73d1c52b493959de800554b0aa2a2ffe96",
+          "bytes": 68352,
+          "format": "JPEG",
+          "width": 650,
+          "height": 410,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/01498f0c61234c7cbb7db924.jpg",
+          "sha256": "0147425266f4559bf6b2f7ad1d63c7ad1c7477246c23f013c5b5270a112b5953",
+          "bytes": 117333,
+          "format": "JPEG",
+          "width": 650,
+          "height": 800,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/738682db23cae40f6932b159.jpg",
+          "sha256": "2af7179dbe440770c469cff5f515e9b957599f09c225e594f18289d01270c34d",
+          "bytes": 63565,
+          "format": "JPEG",
+          "width": 657,
+          "height": 550,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/3483e714659b10459040942b.jpg",
+          "sha256": "ad79a6b7946970aced16caa72563a123771c45876c0847975db35b26ab495455",
+          "bytes": 5236,
+          "format": "JPEG",
+          "width": 663,
+          "height": 33,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/fb1a564b17f0dd3c4cdf03eb.gif",
+          "sha256": "51ad79169dafff74bf54b9fb52f5baa457b8c074fc48633bc52ce4c5552f1e75",
+          "bytes": 1841,
+          "format": "GIF",
+          "width": 648,
+          "height": 3,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/b57684329c026bb7e5e22a33.gif",
+          "sha256": "c7aa6b5e5433393e73236b84fe7f0bbebce88fccfd81c0a1450c204900907e11",
+          "bytes": 4154,
+          "format": "GIF",
+          "width": 175,
+          "height": 20,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/77995e1f48b646521823bc1d.jpg",
+          "sha256": "65f4c1d39d220d470a3e0ba727d1509ee7c5b829cf194ffb675881b10ba494e7",
+          "bytes": 85954,
+          "format": "JPEG",
+          "width": 657,
+          "height": 511,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/ac3366b437537b590b2778c8.gif",
+          "sha256": "333e71984a57bdfb2e42be8f03e4f71a949fa154ef692d195a86cc9c7482645f",
+          "bytes": 27647,
+          "format": "GIF",
+          "width": 677,
+          "height": 60,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/75ea13f0c3e6d84ff65443ea.jpg",
+          "sha256": "1ef9142e717d54740cd315b4aaf1ed85e7591430d1a2d5667439160e3f7cdd84",
+          "bytes": 1962,
+          "format": "JPEG",
+          "width": 96,
+          "height": 36,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/ea3b532bb0b061f02c66188f.gif",
+          "sha256": "e226b304b4d5edce4d119aff9ec3d9d0f9121ef254780ead2d8e89490876452a",
+          "bytes": 1119,
+          "format": "GIF",
+          "width": 175,
+          "height": 12,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/235f899363b3ed890095d9ab.gif",
+          "sha256": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
+          "bytes": 43,
+          "format": "GIF",
+          "width": 1,
+          "height": 1,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/0163e00b1172c4ced2407857.gif",
+          "sha256": "3ac7ca763e829a781835916269e6087634f075c03cec918b37b6956ec56d40da",
+          "bytes": 13360,
+          "format": "GIF",
+          "width": 176,
+          "height": 86,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/205ee637c000752bb3f67120.gif",
+          "sha256": "763ee1256f8b952f22ce28e69bf82c93bdbae471b4ef59001642fe8d7dfd51f8",
+          "bytes": 13081,
+          "format": "GIF",
+          "width": 176,
+          "height": 86,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/449c946575c0cafe2dd3f640.gif",
+          "sha256": "c35a2a9616884ed0df291f66f5a71df51cbf4d0cf88fba5398febcecc8b229ae",
+          "bytes": 8533,
+          "format": "GIF",
+          "width": 176,
+          "height": 86,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/39e6809fbc96920e18949876.ico",
+          "sha256": "09b4503eaf6c18c8b174b296cd4f536db9db6a687e6266326f84837e0760380e",
+          "bytes": 4662,
+          "format": "ICO",
+          "width": 32,
+          "height": 32,
+          "framesOrIconSizes": 2
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/982233f268af5ca30f608248.gif",
+          "sha256": "cb96dc30ca36bbef5ef92e4781c00e9765b49c8b9bc614a11f7615088e469ccb",
+          "bytes": 14329,
+          "format": "GIF",
+          "width": 176,
+          "height": 137,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/slmoon.blog21.fc2.com--888704a1/clean/assets/57090218eb3a9316f52ad41c.jpg",
+          "sha256": "2de3a244d00cff7698575e1bc2ea7d12422179c72c2c03383a228675d635dab4",
+          "bytes": 193094,
+          "format": "JPEG",
+          "width": 1024,
+          "height": 768,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/snkkkkk.blog15.fc2.com--33c719a7/clean/assets/bdae553d84e26310296f01d7.css",
+          "sha256": "1f2d15901eaf4d9c3ab78be785a3553f7f46e165796a14a9df9807af1ec744e3",
+          "bytes": 544,
+          "cssReferences": 0,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/wiki.livedoor.jp-bandaidyu--6460cdc5/clean/assets/91931b4b7a719a8b20f72fff.css",
+          "sha256": "569c45797a96fd54d8b5f6f12630fdd902ae36a35d7ca21907c8cbe5edf33c60",
+          "bytes": 3239,
+          "cssReferences": 0,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/www.inside-games.jp-article-2007-12-10-25626.html-0c628407/clean/assets/cca503921437778f3ba18f18.gif",
+          "sha256": "f8f9959e4f7ba55f057b974afd57bed9877b705ea03e4d3462954ed21025a3a3",
+          "bytes": 391,
+          "format": "GIF",
+          "width": 16,
+          "height": 16,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.onlinegamer.jp-game-1000000347-25909374/clean/assets/fe9cc5c97093f46a1695fa0f.css",
+          "sha256": "680ed68fd197b29900fdd24f833df7e3ef52f40d710114a164a4a917b16d950f",
+          "bytes": 818,
+          "cssReferences": 0,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/zenosan.blog9.fc2.com--3c667835/clean/assets/08974db55e5a940258de8002.png",
+          "sha256": "5b20a3e55eda8ed582681eb9a05069aaaf5da9c12d9b9d6769cfc05ebb539993",
+          "bytes": 429,
+          "format": "PNG",
+          "width": 19,
+          "height": 18,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/zenosan.blog9.fc2.com--3c667835/clean/assets/1ce1f6a39a3dd1bb1cacd1c5.jpg",
+          "sha256": "34468d70e9908c63e43b84270b0f2c125c2d9218889fbad37cde714a87a1ec37",
+          "bytes": 29244,
+          "format": "JPEG",
+          "width": 167,
+          "height": 170,
+          "framesOrIconSizes": 1
+        }
+      ],
+      "note": "Проверены 41 изображение и ICO, 10 CSS и 2 шрифта, отдельно 40 файлов заглушек. Предупреждение post.stringData не прервало декодирование. Два новых изображения добавлены к CSS-зависимостям. Это не браузерная отрисовка."
+    },
+    "browserAudit": {
+      "version": 1,
+      "status": "offline-browser-preflight-only",
+      "reviewSha256": "85989335b4ccc603a06c5327059fbf731c0082ef071d3dcc265150249d373730",
+      "expectedPages": 125,
+      "inventoryAssetFiles": 93,
+      "renderedPages": 0,
+      "chromium": null,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "pages": [],
+      "note": "Сверены инвентарь и выходные SHA-256 всех 125 HTML; 93 файла ресурсов, включая заглушки. Только preflight, 0 HTML отрисовано; предыдущая попытка в рабочей среде была заблокирована политикой браузера."
+    },
+    "editorialReuse": {
+      "version": 1,
+      "status": "private-suggestions-only",
+      "reviewSha256": "85989335b4ccc603a06c5327059fbf731c0082ef071d3dcc265150249d373730",
+      "authenticatedBundles": 49,
+      "nodes": 5163,
+      "unanimous": 175,
+      "conflicting": 55,
+      "unmatched": 4933,
+      "pageCount": 4,
+      "note": "Точные кандидаты из 49 аутентифицированных пакетов: 175 согласованных и 55 конфликтующих вариантов требуют редакторской проверки, 4933 узла не имеют точного совпадения. Предложения не засчитываются как переводы."
+    },
+    "note": "Восстановлены все 49 редакторских пакетов. 121 из 125 HTML имеют русскую редакцию, включая 69 официальных; 4 остаются японскими исходниками. Дневник Раймонда (508 доступных узлов), включая исторические отчёты о национальных войнах, осадах 2010–2011, руководство по командованию и авторские рассуждения о вкладе в осаду. Сохранены исходные числа, навигация, авторские гипотезы и один графический смайлик. Неуточнённые термины и имена переданы предварительно; это не подтверждение актуальных механик. Авторский запрет на перепубликацию сохранён, публично представлен только указатель. Три ограниченных снимка сохраняют маркировку. Это не общедоступные копии или доказательство визуальной идентичности.",
+    "reviewedPrunedHtml": 1,
+    "reviewedPrunedNodes": 13
+  },
+  "previousReview": {
     "appliedHtml": 120,
     "nodes": 13743,
     "changedSourceHash": 95,
@@ -596,101 +1145,9 @@
     },
     "note": "Все 48 редакторских пакетов повторно восстановлены из свежего экспорта. 120 из 125 HTML имеют русскую редакцию, включая все 69 официальных; 5 остаются японскими исходниками. Новая облачная партия содержит только два графических ресурса; выходные хэши всех 125 HTML в расширенном обзоре совпали с предыдущей версией. Три ограниченных снимка сохраняют маркировку. Это не общедоступные копии и не подтверждение визуальной идентичности.",
     "reviewedPrunedHtml": 1,
-    "reviewedPrunedNodes": 13
-  },
-  "previousReview": {
-    "appliedHtml": 120,
-    "nodes": 13743,
-    "changedSourceHash": 95,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 5,
-    "verifiedEditorialBundles": 48,
-    "verifiedEditorialPages": 85,
-    "verifiedEditorialNodes": 11088,
-    "failedEditorialBundles": 0,
-    "navigation": {
-      "localHtmlLinks": 795,
-      "missingLocalHtmlTargets": 0,
-      "conflictingEditions": 0,
-      "fragmentLinks": 289,
-      "resolvedFragments": 278,
-      "missingFragments": 11,
-      "textFragmentDirectives": 0,
-      "pagesWithMissingFragments": 3,
-      "cleanedPages": 125,
-      "archiveSha256": "0b65aaca9fd82c0925a2a49472abd3ec7181f2be42011a60a9a147f98d99c55b",
-      "note": "Проверены существующие href и якорные ссылки. Одиннадцать отсутствующих фрагментов проверены по сырым снимкам: шесть #favor, один #end и четыре фрагмента 4Gamer (twitter_comment, quick_bookmark, CALENDER_TOP, 閉じる) отсутствуют уже в оригиналах. Редакции сохраняют навигацию очищенного исходника."
-    },
-    "officialHtmlTranslated": 69,
-    "officialHtmlTotal": 69,
-    "visual": {
-      "imageElements": 2844,
-      "placeholderImages": 2584,
-      "stylesheetLinks": 66,
-      "emptyCssReferences": 248,
-      "localAssetReferences": 3085,
-      "missingLocalAssetTargets": 0,
-      "pagesWithPlaceholders": 124,
-      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
-    },
-    "workload": {
-      "sourceNodes": 19414,
-      "untranslatedNodes": 5671,
-      "untranslatedHtml": 5,
-      "limitedUntranslatedHtml": 0,
-      "limitedUntranslatedNodes": 0,
-      "limitedTranslatedHtml": 3,
-      "limitedTranslatedNodes": 422
-    },
-    "assetDecodeAudit": {
-      "version": 1,
-      "status": "offline-asset-decode-only",
-      "assemblySha256": "61d37da26e40835ea90dbbfd3e2fc81ff824002d87f1e96d840105aa6a04ff71",
-      "reviewSha256": "0b65aaca9fd82c0925a2a49472abd3ec7181f2be42011a60a9a147f98d99c55b",
-      "pillow": "12.3.0",
-      "fontTools": "4.63.0",
-      "pages": 125,
-      "assets": 51,
-      "images": 39,
-      "onePixelImages": 2,
-      "fonts": 2,
-      "css": 10,
-      "placeholderFiles": 40,
-      "bytesChecked": 1182711,
-      "note": "Все 39 растровых изображений и ICO, 10 CSS и 2 шрифта декодированы или проверены по исходным байтам и локальным ссылкам; 40 файлов заглушек проверены отдельно. Два изображения размером 1×1 сохранены как оригинальные ресурсы, а не заглушки. Предупреждение post.stringData не прервало декодирование. Это не визуальная отрисовка страниц."
-    },
-    "browserAudit": {
-      "version": 1,
-      "status": "offline-browser-preflight-only",
-      "reviewSha256": "0b65aaca9fd82c0925a2a49472abd3ec7181f2be42011a60a9a147f98d99c55b",
-      "expectedPages": 125,
-      "inventoryAssetFiles": 91,
-      "renderedPages": 0,
-      "chromium": null,
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "pages": [],
-      "note": "Сверены инвентарь и выходные SHA-256 всех 125 HTML; 91 файл ресурсов, включая заглушки. Только preflight, 0 HTML отрисовано; предыдущая попытка в рабочей среде была заблокирована политикой браузера."
-    },
-    "editorialReuse": {
-      "version": 1,
-      "status": "private-suggestions-only",
-      "reviewSha256": "0b65aaca9fd82c0925a2a49472abd3ec7181f2be42011a60a9a147f98d99c55b",
-      "authenticatedBundles": 48,
-      "pageCount": 5,
-      "nodes": 5671,
-      "unanimous": 184,
-      "conflicting": 70,
-      "unmatched": 5417,
-      "note": "Точные кандидаты из 48 аутентифицированных пакетов: 184 согласованных и 70 конфликтующих вариантов требуют редакторской проверки, 5417 узлов не имеют точного совпадения. Предложения не засчитываются как переводы."
-    },
-    "note": "Восстановлены все 48 редакторских пакетов. 120 из 125 HTML имеют русскую редакцию, включая все 69 официальных HTML; 5 остаются японскими исходниками. Дневник Монаха Бонсая: 443 доступных узла, 399 индивидуальных редакций и 44 точных совпадения, проверенных по контексту. Сохранены исторические числовые наблюдения и тесты профессий; неуточнённые названия навыков/эффектов и графические символы отмечены, без утверждения актуальности механик. Прямой авторский запрет на перепубликацию сохранён, публично представлен только указатель. Три ограниченных снимка сохраняют маркировку. Это не весь портал, не общедоступные копии и не подтверждение визуальной идентичности.",
-    "reviewedPrunedHtml": 1,
     "reviewedPrunedNodes": 13,
     "assembledHtml": 125,
-    "sourceRunId": "46477050600"
+    "sourceRunId": "46507977573"
   },
   "visualRecovery": {
     "officialHtmlChecked": 69,
@@ -726,15 +1183,15 @@
   "reproducibility": {
     "version": 1,
     "sourcePackages": 25,
-    "editorialBundles": 48,
+    "editorialBundles": 49,
     "assemblyRuns": 2,
     "reviewRuns": 2,
     "assemblySha256": "963c5b7b6c9e018f735b0b4dbef0be777417775ebb7c2f4f53a7874ce9400192",
-    "reviewSha256": "7afd53dc7790f3400b35fed2807e96c62615ca1ba7a031b3f7fd0633674a7da3",
+    "reviewSha256": "85989335b4ccc603a06c5327059fbf731c0082ef071d3dcc265150249d373730",
     "python": "3.13.5",
     "zlib": "1.3.1",
     "beautifulsoup": "4.14.3",
-    "note": "25 исходных облачных ZIP и локальное дополнение проверены отдельно. Два запуска базовой и расширенной исходной сборки и два запуска каждого обзора дали побайтово одинаковые ZIP. Все 48 редакторских пакетов восстановлены из свежего экспорта. Все 125 HTML расширенного обзора неизменны относительно предыдущей версии. Версии Python, zlib и парсера влияют на воспроизводимость."
+    "note": "25 исходных облачных ZIP и локальное дополнение проверены отдельно. Два запуска исходных сборок подтверждены предыдущим отчётом. Два запуска каждого обзора с 49 пакетами совпали побайтово; по сравнению с предыдущим обзором изменился один HTML. Проверено 53 базовых и 131 расширенный ресурс. Версии Python, zlib и парсера влияют на воспроизводимость."
   },
   "localStaticPilot": {
     "version": 1,
@@ -743,9 +1200,9 @@
     "sourceSha256": "fc21653243927e60bc6388f5d2821482f08b835514ea7fca5f068cba5c5f88d8",
     "supplementSha256": "7cbb5d747953bbc4edf146d997d6a550bd4dd667d896cdcfbada7ade1cf306e4",
     "baseAssemblySha256": "963c5b7b6c9e018f735b0b4dbef0be777417775ebb7c2f4f53a7874ce9400192",
-    "baseReviewSha256": "7afd53dc7790f3400b35fed2807e96c62615ca1ba7a031b3f7fd0633674a7da3",
+    "baseReviewSha256": "85989335b4ccc603a06c5327059fbf731c0082ef071d3dcc265150249d373730",
     "assemblySha256": "36c54c234c4a7b5d8a7ee6a2a37eb03734400d93f910009031cc770bf08b66c1",
-    "reviewSha256": "8f117d284edaf8634ba9ece7c903d759d593672f6338c0adf5a5ef9a76b8c997",
+    "reviewSha256": "770c9583cef8bb87c55f1daff820c5a7d9993c4859ebfacd983d52ece5659f53",
     "cloudSourcePackages": 25,
     "localSourcePackages": 1,
     "addedImages": 74,
@@ -755,7 +1212,7 @@
     "rawBytes": 1871589,
     "secondSourceMatches": 82,
     "html": 125,
-    "translatedHtml": 120,
+    "translatedHtml": 121,
     "placeholderBefore": 2584,
     "placeholderAfter": 2284,
     "officialPlaceholderBefore": 1022,
@@ -772,7 +1229,7 @@
     "supplementRuns": 2,
     "assemblyRuns": 2,
     "reviewRuns": 2,
-    "note": "Расширенная сборка из 25 облачных пакетов и прежнего локального дополнения из 74 изображений и 8 CSS. Четыре изображения уже получены облачно; дополнение добавляет 70 уникальных относительно базы изображений и 8 CSS. Сохранились 120 редакций; дополнение заменяет ещё 300 заглушек и восстанавливает 87 подключений CSS относительно новой базовой сборки. Два новых облачных изображения устранили две пустые ссылки CSS. 131 проверенный ресурс, 0 отсутствующих локальных целей. Повторные сборки совпали. Приватный ZIP не опубликован; браузерная отрисовка не подтверждена.",
+    "note": "Расширенная сборка из 25 облачных пакетов и прежнего локального дополнения из 74 изображений и 8 CSS. Четыре изображения уже получены облачно; дополнение добавляет 70 уникальных относительно базы изображений и 8 CSS. Сохранились 121 редакция; дополнение заменяет ещё 300 заглушек и восстанавливает 87 подключений CSS относительно новой базовой сборки. Два новых облачных изображения устранили две пустые ссылки CSS. 131 проверенный ресурс, 0 отсутствующих локальных целей. Повторные сборки совпали. Приватный ZIP не опубликован; браузерная отрисовка не подтверждена.",
     "retainedCommit": "4c23a2e62913b42ae8781b6215464f96f71a4f4c",
     "ciphertextSha256": "d3b20a5e2aec6b95462e741409f93e8679fcaabb607bf577d5bba520d8bc2b5f",
     "ciphertextBytes": 1772726,
