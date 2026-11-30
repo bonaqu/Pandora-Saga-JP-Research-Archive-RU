@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "publicFullTranslationsAdded": 0,
+  "sourceRun": "46337251440",
+  "zipSha256": "967d7b546df9cf3e9594adcbd9da9f4ffc33c8f4ad3515ff3c0fd1f881a503bd",
+  "ciphertextSha256": "ae676b2e68c730d3bfc4a2c1fb6d15ecd91a2dcd930ae83cab635b407a1b764b",
+  "ciphertextBytes": 3610,
+  "pages": [
+    {
+      "id": "0c7c2937f38b3ae11a9652c1",
+      "title": "Клан PeaceMaker",
+      "sourceUrl": "http://1st.geocities.jp/hp_peacemaker/",
+      "capture": "20090413104422",
+      "sourceRun": "46337251440",
+      "rawSha256": "b50e22f476b77b59b874520ed306bc1dea4b7d48d30daeb0c6f2940767853050",
+      "cleanSha256": "6ccf440e8c51f75894147680dad1699e9afa34ce5f961fa7a1e107a95ff4b495",
+      "translatedSha256": "8127b54b8ee45d7714cc7bca484d6811d4892ed67fd4f88712278a1e1612cf65",
+      "nodes": 9,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 1,
+      "missingImageElements": 9,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "a81bee4de8680940eb0c5a76",
+      "title": "Блог Тиби Мацуки",
+      "sourceUrl": "https://ameblo.jp/mazka-klein",
+      "capture": "20201031095626",
+      "sourceRun": "46337251440",
+      "rawSha256": "0b268528c05654f6e925982dbcbbe0a04fb1a3a5f28910f451272db6f0ae4af1",
+      "cleanSha256": "2e8771f8c4c4de0e7370ba4930a8410f083eb4d10e79877a269227215703d504",
+      "translatedSha256": "25726e10c5bcbc7cba6fc21d6fe6d26af787f300f45f3f89815908250ae5b887",
+      "nodes": 69,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 1,
+      "missingImageElements": 16,
+      "publication": "private-editorial-prepared"
+    }
+  ]
+}

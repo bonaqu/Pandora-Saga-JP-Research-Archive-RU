@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "publicFullTranslationsAdded": 0,
+  "sourceRun": "46336687878",
+  "zipSha256": "a0de1fc87517e293df42350fefd0b56e4b521d5ff5ff5489146bbf94575d810b",
+  "ciphertextSha256": "15d376ade2cfed43fa7a908eea1b0d2807743c41848375ba4562af924bf20ff2",
+  "ciphertextBytes": 2319,
+  "pages": [
+    {
+      "id": "1f9fe5f5dda91bed97699a19",
+      "title": "Список клавиш управления",
+      "sourceUrl": "https://pandorasaga.com/beginner/beginner3_3.html",
+      "capture": "20101128000353",
+      "sourceRun": "46336687878",
+      "rawSha256": "6c636ff7c8332d696142c50445c6d74ac1dbc14e499dee0fccc9dd6f86fe28b6",
+      "cleanSha256": "f600ee550d50c191d16494bba79f424dcc581f7bc04e90aab421bb0f91e8a9bc",
+      "translatedSha256": "3b9683e02706187ab5aa963481b9ec75744b11d8b2dc37d47055f6384c36e3e8",
+      "nodes": 30,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 17,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "c52b8c9f76a79c3120f6d62d",
+      "title": "Как атаковать",
+      "sourceUrl": "https://pandorasaga.com/beginner/beginner3_2.html",
+      "capture": "20101127221727",
+      "sourceRun": "46336687878",
+      "rawSha256": "c1eab9380082d3280f6ff8b33aeac1339b773e826af3583d621c4a5371d0c193",
+      "cleanSha256": "666706cfd322db7696da38be2a843cb70c524a1dd410ddc8e7e08254ec641c08",
+      "translatedSha256": "54d83d1555a5ab0af4f9fddc05ac2bc7902367069cd62bddb72c4e5beb85efb6",
+      "nodes": 28,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 16,
+      "publication": "private-editorial-prepared"
+    }
+  ]
+}
