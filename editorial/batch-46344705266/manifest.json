@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "sourceRun": "46344705266",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "zipSha256": "c0cfca25fe84c285dcd1364e935c6eadc09f2442783a242fbe1be4eb46cab2e5",
+  "ciphertextSha256": "315914bec07b6fa017f10ed81f4a00bf948ac64c8e8a49437d5021a4e93fdf9f",
+  "ciphertextBytes": 3926,
+  "pages": [
+    {
+      "id": "6957791308dfe8554b7a2f79",
+      "title": "Клан Мацудайра",
+      "sourceUrl": "http://ma2dairake.web.fc2.com/",
+      "capture": "20130616213622",
+      "sourceRun": "46344705266",
+      "rawSha256": "fc2796d1880c69693d3086c94d5f1b4247fc9f8850843fab5b28d329044d7218",
+      "cleanSha256": "64cb7907cb3b28e6d0b02d66a9cd557c7a7dc81d5d4ed8009820ef3f03e40976",
+      "translatedSha256": "7cbeee691d03894cc287d20c89dac612c4eaf30c1e78eb0d8d265d25805b0a90",
+      "nodes": 2,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 15,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "d29a346fcdf7e06e9f3d713d",
+      "title": "Клан «Копай здесь☆Ан! Ан!»",
+      "sourceUrl": "http://wiki.livedoor.jp/bandaidyu/",
+      "capture": "20101016061846",
+      "sourceRun": "46344705266",
+      "rawSha256": "64ef6e451cd2255f8245fd0460f3d6916c53b3214a911f4cd0d403dccdecb509",
+      "cleanSha256": "adec0ed5af804b6b7ab68d94c09ba4f754f2bbc626490c4044b7719ea9379ffc",
+      "translatedSha256": "5f5587c757f7b49b896b5e8ea2d07ef998131f3ce1719a6371fe6645edc0529b",
+      "nodes": 150,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 16,
+      "missingImageElements": 22,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "publicFullTranslationsAdded": 0
+}
