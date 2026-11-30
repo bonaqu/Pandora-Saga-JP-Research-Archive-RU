@@ -1,0 +1,80 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+from bs4 import BeautifulSoup
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from assemble_wayback import assemble
+from import_common import key,digest
+
+class TestAssembly(unittest.TestCase):
+    def make_archive(self, path, rows, scope='example.jp/'):
+        records={}
+        files={}
+        for url,raw,fmt,stamp in rows:
+            rid=key(url)
+            mime={'html':'text/html','image':'image/gif'}[fmt]
+            clean=('pages/'+rid+'.html') if fmt=='html' else ('assets/'+rid+'.gif')
+            records[url]={'status':'downloaded','requested':url,'actual':url,'timestamp':stamp,
+                          'mime':mime,'charset':'utf-8','format':fmt,'raw':'raw/'+rid+'.bin',
+                          'clean':clean,'bytes':len(raw),'sha256':digest(raw)}
+            files['raw/'+rid+'.bin']=raw
+        with ZipFile(path,'w') as z:
+            prefix='raw_import/example/'
+            z.writestr(prefix+'manifest.json',json.dumps({'version':1,'scope':scope,'records':records}))
+            for name,raw in files.items():
+                z.writestr(prefix+name,raw)
+            z.writestr(prefix+'clean/clean-manifest.json',json.dumps({'files':[{'url':u,'unresolvedLinks':['https://example.jp/icon.gif']} for u,r in records.items() if r['format']=='html']}))
+    def test_merge_and_restore_links_keep_conflicts(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';b=p/'b.zip';out=p/'out.zip'
+            url='https://example.jp/guide.html'
+            img='https://example.jp/icon.gif'
+            html='<html><body><p>日本語</p><img src="icon.gif"><script>alert(1)</script></body></html>'.encode()
+            self.make_archive(a,[(url,html,'html','20100101000000')])
+            self.make_archive(b,[(url,html+b' ','html','20110101000000'),(img,b'GIF89a123','image','20100101000001')])
+            hashes=[digest(x.read_bytes()) for x in (a,b)]
+            r=assemble([a,b],out)
+            self.assertEqual(r['formats'],{'html':1,'image':1})
+            self.assertEqual(r['conflicts'][0]['timestamp'],'20110101000000')
+            self.assertEqual(r['selected'][0]['timestamp'],'20100101000000')
+            self.assertEqual(r['linkComparison'][0]['before'],1)
+            self.assertEqual(r['linkComparison'][0]['after'],0)
+            self.assertEqual(hashes,[digest(x.read_bytes()) for x in (a,b)])
+            with ZipFile(out) as z:
+                name=next(n for n in z.namelist() if n.endswith('/clean/pages/'+key(url)+'.html'))
+                doc=BeautifulSoup(z.read(name),'html.parser')
+                self.assertEqual(doc.img['src'],'../assets/'+key(img)+'.gif')
+                self.assertIsNone(doc.script)
+                self.assertEqual(z.read(name.split('/clean/')[0]+'/raw/'+key(url)+'.bin'),html)
+            with self.assertRaises(ValueError):assemble([a,b],out)
+    def test_duplicate_and_excluded_and_cross_scope(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';b=p/'b.zip';c=p/'c.zip';d=p/'d.zip';out=p/'out.zip'
+            url='https://example.jp/guide.html'
+            html=b'<html><body><img src="/icon.gif"></body></html>'
+            row=(url,html,'html','20100101000000')
+            self.make_archive(a,[row]);self.make_archive(b,[row])
+            self.make_archive(c,[('https://wikiwiki.jp/pandoras/',b'<html></html>','html','20100101000000')],scope='wikiwiki.jp/pandoras/')
+            self.make_archive(d,[('https://example.jp/icon.gif',b'GIF89a123','image','20100101000001')],scope='example.jp/another/')
+            r=assemble([a,b,c,d],out)
+            self.assertEqual(r['duplicates'],1)
+            self.assertEqual(r['excluded'],1)
+            self.assertEqual(r['scopes'],2)
+            self.assertEqual(r['linkComparison'][0]['after'],1)
+    def test_reject_duplicate_members_and_corrupt_raw(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';out=p/'out.zip';url='https://example.jp/guide.html'
+            self.make_archive(a,[(url,b'<html></html>','html','20100101000000')])
+            with ZipFile(a) as z:
+                members={n:z.read(n) for n in z.namelist()}
+            raw=next(n for n in members if '/raw/' in n)
+            members[raw]=b'<html>tampered</html>'
+            with ZipFile(a,'w') as z:
+                for n,v in members.items():z.writestr(n,v)
+            with self.assertRaises(ValueError):assemble([a],out)
+            self.assertFalse(out.exists())
+
+if __name__=='__main__':unittest.main()
