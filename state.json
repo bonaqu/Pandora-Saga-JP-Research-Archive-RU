@@ -1429,7 +1429,7 @@
       "provenance": "registry:038",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "d754784c42c4ce934423e6df": {
@@ -1450,9 +1450,17 @@
       "kind": "page",
       "provenance": "registry:040",
       "priority": 4,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "actual": "https://kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
+      "capture": "20220912221159",
+      "format": "html",
+      "bytes": 63688,
+      "sha256": "d968a8386aadd8dc4e3a2795420fda2863bcbc3d37859febb98d9172579a19cf",
+      "retained": true,
+      "period": "post-service-capture",
+      "retainedRun": "46337251440"
     },
     "54e613422bed9729b152a266": {
       "url": "http://jbbs.livedoor.jp/game/40362/",
@@ -1568,8 +1576,8 @@
       "provenance": "registry:185",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>"
     },
     "bca832b8e65750e60bbce814": {
       "url": "http://toki.2ch.net/test/read.cgi/mmo/1293601608/",
@@ -1790,9 +1798,17 @@
       "kind": "page",
       "provenance": "registry:234",
       "priority": 4,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "actual": "https://ameblo.jp/mazka-klein",
+      "capture": "20201031095626",
+      "format": "html",
+      "bytes": 74983,
+      "sha256": "0b268528c05654f6e925982dbcbbe0a04fb1a3a5f28910f451272db6f0ae4af1",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46337251440"
     },
     "7f739efffda037ffdc564f15": {
       "url": "http://hakurei1224.blog31.fc2.com/",
@@ -1813,8 +1829,8 @@
       "provenance": "registry:236",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>"
     },
     "32c8b172f3e5980818d2d729": {
       "url": "http://panfal.blog49.fc2.com/",
@@ -1864,8 +1880,8 @@
       "provenance": "registry:240",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "<urlopen error timed out>"
     },
     "06c3d881b67debab1244b652": {
       "url": "http://1st.geocities.jp/hp_peacemaker/",
@@ -1874,9 +1890,17 @@
       "kind": "page",
       "provenance": "registry:241",
       "priority": 4,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "actual": "http://1st.geocities.jp/hp_peacemaker/",
+      "capture": "20090413104422",
+      "format": "html",
+      "bytes": 7134,
+      "sha256": "b50e22f476b77b59b874520ed306bc1dea4b7d48d30daeb0c6f2940767853050",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46337251440"
     },
     "5b41f3631154c596b8d12a5c": {
       "url": "http://chorissu.blog23.fc2.com/",
@@ -2163,8 +2187,8 @@
       "provenance": "registry:264",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "adb2604a815d65fc39e5efbf": {
       "url": "http://pandra.at.webry.info/",
@@ -2246,9 +2270,17 @@
       "kind": "page",
       "provenance": "registry:271",
       "priority": 4,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "actual": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "capture": "20090819084723",
+      "format": "html",
+      "bytes": 26231,
+      "sha256": "b28a149d158757854c8602d6124cd95599e17efc759075c32f0156a204af857d",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46337251440"
     },
     "81cbb2c3f8766c48d1713373": {
       "url": "http://wiki.livedoor.jp/bandaidyu/",
@@ -2545,8 +2577,9 @@
       "kind": "asset",
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "3eab2123eeb8e12cd338c190": {
       "url": "http://pandorasaga.com/img/other.css",
@@ -2663,9 +2696,17 @@
       "kind": "page",
       "provenance": "user-confirmed-capture",
       "priority": 3,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "actual": "http://pandorasaga.com/beginner/beginner2_1.html",
+      "capture": "20130507142248",
+      "format": "html",
+      "bytes": 12613,
+      "sha256": "490807a0371fea75905ed2c65d747589a16f280607e9a4a51ffa33aa9f195263",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46337251440"
     },
     "196acc4181bd488dc54145b8": {
       "url": "http://pandorasaga.com/img/index/index_start_game.gif",
@@ -3011,8 +3052,9 @@
       "kind": "asset",
       "provenance": "internal:dcc93070bb4907b5890a0910",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "614b62d0568245d7c7410ec7": {
       "url": "https://pandorasaga.com/img/index/index_start_game.gif",
@@ -3140,8 +3182,9 @@
       "kind": "asset",
       "provenance": "internal:dcc93070bb4907b5890a0910",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "87520762ccea89af9ed6476a": {
       "url": "https://pandorasaga.com/img/gamedata/race_skill2.jpg",
@@ -3220,9 +3263,17 @@
       "kind": "page",
       "provenance": "user-confirmed-capture",
       "priority": 3,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "actual": "https://pandorasaga.com/top/information_detail.action?id=343",
+      "capture": "20101127190526",
+      "format": "html",
+      "bytes": 9022,
+      "sha256": "f7304ee57852c00c0a982c2ec4270622e4c4ab2c3403796eceadef2a4cf7d33e",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46337251440"
     },
     "6db42e0468cb27e9993e36b9": {
       "url": "https://pandorasaga.com/img/gamedata/war_img_01.jpg",
@@ -5120,7 +5171,7 @@
       "provenance": "registry:229",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "<urlopen error timed out>"
     },
     "a49daddfa56988edeee0cbc8": {
@@ -5251,16 +5302,6 @@
       "kind": "asset",
       "provenance": "internal:ca5151f9c81b5667a103f2ea",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0
-    },
-    "b46abcf8910da11c663eb8ed": {
-      "url": "http://ash.jp/~tukuyomi/cgi-bin/gate/gate.cgi",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/~tukuyomi/",
-      "kind": "page",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 15,
       "status": "pending",
       "attempts": 0
     },
@@ -7241,17 +7282,6 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "b06fcefb36b20643728bf0f5": {
-      "url": "http://ash.jp/~tukuyomi/cgi-bin/gate/gate.cgi",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "page",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
     "fb440c8372d65f60dc18f93b": {
       "url": "http://ash.jp/~tukuyomi/img/menu_03a.jpg",
       "stamp": "20100731034441",
@@ -7534,9 +7564,17 @@
       "kind": "asset",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://parts.blog.livedoor.jp/js/related_articles.js",
+      "capture": "20150912093118",
+      "format": "script",
+      "bytes": 3330,
+      "sha256": "576bc7e2c37515cccda77e51696ea08d3ed03a1301a805357ffc47e4f52c1729",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46337251440"
     },
     "0ccaef8b3420ccc342afd435": {
       "url": "http://platform.twitter.com/widgets.js",
@@ -7545,9 +7583,10 @@
       "kind": "asset",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "afab02a4c424b21616b1f6fd": {
       "url": "http://pandorasaga.blog.jp/archives/18327328.html",
@@ -8150,9 +8189,17 @@
       "kind": "asset",
       "provenance": "internal:6bbab03118272bbad28ef292",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://blog-imgs-46.fc2.com/m/o/m/momokasudou/1x0_point2.png",
+      "capture": "20130426072536",
+      "format": "image",
+      "bytes": 1066,
+      "sha256": "1280ad5bd8e17fbf5e47f741b2815f7a090daecc3bcd8fe600d998693d69ada0",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46337251440"
     },
     "594a192f9b2b6d309c71f22d": {
       "url": "http://platform.twitter.com/widgets.js",
@@ -8194,9 +8241,10 @@
       "kind": "asset",
       "provenance": "internal:6bbab03118272bbad28ef292",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "bac39784dd39a37197f4a44d": {
       "url": "http://blog-imgs-46.fc2.com/m/o/m/momokasudou/1x0_top.png",
@@ -8524,9 +8572,10 @@
       "kind": "asset",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "924399785f87eb661f2f6072": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-634.html",
@@ -10823,9 +10872,10 @@
       "kind": "asset",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "26af66f7a52998222a1ad44c": {
       "url": "http://blog-imgs-26-origin.fc2.com/m/m/o/mmofan/rss1.gif",
@@ -10999,9 +11049,10 @@
       "kind": "asset",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     "e438b63d8f584a4e8da3493a": {
       "url": "http://blog-imgs-52-origin.fc2.com/m/m/o/mmofan/ninki_legend_of_souls.jpg",
@@ -11175,9 +11226,10 @@
       "kind": "asset",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     "2fae7651f16b6c582346f0c9": {
       "url": "http://static.fc2.com/js/blog/blog_res.js",
@@ -11329,9 +11381,10 @@
       "kind": "asset",
       "provenance": "internal:bd4597900be1fd5cd8b20034",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "cbc439b842036d7dd626b5f3": {
       "url": "http://iktusn0124.web.fc2.com/images/menu_04.gif",
@@ -11373,9 +11426,10 @@
       "kind": "asset",
       "provenance": "internal:bd4597900be1fd5cd8b20034",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "18cb75eddde52abd0f136112": {
       "url": "http://iktusn0124.web.fc2.com/kyoten.html",
@@ -11505,17 +11559,6 @@
       "kind": "asset",
       "provenance": "internal:bd4597900be1fd5cd8b20034",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "8380fe612180e9fda94a9d41": {
-      "url": "http://iktusn0124.bbs.fc2.com/",
-      "stamp": "20140804012205",
-      "scope": "iktusn0124.bbs.fc2.com/",
-      "kind": "page",
-      "provenance": "link:bd4597900be1fd5cd8b20034",
-      "priority": 25,
       "status": "pending",
       "attempts": 0,
       "externalAsset": false
@@ -12254,9 +12297,10 @@
       "kind": "asset",
       "provenance": "internal:98145c679e2663889e587a24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "440871bf934c38c89e6ac14f": {
       "url": "https://c.stat100.ameba.jp/ameblo/assets/d1aa295_module.js",
@@ -12386,9 +12430,10 @@
       "kind": "asset",
       "provenance": "internal:0a00aad0dbd2513e915d8601",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "ad45ec9800cfb70f6b0247d0": {
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/3/b/3b4db699.jpg",
@@ -12837,9 +12882,10 @@
       "kind": "asset",
       "provenance": "internal:3ce26f0de0cfd3e996d7bdce",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "d08472af903e07f41489beff": {
       "url": "http://search.fc2.com/fc2se.js",
@@ -13810,9 +13856,10 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "3bedd807b8305e7aacd7cd05": {
       "url": "http://www.4gamer.net/image/icon_search_middle_pc.gif",
@@ -14118,9 +14165,10 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "4d480f869d3fee8903f44bfd": {
       "url": "http://www.4gamer.net/games/022/G002229/20090427049/TN/013.jpg",
@@ -14261,9 +14309,10 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "defdbaec0e398e8c4252a3c3": {
       "url": "http://www.4gamer.net/games/042/G004203/20090424001/",
@@ -14690,9 +14739,10 @@
       "kind": "asset",
       "provenance": "internal:12c9a1ba74b4de67bd5df5f7",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
     },
     "062f158aa2e72474b5ad5428": {
       "url": "http://pandorasaga.blog.jp/archives/13151418.html",
@@ -15372,9 +15422,10 @@
       "kind": "asset",
       "provenance": "internal:a4bd7cfa912c17aee4c0d7de",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "4141e5c92f35f257442a5236": {
       "url": "https://pandorasaga.com/img/gamedata/honor_img05.jpg",
@@ -15537,9 +15588,10 @@
       "kind": "asset",
       "provenance": "internal:437ecd92988e8fa2052e21aa",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "567f36615290e79af9cafc6b": {
       "url": "http://pandorasaga.com/img/community/movie/cmver_15.wmv",
@@ -15812,9 +15864,10 @@
       "kind": "asset",
       "provenance": "internal:fd50c509a045ae460115da93",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "f5bbb5cdceef248bb16ccfeb": {
       "url": "https://pandorasaga.com/img/beginner/beg_ss_a03.jpg",
@@ -15867,9 +15920,17 @@
       "kind": "asset",
       "provenance": "internal:fd50c509a045ae460115da93",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://pandorasaga.com/img/beginner/beg_ss_a07.jpg",
+      "capture": "20101127205329",
+      "format": "image",
+      "bytes": 72834,
+      "sha256": "fa391e3445a92d3171c6d30b48f3ad315c7aece477be407351345021f82be082",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46337251440"
     },
     "09e9f6a3c1a6dbb3d6f01fd6": {
       "url": "https://pandorasaga.com/img/beginner/beg_class_p01.jpg",
@@ -15878,9 +15939,10 @@
       "kind": "asset",
       "provenance": "internal:fd50c509a045ae460115da93",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
     },
     "98fd0ad452236b886b2182ee": {
       "url": "https://pandorasaga.com/img/beginner/beg_class_p02.jpg",
@@ -15892,6 +15954,1259 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false
+    },
+    "42ae2ba53fcd181bc0cb114e": {
+      "url": "https://pandorasaga.com/img/sub/ber_out06.jpg",
+      "stamp": "20101127190526",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:8eacbed55d02a950bc6d9017",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "70167e30fc4706d1e30d04e3": {
+      "url": "https://pandorasaga.com/img/info_type_img/2.gif",
+      "stamp": "20101127190526",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:8eacbed55d02a950bc6d9017",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0fd5a4dd94679a7ddcdfe3a1": {
+      "url": "http://pandorasaga.com/img/sub/ber_guide02.jpg",
+      "stamp": "20130507142248",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:166d96e408510dec43d77f93",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>"
+    },
+    "aaa5d94474179fdfe9fa97c7": {
+      "url": "http://pandorasaga.com/beginner/beginner2_2.html",
+      "stamp": "20130507142248",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:166d96e408510dec43d77f93",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "981366c561ce07982dbe58e3": {
+      "url": "http://pandorasaga.com/beginner/beginner2_3.html",
+      "stamp": "20130507142248",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:166d96e408510dec43d77f93",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8fc892793b1f565ade4ef133": {
+      "url": "http://pandorasaga.com/img/beginner/registc.jpg",
+      "stamp": "20130507142248",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:166d96e408510dec43d77f93",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "526a79228ca5cf1cb687cdbe": {
+      "url": "http://pandorasaga.com/img/gamedata/race_skill2.jpg",
+      "stamp": "20130507142248",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:166d96e408510dec43d77f93",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "230bb76269ba93f671964b92": {
+      "url": "http://pandorasaga.com/beginner/beginner1_2.html",
+      "stamp": "20130507142248",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:166d96e408510dec43d77f93",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bd0a252a1d562a0013eb3c24": {
+      "url": "http://pandorasaga.com/img/sub/go_next.jpg",
+      "stamp": "20130507142248",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:166d96e408510dec43d77f93",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "62e79098310e658e800b4405": {
+      "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.woff2",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e364e75753af5edc52a1a088": {
+      "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.woff",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "82faed437be532f02f23d740": {
+      "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.ttf",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2f95bcf9e737f5e2fd39a5a9": {
+      "url": "https://stat100.ameba.jp/common_style/img/favicon.ico",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0c00e2091abeb2df488ca563": {
+      "url": "https://stat100.ameba.jp/ameblo/pc/css/all-1.11.1.css",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>"
+    },
+    "3b53e64dc4efb18f058e5966": {
+      "url": "https://stat100.ameba.jp/p_skin/cmn/css/comment.css",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "144cb03eb3140b9ad9f312d1": {
+      "url": "https://stat100.ameba.jp/p_skin/cmn/css/common151216.css",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9462658d0619c09c9fa8f7b2": {
+      "url": "https://stat100.ameba.jp/p_skin/kirakira_usr_ad/css/common.css",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3b001718795714c382e4f966": {
+      "url": "https://stat100.ameba.jp/p_skin/kirakira_usr_ad/css/type_a.css",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c2b16ad411af5b96f5d1a665": {
+      "url": "https://c.stat100.ameba.jp/ameblo/assets/651be1d206dd4b0315e54872fc48818d.svg",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0ee52a12874d52cefb9cfd14": {
+      "url": "https://ameblo.jp/mazka-klein/",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d571e8ddb13b32620126191d": {
+      "url": "https://stat100.ameba.jp/blog/img/blog_top/btn_link_blog.gif",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a7e7d6a1d869f231f0b3cd04": {
+      "url": "https://ameblo.jp/mazka-klein/imagelist.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bfe8cc8df5d09f893c90046f": {
+      "url": "https://ameblo.jp/mazka-klein/page-2.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "44e1dc426167a245f967ff12": {
+      "url": "https://ameblo.jp/mazka-klein/page-3.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "17fcc92e282fafcd7809f256": {
+      "url": "https://ameblo.jp/mazka-klein/page-4.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d658bf8c2b0f285b5eb20d57": {
+      "url": "https://ameblo.jp/mazka-klein/page-5.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "09d28ae1d06892a132f5535e": {
+      "url": "https://ameblo.jp/mazka-klein/page-36.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bdfcabb3f50a2821dfdb4b01": {
+      "url": "https://ameblo.jp/mazka-klein/entry-12138004709.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3f9ecc0348a06be180eb3232": {
+      "url": "https://ameblo.jp/mazka-klein/entry-12112138637.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3d0d7a79bca5e4127c5c9876": {
+      "url": "http://stat.ameba.jp/user_images/20151231/11/mazka-klein/71/6a/p/o0412037213527278647.png",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8e2c3c1448359dbcf1b88385": {
+      "url": "https://stat.ameba.jp/user_images/20151231/11/mazka-klein/71/6a/p/t02200199_0412037213527278647.png?caw=800",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a3a57da0edffa5637b9b8bf6": {
+      "url": "https://ameblo.jp/mazka-klein/entry-12053902892.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fa9b8f0ab6939e37d61c035b": {
+      "url": "http://stat.ameba.jp/user_images/20150724/05/mazka-klein/f7/c5/p/o0290045613374820161.png",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "45da605fa893b74a22a117b7": {
+      "url": "https://stat.ameba.jp/user_images/20150724/05/mazka-klein/f7/c5/p/t02200346_0290045613374820161.png?caw=800",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "48ccd667ae1cba780f5e8d46": {
+      "url": "https://ameblo.jp/mazka-klein/entry-12046342244.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6ac37f65925828cc8c7a8736": {
+      "url": "http://stat.ameba.jp/user_images/20150704/04/mazka-klein/cd/b5/j/o0800106613355750906.jpg",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "31ece4ac41630a7a6ccf8092": {
+      "url": "https://stat.ameba.jp/user_images/20150704/04/mazka-klein/cd/b5/j/t02200293_0800106613355750906.jpg?caw=800",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ea9d12157bb7da5eef606d5a": {
+      "url": "https://ameblo.jp/mazka-klein/entry-12043157242.html",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "page",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "18e6eb589dc1de1924a8b5f8": {
+      "url": "http://stat.ameba.jp/user_images/20150625/22/mazka-klein/5b/01/p/o0800067313347828803.png",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "94735bc78ec8d381f14cf100": {
+      "url": "https://stat.ameba.jp/user_images/20150625/22/mazka-klein/5b/01/p/t02200185_0800067313347828803.png?caw=800",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f93873c6d36eba023e87b103": {
+      "url": "http://stat.ameba.jp/user_images/20150625/22/mazka-klein/93/10/p/o0346036413347828802.png",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "334f0326ca4500f59951e0a9": {
+      "url": "https://stat.ameba.jp/user_images/20150625/22/mazka-klein/93/10/p/t02200231_0346036413347828802.png?caw=800",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f3d744957f3bfeacec8956be": {
+      "url": "http://stat.ameba.jp/user_images/20150625/22/mazka-klein/cc/66/p/o0572059213347835648.png",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "477bb57f854856e48a77ca26": {
+      "url": "https://stat.ameba.jp/user_images/20150625/22/mazka-klein/cc/66/p/t02200228_0572059213347835648.png?caw=800",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f95b02a40927cfff2e537439": {
+      "url": "https://c.stat100.ameba.jp/ameblo/assets/4c8775277b9646017dced03d852d0fad.svg",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f50813dbce93248c35be026c": {
+      "url": "https://c.stat100.ameba.jp/ameblo/assets/f94ad41615ddfb9f8571897ccfabac28.svg",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "058248891bf2224bc84f77a3": {
+      "url": "https://c.stat100.ameba.jp/ameblo/assets/runtime-main_pc_module_ba3ee77_module.js",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "https://c.stat100.ameba.jp/ameblo/assets/runtime-main_pc_module_ba3ee77_module.js",
+      "capture": "20201031091541",
+      "format": "script",
+      "bytes": 3629,
+      "sha256": "ad727bc1e2d6fd9652f32e2c3fbb1f3d868846c76484dd13025a9e841fd1efb1",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46337251440"
+    },
+    "2443e749a10c67bcdbe4ac25": {
+      "url": "https://c.stat100.ameba.jp/ameblo/assets/01037ef_module.js",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "75814b217cf27e96b34f1027": {
+      "url": "https://c.stat100.ameba.jp/ameblo/assets/6986019_module.js",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a60cd1fdaa0749ec39816840": {
+      "url": "https://c.stat100.ameba.jp/ameblo/assets/runtime-main_pc_legacy_60856d8_legacy.js",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8a691a9b42ece2c1970456fb": {
+      "url": "https://c.stat100.ameba.jp/ameblo/assets/0d7930e_legacy.js",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3e7d9f91a1530c0f58d0f0b3": {
+      "url": "https://c.stat100.ameba.jp/ameblo/assets/55068f6_legacy.js",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "dd5069a71c7d18add141a0ab": {
+      "url": "https://stat100.ameba.jp/blog/new/js/cmn/blog_head.js",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "73e0b6972a10ad4f8e7acc4f": {
+      "url": "https://stat100.ameba.jp/common_style/js/library/swfobject.js",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5b07f5e54f11e9b54ca7808f": {
+      "url": "https://code.jquery.com/jquery-1.11.3.min.js",
+      "stamp": "20201031095626",
+      "scope": "ameblo.jp/mazka-klein/",
+      "kind": "asset",
+      "provenance": "internal:a81bee4de8680940eb0c5a76",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3d22d94ab1b87a83503330a4": {
+      "url": "http://www.geocities.jp/js_source/filler_nm.gif",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "asset",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "617cd95374f8665dab910ff0": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/pm2.gif",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "asset",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9401bf4cdd9604d88b1cdd04": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/teikoku.PNG",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "asset",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1654239fe7d8040f374be589": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/membertop.html",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "page",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "acc3197f9feaddd264db7df7": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/members.gif",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "asset",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d29841af2a31590cfdb44fcf": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/profile.html",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "page",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "92179b3a92e863df0c11d993": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/prof.gif",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "asset",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "146b2111d89674d0cf353a9a": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/link.html",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "page",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2efedd70ee5f02143351c61a": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/link.gif",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "asset",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3f508024a171e5e612e73b50": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/bbs.html",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "page",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a6559058ff7a0ba04f1f0370": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/bbs.gif",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "asset",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4fb7c6e8277a24776b558525": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/notebook.html",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "page",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "74f34fe248972ecf1171e33f": {
+      "url": "http://1st.geocities.jp/hp_peacemaker/notebook.gif",
+      "stamp": "20090413104422",
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "kind": "asset",
+      "provenance": "internal:0c7c2937f38b3ae11a9652c1",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "94d3aa896ec52a7b1a04d3cf": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/template/fresh_green/style.css",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bda66d059edf07ef0e376ed6": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-28.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2c0c92a981cd24305b5f7a7f": {
+      "url": "http://blog-imgs-1-origin.fc2.com/image/clap/number/white/1.gif",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b54c01820b3df85ef578fa94": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-category-1.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "bf3dc820a8539fdbd9953aba": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-27.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "363852c1e5c8b58c027d76c3": {
+      "url": "http://blog91.fc2.com/image/w-white.gif",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e6601cf3cc8085ec102706d7": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-26.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5cc645f0febe7092e6f3c424": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-25.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "eae8c6e14ff4c21d50493edf": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-24.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2ca494ed59f4e75c886c8bcf": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/page-1.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cf7a7eec8367f73617d4c651": {
+      "url": "http://blog-imgs-29.fc2.com/d/w/a/dwarfdwarfdwarfdwarf/20090816211123045s.jpg",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7b13891cf2f6033f3fd3d20b": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-17.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d2a600dced2f6a2ce3a1d403": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-14.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fae9069b7d4da95c93beb97e": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-date-200908.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "66c8f2df8376a6c42096f3c5": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-date-200907.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f24e97771a5d9a73ce7e9a18": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-category-0.html",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ae92688522523f697784652e": {
+      "url": "http://blog91.fc2.com/image/powered2.gif",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "94b2b627ed611772ba041e1e": {
+      "url": "http://blog91.fc2.com/image/powered.gif",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a81d0b069b97b9b587e70f76": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/?mode=friends",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8a93b36b67a905011809b515": {
+      "url": "http://blog-imgs-29-origin.fc2.com/d/w/a/dwarfdwarfdwarfdwarf/063d82b5.jpg",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "473b30494cf2908562e37a6c": {
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/i/image/janre.js",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "26fd988ba11c95b16a034c70": {
+      "url": "http://search.fc2.com/fc2se.js",
+      "stamp": "20090819084723",
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:e13e7a7d09e704e6b50123c4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ae57b5762709b7bdcbb4fe4e": {
+      "url": "https://cdn-static.kakuyomu.jp/css/kakuyomu.css?19Nv1pi1DGIN",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "bcdbecc2d6dbdb66e241b777": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/app-256.png?eAT04G0Rt23A",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2a27137954683a7e1a44c5fd": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-180.png?jD1Ujts_O5bh",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b799315c5a9e3bf5a5bd99eb": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-152.png?tcQNUOKPRkaP",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "762e5df5ecf8cc16b5d7b8ae": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-120.png?mh0uoEa8gNOP",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4ae6c9505450d5331847c501": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-76.png?erVa27mMO7Yf",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a59408565c4a8a9fbb09a848": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-60.png?rlrrWzJp_nxx",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d9f946ecf3fbd481458ac619": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/favicon.ico?XLwj7_gTNs6l",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b5db12756e87d49bbd92b346": {
+      "url": "https://kakuyomu.jp/works/16817139556104175824",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "page",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "abf76d153227397962cf9cae": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/kakuyomu-logo.png?TdK0yPPPxQpL",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d44d02a097069a88b98328d6": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/kakuyomu-logo-white.png?T3ntA90tKsfr",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "bff9f19dcd97227ef60b8b6e": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/kakuyomu-logo-vertical.png?4XjP-Yp1C7vk",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "17817982421c895c42a2896f": {
+      "url": "https://cdn-static.kakuyomu.jp/images/brand/kakuyomu-logo-vertical-white.png?pkO2EG0ZcKkw",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "66e43fba22e90febdde93f06": {
+      "url": "https://kakuyomu.jp/works/16817139556104175824/episodes/16817139558170807356",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "page",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7a102bbccffad93ada91c06e": {
+      "url": "https://cdn-static.kakuyomu.jp/images/common/twitter.svg?6HNMM7yn1Omi",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "eedbc3208a5dd53a04afb556": {
+      "url": "https://cdn-static.kakuyomu.jp/images/common/facebook.svg?HBZKEAk14_W5",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9c192b3ff7d575e7f545d650": {
+      "url": "https://cdn-static.kakuyomu.jp/images/common/hatena-bookmark.svg?34xd1EhI3Atx",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1460cb4ac1076fe6f73d6d00": {
+      "url": "https://cdn-static.kakuyomu.jp/js/gift.bundle.js?VLjcpoAMg6SN",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c31a43700abcbf84893aa065": {
+      "url": "https://cdn-static.kakuyomu.jp/images/common/app-store-badge.svg?jAhXGigHvs2D",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "547d33ffaa7dc5f7e2fe235e": {
+      "url": "https://cdn-static.kakuyomu.jp/images/common/google-play-badge.svg?ASMXdeUGELZu",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2aca5133a43047fe31f316ce": {
+      "url": "https://kakuyomu.jp/works/16817139556104175824/reviews",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "page",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "694630336c21eaa3f278ee28": {
+      "url": "https://cdn-static.kakuyomu.jp/js/kakuyomu.js?gpida_3zT0sG",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "bd31653a3fe75a2cf912be2c": {
+      "url": "https://b.st-hatena.com/js/bookmark_button.js",
+      "stamp": "20220912221159",
+      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "kind": "asset",
+      "provenance": "internal:7fb1da5913b1fb8b531eece2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
     }
   },
   "index": {
@@ -15992,17 +17307,41 @@
     "w.atwiki.jp/netgame/pages/48.html": {
       "attempts": 1,
       "error": "<urlopen error timed out>"
+    },
+    "www.4gamer.net/games/042/G004203/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "www.mmoinfo.net/ranking/votec.cgi?item=6886&kako=2011&no=1": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "www.onlinegamer.jp/game/1000000347": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "ash.jp/~tukuyomi": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "bosansai.blog.fc2.com/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
     }
   },
   "verifiedScopes": [
+    "1st.geocities.jp/hp_peacemaker/",
+    "ameblo.jp/mazka-klein/",
     "ameblo.jp/psdk/",
     "ash.jp/",
     "ash.jp/~tukuyomi/",
     "blog.livedoor.jp/botnews/",
+    "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
     "gccs7051.blog49.fc2.com/",
     "guild.mmo-station.com/room/",
     "highlander.sokushinbutsu.com/",
     "iktusn0124.web.fc2.com/",
+    "kakuyomu.jp/works/16817139556104175824/",
     "mmofan.blog39.fc2.com/",
     "mmosansaku.blog.fc2.com/",
     "pandorasaga.blog.jp/",
@@ -16013,5 +17352,6 @@
     "slmoon.blog21.fc2.com/",
     "snkkkkk.blog15.fc2.com/",
     "www.4gamer.net/games/042/G004203/"
-  ]
+  ],
+  "privateTargets": []
 }
