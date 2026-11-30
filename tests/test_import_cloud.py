@@ -22,6 +22,12 @@ class CloudTests(unittest.TestCase):
         self.assertFalse(within('https://wikiwiki.jp/common/assets/skin.css','wikiwiki.jp/pandoras/','page'))
         self.assertEqual(safe_scope('https://kako.5ch.io/test/read.cgi/net/1321364782'),'kako.5ch.io/test/read.cgi/net/1321364782/')
         self.assertFalse(within('https://kako.5ch.io/test/read.cgi/net/999','kako.5ch.io/test/read.cgi/net/1321364782/'))
+    def test_private_guard(self):
+        from retain_private_wayback import private_repo
+        from unittest.mock import patch
+        with patch('retain_private_wayback.run',return_value=SimpleNamespace(stdout='{"nameWithOwner":"bonaqu/test","visibility":"PUBLIC"}')):
+            with self.assertRaises(ValueError):private_repo('bonaqu/test')
+        self.assertTrue(skip('https://test.jp/?token=secret'))
     def test_cloud_end_to_end_and_resume(self):
         class Fake:
             requests=0

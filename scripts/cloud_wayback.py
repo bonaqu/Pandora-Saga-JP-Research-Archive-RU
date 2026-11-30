@@ -21,10 +21,10 @@ def safe_scope(url):
     if h in ('jbbs.livedoor.jp','jbbs.shitaraba.net'):
         m=re.match(r'^/(?:bbs/read\.cgi/)?([^/]+/\d+)(?:/|$)',u.path)
         return h+'/'+m[1]+'/' if m else None
-    if h in PLATFORM or h.startswith(('www12.ocn.ne.jp','www2.hp-ez.com')):
+    if h in PLATFORM or h.endswith(('.atwiki.jp','.gamerch.com')) or h.startswith(('www12.ocn.ne.jp','www2.hp-ez.com')):
         if not parts:return None
         count=2 if h=='seesaawiki.jp' and parts[0]=='w' or h=='atwiki.jp' and parts[0]=='wiki' else 1
-        if h=='www2.hp-ez.com' and parts[0]=='hp' or h=='kakuyomu.jp':count=2
+        if h=='www2.hp-ez.com' and parts[0]=='hp' or h=='kakuyomu.jp' or h.endswith('.atwiki.jp') and parts[0]=='wiki':count=2
         return h+'/'+ '/'.join(parts[:count])+'/'
     if h in ('4gamer.net','www.4gamer.net'):
         return h+'/games/042/G004203/' if u.path.startswith('/games/042/G004203/') else None
@@ -43,7 +43,7 @@ def within(url,sc,kind='page'):
 def skip(url):
     if excluded(url):return True
     u=urlsplit(url)
-    return bool(re.search(r'(?:^|[?&])(?:cmd|plugin|action)=(?:edit|diff|upload|attach|login|search|new|backup|delete|rss|trackback)',u.query,re.I)
+    return bool(re.search(r'(?:^|[&])(?:token|access_token|auth|session|sessionid|sid|key|password|passwd|email|code)=',u.query,re.I) or re.search(r'(?:^|[?&])(?:cmd|plugin|action)=(?:edit|diff|upload|attach|login|search|new|backup|delete|rss|trackback)',u.query,re.I)
         or re.search(r'(?:^|/)(?:edit|login|admin|wp-admin|feed|rss)(?:/|$)',u.path,re.I))
 def language(soup):
     lang=str(soup.html.get('lang') or '').lower() if soup.html else ''
@@ -51,12 +51,12 @@ def language(soup):
     kana=len(KANA.findall(txt));han=len(re.findall(r'[\u3400-\u9fff]',txt))
     latin=len(re.findall(r'[A-Za-z]',txt));ko=len(re.findall(r'[\uac00-\ud7af]',txt))
     if lang and not (lang=='ja' or lang.startswith(('ja-','ja_'))):return False,'explicit-non-japanese'
-    if ko>kana or kana<12 or (not lang.startswith('ja') and kana+han<latin*.25):return False,'insufficient-japanese'
+    if ko>kana or kana<12 or (not lang.startswith('ja') and kana+han<latin*.35):return False,'insufficient-japanese'
     return True,'japanese-content'
 def relevant(soup,url,verified):
     title=soup.title.get_text(' ',strip=True) if soup.title else ''
     body=(soup.body or soup).get_text(' ',strip=True)
-    return bool(GAME.search(title+' '+body[:150000]) or verified or (urlsplit(url).hostname or '').endswith('pandorasaga.com'))
+    return bool(GAME.search(title+' '+body[:150000]) or verified or (urlsplit(url).hostname or '')=='pandorasaga.com' or (urlsplit(url).hostname or '').endswith('.pandorasaga.com'))
 def candidates(soup,url):
     for t in soup.find_all('a',href=True):
         label=t.get_text(' ',strip=True)+' '+ ' '.join(str(x.get('alt') or '') for x in t.find_all('img'))
@@ -144,6 +144,15 @@ def run(args,fetch):
         for q in state['queue'].values():
             if q['status']=='accepted' and not q.get('retained'):q['status']='pending'
     initial=len(state['queue']);verified=set(state['verifiedScopes']);reports=[]
+    # Persist all modes in one queue but constrain a targeted run to its selected scopes.
+    selection=fresh_state();seed_mode(selection,args.mode,args.url)
+    selected_scopes={q['scope'] for q in selection['queue'].values()}
+    if args.mode=='notice_6729':selected_urls={q['url'] for q in selection['queue'].values()}
+    else:selected_urls=None
+    def eligible(q):
+        if args.mode in ('all_jp_sources','bootstrap','discover_new_jp_sites'):return True
+        if selected_urls is not None:return q['url'] in selected_urls or q['kind']=='asset' and q['scope'] in selected_scopes
+        return q['scope'] in selected_scopes
     args.output.mkdir(parents=True,exist_ok=True)
     stop=None
     def checkpoint():
@@ -186,7 +195,7 @@ def run(args,fetch):
         nonlocal stop
         processed=0;seen=set()
         while processed<limit and not stop:
-            pending=[(i,q) for i,q in state['queue'].items() if i not in seen and q['status'] in ('pending','retry') and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
+            pending=[(i,q) for i,q in state['queue'].items() if i not in seen and q['status'] in ('pending','retry') and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
             if not pending:break
             ident,q=min(pending,key=lambda x:(x[1]['attempts'],x[1]['priority'],x[0]))
             seen.add(ident);processed+=1
@@ -199,8 +208,8 @@ def run(args,fetch):
             checkpoint()
     checkpoint()
     fetch_pending(min(12,max(1,args.budget//3)),roots=True)
-    if not stop:
-        scopes=sorted({q['scope'] for q in state['queue'].values() if q['kind']=='page'},key=lambda x:(state['index'].get(x,{}).get('attempts',0),min(q['priority'] for q in state['queue'].values() if q['scope']==x),x))
+    if not stop and args.mode!='notice_6729':
+        scopes=sorted({q['scope'] for q in state['queue'].values() if q['kind']=='page' and eligible(q)},key=lambda x:(state['index'].get(x,{}).get('attempts',0),min(q['priority'] for q in state['queue'].values() if q['scope']==x),x))
         index_count=0
         for sc in scopes:
             if index_count>=args.index_pages or stop:break

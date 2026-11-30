@@ -49,16 +49,30 @@ jobs:
             git fetch --no-tags origin refs/heads/raw-wayback-dump
             git show FETCH_HEAD:state.json > "$RUNNER_TEMP/wayback-state/state.json"
           fi
+      - name: Verify optional private destination
+        id: private
+        env:
+          GH_TOKEN: ${{ secrets.WAYBACK_PRIVATE_TOKEN }}
+          DEST: ${{ vars.WAYBACK_PRIVATE_REPO }}
+        shell: bash
+        run: |
+          if [ -n "$DEST" ] && [ -n "$GH_TOKEN" ]; then
+            python -c 'import sys; sys.path.insert(0,"scripts"); from retain_private_wayback import private_repo; private_repo(sys.argv[1])' "$DEST"
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+          fi
       - name: Crawl Japanese sources and clean retrieved pages
         env:
           BATCH: ${{ inputs.batch || (github.event_name == 'schedule' && 'all_jp_sources' || 'bootstrap') }}
           CUSTOM_URL: ${{ inputs.url }}
           BUDGET: ${{ inputs.budget || 45 }}
           PRIVATE_REPO: ${{ github.event.repository.private }}
+          PRIVATE_DEST: ${{ steps.private.outputs.enabled }}
         shell: bash
         run: |
           flags=()
-          if [ "$PRIVATE_REPO" = true ]; then flags+=(--retain); fi
+          if [ "$PRIVATE_REPO" = true ] || [ "$PRIVATE_DEST" = true ]; then flags+=(--retain); fi
           python scripts/cloud_wayback.py --mode "$BATCH" --url "$CUSTOM_URL" \
             --budget "$BUDGET" --state "$RUNNER_TEMP/wayback-state/state.json" \
             --report "$RUNNER_TEMP/wayback-state/report.json" \
@@ -71,6 +85,15 @@ jobs:
           path: ${{ runner.temp }}/wayback-package.zip
           if-no-files-found: ignore
           retention-days: 7
+      - name: Retain package in verified separate private repository
+        if: steps.private.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.WAYBACK_PRIVATE_TOKEN }}
+          DEST: ${{ vars.WAYBACK_PRIVATE_REPO }}
+        shell: bash
+        run: |
+          python scripts/retain_private_wayback.py --repo "$DEST" --run-id "$GITHUB_RUN_ID" \
+            --package "$RUNNER_TEMP/wayback-package.zip" --state "$RUNNER_TEMP/wayback-state/state.json" --report "$RUNNER_TEMP/wayback-state/report.json"
       - name: Publish safe cloud report artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -104,6 +127,7 @@ jobs:
           if [ -f "$dump/report.json" ]; then git -C "$dump" add -- report.json; fi
           if [ "$PRIVATE_REPO" = true ] && [ -f "$RUNNER_TEMP/wayback-package.zip" ]; then
             mkdir -p "$dump/imports"
+            test "$(stat -c%s "$RUNNER_TEMP/wayback-package.zip")" -lt 94371840
             cp "$RUNNER_TEMP/wayback-package.zip" "$dump/imports/run-$GITHUB_RUN_ID.zip"
             git -C "$dump" add -- "imports/run-$GITHUB_RUN_ID.zip"
           fi
