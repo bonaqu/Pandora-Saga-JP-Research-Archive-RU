@@ -1,60 +1,30 @@
 {
   "mode": "bootstrap",
   "excludedRemoved": {
-    "queue": 510,
-    "indexes": 4
+    "queue": 0,
+    "indexes": 0
   },
   "requests": 45,
   "stop": "request budget reached",
-  "queueBefore": 734,
-  "queueAfter": 1259,
+  "queueBefore": 1269,
+  "queueAfter": 1464,
   "statusCounts": {
-    "accepted": 24,
-    "retry": 119,
-    "pending": 1113,
+    "accepted": 40,
+    "retry": 113,
+    "pending": 1308,
     "rejected-topic": 1,
     "rejected-language": 2
   },
   "acceptedThisRun": {
-    "html": 9,
-    "image": 1,
-    "script": 1
+    "html": 16
   },
-  "cleanPages": 9,
-  "verifiedScopes": 16,
+  "cleanPages": 16,
+  "verifiedScopes": 18,
   "cdxComplete": 1,
-  "cdxChecked": 19,
+  "cdxChecked": 24,
   "cleanup": [
     {
-      "site": "ameblo.jp-psdk--af6418f0",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "highlander.sokushinbutsu.com--9f73c85b",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "iktusn0124.web.fc2.com--a0e1eb53",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "mmofan.blog39.fc2.com--749d6539",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "mmosansaku.blog.fc2.com--d4071b84",
+      "site": "blog.livedoor.jp-botnews--9f9a1779",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -63,33 +33,19 @@
     {
       "site": "pandorasaga.blog.jp--a1650c45",
       "status": "cleaned",
-      "pages": 1,
-      "files": 1,
+      "pages": 2,
+      "files": 2,
       "generation": "clean"
     },
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 0,
-      "files": 1,
+      "pages": 12,
+      "files": 12,
       "generation": "clean"
     },
     {
-      "site": "peacemaker33.blog.fc2.com--e5637d2d",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "sassimasen.blog43.fc2.com--2210ff04",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "snkkkkk.blog15.fc2.com--33c719a7",
+      "site": "www.4gamer.net-games-042-G004203--1897d4da",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -98,86 +54,121 @@
   ],
   "captures": [
     {
-      "url": "http://mmosansaku.blog.fc2.com/",
+      "url": "https://www.4gamer.net/games/042/G004203/20090424001/",
       "format": "html",
-      "capture": "20130602155805",
-      "sha256": "7ff6882c6e0a928bfe1aa20a7987d5a8587aae8113087221ec58543705f1445b",
-      "bytes": 37182
+      "capture": "20090429001234",
+      "sha256": "d17542a58393f3bc8f8dba41d5cf6a073815716c55121986193a46bc138a56b5",
+      "bytes": 96725
     },
     {
-      "url": "https://mmofan.blog39.fc2.com/blog-entry-3220.html",
+      "url": "https://blog.livedoor.jp/botnews/archives/2008-02.html",
       "format": "html",
-      "capture": "20130426095406",
-      "sha256": "ecf856384d1396c2155ed7aced925191f15c304d49d5d5c6e31b0e20187584cd",
-      "bytes": 110382
+      "capture": "20080413125347",
+      "sha256": "6c3493d58dba2bde8dcfdfc7a396c734e35ca108c2260ad5856ae4de158cb2a4",
+      "bytes": 9829
     },
     {
-      "url": "http://iktusn0124.web.fc2.com/",
+      "url": "https://pandorasaga.blog.jp/archives/2015-05.html",
       "format": "html",
-      "capture": "20140804012205",
-      "sha256": "559b069f22c4bf624f6f0585bf9cc415459b3525ef309205e7fe3ef595f5d15b",
-      "bytes": 6397
+      "capture": "20190218212010",
+      "sha256": "0dab31569bec9f3c4c37b6a76392dd0580ad0083720aaaa7a62f19ae19cfcb03",
+      "bytes": 19086
     },
     {
-      "url": "http://peacemaker33.blog.fc2.com/",
+      "url": "https://pandorasaga.blog.jp/archives/2014-09.html",
       "format": "html",
-      "capture": "20140804041045",
-      "sha256": "f4f588e072eab700381f28b5cfbd0886bc3747e90d356581a8d5f60fea3b7822",
-      "bytes": 38976
+      "capture": "20190219194544",
+      "sha256": "36917f6576ad2d141849854b80c906ae838fa299252eb60290c822e443b0fb52",
+      "bytes": 25174
     },
     {
-      "url": "https://ameblo.jp/psdk/entry-10588590707.html",
+      "url": "https://pandorasaga.com/beginner/beginner3_3.html",
       "format": "html",
-      "capture": "20220518165550",
-      "sha256": "0edade2438b397cd0d36682d374e8ee86276863156715df207c119c1d0682cb9",
-      "bytes": 141229
+      "capture": "20101128000353",
+      "sha256": "6c636ff7c8332d696142c50445c6d74ac1dbc14e499dee0fccc9dd6f86fe28b6",
+      "bytes": 8434
     },
     {
-      "url": "https://pandorasaga.blog.jp/archives/14960558.html",
+      "url": "https://pandorasaga.com/beginner/beginner5_3.html",
       "format": "html",
-      "capture": "20190222021727",
-      "sha256": "d56986689f5bc98ce8e5a9900f11e4b00c823f3da676e5cc435c288c3bf2b61f",
-      "bytes": 30362
+      "capture": "20101128012603",
+      "sha256": "212589496da1edf3491d656731c1e7a51c08a3ecd27a3b4829dc1b2d84ce1f9a",
+      "bytes": 20828
     },
     {
-      "url": "http://sassimasen.blog43.fc2.com/",
+      "url": "https://pandorasaga.com/beginner/beg_guide01.html",
       "format": "html",
-      "capture": "20081218131116",
-      "sha256": "1f29edaffa5919b58240318f89a11e7809339686b816e05ed636b9f6efdd89bb",
-      "bytes": 30925
+      "capture": "20101127133950",
+      "sha256": "a4e3d1f8fa2c3d986179375e7210a454b1b3dbdd18afb4c510f7242383b6df44",
+      "bytes": 20016
     },
     {
-      "url": "http://highlander.sokushinbutsu.com/",
+      "url": "https://pandorasaga.com/gamedata/gamedata7_5.html",
       "format": "html",
-      "capture": "20090416050133",
-      "sha256": "380b9ab5c68ea239b7f3777d26b02c927463a18f18c2991778692e3708038495",
-      "bytes": 2142
+      "capture": "20101128012341",
+      "sha256": "7ba167a37d868a21cdb5acacfa56fcef7d3a0b8bac18a0781ddfba7299d16a7a",
+      "bytes": 14014
     },
     {
-      "url": "http://snkkkkk.blog15.fc2.com/",
+      "url": "https://pandorasaga.com/gamedata/gamedata2_1.html",
       "format": "html",
-      "capture": "20190605204323",
-      "sha256": "983e90ffad4e934d03549d5eba1b2852e5c173a724762cdd9725941fc124fd46",
-      "bytes": 39389
+      "capture": "20101128000623",
+      "sha256": "4aec79c0d98ea2b911876fde11aa71ae2c87a531fdbb79dea38f8449a2e84b79",
+      "bytes": 11580
     },
     {
-      "url": "https://pandorasaga.com/favicon.ico",
-      "format": "image",
-      "capture": "20101127093757",
-      "sha256": "09b4503eaf6c18c8b174b296cd4f536db9db6a687e6266326f84837e0760380e",
-      "bytes": 4662
+      "url": "https://pandorasaga.com/beginner/beginner3_2.html",
+      "format": "html",
+      "capture": "20101127221727",
+      "sha256": "c1eab9380082d3280f6ff8b33aeac1339b773e826af3583d621c4a5371d0c193",
+      "bytes": 8496
     },
     {
-      "url": "http://pandorasaga.com/js/back-img.js",
-      "format": "script",
-      "capture": "20130501131918",
-      "sha256": "5b246356c57a6fbb44c6403f251b30a21fc0726b7c8f890ff2875ea9ce44e210",
-      "bytes": 260
+      "url": "https://pandorasaga.com/gamedata/gamedata1_2.html",
+      "format": "html",
+      "capture": "20101128010353",
+      "sha256": "e9b4ed0cc253508ed1b27d58dc27603cabfb8e7e32b38d46cd1483e3116f1e56",
+      "bytes": 9708
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata1_5.html",
+      "format": "html",
+      "capture": "20101127234113",
+      "sha256": "2e1d637759bd6c6be3efdedad0b2835039db768fb272371dda7e6938ec3842d0",
+      "bytes": 9715
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata7_1.html",
+      "format": "html",
+      "capture": "20101128004848",
+      "sha256": "4d858f6abf46bf11890be92deabf5d4be49591a884ff37e6ce87cf5da3115483",
+      "bytes": 11103
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata7_6.html",
+      "format": "html",
+      "capture": "20101128041743",
+      "sha256": "4e88cc806074c10301ad7a8071b3a3394029492269eff4f49a705547c294beaa",
+      "bytes": 31992
+    },
+    {
+      "url": "http://pandorasaga.com/community/community3_2.html",
+      "format": "html",
+      "capture": "20130507125114",
+      "sha256": "d6de3f24c29c90799c33b03c4c1609811a6eab14aac583a8038a546e1e41e05c",
+      "bytes": 14393
+    },
+    {
+      "url": "https://pandorasaga.com/beginner/beg_guide03.html",
+      "format": "html",
+      "capture": "20101127205250",
+      "sha256": "c85911601f849347de8c770dbcc7e50ac586c31a7bd5539a17372cf2f9c30de9",
+      "bytes": 20119
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "sealedRun": "46336093812",
+  "sealedRun": "46336687878",
   "sealedParts": 1,
-  "sealedBytes": 215536,
+  "sealedBytes": 229325,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }
