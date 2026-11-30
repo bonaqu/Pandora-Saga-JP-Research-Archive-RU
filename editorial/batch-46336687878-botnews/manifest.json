@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "sourceRun": "46336687878",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "pages": [
+    {
+      "id": "c9f3b10deb9de84e1314733d",
+      "title": "BOTNEWS Light — архив за февраль 2008",
+      "sourceUrl": "https://blog.livedoor.jp/botnews/archives/2008-02.html",
+      "capture": "20080413125347",
+      "sourceRun": "46336687878",
+      "rawSha256": "6c3493d58dba2bde8dcfdfc7a396c734e35ca108c2260ad5856ae4de158cb2a4",
+      "cleanSha256": "1a56322b6f0ab931ddc3524afd0d516ec383e302e8e83adf7dae800e9dc87e63",
+      "translatedSha256": "765581b231f02402818d2dfddafe4dbeb5b14cb148f1edfdd79bbdda55befa74",
+      "nodes": 57,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 1,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "publicFullTranslationsAdded": 0,
+  "zipSha256": "7374da1f4fb483b0469d65a6e4c0b90b29c009578d739a9d2ae241035d35e775",
+  "ciphertextSha256": "5f6172a93785600c69dc32fd12f4aa5cead339426aba993b95ba7b9fa48c2b19",
+  "ciphertextBytes": 2823
+}
