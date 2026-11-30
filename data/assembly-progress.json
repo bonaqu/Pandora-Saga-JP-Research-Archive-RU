@@ -15,28 +15,41 @@
     "46344705266",
     "46347083390",
     "46380381746",
-    "46380893464"
+    "46380893464",
+    "46397330100"
   ],
   "formats": {
-    "html": 83,
-    "image": 15,
+    "html": 89,
+    "image": 18,
     "script": 5,
-    "css": 2,
+    "css": 3,
     "svg-inert": 2
   },
   "scopes": 35,
-  "comparedHtml": 83,
-  "improvedHtml": 50,
+  "comparedHtml": 89,
+  "improvedHtml": 55,
   "worsenedHtml": 1,
-  "unresolvedBefore": 5419,
-  "unresolvedAfter": 5001,
+  "unresolvedBefore": 5631,
+  "unresolvedAfter": 5162,
   "excludedCaptures": 4,
   "duplicateCaptures": 0,
   "alternateCaptures": 0,
-  "rawBytesChecked": 3109925,
-  "privateArchiveSha256": "e5422021c7a82969a7441e0740109f5dc64f2fcb4db89ba180dd5263f8a4f9eb",
+  "rawBytesChecked": 3200146,
+  "privateArchiveSha256": "b56ff6bd0ba5dc6052b93dab5206e746f607497b63ff78b066064d87e6c7c61b",
   "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. 2 исключённых WIKIWIKI HTML и 2 изображения других игр не включены. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Сборка не считается опубликованным переводом.",
   "privateReview": {
+    "appliedHtml": 64,
+    "nodes": 4525,
+    "changedSourceHash": 47,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 25,
+    "verifiedEditorialBundles": 11,
+    "verifiedEditorialPages": 29,
+    "verifiedEditorialNodes": 1857,
+    "failedEditorialBundles": 0,
+    "note": "Проверены все десять предыдущих редакторских пакетов и новый пакет из шести HTML; 64 из 89 HTML получили редакцию, включая совместимые пакеты V7. Хэши оригинальных источников и обратное восстановление новых редакций проверены. Изменения хэшей при повторном применении: не менее 47 ранее подтверждённых; 2 проверены на CRCRLF. Счётчики повторного применения не увеличивают число новых переводов."
+  },
+  "previousReview": {
     "appliedHtml": 58,
     "nodes": 4249,
     "changedSourceHash": 47,
@@ -46,28 +59,16 @@
     "verifiedEditorialPages": 23,
     "verifiedEditorialNodes": 1581,
     "failedEditorialBundles": 0,
-    "note": "Повторно применены все десять облачных редакторских пакетов и совместимые пакеты V7. Восстановление 23 страниц проверено обратной расшифровкой и контрольными суммами. 25 из 83 HTML не имеют применённой редакции в этой сборке; это не подтверждает отсутствие иных версий. Счётчики повторного применения не увеличивают число новых переводов."
-  },
-  "previousReview": {
-    "appliedHtml": 52,
-    "nodes": 3836,
-    "changedSourceHash": 41,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 28,
-    "verifiedEditorialBundles": 8,
-    "verifiedEditorialPages": 17,
-    "verifiedEditorialNodes": 1168,
-    "failedEditorialBundles": 0,
-    "note": "Повторно применены все доступные сохранённые облачные редакции (включая новую пачку 14) и совместимые пакеты V7. Восстановление 8 зашифрованных пакетов и 17 страниц проверено обратной расшифровкой и контрольными суммами. 28 из 80 HTML не имеют применённой редакции в этой сборке; не считать это отсутствием иных версий. Счётчики повторного применения не увеличивают число новых переводов.",
-    "assembledHtml": 80,
-    "sourceRunId": "46380381746"
+    "note": "Повторно применены все десять облачных редакторских пакетов и совместимые пакеты V7. Восстановление 23 страниц проверено обратной расшифровкой и контрольными суммами. 25 из 83 HTML не имеют применённой редакции в этой сборке; это не подтверждает отсутствие иных версий. Счётчики повторного применения не увеличивают число новых переводов.",
+    "assembledHtml": 83,
+    "sourceRunId": "46380893464"
   },
   "visualRecovery": {
-    "officialHtmlChecked": 42,
-    "officialHtmlWithRestoredMainCss": 38,
-    "eligiblePriorityUrls": 40,
-    "priorityUrlsThroughCss": 29,
-    "sourceRunId": "46380893464",
-    "note": "Получены main.css (подключает top.css и sub.css) и top.css. sub.css ещё отсутствует. 38 HTML подключают сохранённый main.css, но это не подтверждает полное восстановление оформления. Число зависимых страниц означает подключение CSS, а не фактическую отрисовку каждого ресурса."
+    "officialHtmlChecked": 48,
+    "officialHtmlWithRestoredMainCss": 42,
+    "eligiblePriorityUrls": 74,
+    "priorityUrlsThroughCss": 56,
+    "sourceRunId": "46397330100",
+    "note": "Получены main.css, top.css и sub.css; оба импорта main.css разрешаются локально. 42 HTML подключают сохранённый main.css. other.css и многие изображения ещё отсутствуют. Зависимость CSS не доказывает фактическую отрисовку конкретного ресурса."
   }
 }
