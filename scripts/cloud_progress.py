@@ -123,6 +123,10 @@ def build_cloud_progress(root,ready,put,page,esc):
                 body+=table([('Ограниченные снимки с редакцией доступного текста',workload['limitedTranslatedHtml']),('Обработанные узлы этих снимков',workload['limitedTranslatedNodes'])])
                 body+='<p>Редактура доступного текста не восстанавливает скрытые записи, недоступные ответы или полную тему.</p>'
             body+='<p>Узлы считаются в полученных HTML, включая навигацию и текстовые атрибуты. Это объём доступного текста, а не процент восстановления всего исторического сайта; отсутствующий в снимке текст не учитывается.</p>'
+        reuse=review.get('editorialReuse')
+        if reuse:
+            body+=table([('Узлы с единогласным точным вариантом (требуется проверка)',reuse['unanimous']),('Узлы с конфликтующими точными вариантами',reuse['conflicting']),('Узлы без точного совпадения',reuse['unmatched'])])
+            body+='<p>'+esc(reuse['note'])+'</p>'
         asset_audit=review.get('assetDecodeAudit')
         if asset_audit:
             body+=table([('Полученные изображения и ICO с проверенным декодированием',asset_audit['images']),('Из них 1×1 пиксель',asset_audit['onePixelImages']),('Декодированные шрифты',asset_audit['fonts']),('Проверенные CSS',asset_audit['css']),('Файлы заглушек',asset_audit['placeholderFiles'])])
