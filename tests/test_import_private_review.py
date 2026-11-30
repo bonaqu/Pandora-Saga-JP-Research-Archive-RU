@@ -6,11 +6,23 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from build_private_review import build,choose,sha
+from build_private_review import build,choose,sha,visual_refs
 from dom_translation import packet
 from assemble_wayback import file_hash
 
 class ReviewTests(unittest.TestCase):
+    def test_visual_refs(self):
+        path='raw_import/example/clean/pages/a.html'
+        data=b'<img src="../assets/missing.svg" data-archive-missing="true"><img src="../assets/real.png" srcset="../assets/real.png 2x"><link rel="stylesheet" href="../assets/main.css"><div style="background:url(\'\')"></div>'
+        refs,stats=visual_refs(data,path)
+        self.assertEqual(len(refs),4)
+        self.assertEqual(stats,{'imageElements':2,'placeholderImages':1,'stylesheetLinks':1,'emptyCssReferences':1})
+        self.assertEqual(refs.count('raw_import/example/clean/assets/real.png'),2)
+        refs,stats=visual_refs(b'@import "nested.css"; a{background:url("")}', 'raw_import/example/clean/assets/main.css',True)
+        self.assertEqual(refs,['raw_import/example/clean/assets/nested.css'])
+        self.assertEqual(stats['emptyCssReferences'],1)
+        with self.assertRaises(ValueError):visual_refs(b'<img src="https://example.jp/a.png">',path)
+        with self.assertRaises(ValueError):visual_refs(b'a{background:url(/outside.png)}',path,True)
     def test_conflicts_and_capture_binding(self):
         with TemporaryDirectory() as td:
             p=Path(td)/'source.html';p.write_text('<p>日本語</p>',encoding='utf-8')
@@ -48,6 +60,10 @@ class ReviewTests(unittest.TestCase):
                 report=build(*args,out)
                 self.assertEqual([x['status'] for x in report['pages']],['translated','no-compatible-edition'])
                 self.assertEqual(report['navigation'],{'localHtmlLinks':1,'missingLocalHtmlTargets':0,'conflictingEditions':0})
+                self.assertEqual(report['visual']['localAssetReferences'],1)
+                self.assertEqual(report['visual']['missingLocalAssetTargets'],0)
+                self.assertEqual(report['visual']['imageElements'],1)
+                self.assertEqual(report['visual']['placeholderImages'],0)
                 with ZipFile(out) as z:
                     self.assertIn('Перевод',z.read(prefix+f'pages/{a}.html').decode())
                     self.assertIn('href="'+b+'.html"',z.read(prefix+f'pages/{a}.html').decode())
