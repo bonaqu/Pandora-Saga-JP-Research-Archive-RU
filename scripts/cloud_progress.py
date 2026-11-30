@@ -53,6 +53,10 @@ def build_cloud_progress(root,ready,put,page,esc):
     body+='<h2>Объединение уже полученных исходников</h2>'
     body+=table([('Проверенные облачные пакеты',len(assembly['sourceRunIds'])),('Собранные HTML',assembly['formats']['html']),('Области в приватной сборке',assembly['scopes']),('Страницы с восстановленными ссылками',assembly['improvedHtml']),('Неразрешённые ссылки до / после',str(assembly['unresolvedBefore'])+' / '+str(assembly['unresolvedAfter'])),('Исключённые архивные файлы',assembly['excludedCaptures'])])
     body+='<p>'+esc(assembly['note'])+'</p>'
+    topic=assembly.get('topicAudit')
+    if topic:
+        body+=table([('Подтверждённые снимки других игр вне сборки',topic['quarantinedCaptures']),('Исключённые неподтверждённые обнаружения',topic['removedUnverifiedDiscoveries']),('Сохранённые тематические адреса',topic['retainedDiscoveryUrls'])])
+        body+='<p>'+esc(topic['note'])+'</p>'
     shared=assembly.get('sharedStaticRecovery')
     if shared:
         body+=table([('Повторно использовано общих статических файлов',shared['uniqueFiles']),('Областей с общими ресурсами',shared['scopeCount']),('HTML с восстановленными общими ресурсами',shared['htmlCount']),('Восстановленные пары HTML/ресурс',shared['distinctPageResourceReferences']),('Восстановленные элементы изображений',shared['restoredImageElements']),('Восстановленные подключения CSS',shared['restoredStylesheetLinks'])])
