@@ -30,7 +30,8 @@
       "attempts": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796095947.6988451
+      "retryAfter": 1796095947.6988451,
+      "navigationReferenceCount": 48
     },
     "df86a4cc9254b86f872217eb": {
       "url": "https://pandorasaga.com/beginner/beginner1_2.html",
@@ -93,7 +94,8 @@
       "attempts": 3,
       "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796095898.7075598
+      "retryAfter": 1796095898.7075598,
+      "navigationReferenceCount": 5
     },
     "fb53e9d0e767331b8b1ddf3f": {
       "url": "https://pandorasaga.com/gamedata/gamedata1_4.html",
@@ -106,7 +108,8 @@
       "attempts": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796095995.9665055
+      "retryAfter": 1796095995.9665055,
+      "navigationReferenceCount": 5
     },
     "e361cbfb707962e31bb900c5": {
       "url": "https://pandorasaga.com/gamedata/gamedata1_5.html",
@@ -303,7 +306,8 @@
       "attempts": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796095959.76472
+      "retryAfter": 1796095959.76472,
+      "navigationReferenceCount": 48
     },
     "3a5b9678e79040bd92688bd8": {
       "url": "https://pandorasaga.com/beginner/beg_guide01.html",
@@ -353,7 +357,8 @@
       "attempts": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796095886.5622394
+      "retryAfter": 1796095886.5622394,
+      "navigationReferenceCount": 5
     },
     "33cd56cd5e84163228491e48": {
       "url": "https://pandorasaga.com/beginner/beginner5_3.html",
@@ -549,7 +554,8 @@
       "attempts": 1,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796113773.8985314
+      "retryAfter": 1796113773.8985314,
+      "navigationReferenceCount": 48
     },
     "4dd9cdc3ae7d2164d459b746": {
       "url": "http://pandorasaga.com/sp/pj2009/index.html",
@@ -627,7 +633,8 @@
       "attempts": 1,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796120144.3743558
+      "retryAfter": 1796120144.3743558,
+      "navigationReferenceCount": 8
     },
     "0be6d2fc30d18d22c041e758": {
       "url": "https://pandorasaga.com/beginner/beginner4_1.html",
@@ -653,7 +660,8 @@
       "attempts": 1,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796122130.355053
+      "retryAfter": 1796122130.355053,
+      "navigationReferenceCount": 5
     },
     "fbd32924dc5925700fb45f16": {
       "url": "https://pandorasaga.com/beginner/beginner2_2.html",
@@ -720,7 +728,8 @@
       "attempts": 1,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796120180.674781
+      "retryAfter": 1796120180.674781,
+      "navigationReferenceCount": 5
     },
     "63484626fe7415d520f7c356": {
       "url": "https://pandorasaga.com/beginner/beginner5_7.html",
@@ -3446,7 +3455,8 @@
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 15,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "navigationReferenceCount": 8
     },
     "d6a52624bc1fe0666ba7d588": {
       "url": "http://pandorasaga.com/img/index/index_whats_pnd.gif",
@@ -3528,7 +3538,8 @@
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 15,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "navigationReferenceCount": 8
     },
     "2c7fa7c1060a2d24023edecd": {
       "url": "http://pandorasaga.com/img/index/index_guide.gif",
@@ -3711,7 +3722,8 @@
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 15,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "navigationReferenceCount": 8
     },
     "51be65b6dedc0b26381ad7e4": {
       "url": "http://pandorasaga.com/support/support5_2.html",
@@ -3721,7 +3733,8 @@
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 15,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "navigationReferenceCount": 8
     },
     "7e9ffeea849a1f875f80e942": {
       "url": "http://pandorasaga.com/support/support5_4.html",
@@ -3731,7 +3744,8 @@
       "provenance": "internal:8bbc1af095936f0964cecd9a",
       "priority": 15,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "navigationReferenceCount": 8
     },
     "26d1cba4d4228a5adec0f587": {
       "url": "http://pandorasaga.com/img/index/spacer.gif",
@@ -3941,7 +3955,8 @@
       "provenance": "internal:dcc93070bb4907b5890a0910",
       "priority": 15,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "navigationReferenceCount": 48
     },
     "4133c0e28d2922583f60c645": {
       "url": "https://pandorasaga.com/gamedata/gamedata7_6.html",
@@ -28061,7 +28076,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "navigationReferenceCount": 5
     },
     "fa1672a7f3e83b8c2ab1c10e": {
       "url": "http://pandorasaga.com/img/index/index_diary.gif",
