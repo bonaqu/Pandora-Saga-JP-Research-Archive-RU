@@ -167,6 +167,19 @@ class CloudTests(unittest.TestCase):
         self.assertEqual(visual_reference_priorities(state,[]),0)
         self.assertNotIn('visualReferenceCount',state['queue']['b'])
         with self.assertRaises(ValueError):visual_reference_priorities(state,[{'url':'https://example.jp/img/main.css','referenceCount':29}])
+    def test_page_scope_slots_preserve_assets_and_roots(self):
+        def item(name,kind,scope,priority):
+            return name,{'url':'https://example.jp/'+name,'kind':kind,'scope':scope,'priority':priority,'attempts':0}
+        official=item('official.html','page','pandorasaga.com/',15)
+        fan=item('fan.html','page','example.jp/',1)
+        css=item('style.css','asset','pandorasaga.com/',8)
+        image=item('image.png','asset','example.jp/',8)
+        items=[official,fan,css,image]
+        self.assertEqual([choose_capture(items,i)[0] for i in range(6)],['official.html','fan.html','style.css','official.html','fan.html','image.png'])
+        self.assertEqual([choose_capture(items[:2],i)[0] for i in range(4)],['official.html','fan.html','official.html','fan.html'])
+        self.assertEqual(choose_capture([official,css],1)[0],'official.html')
+        self.assertEqual(choose_capture([fan,image],0)[0],'fan.html')
+        self.assertEqual(choose_capture(items,0,roots=True)[0],'fan.html')
     def test_visual_asset_slots(self):
         def item(name,kind,priority=8):
             return name,{'url':'https://example.jp/'+name,'kind':kind,'priority':priority,'attempts':0}
