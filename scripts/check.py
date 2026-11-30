@@ -301,6 +301,18 @@ if 'assetDecodeAudit' in review:
     assert asset_audit['placeholderFiles']==assembly['scopes']
     assert 0<=asset_audit['onePixelImages']<=asset_audit['images']
     assert asset_audit['bytesChecked']>0
+if 'browserAudit' in review:
+    browser=review['browserAudit']
+    assert browser['version']==1
+    assert browser['status'] in ('offline-browser-blocked','offline-browser-incomplete','offline-browser-preflight-only','offline-browser-render-only')
+    assert browser['reviewSha256']==review['navigation']['archiveSha256']
+    assert browser['expectedPages']==assembly['formats']['html']
+    assert type(browser['renderedPages']) is int and 0<=browser['renderedPages']<=browser['expectedPages']
+    assert browser['inventoryAssetFiles']>=review['assetDecodeAudit']['assets']
+    if browser['status']=='offline-browser-render-only':assert browser['renderedPages']==browser['expectedPages']
+    if browser['status']=='offline-browser-preflight-only':assert browser['renderedPages']==0
+    if browser['status']=='offline-browser-blocked':assert browser['reason']=='ERR_BLOCKED_BY_ADMINISTRATOR'
+    assert browser['note']
 if 'workload' in review:
     w=review['workload']
     assert w['sourceNodes']==review['nodes']+w['untranslatedNodes']
