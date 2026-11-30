@@ -435,6 +435,13 @@ def capture_order(item,page_bonus=True):
     bonus=min(4,max(q.get('visualReferenceCount',0)//5,q.get('fanVisualReferenceCount',0)//2)) if q['kind']=='asset' else min(4,q.get('navigationReferenceCount',0)//5) if page_bonus else 0
     return (q['priority']+min(q['attempts'],3)*4-bonus,q['attempts'],ident)
 
+def priority_replay_limit(budget,used):
+    """At most one fifth of the run (nine targets), reserve room for CDX."""
+    return max(0,min(9,budget//5,budget-used-1))
+
+def high_value_replay(q):
+    return any(q.get(k,0)>0 for k in ('visualReferenceCount','fanVisualReferenceCount','navigationReferenceCount'))
+
 def choose_capture(pending,processed,roots=False):
     """Two page slots per asset slot; alternate official/fan pages and styles/images."""
     if not roots:
@@ -670,11 +677,11 @@ def run(args,fetch):
         q.update(status='accepted',actual=actual,capture=stamp,format=fmt,bytes=len(raw),sha256=digest(raw),retained=False,period='historical' if stamp[:4]<='2020' else 'post-service-capture')
         for field in ('retryAfter','networkFailures','reason','availabilityError'):q.pop(field,None)
         reports.append({'url':q['url'],'format':fmt,'capture':stamp,'sha256':digest(raw),'bytes':len(raw)})
-    def fetch_pending(limit,roots=False):
+    def fetch_pending(limit,roots=False,priority_only=False):
         nonlocal stop,availability_checks,availability_hits
         processed=0
         while processed<limit and not stop:
-            pending=[(i,q) for i,q in state['queue'].items() if i not in run_seen and capture_retry_ready(q,time.time()) and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
+            pending=[(i,q) for i,q in state['queue'].items() if i not in run_seen and capture_retry_ready(q,time.time()) and eligible(q) and (not roots or q['priority']<=5) and (not priority_only or high_value_replay(q)) and (q['kind']=='page' or q['scope'] in verified)]
             if not pending:break
             # Give retries a bounded share without starving new discoveries.
             ident,q=choose_capture(pending,processed,roots)
@@ -707,8 +714,25 @@ def run(args,fetch):
                 capture_failure(q,e,time.time())
             print('capture',q['status'],q['url'],flush=True)
             checkpoint()
+        return processed
+    def apply_priorities():
+        priority_doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
+        if priority_doc.get('version')!=1:raise ValueError('unsupported visual priority version')
+        fan_doc=json.loads((ROOT/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
+        if fan_doc.get('version')!=1:raise ValueError('unsupported fan visual priority version')
+        nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
+        if nav_doc.get('version')!=1:raise ValueError('unsupported navigation priority version')
+        return (visual_reference_priorities(state,priority_doc['rows']),
+                fan_visual_reference_priorities(state,fan_doc['rows']),
+                navigation_reference_priorities(state,nav_doc['rows']))
+    apply_priorities()
     checkpoint()
     fetch_pending(min(12,max(1,args.budget//3)),roots=True)
+    # This is normal scheduling, never a fallback after a service-wide stop.
+    # Preserve the shared request budget, cooldown, verified scopes and mode.
+    preindex_attempts=0
+    if not stop and args.mode!='notice_6729':
+        preindex_attempts=fetch_pending(priority_replay_limit(args.budget,fetch.requests),priority_only=True)
     if not stop and args.mode!='notice_6729':
         scopes=sorted({q['scope'] for q in state['queue'].values() if q['kind']=='page' and eligible(q)},key=lambda x:(state['index'].get(x,{}).get('attempts',0),min(q['priority'] for q in state['queue'].values() if q['scope']==x),x))
         index_count=0
@@ -755,20 +779,12 @@ def run(args,fetch):
                 print('CDX error',sc,str(e)[:150],flush=True)
             checkpoint()
         state['lastIndexResult']={'attempted':index_count,'succeeded':index_succeeded}
-    priority_doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
-    if priority_doc.get('version')!=1:raise ValueError('unsupported visual priority version')
-    visual_prioritized=visual_reference_priorities(state,priority_doc['rows'])
-    fan_doc=json.loads((ROOT/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
-    if fan_doc.get('version')!=1:raise ValueError('unsupported fan visual priority version')
-    fan_visual_prioritized=fan_visual_reference_priorities(state,fan_doc['rows'])
-    nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
-    if nav_doc.get('version')!=1:raise ValueError('unsupported navigation priority version')
-    navigation_prioritized=navigation_reference_priorities(state,nav_doc['rows'])
+    visual_prioritized,fan_visual_prioritized,navigation_prioritized=apply_priorities()
     if not stop:fetch_pending(args.budget)
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'fanVisualPrioritized':fan_visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'fanVisualPrioritized':fan_visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'priorityReplayBeforeIndex':preindex_attempts,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     if state.get('serviceRetryAfter'):
         summary.update(serviceRetryAfter=state['serviceRetryAfter'],serviceStopCode=state.get('serviceStopCode'),serviceCooldownActive=bool(active_service_cooldown(state,time.time())))
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
