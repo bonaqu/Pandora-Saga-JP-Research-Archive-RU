@@ -346,6 +346,29 @@ if 'reproducibility' in assembly:
     assert rep['assemblySha256']==assembly['privateArchiveSha256']
     assert rep['reviewSha256']==review['navigation']['archiveSha256']
     assert all(rep[k] for k in ('python','zlib','beautifulsoup','note'))
+if 'localStaticPilot' in assembly:
+    pilot=assembly['localStaticPilot']
+    assert pilot['version']==1 and pilot['status']=='private-local-static-pilot'
+    assert all(len(pilot[k])==64 and all(ch in '0123456789abcdef' for ch in pilot[k]) for k in ('sourceSha256','supplementSha256','baseAssemblySha256','baseReviewSha256','assemblySha256','reviewSha256'))
+    assert pilot['localSourcePackages']==1 and pilot['cloudSourcePackages']>0
+    assert pilot['addedImages']+pilot['addedCss']==pilot['secondSourceMatches']
+    assert pilot['rawBytes']>0 and pilot['decodedAssets']==pilot['baseDecodedAssets']+pilot['addedImages']+pilot['addedCss']
+    assert 0<=pilot['translatedHtml']<=pilot['html']
+    assert 0<=pilot['officialPlaceholderAfter']<=pilot['officialPlaceholderBefore']<=pilot['placeholderBefore']
+    assert 0<=pilot['placeholderAfter']<=pilot['placeholderBefore']
+    assert pilot['placeholderBefore']-pilot['placeholderAfter']==pilot['officialPlaceholderBefore']-pilot['officialPlaceholderAfter']
+    assert pilot['stylesheetAfter']>=pilot['stylesheetBefore'] and pilot['missingLocalTargets']==0
+    assert pilot['supplementRuns']>=2 and pilot['assemblyRuns']>=2 and pilot['reviewRuns']>=2
+    assert pilot['browserPreflightPages']==pilot['html'] and pilot['browserRenderedPages']==0
+    if pilot['baseReviewSha256']==review['navigation']['archiveSha256']:
+        assert pilot['baseAssemblySha256']==assembly['privateArchiveSha256']
+        assert pilot['cloudSourcePackages']==len(assembly['sourceRunIds'])
+        assert pilot['translatedHtml']==review['appliedHtml'] and pilot['html']==assembly['formats']['html']
+        assert pilot['placeholderBefore']==review['visual']['placeholderImages']
+        assert pilot['stylesheetBefore']==review['visual']['stylesheetLinks']
+        assert pilot['emptyCssBefore']==review['visual']['emptyCssReferences']
+        assert pilot['baseDecodedAssets']==review['assetDecodeAudit']['assets']
+    assert pilot['note']
 if 'topicAudit' in assembly:
     topic=assembly['topicAudit']
     evidence=json.loads((Path(__file__).resolve().parents[1]/topic['source']).read_text(encoding='utf-8'))

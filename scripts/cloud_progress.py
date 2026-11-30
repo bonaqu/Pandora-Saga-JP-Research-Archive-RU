@@ -148,6 +148,13 @@ def build_cloud_progress(root,ready,put,page,esc):
             body+='<p>'+esc(navigation['note'])+'</p>'
         if 'verifiedEditorialBundles' in review:
             body+=table([('Проверено зашифрованных редакторских пакетов',review['verifiedEditorialBundles']),('Восстановлено страниц из этих пакетов',review['verifiedEditorialPages']),('Проверено узлов в пакетах',review['verifiedEditorialNodes']),('Ошибок восстановления пакетов',review['failedEditorialBundles'])])
+    pilot=assembly.get('localStaticPilot')
+    if pilot:
+        body+='<h2>Дополнительная приватная сборка из локального исходного ZIP</h2>'
+        if pilot['baseReviewSha256']!=review['navigation']['archiveSha256']:
+            body+='<p>Исторический отдельный эксперимент; базовая редакторская сборка уже изменилась.</p>'
+        body+=table([('Дополнительные оригинальные изображения',pilot['addedImages']),('Дополнительные CSS',pilot['addedCss']),('Сохранённые русские редакции',str(pilot['translatedHtml'])+' / '+str(pilot['html'])),('Заглушки изображений (до → после)',str(pilot['placeholderBefore'])+' → '+str(pilot['placeholderAfter'])),('Подключения CSS (до → после)',str(pilot['stylesheetBefore'])+' → '+str(pilot['stylesheetAfter'])),('Пустые ссылки CSS (до → после)',str(pilot['emptyCssBefore'])+' → '+str(pilot['emptyCssAfter'])),('Декодированные ресурсы',pilot['decodedAssets']),('Повторные совпавшие сборки',pilot['reviewRuns'])])
+        body+='<p>'+esc(pilot['note'])+'</p>'
     visual=assembly.get('visualRecovery')
     if visual:
         body+='<h2>Восстановление оригинального оформления</h2>'

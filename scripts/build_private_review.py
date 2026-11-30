@@ -217,6 +217,48 @@ def review_index(rows):
     done=sum(x['status']=='translated' for x in rows)
     return ('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Закрытая проверка Pandora Saga</title><style>body{font:16px/1.6 sans-serif;max-width:1000px;margin:2em auto;padding:0 1em;color:#20242a}details{border:1px solid #ccc;border-radius:8px;margin:.75em 0;padding:.6em 1em}summary{cursor:pointer;font-weight:bold}li{overflow-wrap:anywhere;margin:.7em 0}small{display:block;color:#555}.status{font-size:.85em;color:#4a4a4a}</style><h1>Закрытая проверка Pandora Saga</h1><p>Это индекс локальной проверки, не опубликованные копии. Русских редакций: '+str(done)+' / '+str(len(rows))+' HTML. Отсутствие заглушки не подтверждает полное восстановление оформления.</p><p><a href="#pending">К очереди редакций</a></p>'+queue_html+''.join(sections)+'</html>')
 
+def verify_assembly_input(source_dir, inp):
+    name=inp['file'];local=re.fullmatch(r'local-static-([0-9a-f]{64})\.zip',name)
+    if not (re.fullmatch(r'\d+\.zip',name) or local):
+        raise ValueError('Unrecognized assembly source package')
+    path=source_dir/name
+    if file_hash(path)!=inp['sha256']:
+        raise ValueError('Assembly source package mismatch')
+    if not local:return
+    # Local static packages are a separate, explicitly named provenance class,
+    # never treated as authenticated cloud runs or used as editorial sources.
+    with ZipFile(path) as z:
+        prefix='raw_import/pandorasaga.com-local-static/'
+        mp=prefix+'manifest.json';pn='local-static-provenance.json'
+        prov=json.loads(member(z,pn,MAX_RECORD));m=json.loads(member(z,mp,MAX_RECORD))
+        if (prov.get('version')!=1 or prov.get('status')!='private-local-static-supplement' or
+            prov.get('sourceSha256')!=local[1] or prov.get('sourceScope') not in ('pandorasaga.com','pandorasaga.com/') or
+            prov.get('targetScope')!='pandorasaga.com/' or
+            not re.fullmatch(r'[0-9a-f]{64}',prov.get('baseAssemblySha256','')) or
+            m.get('version')!=1 or m.get('scope')!='pandorasaga.com/'):
+            raise ValueError('Invalid local static provenance')
+        selected=prov['selected'];records=m['records'];urls=[r['url'] for r in selected]
+        if not urls or len(set(urls))!=len(urls) or set(urls)!=set(records):
+            raise ValueError('Local static inventory mismatch')
+        expected={mp,pn};sizes=0;counts=defaultdict(int)
+        for row in selected:
+            u=row['url'];r=records[u];stamp=r.get('timestamp','');fmt=r.get('format')
+            rawname='raw/'+key(u)+'.bin';full=prefix+rawname
+            if (fmt not in ('image','css') or r.get('status')!='downloaded' or
+                urlsplit(u).netloc!='pandorasaga.com' or urlsplit(u).scheme not in ('http','https') or
+                r.get('requested')!=u or r.get('actual')!=u or r.get('raw')!=rawname or
+                not re.fullmatch(r'\d{14}',stamp) or r.get('replay')!='https://web.archive.org/web/'+stamp+'id_/'+u or
+                any(row.get(k)!=r.get(k) for k in ('timestamp','sha256','format','bytes'))):
+                raise ValueError('Invalid local static capture')
+            raw=member(z,full,MAX_RECORD)
+            if sha(raw)!=r['sha256'] or len(raw)!=r['bytes']:
+                raise ValueError('Local static capture hash mismatch')
+            expected.add(full);sizes+=len(raw);counts[fmt]+=1
+        if len(z.namelist())!=len(expected) or set(z.namelist())!=expected or sizes!=prov['rawBytes'] or sizes>MAX_TOTAL:
+            raise ValueError('Unexpected local static package entries')
+        if any(prov['counts'].get(k,0)!=counts[k] for k in ('image','css')):
+            raise ValueError('Local static count mismatch')
+
 def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()):
     if output.exists():raise ValueError('Use a new private ZIP output')
     if any(not ID.fullmatch(x) for x in double_cr):raise ValueError('Invalid reviewed ID')
@@ -231,9 +273,7 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
         with ZipFile(assembly) as z,ZipFile(stage/'review.zip','w',ZIP_DEFLATED) as out:
             ar=json.loads(member(z,'raw_import/assembly-report.json',MAX_RECORD))
             for inp in ar['inputs']:
-                name=inp['file']
-                if not re.fullmatch(r'\d+\.zip',name) or file_hash(source_dir/name)!=inp['sha256']:
-                    raise ValueError('Assembly source package mismatch')
+                verify_assembly_input(source_dir,inp)
             for n in sorted(z.namelist()):
                 if not SCOPE.fullmatch(n):continue
                 m=json.loads(member(z,n,MAX_RECORD));prefix=n.rsplit('/',1)[0]+'/clean/'
