@@ -66,6 +66,24 @@ jobs:
         if: github.event_name != 'pull_request'
         with:
           path: dist
+  export-editorial:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/bonaqu_projects' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export verified encrypted editorial overlays only
+        run: |
+          git fetch --depth=1 --no-tags origin refs/heads/raw-wayback-dump
+          python scripts/export_editorial_overlays.py --ref FETCH_HEAD --output "$RUNNER_TEMP/editorial-recovery.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-editorial-recovery
+          path: ${{ runner.temp }}/editorial-recovery.zip
+          if-no-files-found: error
+          retention-days: 7
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/bonaqu_projects'
     needs: build
