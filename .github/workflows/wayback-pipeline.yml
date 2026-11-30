@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/wayback-pipeline.yml'
       - 'scripts/cloud_wayback.py'
+      - 'scripts/checkpoint_report.py'
       - 'data/cloud-discovery-seeds.json'
       - 'data/confirmed-import-captures.json'
       - 'data/official-visual-priorities.json'
@@ -122,6 +123,10 @@ jobs:
         run: |
           python scripts/retain_private_wayback.py --repo "$DEST" --run-id "$GITHUB_RUN_ID" \
             --package "$RUNNER_TEMP/wayback-package.zip" --state "$RUNNER_TEMP/wayback-state/state.json" --report "$RUNNER_TEMP/wayback-state/report.json"
+      - name: Bind report to final checkpoint bytes
+        if: always()
+        run: |
+          python scripts/checkpoint_report.py --state "$RUNNER_TEMP/wayback-state/state.json" --report "$RUNNER_TEMP/wayback-state/report.json"
       - name: Publish safe cloud report artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -149,7 +154,7 @@ jobs:
             git -C "$dump" switch --orphan raw-wayback-dump
           fi
           cp "$src/state.json" "$dump/state.json"
-          if [ -f "$src/report.json" ]; then cp "$src/report.json" "$dump/report.json"; fi
+          if [ -f "$src/report.json" ]; then cp "$src/report.json" "$dump/report.json"; else git -C "$dump" rm --ignore-unmatch -- report.json; fi
           printf '%s\n' 'Cloud crawler checkpoint: metadata and authenticated ciphertext only. No plaintext raw HTML, no plaintext translation packets, no private key, no deploy workflow.' > "$dump/README.md"
           git -C "$dump" add -- state.json README.md
           if [ -f "$dump/report.json" ]; then git -C "$dump" add -- report.json; fi

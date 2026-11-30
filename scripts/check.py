@@ -399,6 +399,9 @@ assert 'Объединение уже полученных исходников'
 assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
     cp=progress['cloud'];assert sum(cp['statusCounts'].values())==cp['queue']
+    assert cp['reportMatchMode'] in ('missing','mismatch','legacy-counts-only','sha256')
+    assert cp['reportMatchesCheckpoint']==(cp['reportMatchMode']=='sha256')
+    if cp['reportMatchMode'] in ('missing','mismatch'):assert cp['runId'] is None
     assert sum(cp['acceptedFormats'].values())==cp['statusCounts'].get('accepted',0)
     inv=cp['inventory']
     assert set(inv['distinctRecordedPayloadsByFormat'])<=set(cp['acceptedFormats'])

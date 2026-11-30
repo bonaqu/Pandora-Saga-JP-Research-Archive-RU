@@ -4,6 +4,7 @@ import json,os,re
 from datetime import datetime,timezone
 from collections import Counter
 from cloud_wayback import visual_asset_lane
+from checkpoint_report import report_match
 STATUSES={'accepted','pending','retry','unresolved','rejected-topic','rejected-language'}
 FORMATS={'html','image','script','css','font','svg-inert'}
 def checkpoint_inventory(queue, source_runs=()):
@@ -42,21 +43,24 @@ def snapshot(directory,ready,editorial,source_runs=()):
     if not directory:return result
     directory=Path(directory)
     if not (directory/'state.json').is_file():return result
-    state=json.loads((directory/'state.json').read_text(encoding='utf-8'))
+    state_bytes=(directory/'state.json').read_bytes()
+    state=json.loads(state_bytes)
     assert state['version']==1 and isinstance(state['queue'],dict)
     queue=list(state['queue'].values())
     statuses=Counter(q['status'] for q in queue)
     if set(statuses)-STATUSES:raise ValueError('unknown queue status')
     formats=Counter(q.get('format') for q in queue if q['status']=='accepted')
     if set(formats)-FORMATS:raise ValueError('unknown capture format')
-    cloud={'queue':len(queue),'statusCounts':dict(statuses),'acceptedFormats':dict(formats),'retained':sum(bool(q.get('retained')) and q['status']=='accepted' for q in queue),'verifiedScopes':len(set(state['verifiedScopes'])),'cdxChecked':len(state['index']),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'checkpointCommit':None,'runId':None,'reportMatchesCheckpoint':False}
+    cloud={'queue':len(queue),'statusCounts':dict(statuses),'acceptedFormats':dict(formats),'retained':sum(bool(q.get('retained')) and q['status']=='accepted' for q in queue),'verifiedScopes':len(set(state['verifiedScopes'])),'cdxChecked':len(state['index']),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'checkpointCommit':None,'runId':None,'reportMatchesCheckpoint':False,'reportMatchMode':'missing'}
     if (directory/'commit.txt').is_file():
         value=(directory/'commit.txt').read_text().strip()
         if re.fullmatch(r'[a-f0-9]{40}',value):cloud['checkpointCommit']=value
     if (directory/'report.json').is_file():
         report=json.loads((directory/'report.json').read_text(encoding='utf-8'))
-        if report.get('queueAfter')==len(queue) and report.get('statusCounts')==dict(statuses):
-            cloud['reportMatchesCheckpoint']=True
+        mode=report_match(state_bytes,report,len(queue),dict(statuses))
+        cloud['reportMatchMode']=mode
+        cloud['reportMatchesCheckpoint']=mode=='sha256'
+        if mode in ('sha256','legacy-counts-only'):
             run=str(report.get('sealedRun',''))
             if re.fullmatch(r'\d+',run):cloud['runId']=run
             cloud['lastCleanedHtml']=int(report.get('cleanPages',0))
@@ -159,8 +163,13 @@ def build_cloud_progress(root,ready,put,page,esc):
             except (ValueError,OverflowError,OSError):until=str(c['serviceRetryAfter'])
             body+='<p>Последняя сохранённая сервисная пауза HTTP '+esc(c['serviceStopCode'])+': не ранее '+esc(until)+'. Это срок следующей допустимой попытки, а не гарантия доступности.</p>'
         if c['checkpointCommit']:body+='<p>Снимок очереди: <code>'+esc(c['checkpointCommit'])+'</code></p>'
-        if c['runId']:body+='<p>Последняя подтверждённая пачка: <a href="https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/'+esc(c['runId'])+'">'+esc(c['runId'])+'</a>.</p>'
-        if not c['reportMatchesCheckpoint']:body+='<p>Итоговый отчёт не совпал с checkpoint; приведены только счётчики очереди.</p>'
+        if c['runId']:
+            label='Последняя пачка, связанная с checkpoint по SHA-256' if c['reportMatchesCheckpoint'] else 'Пачка из старого отчёта, совпавшего только по счётчикам'
+            body+='<p>'+esc(label)+': <a href="https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/'+esc(c['runId'])+'">'+esc(c['runId'])+'</a>.</p>'
+        if c['reportMatchMode']=='legacy-counts-only':
+            body+='<p>Старый отчёт не содержит SHA-256 снимка очереди; точное соответствие не подтверждено.</p>'
+        elif not c['reportMatchesCheckpoint']:
+            body+='<p>Итоговый отчёт отсутствует или не совпал с checkpoint; приведены только счётчики очереди.</p>'
     else:body+='<p>Checkpoint не предоставлен этой сборке. Не считать отсутствие данных нулём.</p>'
     body+='<p>WIKIWIKI исключена из дальнейшего поиска. <a href="library.html">Открыть опубликованные страницы</a> · <a href="cloud-progress.json">Машиночитаемый статус</a>.</p>'
     put('cloud-progress.html',page('Состояние облачного восстановления и публикации',body))
