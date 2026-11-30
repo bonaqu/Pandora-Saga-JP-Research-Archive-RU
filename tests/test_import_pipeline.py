@@ -89,6 +89,22 @@ class ImportTests(unittest.TestCase):
                 self.assertIn('raw_import/site/clean/pages/a.html',z.namelist())
                 self.assertIn('raw_import/site/clean/translation-packets/a.json',z.namelist())
                 self.assertEqual(z.read('raw_import/site/raw/a.bin'),raw)
+    def test_legacy_xhtml_meta_preserves_head_and_nested_children(self):
+        raw=b'''<html><head><meta charset="UTF-8"><meta http-equiv="content-type" content="application/xhtml+xml; charset=UTF-8" /><meta http-equiv="content-style-type" content="text/css" /><title>Archive title</title><link rel="stylesheet" href="/common/assets/theme.css"></head><body><noscript><script>bad()</script></noscript><div><p>Content</p></div></body></html>'''
+        rec={'actual':'https://wikiwiki.jp/pansaga/','timestamp':'20190202172425','clean':'pages/a.html'}
+        records={'https://wikiwiki.jp/common/assets/theme.css':{'status':'downloaded','format':'css','clean':'assets/theme.css'}}
+        cleaned,_=clean_html(raw,rec,records,set())
+        soup=BeautifulSoup(cleaned,'html.parser')
+        self.assertEqual(soup.title.get_text(),'Archive title')
+        self.assertEqual(soup.link['href'],'../assets/theme.css')
+        self.assertEqual(soup.p.get_text(),'Content')
+        self.assertIsNone(soup.script)
+    def test_wiki_static_platform_scope(self):
+        seed='https://wikiwiki.jp/pansaga/'
+        self.assertTrue(permitted_resource('https://wikiwiki.jp/common/assets/dist/css/skin.css',seed,'asset'))
+        self.assertFalse(permitted_resource('https://wikiwiki.jp/common/assets/dist/css/skin.css',seed,'page'))
+        self.assertFalse(permitted_resource('https://wikiwiki.jp/other/',seed,'page'))
+        self.assertFalse(permitted_resource('https://other.example/common/assets/skin.css',seed,'asset'))
     def test_manifest_inert_and_safe_path(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);(root/'raw').mkdir();raw=b'<html><head></head><body><table><tr><td>1</td></tr></table></body></html>'

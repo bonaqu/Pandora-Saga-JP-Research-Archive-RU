@@ -1,3 +1,8 @@
+## PR #38 — legacy XHTML and Wiki styles
+
+- Preserve head/title descendants of malformed legacy meta, ignore already removed nested tags, handle empty attributes safely.
+- Allow only same-host WIKIWIKI static platform assets outside wiki-specific path scope; do not broaden page crawl.
+
 ## PR #37 — Windows import recovery
 
 - Recover existing raw cache without Wayback requests; preserve raw files and package alternate clean generation after WinError 5; isolate failures per site. Root-first fan/registry requests, skip repeated known 404 and nonhistorical replays.

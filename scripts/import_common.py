@@ -47,6 +47,15 @@ def scope(url):
     return host
 def same_scope(url,seed):
     return scope(url)==scope(seed)
+def permitted_resource(url,seed,kind):
+    if same_scope(url,seed):return True
+    # WIKIWIKI historical skins are shared across its hosted sites. Only
+    # static platform assets, never another wiki page or a live host.
+    u=urlsplit(url);v=urlsplit(seed)
+    return (kind=='asset' and u.hostname==v.hostname=='wikiwiki.jp'
+            and (u.path.startswith('/common/assets/') or u.path=='/common/user-favicon.ico')
+            and Path(u.path).suffix.lower() in ASSET_SUFFIXES
+            and not any(x=='..' for x in u.path.split('/')))
 def site_name(url):
     s=scope(url)
     return re.sub(r'[^a-zA-Z0-9._-]+','-',s)[:90]+'-'+hashlib.sha256(s.encode()).hexdigest()[:8]
@@ -82,11 +91,11 @@ def links(soup,base):
             u=original(v,base)
             if excluded(u):continue
             if t.name=='a' and attr=='href':yield u,'page'
-            elif t.name=='link' and attr=='href' and not set(t.get('rel',[])) & {'stylesheet','icon','shortcut','apple-touch-icon'}:continue
+            elif t.name=='link' and attr=='href' and not set(t.get('rel') or []) & {'stylesheet','icon','shortcut','apple-touch-icon'}:continue
             elif t.name=='script' and ARCHIVE_SCRIPT.search(v):continue
             else:yield u,'asset'
         if t.has_attr('style'):
-            for v in css_refs(t['style']):
+            for v in css_refs(t['style'] or ''):
                 u=original(v,base)
                 if not excluded(u):yield u,'asset'
         if t.name=='style':
@@ -94,7 +103,7 @@ def links(soup,base):
                 u=original(v,base)
                 if not excluded(u):yield u,'asset'
         if t.has_attr('srcset'):
-            for part in t['srcset'].split(','):
+            for part in (t['srcset'] or '').split(','):
                 fields=part.split()
                 if fields:
                     u=original(fields[0],base)
