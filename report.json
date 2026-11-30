@@ -20,59 +20,45 @@
     "removedUnverifiedDiscoveries": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 64,
-  "fanVisualPrioritized": 48,
+  "visualPrioritized": 63,
+  "fanVisualPrioritized": 45,
   "navigationPrioritized": 17,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 3,
+  "availabilityChecks": 2,
   "availabilityHits": 0,
   "stop": "request budget reached",
   "queueBefore": 2674,
-  "queueAfter": 2674,
+  "queueAfter": 2704,
   "statusCounts": {
-    "accepted": 193,
-    "retry": 518,
+    "accepted": 198,
+    "retry": 547,
     "rejected-language": 4,
     "unresolved": 15,
     "rejected-topic": 13,
-    "pending": 1931
+    "pending": 1927
   },
   "acceptedThisRun": {
-    "image": 7,
+    "image": 4,
     "html": 1
   },
   "cleanPages": 1,
-  "verifiedScopes": 39,
+  "verifiedScopes": 40,
   "cdxComplete": 11,
-  "cdxChecked": 95,
+  "cdxChecked": 97,
   "cleanup": [
-    {
-      "site": "feireng.blog.fc2.com--63531915",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 1,
-      "files": 2,
-      "generation": "clean"
-    },
-    {
-      "site": "sassimasen.blog43.fc2.com--2210ff04",
-      "status": "cleaned",
       "pages": 0,
-      "files": 1,
+      "files": 2,
       "generation": "clean"
     },
     {
       "site": "tsukivoice.blog66.fc2.com--a3f390db",
       "status": "cleaned",
       "pages": 0,
-      "files": 3,
+      "files": 1,
       "generation": "clean"
     },
     {
@@ -81,73 +67,59 @@
       "pages": 0,
       "files": 1,
       "generation": "clean"
+    },
+    {
+      "site": "www.gameoo.jp-0095-3f99e5bb",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://static.fc2cn.com/share/fc2footermenu/blank.gif",
+      "url": "https://pandorasaga.com/img/sub/ber_gamedata07.jpg",
       "format": "image",
-      "capture": "20190720173725",
-      "sha256": "b1442e85b03bdcaf66dc58c7abb98745dd2687d86350be9a298a1d9382ac849b",
-      "bytes": 43
+      "capture": "20101127223721",
+      "sha256": "b87e27a1aafc63531219e12e6b18834b05bb70ec691745aa3e6d11d7928dbc68",
+      "bytes": 6254
     },
     {
-      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_eby001.gif",
+      "url": "http://www.4gamer.net/image/4gamer_logo.gif",
       "format": "image",
-      "capture": "20121012035840",
-      "sha256": "362bb1d8db70e42c016954686a625029dc96b7440c0e25ea4a2751d8973bfb53",
-      "bytes": 134
+      "capture": "20100511050707",
+      "sha256": "cc3bf976d6a81291fdf74b3ffeb78ae1b30d13e9f10f2fd6a6ba62a6d3ee3eca",
+      "bytes": 6306
     },
     {
-      "url": "https://pandorasaga.com/img/sub/ber_guide05.jpg",
+      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_li001.jpg",
       "format": "image",
-      "capture": "20101127224322",
-      "sha256": "622a97e47c43cd38917b5006f972fd8dc1f1b1b2785b9e38604940beb987bdc4",
-      "bytes": 6138
+      "capture": "20121012035836",
+      "sha256": "cae92750b108f13465838069a4eeac87030adf495347b7913781b396dbb6937c",
+      "bytes": 778
     },
     {
-      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_ebm001.gif",
+      "url": "http://pandorasaga.com/img/sub/ber_community03.jpg",
       "format": "image",
-      "capture": "20121012035824",
-      "sha256": "be54b4bf9686affadfdaaecbf6d28463c45d461945dd6fa3e01399d1bea96b3f",
-      "bytes": 399
+      "capture": "20130512204446",
+      "sha256": "f007d2354d49b1ca329d92f9a4cc3d93bb977221d9aa1eb61f36217a06cd4453",
+      "bytes": 5791
     },
     {
-      "url": "http://blog43.fc2.com/image/powered2.gif",
-      "format": "image",
-      "capture": "20100522003810",
-      "sha256": "a3e729e1eef9578c576982ca3965c4911570ea52c1355e388a1626ccca029841",
-      "bytes": 1661
-    },
-    {
-      "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
-      "format": "image",
-      "capture": "20121127050647",
-      "sha256": "599cd89dc73617ed2deb33ce9cd107ce234e82dadc89cfcdebdab5a38b2b21b6",
-      "bytes": 693
-    },
-    {
-      "url": "http://www.4gamer.net/image/as_point.gif",
-      "format": "image",
-      "capture": "20100511050440",
-      "sha256": "fa677ea5ed89121728d00e84db37f053417f149483de68845b249629d5e73805",
-      "bytes": 108
-    },
-    {
-      "url": "http://pandorasaga.com/community/community3_4c.html",
+      "url": "http://www.gameoo.jp/0095/",
       "format": "html",
-      "capture": "20101128040617",
-      "sha256": "b8ee86f29a0e381cb4ac86be6ca36ce53757bdbba077c87f87c9c555807bfcb7",
-      "bytes": 8918
+      "capture": "20090427130317",
+      "sha256": "53d8f91d0b801343fc942978f80ed6cc03810f260992cab360508a7beb256350",
+      "bytes": 17079
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "46519054743",
+  "sealedRun": "46521750479",
   "sealedParts": 1,
-  "sealedBytes": 37089,
+  "sealedBytes": 58788,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "6b81aebaf690a6f6d21f0e195fb7d840b7181fc2f9235ed9e6f61ed2955bc9f2"
+  "stateSha256": "2067546201b789f8d138ddeed90631e33e43d2ab5abe98740c344f96b4f35799"
 }
