@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "sourceRun": "46403008043",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "publicFullTranslationsAdded": 0,
+  "pages": [
+    {
+      "id": "19b1f18a7c826deedebe78af",
+      "title": "Бонусная программа Mileage",
+      "sourceUrl": "https://pandorasaga.com/shop/shop1_2.html",
+      "capture": "20101127234747",
+      "sourceRun": "46403008043",
+      "rawSha256": "cc9a5faa8e652f4f343c75c7a436299eb093fa7cbeecf5799cc8de196e24c28b",
+      "cleanSha256": "79fb38064e359d63371eae2cddaad3df7987a54130ff242eb25a48042bc2416f",
+      "translatedSha256": "8cad0c068d378349039dedbceaa08e78e2e45a5968d5473ed556750dd1304ce1",
+      "nodes": 32,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 10,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "d26ba21c91baacb58c0c9f74",
+      "title": "Галерея скриншотов — страница 7",
+      "sourceUrl": "http://pandorasaga.com/community/screen_shot_list.action?page=7",
+      "capture": "20101127195029",
+      "sourceRun": "46403008043",
+      "rawSha256": "19daec485ae9827c4cba7fd02e3851030bdca0b77c03a1ebbcdfec21d37d197a",
+      "cleanSha256": "47592b51a7c988eee9155067330122c97e6a346eaf799f1f4fe8c322ae9a8c31",
+      "translatedSha256": "432144192a3d6c513e9fdd8108acf8f1822e911bfac0e3ceeaec1356106b1ae1",
+      "nodes": 37,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 24,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "100ee891a839086db3a27211",
+      "title": "Руководство по личному кабинету",
+      "sourceUrl": "https://pandorasaga.com/mypage/mypage1_1.html",
+      "capture": "20101127232010",
+      "sourceRun": "46403008043",
+      "rawSha256": "bf7d4541f1e5e373c47682bc9dd415460e5a1489e83d4edaeac9c637d4b57b2a",
+      "cleanSha256": "03d2ab1407bafc1b4c149b5e8852b94cccb7d6dfacbe7c74fefa92ae4f1c4edd",
+      "translatedSha256": "bb2b8964fead89333f2deef4ca683c9b906be987368d89b1db71700d75b441a9",
+      "nodes": 26,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 15,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "890986fd92583d702e7a581b",
+      "title": "Как начать игру: системные требования и установка",
+      "sourceUrl": "https://pandorasaga.com/beginner/beginner2_2.html",
+      "capture": "20101127220451",
+      "sourceRun": "46403008043",
+      "rawSha256": "bc86182f6b72b21cd137dc0bffb26348e0a4abe009919971b1babe7eefb0871c",
+      "cleanSha256": "c80af4e9c3a4254b8e841884ffe9cacb1c3616475aa7a140e987271ff424868b",
+      "translatedSha256": "89c8d05d33b5c992962611cd3f06ac370ade76dac556923890b11048150cb2c1",
+      "nodes": 62,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 27,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "zipSha256": "a70fe70e41186ac076c74c66cafda43de523a0ce7377cbe4b23d89a67f29f3fb",
+  "ciphertextSha256": "3cdaed6277de162806af27031ea463bd86fb8206428740e4d8d501f93391cb7a",
+  "ciphertextBytes": 5031
+}
