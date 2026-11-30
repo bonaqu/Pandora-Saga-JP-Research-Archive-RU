@@ -108,10 +108,12 @@ def queue_add(state,url,stamp='20101128',kind='page',scope_hint=None,provenance=
     ts,u=snapshot_parts(url)
     if not u or skip(u):return False
     sc=scope_hint or safe_scope(u)
-    if not sc or not within(u,sc,kind):return False
+    if not sc:return False
+    external=not within(u,sc,kind)
+    if external and not (kind=='asset' and scope_hint and provenance.startswith(('internal:','css:')) and Path(urlsplit(u).path).suffix.lower() in ASSET_SUFFIXES):return False
     ident=key(sc+'|'+u)
     if ident in state['queue']:return False
-    state['queue'][ident]={'url':u,'stamp':ts or stamp,'scope':sc,'kind':kind,'provenance':provenance,'priority':priority,'status':'pending','attempts':0}
+    state['queue'][ident]={'url':u,'stamp':ts or stamp,'scope':sc,'kind':kind,'provenance':provenance,'priority':priority,'status':'pending','attempts':0,'externalAsset':external}
     return True
 def seed_mode(state,mode,custom=None):
     rows={}
@@ -186,7 +188,9 @@ def run(args,fetch):
         q['attempts']+=1
         raw,mime,charset,final,stamp,actual=fetch.get(replay(q))
         if sum(x['bytes'] for x in reports)+len(raw)>64*1024*1024:raise StopImport('raw byte budget reached')
-        if not within(actual,q['scope'],q['kind']):raise ValueError('redirect outside intended site')
+        if q.get('externalAsset'):
+            if urlsplit(actual)[1:]!=urlsplit(q['url'])[1:]:raise ValueError('external asset redirected to a different resource')
+        elif not within(actual,q['scope'],q['kind']):raise ValueError('redirect outside intended site')
         fmt,ext=classify(raw,mime,actual,q['kind'])
         if not ext:raise ValueError(fmt)
         if fmt=='html':

@@ -18,6 +18,7 @@ def build_portal_preview(root,out,rows,ready,put,page,esc):
     for name in ('style.css','crest.svg','sword-placeholder.svg'):
         target=out/base/name;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(root/'portal-preview'/name,target)
+    facts=json.loads((root/'portal-preview'/'section-tables.json').read_text(encoding='utf-8'))
     records=[]
     for key,title,wiki_anchor,ids in SECTIONS:
         menu=''.join('<a '+('aria-current="page" ' if key==k else '')+'href="'+k+'.html">'+esc(t)+'</a>' for k,t,_,_ in SECTIONS)
@@ -34,6 +35,11 @@ def build_portal_preview(root,out,rows,ready,put,page,esc):
             content='<h2>'+esc(title)+'</h2><div class="portal-entries">'+''.join(cards)+'</div>'
             if key=='news':content+='<p><a href="news/6729.html">Парное оружие — страница по предоставленным данным</a></p>'
             if wiki_anchor and '428' in ready:content+='<div class="portal-related"><h3>Доступный русский материал</h3><p>Полный соответствующий раздел японской Википедии, не перевод официального портала.</p><a href="../localized/428.html#'+wiki_anchor+'">Открыть раздел русской статьи</a></div>'
+        for block in facts.get(key,[]):
+            header=''.join('<th scope="col">'+esc(x)+'</th>' for x in block['headers'])
+            table=''.join('<tr>'+''.join('<td>'+esc(x)+'</td>' for x in row)+'</tr>' for row in block['rows'])
+            source=(block.get('source','')+' · '+block.get('stamp','')).strip(' ·') if 'source' in block else 'Источники: '+', '.join(byid[i]['url'] for i in block['sources'])
+            content+='<div class="portal-facts"><h3>'+esc(block['title'])+'</h3><div class="portal-table-scroll"><table><thead><tr>'+header+'</tr></thead><tbody>'+table+'</tbody></table></div><p class="portal-status">'+esc(source)+'</p><p class="portal-status">Исторические фактические данные; не утверждение об актуальном сервере и не полный перевод первоисточника.</p></div>'
         credits=''.join('<li>'+esc(byid[rid]['ru'])+': <span>'+esc(byid[rid]['url'])+'</span></li>' for rid in ids)
         body='<div class="portal-preview"><div class="portal-mast"><img src="crest.svg" width="72" height="72" alt="Авторская эмблема реконструкции"><div><div class="portal-brand">PANDORA SAGA</div><small>日本版 · исторический портал</small></div></div><nav class="portal-menu" aria-label="Разделы реконструкции">'+menu+'</nav><div class="portal-note">МАКЕТ · самостоятельная реконструкция дизайна. Не оригинальный HTML и не полный перевод.</div><div class="portal-frame"><aside><h3>Разделы</h3>'+menu+'</aside><section>'+content+'</section></div><footer class="portal-credits"><p>Исторический источник: pandorasaga.com. Gonzo Rosso / Rosso Index / Willoo Entertainment — исторические операторы. Графика и оформление макета созданы заново.</p>'+(('<details><summary>Адреса первоисточников</summary><ul>'+credits+'</ul></details>') if credits else '')+'</footer></div>'
         put(base+key+'.html',page('Официальный портал — '+title,body,'../','style.css'))

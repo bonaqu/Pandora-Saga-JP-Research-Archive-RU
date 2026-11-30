@@ -24,6 +24,18 @@ class ImportTests(unittest.TestCase):
         for enc in ('cp932','euc_jp'):
             s='<html><meta charset="'+enc+'"><body>戦士と魔法</body></html>'
             self.assertIn('戦士と魔法',decode(s.encode(enc))[0])
+    def test_extended_japanese_encoding(self):
+        text='<meta charset="EUC-JP"><p>日本語㊥</p>'
+        raw=text.encode('euc_jis_2004')
+        self.assertEqual(decode(raw)[0],text)
+        self.assertEqual(decode(raw)[1],'euc_jis_2004')
+    def test_external_static_asset_scope(self):
+        from cloud_wayback import fresh_state,queue_add
+        state=fresh_state();scope='example.jp/'
+        self.assertTrue(queue_add(state,'https://cdn.example.net/art.png','20101128','asset',scope,'internal:test'))
+        self.assertTrue(next(iter(state['queue'].values()))['externalAsset'])
+        self.assertFalse(queue_add(state,'https://cdn.example.net/other.html','20101128','page',scope,'internal:test'))
+        self.assertFalse(queue_add(state,'https://cdn.example.net/other.png','20101128','asset',scope,'cdx:test'))
     def test_clean_and_dom(self):
         url='http://pandorasaga.com/a';image='http://pandorasaga.com/img/a.gif';other='http://pandorasaga.com/b';css='http://pandorasaga.com/a.css'
         rec={'actual':url,'timestamp':'20101128000000','clean':'pages/a.html','charset':'cp932'}

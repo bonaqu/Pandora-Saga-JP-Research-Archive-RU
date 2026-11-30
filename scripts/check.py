@@ -250,3 +250,8 @@ assert '444' not in ready
 
 provisional=json.loads((root/'provisional-import-terms.json').read_text(encoding='utf-8'))
 assert provisional['status']=='editorial-provisional-not-game-id-confirmed' and len(provisional['rows'])==6
+
+for section,count in [('races',18),('classes',16),('overview',6),('wars',10),('beginner',14)]:
+    p=root/'portal-preview'/ (section+'.html')
+    assert p.read_text(encoding='utf-8').count('<td>')>=count*2
+print('Historical portal tables present; no mirror status promotion')
