@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from assemble_wayback import assemble
 from import_common import key,digest
+from clean_wayback_html import rewriter
 
 class TestAssembly(unittest.TestCase):
     def make_archive(self, path, rows, scope='example.jp/'):
@@ -64,6 +65,18 @@ class TestAssembly(unittest.TestCase):
             self.assertEqual(r['excluded'],1)
             self.assertEqual(r['scopes'],2)
             self.assertEqual(r['linkComparison'][0]['after'],1)
+    def test_redirect_alias_is_unambiguous(self):
+        old='https://example.jp/old'
+        new='https://example.jp/new'
+        target='https://example.jp/actual'
+        source={'actual':'https://example.jp/index','clean':'pages/index.html'}
+        def rec(name):
+            return {'actual':target,'status':'downloaded','format':'html','clean':'pages/'+name+'.html'}
+        missing=set()
+        self.assertEqual(rewriter({old:rec('old')},source,missing)(target,'link'),'old.html')
+        self.assertIsNone(rewriter({old:rec('old'),new:rec('new')},source,missing)(target,'link'))
+        self.assertIn(target,missing)
+        self.assertEqual(rewriter({old:rec('old'),new:rec('new'),target:rec('exact')},source,set())(target,'link'),'exact.html')
     def test_reject_duplicate_members_and_corrupt_raw(self):
         with TemporaryDirectory() as td:
             p=Path(td);a=p/'a.zip';out=p/'out.zip';url='https://example.jp/guide.html'
