@@ -17,28 +17,61 @@
     "46380381746",
     "46380893464",
     "46397330100",
-    "46403008043"
+    "46403008043",
+    "46405615561"
   ],
   "formats": {
-    "html": 100,
-    "image": 19,
+    "html": 104,
+    "image": 21,
     "script": 5,
-    "css": 4,
+    "css": 5,
     "svg-inert": 2
   },
   "scopes": 38,
-  "comparedHtml": 100,
-  "improvedHtml": 63,
+  "comparedHtml": 104,
+  "improvedHtml": 68,
   "worsenedHtml": 1,
-  "unresolvedBefore": 6238,
-  "unresolvedAfter": 5692,
+  "unresolvedBefore": 6863,
+  "unresolvedAfter": 6294,
   "excludedCaptures": 4,
   "duplicateCaptures": 0,
   "alternateCaptures": 0,
-  "rawBytesChecked": 3631284,
-  "privateArchiveSha256": "6936ffcf2c3db3543e393e9638cbd6b1cbb99ccc71455fec753505f5420ca341",
+  "rawBytesChecked": 3975190,
+  "privateArchiveSha256": "989d1cd90cfa255f283b9651b60e25c7dc59e9ebb4fd475d5bfa4d5a0547ca04",
   "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. 2 исключённых WIKIWIKI HTML и 2 изображения других игр не включены. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Сборка не считается опубликованным переводом.",
   "privateReview": {
+    "appliedHtml": 70,
+    "nodes": 4832,
+    "changedSourceHash": 58,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 34,
+    "verifiedEditorialBundles": 13,
+    "verifiedEditorialPages": 35,
+    "verifiedEditorialNodes": 2164,
+    "failedEditorialBundles": 0,
+    "note": "В сборке после пачки 18 проверены 13 редакторских пакетов, применены 70 редакций, 34 страницы остаются японскими исходниками. Из 56 официальных HTML 52 имеют русскую редакцию. Оформление неполное; это не публичные копии.",
+    "navigation": {
+      "localHtmlLinks": 619,
+      "missingLocalHtmlTargets": 0,
+      "conflictingEditions": 0,
+      "cleanedPages": 104,
+      "archiveSha256": "69dcfc3f4be4d93f36409beb3ffc130dfdf2783424e0cbebd21c98f1ab069d23",
+      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
+    },
+    "officialHtmlTranslated": 52,
+    "officialHtmlTotal": 56,
+    "visual": {
+      "imageElements": 2318,
+      "placeholderImages": 2207,
+      "pagesWithPlaceholders": 103,
+      "stylesheetLinks": 53,
+      "localAssetReferences": 2476,
+      "missingLocalAssetTargets": 0,
+      "emptyCssReferences": 221,
+      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
+    }
+  },
+  "previousReview": {
     "appliedHtml": 66,
     "nodes": 4675,
     "changedSourceHash": 54,
@@ -50,46 +83,24 @@
     "failedEditorialBundles": 0,
     "note": "После пачки 17 повторно применены все 66 ранее восстановленных редакций. 34 HTML остаются японскими исходниками, включая семь новых официальных HTML. Ранее полученный поднабор из 48 официальных страниц полностью переведён по тексту; новый поднабор содержит 55 страниц. Это не готовность всего исторического портала и не публичные копии.",
     "navigation": {
-      "localHtmlLinks": 593,
+      "localHtmlLinks": 619,
       "missingLocalHtmlTargets": 0,
       "conflictingEditions": 0,
-      "cleanedPages": 100,
-      "archiveSha256": "d1be034eccab2f5faa81effca9986251075cedbf8f809bbc3473529009611361",
+      "cleanedPages": 104,
+      "archiveSha256": "69dcfc3f4be4d93f36409beb3ffc130dfdf2783424e0cbebd21c98f1ab069d23",
       "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
     },
     "officialHtmlTranslated": 48,
-    "officialHtmlTotal": 55
-  },
-  "previousReview": {
-    "appliedHtml": 66,
-    "nodes": 4675,
-    "changedSourceHash": 54,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 23,
-    "verifiedEditorialBundles": 12,
-    "verifiedEditorialPages": 31,
-    "verifiedEditorialNodes": 2007,
-    "failedEditorialBundles": 0,
-    "note": "Единый сборщик проверил все 12 зашифрованных редакторских пакетов и совместимые пакеты V7. 66 из 89 HTML получили редакцию; остальные 23 сохранены как японские исходники. Все 48 официальных HTML этой сборки имеют применённые редакции, но это не покрытие всего исторического портала и не подтверждение сохранности оригинальной графики. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Повторное применение не увеличивает число новых переводов.",
-    "navigation": {
-      "localHtmlLinks": 593,
-      "missingLocalHtmlTargets": 0,
-      "conflictingEditions": 0,
-      "cleanedPages": 100,
-      "archiveSha256": "d1be034eccab2f5faa81effca9986251075cedbf8f809bbc3473529009611361",
-      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
-    },
-    "officialHtmlTranslated": 48,
-    "officialHtmlTotal": 48,
-    "assembledHtml": 89,
-    "sourceRunId": "46397330100"
+    "officialHtmlTotal": 55,
+    "assembledHtml": 100,
+    "sourceRunId": "46403008043"
   },
   "visualRecovery": {
-    "officialHtmlChecked": 55,
+    "officialHtmlChecked": 56,
     "officialHtmlWithRestoredMainCss": 48,
-    "eligiblePriorityUrls": 75,
-    "priorityUrlsThroughCss": 55,
-    "sourceRunId": "46403008043",
-    "note": "Получены main.css, top.css и sub.css официального портала; оба импорта main.css разрешаются локально. 48 HTML подключают сохранённый main.css. В пачке 17 восстановлен beginner_menu00.jpg и отдельный CSS фан-блога. other.css и многие изображения ещё отсутствуют. Зависимость CSS не доказывает фактическую отрисовку конкретного ресурса."
+    "eligiblePriorityUrls": 73,
+    "priorityUrlsThroughCss": 53,
+    "sourceRunId": "46405615561",
+    "note": "Восстановлены main.css, top.css, sub.css. В пачке 18 получены sub_mainbg.jpg, index_event_ber.jpg и дополнительный CSS. other.css и многие изображения ещё отсутствуют."
   }
 }

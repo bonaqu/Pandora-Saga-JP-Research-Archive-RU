@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "sourceRunId": "46403008043",
-  "assemblySha256": "6936ffcf2c3db3543e393e9638cbd6b1cbb99ccc71455fec753505f5420ca341",
+  "sourceRunId": "46405615561",
+  "assemblySha256": "989d1cd90cfa255f283b9651b60e25c7dc59e9ebb4fd475d5bfa4d5a0547ca04",
   "method": "Distinct official HTML pages with an exact missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles are visited once. Eligible pending/retry URLs only, minimum five pages.",
-  "officialHtmlChecked": 55,
+  "officialHtmlChecked": 56,
   "rows": [
     {
       "url": "http://pandorasaga.com/img/beginner/beg_course_bottom.jpg",
@@ -168,12 +168,6 @@
       "cssDependentPages": 48
     },
     {
-      "url": "http://pandorasaga.com/img/index/index_event_ber.jpg",
-      "referenceCount": 48,
-      "directPages": 0,
-      "cssDependentPages": 48
-    },
-    {
       "url": "http://pandorasaga.com/img/index/index_head_bg.gif",
       "referenceCount": 48,
       "directPages": 0,
@@ -312,12 +306,6 @@
       "cssDependentPages": 48
     },
     {
-      "url": "http://pandorasaga.com/img/sub/sub_mainbg.jpg",
-      "referenceCount": 48,
-      "directPages": 0,
-      "cssDependentPages": 48
-    },
-    {
       "url": "http://pandorasaga.com/img/sub/topics_border.gif",
       "referenceCount": 48,
       "directPages": 0,
@@ -397,56 +385,56 @@
     },
     {
       "url": "http://pandorasaga.com/favicon.ico",
-      "referenceCount": 6,
-      "directPages": 6,
+      "referenceCount": 7,
+      "directPages": 7,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_guide.gif",
-      "referenceCount": 6,
-      "directPages": 6,
+      "referenceCount": 7,
+      "directPages": 7,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_start_game.gif",
-      "referenceCount": 6,
-      "directPages": 6,
+      "referenceCount": 7,
+      "directPages": 7,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_tutorial.gif",
-      "referenceCount": 6,
-      "directPages": 6,
+      "referenceCount": 7,
+      "directPages": 7,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_whats_pnd.gif",
-      "referenceCount": 6,
-      "directPages": 6,
+      "referenceCount": 7,
+      "directPages": 7,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/main.css",
-      "referenceCount": 6,
-      "directPages": 6,
+      "referenceCount": 7,
+      "directPages": 7,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/other.css",
+      "referenceCount": 7,
+      "directPages": 7,
+      "cssDependentPages": 0
+    },
+    {
+      "url": "http://pandorasaga.com/img/index/index_mainte.gif",
       "referenceCount": 6,
       "directPages": 6,
       "cssDependentPages": 0
     },
     {
-      "url": "http://pandorasaga.com/img/index/index_mainte.gif",
-      "referenceCount": 5,
-      "directPages": 5,
-      "cssDependentPages": 0
-    },
-    {
       "url": "http://pandorasaga.com/img/index/spacer.gif",
-      "referenceCount": 5,
-      "directPages": 5,
+      "referenceCount": 6,
+      "directPages": 6,
       "cssDependentPages": 0
     },
     {
