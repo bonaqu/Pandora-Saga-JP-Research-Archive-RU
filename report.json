@@ -20,113 +20,70 @@
     "removedUnverifiedDiscoveries": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 72,
+  "visualPrioritized": 73,
   "fanVisualPrioritized": 28,
   "navigationPrioritized": 17,
   "requests": 45,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 2468,
-  "queueAfter": 2478,
+  "queueBefore": 2478,
+  "queueAfter": 2483,
   "statusCounts": {
-    "accepted": 164,
-    "retry": 422,
+    "accepted": 166,
+    "retry": 460,
     "rejected-language": 3,
     "unresolved": 14,
     "rejected-topic": 13,
-    "pending": 1862
+    "pending": 1827
   },
   "acceptedThisRun": {
-    "image": 3,
-    "html": 3,
-    "font": 1
+    "html": 1,
+    "image": 1
   },
-  "cleanPages": 3,
+  "cleanPages": 1,
   "verifiedScopes": 38,
-  "cdxComplete": 10,
-  "cdxChecked": 79,
+  "cdxComplete": 11,
+  "cdxChecked": 84,
   "cleanup": [
-    {
-      "site": "ameblo.jp-mazka-klein--b4a651e7",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
     {
       "site": "feireng.blog.fc2.com--63531915",
       "status": "cleaned",
-      "pages": 2,
-      "files": 2,
+      "pages": 1,
+      "files": 1,
       "generation": "clean"
     },
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 1,
-      "files": 4,
+      "pages": 0,
+      "files": 1,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/img/sub/topics_border.gif",
-      "format": "image",
-      "capture": "20101127212404",
-      "sha256": "51ad79169dafff74bf54b9fb52f5baa457b8c074fc48633bc52ce4c5552f1e75",
-      "bytes": 1841
-    },
-    {
-      "url": "http://feireng.blog.fc2.com/page-1.html",
+      "url": "http://feireng.blog.fc2.com/blog-entry-10.html",
       "format": "html",
-      "capture": "20140901101332",
-      "sha256": "dd430f5b27a6bf2d71792cf4a9f2ba48029c41154835b8ea192a7f23a683b02a",
-      "bytes": 27750
+      "capture": "20190721041858",
+      "sha256": "fb8c62dd575b1b4a8e7cc10a37ac3c190f7fc555ad577badea634306ba4c6696",
+      "bytes": 23916
     },
     {
-      "url": "http://pandorasaga.com/img/index/index_rightbn_head.gif",
+      "url": "http://pandorasaga.com/img/sub/sub_main_head.gif",
       "format": "image",
-      "capture": "20101127214730",
-      "sha256": "c7aa6b5e5433393e73236b84fe7f0bbebce88fccfd81c0a1450c204900907e11",
-      "bytes": 4154
-    },
-    {
-      "url": "http://feireng.blog.fc2.com/page-0.html",
-      "format": "html",
-      "capture": "20140912183041",
-      "sha256": "a832cc06c960da3c376e18f3d374eea963dda67c8db5b4c561a5feee3bd7411e",
-      "bytes": 27508
-    },
-    {
-      "url": "http://pandorasaga.com/img/gamedata/race_elf.jpg",
-      "format": "image",
-      "capture": "20101127212642",
-      "sha256": "65f4c1d39d220d470a3e0ba727d1509ee7c5b829cf194ffb675881b10ba494e7",
-      "bytes": 85954
-    },
-    {
-      "url": "http://pandorasaga.com/support/support1_2.html",
-      "format": "html",
-      "capture": "20101128043612",
-      "sha256": "f6634064b2adff642b42cd68ce3adea5638b1c35a035b745ab96be210cc2855d",
-      "bytes": 26129
-    },
-    {
-      "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.woff",
-      "format": "font",
-      "capture": "20201031133227",
-      "sha256": "bd865746ad27f4c9069e58181ad6f65ccbd3504926199c63c1d545b8556dce1f",
-      "bytes": 26204
+      "capture": "20101127213202",
+      "sha256": "333e71984a57bdfb2e42be8f03e4f71a949fa154ef692d195a86cc9c7482645f",
+      "bytes": 27647
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796049860.933182,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "46452342980",
+  "sealedRun": "46453778106",
   "sealedParts": 1,
-  "sealedBytes": 284965,
+  "sealedBytes": 74790,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "169a948708b09249dfa88163f7b0e156dd35dd0d360462dc175f4857bb202e34"
+  "stateSha256": "365283d0e6e4d3d0fe7979e5725161bd8a622c63e377667c6aa36d5142740d8a"
 }
