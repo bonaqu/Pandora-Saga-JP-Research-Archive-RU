@@ -7,9 +7,10 @@ The generated package is private review material, never a Pages input.
 import argparse
 import hashlib
 import json
+import posixpath
 import re
 import shutil
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -34,6 +35,43 @@ def member(z, name, limit):
     if len(rows) != 1 or rows[0].file_size > limit:
         raise ValueError('Missing, duplicate or oversized member: ' + name)
     return z.read(rows[0])
+
+# Reviewed exact common FC2 platform resources, not blog-account media.
+# Other resource addresses require separate evidence before adding a rule.
+SHARED_STATIC = {
+    'http://blog-imgs-61.fc2.com/t/e/s/test0006/fc2_bottom_bnr_close.png':'image',
+    'https://static.fc2.com/css_cn/common/headbar/120710style.css':'css',
+}
+
+def fc2_blog_scope(scope):
+    return re.fullmatch(r'[a-zA-Z0-9-]+\.blog[0-9]*\.fc2\.com/',scope) is not None
+
+def shared_static_assets(groups):
+    """Use exact common assets already verified in an FC2 blog capture.
+
+    Never resolve HTML, scripts, scheme variants, redirects or ambiguous bytes.
+    Paths are relative to the recipient scope's canonical clean directory.
+    """
+    candidates=defaultdict(list)
+    for scope,(folder,records) in groups.items():
+        if not fc2_blog_scope(scope):continue
+        for url,rec in records.items():
+            if (url in SHARED_STATIC and rec.get('actual')==url and
+                rec.get('format')==SHARED_STATIC[url] and rec.get('status')=='downloaded' and
+                rec.get('clean') and not rec.get('parseError')):
+                candidates[url].append((scope,folder,rec))
+    by_folder={};provenance={}
+    for scope,(folder,records) in groups.items():
+        if not fc2_blog_scope(scope):continue
+        shared={}
+        for url,rows in candidates.items():
+            if url in records or len({r['sha256'] for _,_,r in rows})!=1:continue
+            source,owner,rec=sorted(rows,key=lambda x:x[0])[0]
+            if source==scope:continue
+            shared[url]=posixpath.relpath((owner/'clean'/rec['clean']).as_posix(),(folder/'clean').as_posix())
+            provenance[(scope,url)]={'sourceScope':source,'url':url,'sha256':rec['sha256'],'timestamp':rec['timestamp'],'path':shared[url]}
+        if shared:by_folder[folder]=shared
+    return by_folder,provenance
 
 def assemble(inputs, output):
     inputs = [p.resolve() for p in inputs]
@@ -111,17 +149,21 @@ def assemble(inputs, output):
         for scope,(folder,records) in groups.items():
             (folder/'manifest.json').write_text(json.dumps({'version':1,'scope':scope,'records':records},ensure_ascii=False,indent=2),encoding='utf-8')
         archive = Path(td)/'assembled.zip'
-        results = recover(root,archive)
+        shared,shared_provenance=shared_static_assets(groups)
+        results = recover(root,archive,shared_by_folder=shared)
         if any(r['status']!='cleaned' for r in results):
             raise ValueError('Combined cleanup failed; originals unchanged')
         report['formats'] = dict(Counter(r['format'] for _,records in groups.values() for r in records.values()))
         report['scopes'] = len(groups)
         report['cleanedHtml'] = sum(r['pages'] for r in results)
         report['linkComparison'] = []
+        report['sharedStaticReferences']=[]
         with ZipFile(archive) as z:
             for scope,(folder,records) in groups.items():
                 manifest = json.loads(member(z,'raw_import/'+folder.name+'/clean/clean-manifest.json',MAX_RECORD))
                 for row in manifest['files']:
+                    for url in row.get('sharedStaticLinks',[]):
+                        report['sharedStaticReferences'].append({'scope':scope,'referencedBy':row['url'],**shared_provenance[(scope,url)]})
                     identity=(scope,row['url'])
                     if identity in baseline:
                         report['linkComparison'].append({'scope':scope,'url':row['url'],'before':baseline[identity],'after':len(set(row['unresolvedLinks']))})

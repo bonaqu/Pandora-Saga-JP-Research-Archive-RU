@@ -31,17 +31,49 @@
   },
   "scopes": 38,
   "comparedHtml": 115,
-  "improvedHtml": 81,
+  "improvedHtml": 87,
   "worsenedHtml": 1,
   "unresolvedBefore": 9594,
-  "unresolvedAfter": 8921,
+  "unresolvedAfter": 8909,
   "excludedCaptures": 4,
   "duplicateCaptures": 0,
   "alternateCaptures": 0,
   "rawBytesChecked": 5737092,
-  "privateArchiveSha256": "7c182da17fe1a56616d0e8c2be6a584ad71e445916989c863e94c13085ebc812",
+  "privateArchiveSha256": "2fd18e40054a32fa743d3e903036949a529d5aac66f2c16c67231922dd54cea0",
   "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. 2 исключённых WIKIWIKI HTML и 2 изображения других игр не включены. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Сборка не считается опубликованным переводом.",
   "privateReview": {
+    "appliedHtml": 77,
+    "nodes": 5841,
+    "changedSourceHash": 66,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 38,
+    "verifiedEditorialBundles": 20,
+    "verifiedEditorialPages": 42,
+    "verifiedEditorialNodes": 3173,
+    "failedEditorialBundles": 0,
+    "note": "В повторной сборке после пачки 20 проверены все 20 зашифрованных редакторских пакетов. 77 из 115 HTML получили русскую редакцию; остальные 38 остаются японскими исходниками. Все 57 официальных HTML этой сборки переведены по доступному тексту. Это не весь исторический портал, не подтверждение сохранности оригинальной графики и не публичные копии. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Исторический FAQ отражает требования своего времени, а не рекомендации по безопасности современного ПК; неподтверждённые названия отдельных навыков и экипировки — редакционные варианты.",
+    "navigation": {
+      "localHtmlLinks": 792,
+      "missingLocalHtmlTargets": 0,
+      "conflictingEditions": 0,
+      "cleanedPages": 115,
+      "archiveSha256": "018b7c3556952b31d3f6cea0a60d6c147ce4f9feea8964910016c31cfd84a57b",
+      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
+    },
+    "officialHtmlTranslated": 57,
+    "officialHtmlTotal": 57,
+    "visual": {
+      "imageElements": 3094,
+      "placeholderImages": 2972,
+      "pagesWithPlaceholders": 114,
+      "stylesheetLinks": 61,
+      "localAssetReferences": 3263,
+      "missingLocalAssetTargets": 0,
+      "emptyCssReferences": 231,
+      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
+    }
+  },
+  "previousReview": {
     "appliedHtml": 75,
     "nodes": 5648,
     "changedSourceHash": 63,
@@ -71,41 +103,9 @@
       "missingLocalAssetTargets": 0,
       "emptyCssReferences": 231,
       "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
-    }
-  },
-  "previousReview": {
-    "appliedHtml": 72,
-    "nodes": 5071,
-    "changedSourceHash": 60,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 38,
-    "verifiedEditorialBundles": 15,
-    "verifiedEditorialPages": 37,
-    "verifiedEditorialNodes": 2403,
-    "failedEditorialBundles": 0,
-    "note": "В сборке после пачки 19 проверены все 15 зашифрованных редакторских пакетов. 72 из 110 HTML получили редакцию; 38 остаются японскими исходниками. Из 56 официальных HTML 54 имеют редакцию. Новые шесть HTML фан-блогов увеличили знаменатель, ранее применённые редакции сохранены. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Это не готовность всего исторического портала и не публичные копии.",
-    "navigation": {
-      "localHtmlLinks": 792,
-      "missingLocalHtmlTargets": 0,
-      "conflictingEditions": 0,
-      "cleanedPages": 115,
-      "archiveSha256": "403894be7565a005150c388bc129c192aecec79b97a4e24a8517bfca59cb83f5",
-      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
     },
-    "officialHtmlTranslated": 54,
-    "officialHtmlTotal": 56,
-    "visual": {
-      "imageElements": 3094,
-      "placeholderImages": 2982,
-      "pagesWithPlaceholders": 114,
-      "stylesheetLinks": 59,
-      "localAssetReferences": 3261,
-      "missingLocalAssetTargets": 0,
-      "emptyCssReferences": 231,
-      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
-    },
-    "assembledHtml": 110,
-    "sourceRunId": "46408490355"
+    "assembledHtml": 115,
+    "sourceRunId": "46410135174"
   },
   "visualRecovery": {
     "officialHtmlChecked": 57,
@@ -114,5 +114,14 @@
     "priorityUrlsThroughCss": 50,
     "sourceRunId": "46410135174",
     "note": "Получены main.css, top.css, sub.css. В пачке 20 восстановлен bg_story.jpg; other.css и многие изображения ещё отсутствуют. Зависимость CSS не доказывает фактическую отрисовку конкретного ресурса."
+  },
+  "sharedStaticRecovery": {
+    "uniqueFiles": 2,
+    "scopeCount": 8,
+    "htmlCount": 11,
+    "distinctPageResourceReferences": 12,
+    "restoredImageElements": 10,
+    "restoredStylesheetLinks": 2,
+    "note": "Повторно использованы только два точно совпадающих адреса общих статических ресурсов FC2. Сохранены исходная область, дата снимка и SHA-256; совпадение адреса не доказывает неизменность файла на всех датах. HTML, скрипты, пользовательская графика, варианты HTTP/HTTPS и конфликтующие ресурсы между областями не объединяются."
   }
 }
