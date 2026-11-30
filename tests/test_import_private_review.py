@@ -42,6 +42,10 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(choose([(a,'wrong','cloud')],p,'right')[1],'no-compatible-edition')
             self.assertEqual(choose([(a,None,'legacy'),(b,'right','cloud')],p,'right')[0][0]['entries'][0]['ru'],'Другой текст')
             self.assertEqual(choose([(a,'right','a'),(b,'right','b')],p,'right')[1],'conflicting-compatible-editions')
+            first=choose([(a,'right','z'),(a,'right','a')],p,'right')
+            second=choose([(a,'right','a'),(a,'right','z')],p,'right')
+            self.assertEqual(first,second)
+            self.assertEqual(first[0][2],'a')
     def test_review_preserves_original_navigation_and_assets(self):
         with TemporaryDirectory() as td:
             root=Path(td);source=root/'123.zip';source.write_bytes(b'original package')
@@ -82,6 +86,9 @@ class ReviewTests(unittest.TestCase):
                     self.assertEqual(z.read(prefix+f'assets/{image}.gif'),data[f'assets/{image}.gif'])
                     self.assertIn('OPEN-PRIVATE-REVIEW.html',z.namelist())
                     self.assertFalse(any('/raw/' in n for n in z.namelist()))
+                repeat=root/'repeat.zip'
+                self.assertEqual(build(*args,repeat),report)
+                self.assertEqual(repeat.read_bytes(),out.read_bytes())
                 with self.assertRaises(ValueError):build(*args,out)
                 # A manifest-valid but missing local link must fail before output.
                 broken=root/'broken.zip'
