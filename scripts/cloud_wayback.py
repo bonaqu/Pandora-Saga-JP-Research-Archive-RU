@@ -229,13 +229,49 @@ def queue_add(state,url,stamp='20101128',kind='page',scope_hint=None,provenance=
     if ident in state['queue']:return False
     state['queue'][ident]={'url':u,'stamp':ts or stamp,'scope':sc,'kind':kind,'provenance':provenance,'priority':priority,'status':'pending','attempts':0,'externalAsset':external}
     return True
+def reset_capture_date(q,stamp):
+    q.update(stamp=stamp,status='pending',attempts=0)
+    for field in ('availabilityChecked','availabilityHint','availabilityError','reason','retryAfter','networkFailures'):
+        q.pop(field,None)
+
+def transient_capture_error(reason):
+    reason=str(reason).lower()
+    return any(s in reason for s in ('timed out','timeout','connection refused','connection reset','temporary failure','remote end closed','network is unreachable','http error 500','http error 502','http error 504'))
+
+def capture_retry_ready(q,now):
+    return q['status'] in ('pending','retry') and q.get('retryAfter',0)<=now
+
+def capture_failure(q,error,now):
+    q['reason']=str(error)[:250]
+    if transient_capture_error(error):
+        failures=q.get('networkFailures',0)+1
+        q.update(status='retry',networkFailures=failures,retryAfter=now+min(7*86400,86400*2**min(failures-1,3)))
+    else:
+        q.pop('networkFailures',None)
+        q.pop('retryAfter',None)
+        q['status']='retry' if q['attempts']<3 else 'unresolved'
+
+def restore_network_retries(state):
+    count=0
+    for q in state['queue'].values():
+        if q['status']=='unresolved' and transient_capture_error(q.get('reason','')):
+            q.update(status='retry',networkFailures=max(1,q.get('networkFailures',0)))
+            count+=1
+    return count
+
+def choose_capture(pending,processed,roots=False):
+    """Two page slots for each asset slot; fall back if either lane is empty."""
+    if not roots:
+        kind='asset' if processed%3==2 else 'page'
+        lane=[(i,q) for i,q in pending if q['kind']==kind]
+        if lane:pending=lane
+    return min(pending,key=lambda x:(x[1]['priority']+min(x[1]['attempts'],3)*4,x[1]['attempts'],x[0]))
+
 def pin_confirmed_capture(q,stamp):
     """Preserve verified dates even when the existing registry date matches."""
     if q['status']=='accepted':return
     if q.get('stamp')!=stamp:
-        q.update(stamp=stamp,status='pending',attempts=0)
-        for field in ('availabilityChecked','availabilityHint','availabilityError','reason'):
-            q.pop(field,None)
+        reset_capture_date(q,stamp)
     q.update(priority=min(q['priority'],3),provenance='user-confirmed-capture')
 
 def index_retry_ready(old,now):
@@ -363,6 +399,7 @@ def run(args,fetch):
     scope_migration=migrate_scopes(state)
     unrelated_removed=prune_unrelated_game_assets(state)
     seed_mode(state,args.mode,args.url)
+    recovered_network=restore_network_retries(state)
     if args.retain:
         for q in state['queue'].values():
             if q['status']=='accepted' and not q.get('retained'):q.update(status='pending',attempts=0,stamp=q.get('capture',q['stamp']),priority=min(q['priority'],2))
@@ -425,15 +462,16 @@ def run(args,fetch):
         m['records'][q['url']]={'status':'downloaded','requested':q['url'],'actual':actual,'timestamp':stamp,'replay':final,'mime':mime,'charset':charset,'format':fmt,'raw':rel,'clean':clean,'bytes':len(raw),'sha256':digest(raw)}
         save_manifest(folder,m)
         q.update(status='accepted',actual=actual,capture=stamp,format=fmt,bytes=len(raw),sha256=digest(raw),retained=False,period='historical' if stamp[:4]<='2020' else 'post-service-capture')
+        for field in ('retryAfter','networkFailures','reason','availabilityError'):q.pop(field,None)
         reports.append({'url':q['url'],'format':fmt,'capture':stamp,'sha256':digest(raw),'bytes':len(raw)})
     def fetch_pending(limit,roots=False):
         nonlocal stop,availability_checks,availability_hits
         processed=0
         while processed<limit and not stop:
-            pending=[(i,q) for i,q in state['queue'].items() if i not in run_seen and q['status'] in ('pending','retry') and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
+            pending=[(i,q) for i,q in state['queue'].items() if i not in run_seen and capture_retry_ready(q,time.time()) and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
             if not pending:break
             # Give retries a bounded share without starving new discoveries.
-            ident,q=min(pending,key=lambda x:(x[1]['priority']+min(x[1]['attempts'],3)*4,x[1]['attempts'],x[0]))
+            ident,q=choose_capture(pending,processed,roots)
             run_seen.add(ident);processed+=1
             prior_attempts=q['attempts']
             try:
@@ -443,7 +481,7 @@ def run(args,fetch):
                 reason=q.get('reason','').lower()
                 if (q['status']=='retry' and q.get('provenance')!='user-confirmed-capture'
                     and not q.get('availabilityChecked') and availability_checks<min(6,max(1,args.budget//8))
-                    and hasattr(fetch,'availability') and ('404' in reason or 'timed out' in reason)):
+                    and hasattr(fetch,'availability') and ('404' in reason or 'nonhistorical replay' in reason)):
                     availability_checks+=1
                     try:
                         hint=fetch.availability(q['url'],q['stamp'])
@@ -459,7 +497,7 @@ def run(args,fetch):
                 stop=str(e)
                 q['attempts']=prior_attempts
             except Exception as e:
-                q['reason']=str(e)[:250];q['status']='retry' if q['attempts']<3 else 'unresolved'
+                capture_failure(q,e,time.time())
             print('capture',q['status'],q['url'],flush=True)
             checkpoint()
     checkpoint()
@@ -492,7 +530,7 @@ def run(args,fetch):
                         ident=key(sc+'|'+u)
                         if ident in state['queue'] and state['queue'][ident]['status'] in ('retry','unresolved','pending'):
                             q=state['queue'][ident]
-                            if q['stamp']!=stamp and q.get('provenance')!='user-confirmed-capture':q.update(stamp=stamp,status='pending',attempts=0)
+                            if q['stamp']!=stamp and q.get('provenance')!='user-confirmed-capture':reset_capture_date(q,stamp)
                         else:queue_add(state,u,stamp,kind,sc,'cdx:'+sc,18 if kind=='page' else 9)
                 state['index'][sc]={'attempts':old.get('attempts',0)+1,'cursor':cursor,'complete':not cursor,'rows':old.get('rows',0)+len(rows)}
                 index_succeeded+=1
@@ -510,7 +548,7 @@ def run(args,fetch):
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'recoveredNetworkRetries':recovered_network,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():
