@@ -53,6 +53,11 @@ def build_cloud_progress(root,ready,put,page,esc):
     body+='<h2>Объединение уже полученных исходников</h2>'
     body+=table([('Проверенные облачные пакеты',len(assembly['sourceRunIds'])),('Собранные HTML',assembly['formats']['html']),('Области в приватной сборке',assembly['scopes']),('Страницы с восстановленными ссылками',assembly['improvedHtml']),('Неразрешённые ссылки до / после',str(assembly['unresolvedBefore'])+' / '+str(assembly['unresolvedAfter'])),('Исключённые архивные файлы',assembly['excludedCaptures'])])
     body+='<p>'+esc(assembly['note'])+'</p>'
+    shared=assembly.get('sharedStaticRecovery')
+    if shared:
+        body+=table([('Повторно использовано общих статических файлов',shared['uniqueFiles']),('Областей с общими ресурсами',shared['scopeCount']),('HTML с восстановленными общими ресурсами',shared['htmlCount']),('Восстановленные пары HTML/ресурс',shared['distinctPageResourceReferences']),('Восстановленные элементы изображений',shared['restoredImageElements']),('Восстановленные подключения CSS',shared['restoredStylesheetLinks'])])
+        body+='<p>'+esc(shared['note'])+'</p>'
+
     review=assembly.get('privateReview')
     if review:
         body+=table([('Повторно применённые русские редакции',review['appliedHtml']),('Текстовые узлы этих редакций',review['nodes']),('Изменившиеся хэши исходного HTML',review['changedSourceHash']),('Ручная проверка окончаний строк',review['manualLineEndingReviewHtml']),('Без применённого перевода в этой сборке',review['notAppliedInThisReview'])])
