@@ -20,28 +20,62 @@
     "46403008043",
     "46405615561",
     "46408490355",
-    "46410135174"
+    "46410135174",
+    "46426144618"
   ],
   "formats": {
-    "html": 104,
-    "image": 24,
+    "html": 106,
+    "image": 25,
     "script": 5,
-    "css": 8,
+    "css": 9,
+    "font": 1,
     "svg-inert": 2
   },
   "scopes": 38,
-  "comparedHtml": 104,
-  "improvedHtml": 75,
+  "comparedHtml": 106,
+  "improvedHtml": 77,
   "worsenedHtml": 1,
-  "unresolvedBefore": 6428,
-  "unresolvedAfter": 5847,
+  "unresolvedBefore": 6512,
+  "unresolvedAfter": 5922,
   "excludedCaptures": 15,
   "duplicateCaptures": 0,
   "alternateCaptures": 0,
-  "rawBytesChecked": 5737092,
-  "privateArchiveSha256": "3cc73860c903b639c0ca1622e16a7ad75e385ed819c093e852b41be028c99907",
+  "rawBytesChecked": 5825769,
+  "privateArchiveSha256": "938ac8f7e59fce4cc9d0b13890d8dce387a1b26937dad24a1b9ae05f5efe40c8",
   "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. Исключены 2 WIKIWIKI HTML, 2 изображения других игр, 6 HTML MMOfan и 5 HTML slmoon, не посвящённых Pandora Saga. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Сборка не считается опубликованным переводом.",
   "privateReview": {
+    "appliedHtml": 82,
+    "nodes": 6292,
+    "changedSourceHash": 70,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 24,
+    "verifiedEditorialBundles": 24,
+    "verifiedEditorialPages": 47,
+    "verifiedEditorialNodes": 3624,
+    "failedEditorialBundles": 0,
+    "note": "В тематической сборке после пачки 24 все 24 редакторских пакета восстановлены, 82 из 106 HTML получили русскую редакцию; остальные 24 остаются японскими исходниками. Все 59 официальных HTML этой сборки переведены по доступному тексту. Это не весь исторический портал, не подтверждение сохранности оригинальной графики и не публичные копии. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Исторический FAQ отражает требования своего времени, а не рекомендации по безопасности современного ПК или действующим платежам; неподтверждённые названия отдельных навыков и экипировки — редакционные варианты.",
+    "navigation": {
+      "localHtmlLinks": 641,
+      "missingLocalHtmlTargets": 0,
+      "conflictingEditions": 0,
+      "cleanedPages": 106,
+      "archiveSha256": "7cc2e0be32de8cdbcc2bf572b6a4f9ea13c32bd9831afe3f20985186ea0df784",
+      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
+    },
+    "officialHtmlTranslated": 59,
+    "officialHtmlTotal": 59,
+    "visual": {
+      "imageElements": 2236,
+      "placeholderImages": 2117,
+      "pagesWithPlaceholders": 105,
+      "stylesheetLinks": 62,
+      "localAssetReferences": 2408,
+      "missingLocalAssetTargets": 0,
+      "emptyCssReferences": 233,
+      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
+    }
+  },
+  "previousReview": {
     "appliedHtml": 80,
     "nodes": 6178,
     "changedSourceHash": 68,
@@ -71,49 +105,17 @@
       "missingLocalAssetTargets": 0,
       "emptyCssReferences": 231,
       "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
-    }
-  },
-  "previousReview": {
-    "appliedHtml": 77,
-    "nodes": 5841,
-    "changedSourceHash": 66,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 32,
-    "verifiedEditorialBundles": 20,
-    "verifiedEditorialPages": 42,
-    "verifiedEditorialNodes": 3173,
-    "failedEditorialBundles": 0,
-    "note": "В тематической сборке после проверки MMOfan все 20 редакторских пакетов восстановлены, 77 из 109 HTML получили русскую редакцию; остальные 32 остаются японскими исходниками. Все 57 официальных HTML этой сборки переведены по доступному тексту. Это не весь исторический портал, не подтверждение сохранности оригинальной графики и не публичные копии. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Исторический FAQ отражает требования своего времени, а не рекомендации по безопасности современного ПК; неподтверждённые названия отдельных навыков и экипировки — редакционные варианты.",
-    "navigation": {
-      "localHtmlLinks": 665,
-      "missingLocalHtmlTargets": 0,
-      "conflictingEditions": 0,
-      "cleanedPages": 109,
-      "archiveSha256": "611d17c075332fe151b222ac508c9270778208dd4f029e8490d35a68550bd2da",
-      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
     },
-    "officialHtmlTranslated": 57,
-    "officialHtmlTotal": 57,
-    "visual": {
-      "imageElements": 2744,
-      "placeholderImages": 2622,
-      "pagesWithPlaceholders": 108,
-      "stylesheetLinks": 61,
-      "localAssetReferences": 2913,
-      "missingLocalAssetTargets": 0,
-      "emptyCssReferences": 231,
-      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
-    },
-    "assembledHtml": 109,
+    "assembledHtml": 104,
     "sourceRunId": "46410135174"
   },
   "visualRecovery": {
-    "officialHtmlChecked": 57,
+    "officialHtmlChecked": 59,
     "officialHtmlWithRestoredMainCss": 48,
-    "eligiblePriorityUrls": 71,
-    "priorityUrlsThroughCss": 50,
-    "sourceRunId": "46410135174",
-    "note": "Получены main.css, top.css, sub.css. В пачке 20 восстановлен bg_story.jpg; other.css и многие изображения ещё отсутствуют. Зависимость CSS не доказывает фактическую отрисовку конкретного ресурса."
+    "eligiblePriorityUrls": 72,
+    "priorityUrlsThroughCss": 49,
+    "sourceRunId": "46426144618",
+    "note": "Получены main.css, top.css, sub.css. В пачке 24 восстановлена иллюстрация расы race_myrine.jpg, один дополнительный CSS и один WOFF-шрифт для блога. other.css и многие изображения ещё отсутствуют. Зависимость CSS не доказывает фактическую отрисовку конкретного ресурса."
   },
   "sharedStaticRecovery": {
     "uniqueFiles": 2,
