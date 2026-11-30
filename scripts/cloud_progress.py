@@ -6,7 +6,38 @@ from collections import Counter
 from cloud_wayback import visual_asset_lane
 STATUSES={'accepted','pending','retry','unresolved','rejected-topic','rejected-language'}
 FORMATS={'html','image','script','css','font','svg-inert'}
-def snapshot(directory,ready,editorial):
+def checkpoint_inventory(queue, source_runs=()):
+    """Aggregate recorded payload hashes and retained run IDs, not unique pages."""
+    accepted=[q for q in queue if q['status']=='accepted']
+    hashes={}
+    missing=Counter()
+    outside=Counter()
+    outside_runs=set()
+    unknown_run=0
+    known_runs=set(source_runs)
+    for q in accepted:
+        fmt=q['format']
+        digest=q.get('sha256')
+        if isinstance(digest,str) and re.fullmatch(r'[a-f0-9]{64}',digest):
+            hashes.setdefault(fmt,set()).add(digest)
+        else:
+            missing[fmt]+=1
+        if q.get('retained'):
+            run=q.get('retainedRun')
+            if not isinstance(run,str) or not re.fullmatch(r'\d{1,20}',run):
+                unknown_run+=1
+            elif run not in known_runs:
+                outside[fmt]+=1
+                outside_runs.add(run)
+    return {
+        'distinctRecordedPayloadsByFormat':{k:len(v) for k,v in sorted(hashes.items())},
+        'acceptedWithoutValidHashByFormat':dict(sorted(missing.items())),
+        'retainedOutsideAssemblyByFormat':dict(sorted(outside.items())),
+        'retainedOutsideAssemblyRunCount':len(outside_runs),
+        'retainedWithoutValidRun':unknown_run,
+    }
+
+def snapshot(directory,ready,editorial,source_runs=()):
     result={'version':1,'publication':{'gameArticles':sum(x.get('topic')!='publisher-history' for x in ready.values()),'relatedArticles':sum(x.get('topic')=='publisher-history' for x in ready.values()),'fullOfficialPortalSections':0,'fullSites':0},'privatePrepared':{'html':sum(g['html'] for g in editorial['groups']),'nodes':sum(g['nodes'] for g in editorial['groups']),'asOf':editorial['asOf'],'groups':editorial['groups']},'cloud':None}
     if not directory:return result
     directory=Path(directory)
@@ -39,12 +70,13 @@ def snapshot(directory,ready,editorial):
     if type(until) in (int,float) and until>0 and state.get('serviceStopCode') in (403,429,503):
         cloud['serviceStopCode']=state['serviceStopCode']
         cloud['serviceRetryAfter']=until
+    cloud['inventory']=checkpoint_inventory(queue,source_runs)
     result['cloud']=cloud
     return result
 def build_cloud_progress(root,ready,put,page,esc):
     editorial=json.loads((root/'data/editorial-progress.json').read_text(encoding='utf-8'))
-    data=snapshot(os.environ.get('WAYBACK_STATUS_DIR'),ready,editorial)
     assembly=json.loads((root/'data/assembly-progress.json').read_text(encoding='utf-8'))
+    data=snapshot(os.environ.get('WAYBACK_STATUS_DIR'),ready,editorial,assembly['sourceRunIds'])
     data['offlineAssembly']=assembly
     fan=json.loads((root/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
     data['fanVisualPriorities']={'nonOfficialHtmlChecked':fan['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan['nonOfficialScopesChecked'],'eligibleResources':len(fan['rows']),'cssDependentResources':sum(bool(r['cssDependentPages']) for r in fan['rows'])}
@@ -112,7 +144,13 @@ def build_cloud_progress(root,ready,put,page,esc):
         body+='<p>Предыдущая независимая проверка: '+esc(previous['appliedHtml'])+' из '+esc(previous['assembledHtml'])+' HTML; '+esc(previous['nodes'])+' узлов. Не суммировать проверки разных сборок.</p>'
     body+='<h2>Облачная очередь</h2>'
     if c:
-        body+=table([('Активные адреса',c['queue']),('Полученные HTML',c['acceptedFormats'].get('html',0)),('Полученные файлы всего',c['statusCounts'].get('accepted',0)),('Сохранённые файлы',c['retained']),('Ожидающие HTML',c['pendingHtml']),('Ожидающие ресурсы',c['pendingAssets']),('Повторные попытки',c['statusCounts'].get('retry',0)),('С заданным сроком повтора',c['retryWithScheduledTime']),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
+        body+=table([('Активные адреса',c['queue']),('Принятые адреса HTML',c['acceptedFormats'].get('html',0)),('Принятые адреса всего',c['statusCounts'].get('accepted',0)),('Принятые адреса с сохранённым пакетом',c['retained']),('Ожидающие HTML',c['pendingHtml']),('Ожидающие ресурсы',c['pendingAssets']),('Повторные попытки',c['statusCounts'].get('retry',0)),('С заданным сроком повтора',c['retryWithScheduledTime']),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
+        inv=c['inventory']
+        hashes=inv['distinctRecordedPayloadsByFormat']
+        missing=inv['acceptedWithoutValidHashByFormat']
+        outside=inv['retainedOutsideAssemblyByFormat']
+        body+=table([('Различные SHA-256 исходных HTML',hashes.get('html',0)),('Различные SHA-256 по форматам (сумма)',sum(hashes.values())),('Принятые адреса без корректного SHA-256',sum(missing.values())),('Сохранённые адреса из пачек вне текущей сборки',sum(outside.values())),('Из них HTML',outside.get('html',0)),('Пачки вне текущей сборки',inv['retainedOutsideAssemblyRunCount']),('Сохранённые адреса без корректного ID пачки',inv['retainedWithoutValidRun'])])
+        body+='<p>Хэши взяты из checkpoint: совпадающие байты одного формата не считаются разными полезными нагрузками. Разные хэши не доказывают уникальность страницы. Пачки вне сборки определяются по retainedRun и списку sourceRunIds; это не подтверждает расшифровку, тематическую пригодность или отсутствие совместимой редакции.</p>'
         lanes=c['pendingAssetLanes']
         body+=table([('Ожидающие стили и шрифты',lanes.get('layout',0)),('Ожидающие изображения',lanes.get('image',0)),('Прочие ожидающие ресурсы',lanes.get('inert-or-unknown',0)),('Полученные CSS',c['acceptedFormats'].get('css',0)),('Полученные шрифты',c['acceptedFormats'].get('font',0)),('Полученные изображения',c['acceptedFormats'].get('image',0))])
         body+=table([('Приоритетные цели навигации в очереди',c['navigationPrioritized']),('Приоритетные общие ресурсы других сайтов в очереди',c['fanVisualPrioritized'])])
