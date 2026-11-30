@@ -26,7 +26,7 @@ for attempt in range(6):
             content=get('local-content/'+entry['file'])
             assert 'iframe' in wrapper and 'lang="ru"' in content
         reader=get('private-review.html')
-        assert all(x in reader for x in ('private-review-save','private-review-forget','private-review-language','private-review-prev','private-review-next','private-review-bookmark'))
+        assert all(x in reader for x in ('private-review-save','private-review-forget','private-review-language','private-review-prev','private-review-next','private-review-bookmark','private-review-bookmark-status'))
         assert 'indexedDB.open' in get('private-review.js')
         assert 'Русские сайты' in home
         assert 'href="private-review.html"' in home and 'href="archive-catalog.html"' in home

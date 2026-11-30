@@ -57,6 +57,8 @@ jobs:
             scripts/audit_private_assets.py
             scripts/audit_private_browser.py
             scripts/suggest_editorial_reuse.py
+            scripts/archive_catalog.py
+            scripts/extract_review_catalog.py
             scripts/prepare_local_static.py
             scripts/requirements-visual-audit.txt
             scripts/cloud_wayback.py
