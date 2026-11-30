@@ -12,35 +12,106 @@
   },
   "unrelatedGameRemoved": 0,
   "mixedTopicAudit": {
-    "quarantined": 6,
-    "removedUnverifiedDiscoveries": 361
+    "quarantined": 0,
+    "removedUnverifiedDiscoveries": 0
+  },
+  "slmoonTopicAudit": {
+    "quarantined": 5,
+    "removedUnverifiedDiscoveries": 305
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 71,
   "navigationPrioritized": 16,
-  "requests": 0,
+  "requests": 45,
   "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "archive service cooldown (HTTP 503); no requests before epoch 1796044230.0",
-  "queueBefore": 2683,
-  "queueAfter": 2683,
+  "stop": "request budget reached",
+  "queueBefore": 2378,
+  "queueAfter": 2399,
   "statusCounts": {
     "accepted": 148,
-    "retry": 331,
+    "retry": 355,
     "rejected-language": 3,
     "unresolved": 14,
-    "rejected-topic": 8,
-    "pending": 2179
+    "rejected-topic": 13,
+    "pending": 1866
   },
-  "acceptedThisRun": {},
-  "cleanPages": 0,
+  "acceptedThisRun": {
+    "image": 1,
+    "html": 2,
+    "font": 1,
+    "css": 1
+  },
+  "cleanPages": 2,
   "verifiedScopes": 38,
-  "cdxComplete": 7,
-  "cdxChecked": 66,
-  "cleanup": [],
-  "captures": [],
-  "storage": "private-retention-requested",
+  "cdxComplete": 8,
+  "cdxChecked": 71,
+  "cleanup": [
+    {
+      "site": "pandorasaga.blog.jp--a1650c45",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 2,
+      "files": 3,
+      "generation": "clean"
+    },
+    {
+      "site": "snkkkkk.blog15.fc2.com--33c719a7",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
+    }
+  ],
+  "captures": [
+    {
+      "url": "http://pandorasaga.com/img/gamedata/race_myrine.jpg",
+      "format": "image",
+      "capture": "20101127213144",
+      "sha256": "2af7179dbe440770c469cff5f515e9b957599f09c225e594f18289d01270c34d",
+      "bytes": 63565
+    },
+    {
+      "url": "https://pandorasaga.com/community/community3_4c.html",
+      "format": "html",
+      "capture": "20101128040617",
+      "sha256": "b8ee86f29a0e381cb4ac86be6ca36ce53757bdbba077c87f87c9c555807bfcb7",
+      "bytes": 8918
+    },
+    {
+      "url": "http://parts.blog.livedoor.jp/fonts/comment2/icon.woff?1he83s",
+      "format": "font",
+      "capture": "20190222002413",
+      "sha256": "76564e94eb191d6bd75bf6b9c5c68c35b4fe1aa9cb34ccc3d20b8354f9b0f811",
+      "bytes": 2088
+    },
+    {
+      "url": "http://static.fc2.com/css/blog/entry_adult.css",
+      "format": "css",
+      "capture": "20190605220147",
+      "sha256": "1f2d15901eaf4d9c3ab78be785a3553f7f46e165796a14a9df9807af1ec744e3",
+      "bytes": 544
+    },
+    {
+      "url": "https://pandorasaga.com/support/support1_5.html",
+      "format": "html",
+      "capture": "20101128043051",
+      "sha256": "13b7500d90e82d44854843a3dfbcac97b4a73ace7fa8b91fc2e1bff2d8211a3d",
+      "bytes": 13562
+    }
+  ],
+  "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796044230.0,
   "serviceStopCode": 503,
-  "serviceCooldownActive": true
+  "serviceCooldownActive": false,
+  "sealedRun": "46426144618",
+  "sealedParts": 1,
+  "sealedBytes": 148394,
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }
