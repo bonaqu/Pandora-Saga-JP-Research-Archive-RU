@@ -3331,7 +3331,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 7
+      "visualReferenceCount": 8
     },
     "08fa931d4125ea5ddc1e588e": {
       "url": "http://pandorasaga.com/img/main.css",
@@ -3343,7 +3343,7 @@
       "status": "retry",
       "attempts": 1,
       "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 7
+      "visualReferenceCount": 8
     },
     "3eab2123eeb8e12cd338c190": {
       "url": "http://pandorasaga.com/img/other.css",
@@ -3357,7 +3357,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796120052.7066736,
-      "visualReferenceCount": 7
+      "visualReferenceCount": 8
     },
     "3195f5f372db994005ec1a9f": {
       "url": "http://pandorasaga.com/Scripts/AC_RunActiveContent.js",
@@ -3457,7 +3457,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 7
+      "visualReferenceCount": 8
     },
     "9414a79c1a4c79f62b51a4b0": {
       "url": "http://pandorasaga.com/beginner/beginner2_1.html",
@@ -3488,7 +3488,7 @@
       "status": "retry",
       "attempts": 1,
       "reason": "<urlopen error timed out>",
-      "visualReferenceCount": 7
+      "visualReferenceCount": 8
     },
     "47236472a947d5597c97cb00": {
       "url": "http://pandorasaga.com/community/community3_2.html",
@@ -3518,7 +3518,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 7
+      "visualReferenceCount": 8
     },
     "2dbee4ba05c728b179ff377e": {
       "url": "http://pandorasaga.com/beginner/beg_guide01.html",
@@ -3539,7 +3539,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 7
+      "visualReferenceCount": 8
     },
     "f8b0e208761fab2799bc41bc": {
       "url": "http://pandorasaga.com/img/index/index_mainte.gif",
@@ -3550,7 +3550,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 6
+      "visualReferenceCount": 7
     },
     "43aed432544916d5dca1b2d6": {
       "url": "http://pandorasaga.com/img/sub/ber_out06.jpg",
@@ -3742,7 +3742,7 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "visualReferenceCount": 6
+      "visualReferenceCount": 7
     },
     "000cd499657729ec0f7b6ad3": {
       "url": "https://pandorasaga.com/favicon.ico",
@@ -28072,7 +28072,8 @@
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "visualReferenceCount": 5
     },
     "777dc5947c992bb9e2877db8": {
       "url": "http://pandorasaga.com/img/screen_shot_img/91.JPG",
@@ -28793,10 +28794,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796125008.3044417
+      "retryAfter": 1796125008.3044417,
+      "visualReferenceCount": 48
     },
     "0e8e90d6624809ee2eea1c70": {
       "url": "http://pandorasaga.com/img/index/index_info_bottom.gif",
@@ -28940,10 +28941,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796125154.9239295
+      "retryAfter": 1796125154.9239295,
+      "visualReferenceCount": 48
     },
     "e7c29fbf8de111c49df6ffc7": {
       "url": "http://pandorasaga.com/img/index/index_news_ber.jpg",
@@ -29471,10 +29472,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124891.5765593
+      "retryAfter": 1796124891.5765593,
+      "visualReferenceCount": 48
     },
     "a2c4c8c2735839fb704b981a": {
       "url": "http://pandorasaga.com/img/sub/h2_back.jpg",
@@ -29525,10 +29526,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796125091.0762446
+      "retryAfter": 1796125091.0762446,
+      "visualReferenceCount": 48
     },
     "4f9c969e7d908c50a8fae69c": {
       "url": "http://pandorasaga.com/img/beginner/mainte.jpg",
@@ -29703,7 +29704,6 @@
       "status": "accepted",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "actual": "http://pandorasaga.com/img/whats/bg_story.jpg",
       "capture": "20101127213252",
       "format": "image",
@@ -29781,10 +29781,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124935.3377264
+      "retryAfter": 1796124935.3377264,
+      "visualReferenceCount": 48
     },
     "c54c23de519db1b66403ef3a": {
       "url": "http://pandorasaga.com/img/beginner/beginner_come_bottom.jpg",
@@ -29808,10 +29808,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124824.4113238
+      "retryAfter": 1796124824.4113238,
+      "visualReferenceCount": 48
     },
     "a1db3671dc77f5e45c153014": {
       "url": "http://pandorasaga.com/img/beginner/beg_course_bottom.jpg",
@@ -35406,6 +35406,12 @@
       "consecutiveFailures": 1,
       "error": "The read operation timed out",
       "retryAfter": 1796124731.6852574
+    },
+    "noskill.blog113.fc2.com/?date=200802": {
+      "attempts": 1,
+      "cursor": null,
+      "complete": true,
+      "rows": 0
     }
   },
   "verifiedScopes": [
@@ -35451,6 +35457,6 @@
   "privateTargets": [],
   "lastIndexResult": {
     "attempted": 2,
-    "succeeded": 0
+    "succeeded": 1
   }
 }
