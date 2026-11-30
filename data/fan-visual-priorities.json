@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "sourceRunId": "46533055753",
-  "assemblySha256": "a1f48a9867c79f7034c1bc4b220fd0f13ac8c5639e85cd6d257146572be47b6b",
+  "sourceRunId": "46535808834",
+  "assemblySha256": "72c30e9bc1bb6b7012e9a10700cbe47d9f146f4d5b966a7431e6df92c08a8495",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
-  "nonOfficialHtmlChecked": 60,
-  "nonOfficialScopesChecked": 41,
+  "nonOfficialHtmlChecked": 61,
+  "nonOfficialScopesChecked": 42,
   "rows": [
     {
       "scope": "pandorasaga.blog.jp/",
@@ -78,13 +78,6 @@
     },
     {
       "scope": "feireng.blog.fc2.com/",
-      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "feireng.blog.fc2.com/",
       "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
       "referenceCount": 3,
       "directPages": 3,
@@ -148,13 +141,6 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/bg_leftmenu_score_title_off.gif",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/button_leftmenu_official.gif",
       "referenceCount": 3,
       "directPages": 3,
@@ -212,13 +198,6 @@
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/b/2/b2e612dc.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
@@ -296,13 +275,6 @@
     {
       "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/icon_search_middle_pc.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/line_solid_786.gif",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
