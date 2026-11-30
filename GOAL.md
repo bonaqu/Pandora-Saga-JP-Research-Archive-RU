@@ -1,3 +1,7 @@
+
+## Облачное хранение зашифрованных исходников (основной режим, без ПК и токенов)
+
+Публичный GitHub содержит только метаданные и CMS AuthEnvelopedData (AES-256-GCM, RSA-OAEP SHA-256), разбитые на части до 32 MiB. Открытый сертификат — data/cloud-recipient-cert.pem; его SHA-256 закреплён в seal_wayback.py. Закрытый ключ отсутствует в GitHub, Actions и логах; он хранится отдельно у получателя в ChatGPT. Артефакт wayback-sealed-<run> и raw-wayback-dump/imports/run-<run>/ содержат только ciphertext и проверяемые хэши. Не публиковать расшифрованный исходник автоматически. При потере закрытого ключа восстановление невозможно; резервная копия должна храниться приватно. Пакеты дешифруются seal_wayback.py unseal только в доверенной среде; проверяются хэши, подлинность GCM и целостность ZIP. GITHUB_TOKEN выполняет запись в текущую ветку; отдельный приватный репозиторий и токен теперь необязательны. Старое правило metadata-only заменено на metadata + authenticated ciphertext; plaintext всё ещё запрещён в публичном проекте.
 # Облачный режим — JP ONLY (приоритет от 30.11.2026)
 
 - ПК не нужен: поиск, CDX, загрузка, очистка и пакеты запускаются на GitHub Actions через wayback-pipeline.yml. Пачки notice_6729, official_portal, fan_sites_55, guilds_and_blogs, forums_and_bbs, discover_new_jp_sites, all_jp_sources, custom. Первый push запускает bootstrap; плановые ограниченные партии продолжают очередь.

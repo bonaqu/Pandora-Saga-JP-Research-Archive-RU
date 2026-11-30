@@ -34,6 +34,22 @@ class CloudTests(unittest.TestCase):
         self.assertFalse(within('https://www.kyodemo.net/sdemo/r/net/99/','www.kyodemo.net/sdemo/r/net/1269851858/'))
         self.assertEqual(safe_scope('https://news.pandorasaga.com/news/1'),'pandorasaga.com/')
         self.assertIsNone(safe_scope('https://www.youtube.com/watch?v=abc'))
+    def test_authenticated_seal_and_tamper(self):
+        import subprocess,zipfile
+        from seal_wayback import seal,unseal,fingerprint,PIN
+        self.assertEqual(fingerprint(ROOT/'data/cloud-recipient-cert.pem'),PIN)
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);cert=root/'cert.pem';keyfile=root/'key.pem'
+            subprocess.run(['openssl','req','-x509','-newkey','rsa:3072','-nodes','-days','1','-subj','/CN=Test only','-keyout',str(keyfile),'-out',str(cert)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)
+            package=root/'source.zip'
+            with zipfile.ZipFile(package,'w') as z:z.writestr('page.html','パンドラサーガ')
+            folder=root/'sealed';m=seal(package,cert,folder,'123',pin=fingerprint(cert),chunk=128)
+            self.assertGreater(len(m['parts']),1)
+            unseal(folder,cert,keyfile,root/'out.zip')
+            self.assertEqual(package.read_bytes(),(root/'out.zip').read_bytes())
+            part=folder/m['parts'][0]['file'];b=bytearray(part.read_bytes());b[-1]^=1;part.write_bytes(b)
+            with self.assertRaises(ValueError):unseal(folder,cert,keyfile,root/'bad.zip')
+            self.assertFalse((root/'bad.zip').exists())
     def test_private_guard(self):
         from retain_private_wayback import private_repo
         from unittest.mock import patch
