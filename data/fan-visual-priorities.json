@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "sourceRunId": "46519054743",
-  "assemblySha256": "bae72f8f7670b69f9864b8234aa8ebf3fb86c9dbc7b471c3a01f99e54a4d5478",
+  "sourceRunId": "46521750479",
+  "assemblySha256": "4a51e18752831e6834d7ff438160037fd96ad3f1a21b878c2bab7a836d95168e",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
-  "nonOfficialHtmlChecked": 56,
-  "nonOfficialScopesChecked": 38,
+  "nonOfficialHtmlChecked": 57,
+  "nonOfficialScopesChecked": 39,
   "rows": [
     {
       "scope": "pandorasaga.blog.jp/",
@@ -141,13 +141,6 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/4gamer_logo.gif",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/bg_leftmenu_platform_pc.gif",
       "referenceCount": 3,
       "directPages": 3,
@@ -240,13 +233,6 @@
     {
       "scope": "tsukivoice.blog66.fc2.com/",
       "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_etp001.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "tsukivoice.blog66.fc2.com/",
-      "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_li001.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
