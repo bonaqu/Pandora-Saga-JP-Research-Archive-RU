@@ -229,6 +229,25 @@ def queue_add(state,url,stamp='20101128',kind='page',scope_hint=None,provenance=
     if ident in state['queue']:return False
     state['queue'][ident]={'url':u,'stamp':ts or stamp,'scope':sc,'kind':kind,'provenance':provenance,'priority':priority,'status':'pending','attempts':0,'externalAsset':external}
     return True
+def pin_confirmed_capture(q,stamp):
+    """Preserve verified dates even when the existing registry date matches."""
+    if q['status']=='accepted':return
+    if q.get('stamp')!=stamp:
+        q.update(stamp=stamp,status='pending',attempts=0)
+        for field in ('availabilityChecked','availabilityHint','availabilityError','reason'):
+            q.pop(field,None)
+    q.update(priority=min(q['priority'],3),provenance='user-confirmed-capture')
+
+def index_retry_ready(old,now):
+    return not old.get('complete') and old.get('retryAfter',0)<=now
+
+def index_failure(old,error,now):
+    """Keep cursor/rows; back off after consecutive errors, not total pages."""
+    failures=old.get('consecutiveFailures',0)+1
+    return {**old,'attempts':old.get('attempts',0)+1,
+            'consecutiveFailures':failures,'error':str(error)[:250],
+            'retryAfter':now+min(7*86400,86400*2**min(failures-1,3))}
+
 def seed_mode(state,mode,custom=None):
     rows={}
     for filename in ['sources.csv','sources-extra.csv']:
@@ -251,8 +270,7 @@ def seed_mode(state,mode,custom=None):
         sc=safe_scope(url)
         if sc:
             q=state['queue'].get(key(sc+'|'+url))
-            if q and q['status']!='accepted' and q.get('stamp')!=stamp:
-                q.update(stamp=stamp,priority=min(q['priority'],3),status='pending',attempts=0,provenance='user-confirmed-capture')
+            if q:pin_confirmed_capture(q,stamp)
     if mode=='custom':
         if not custom:raise ValueError('custom requires domain or URL')
         u=custom if '://' in custom else 'https://'+custom
@@ -456,7 +474,7 @@ def run(args,fetch):
         for sc in scopes:
             if index_count>=index_budget or stop:break
             old=state['index'].get(sc,{})
-            if old.get('complete') or old.get('attempts',0)>=3 and old.get('error'):continue
+            if not index_retry_ready(old,time.time()):continue
             index_count+=1
             params={'url':sc,'matchType':'prefix','from':'2007','to':LAST_YEAR,'filter':'statuscode:200','fl':'timestamp,original,mimetype,statuscode','collapse':'urlkey','limit':str(args.index_limit),'showResumeKey':'true'}
             if old.get('cursor'):params['resumeKey']=old['cursor']
@@ -484,7 +502,7 @@ def run(args,fetch):
                 # not cause lost progress; the next run resumes the same cursor.
                 stop=str(e)
             except Exception as e:
-                state['index'][sc]={**old,'attempts':old.get('attempts',0)+1,'error':str(e)[:250]}
+                state['index'][sc]=index_failure(old,e,time.time())
                 print('CDX error',sc,str(e)[:150],flush=True)
             checkpoint()
         state['lastIndexResult']={'attempted':index_count,'succeeded':index_succeeded}
