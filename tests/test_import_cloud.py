@@ -297,6 +297,51 @@ class CloudTests(unittest.TestCase):
         with patch('retain_private_wayback.run',return_value=SimpleNamespace(stdout='{"nameWithOwner":"bonaqu/test","visibility":"PUBLIC"}')):
             with self.assertRaises(ValueError):private_repo('bonaqu/test')
         self.assertTrue(skip('https://test.jp/?token=secret'))
+    def test_service_cooldown_headers_and_migration(self):
+        state=fresh_state()
+        self.assertFalse(record_service_stop(state,'request budget reached',100))
+        self.assertTrue(record_service_stop(state,'CDX HTTP 503; stopped safely',100))
+        self.assertEqual(state['serviceRetryAfter'],3700)
+        self.assertIsNotNone(active_service_cooldown(state,3699))
+        self.assertIsNone(active_service_cooldown(state,3700))
+        self.assertTrue(record_service_stop(state,'HTTP 429; stopped, retry later; Retry-After=172800',200))
+        self.assertEqual(state['serviceRetryAfter'],173000)
+        self.assertTrue(record_service_stop(state,'CDX HTTP 503; stopped safely',300))
+        self.assertEqual(state['serviceRetryAfter'],173000)
+        self.assertFalse(migrate_service_stop(state,{'stop':'CDX HTTP 503; stopped safely'},400))
+        legacy=fresh_state()
+        self.assertTrue(migrate_service_stop(legacy,{'stop':'CDX HTTP 503; stopped safely'},100))
+        self.assertEqual(legacy['serviceRetryAfter'],3700)
+        self.assertFalse(migrate_service_stop(legacy,{'stop':'CDX HTTP 503; stopped safely'},200))
+        self.assertEqual(legacy['serviceRetryAfter'],3700)
+        date=fresh_state()
+        self.assertTrue(record_service_stop(date,'HTTP 503; stopped, retry later; Retry-After=Thu, 01 Jan 1970 03:00:00 GMT',100))
+        self.assertEqual(date['serviceRetryAfter'],10800)
+    def test_service_cooldown_resumes_without_network(self):
+        class Blocked:
+            requests=0
+            def get(self,url):
+                self.requests+=1
+                raise StopImport('HTTP 503; stopped, retry later; Retry-After=not specified')
+            def index(self,params):raise AssertionError('CDX after stop')
+        class NoNetwork:
+            requests=0
+            def get(self,url):raise AssertionError('replay during cooldown')
+            def index(self,params):raise AssertionError('CDX during cooldown')
+            def availability(self,url,stamp):raise AssertionError('availability during cooldown')
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='custom',url='https://test.jp/',retain=False,budget=9,index_pages=1,index_limit=10)
+            first=run(args,Blocked())
+            self.assertEqual(first['requests'],1)
+            self.assertTrue(first['serviceCooldownActive'])
+            before=json.loads(args.state.read_text())
+            self.assertEqual(sum(q['attempts'] for q in before['queue'].values()),0)
+            second=run(args,NoNetwork())
+            self.assertEqual(second['requests'],0)
+            self.assertEqual(second['serviceRetryAfter'],first['serviceRetryAfter'])
+            self.assertEqual(second['statusCounts'],first['statusCounts'])
+            self.assertTrue(second['serviceCooldownActive'])
+            self.assertFalse(args.package.exists())
     def test_cloud_end_to_end_and_resume(self):
         class Fake:
             requests=0
