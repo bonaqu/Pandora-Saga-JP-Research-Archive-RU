@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sourceRun": "46340213516",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "zipSha256": "f04e1fcc781773ee96dfc92c58b99d7ee64b5872246fd4047500b79e7f172be8",
+  "ciphertextSha256": "4f9dde8a9d563fb359c5f39a64c5116459b045274df97ce2fae75c2ee1111668",
+  "ciphertextBytes": 6865,
+  "pages": [
+    {
+      "id": "0f0b38610d01fff4aa6122f9",
+      "title": "Обитель феникса",
+      "sourceUrl": "http://poporu24.blog13.fc2.com/",
+      "capture": "20190806133603",
+      "sourceRun": "46340213516",
+      "rawSha256": "33b277b0ac99e0948847202cbff476bf4caf5a0ce9d7539984913d2a8696f522",
+      "cleanSha256": "d22ecabfd103e99f4c502f24ed3bd4c1c262a3c972549fce06200112ba531bc0",
+      "translatedSha256": "17c008b61a7e4187cc6b1d81a31de0db4c7ba01fa6f7561186c34ea3813a4803",
+      "nodes": 210,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 28,
+      "missingImageElements": 4,
+      "publication": "private-editorial-prepared",
+      "note": "Historical fan blog, author prohibits redistribution; unverified item names retained."
+    }
+  ],
+  "publicFullTranslationsAdded": 0
+}
