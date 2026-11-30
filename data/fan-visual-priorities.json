@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceRunId": "46477050600",
-  "assemblySha256": "61d37da26e40835ea90dbbfd3e2fc81ff824002d87f1e96d840105aa6a04ff71",
+  "sourceRunId": "46507977573",
+  "assemblySha256": "963c5b7b6c9e018f735b0b4dbef0be777417775ebb7c2f4f53a7874ce9400192",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
   "nonOfficialHtmlChecked": 56,
   "nonOfficialScopesChecked": 38,
@@ -58,20 +58,6 @@
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "https://parts.blog.livedoor.jp/css/template_6thgen.css",
-      "referenceCount": 5,
-      "directPages": 0,
-      "cssDependentPages": 5
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/bg_side.png",
-      "referenceCount": 5,
-      "directPages": 0,
-      "cssDependentPages": 5
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://parts.blog.livedoor.jp/img/usr/default_2012/common/to_pagetop.png",
       "referenceCount": 5,
       "directPages": 0,
       "cssDependentPages": 5
@@ -345,13 +331,6 @@
     {
       "scope": "tsukivoice.blog66.fc2.com/",
       "url": "http://blog-imgs-46-origin.fc2.com/t/s/u/tsukivoice/20121108224506c77.jpg",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "tsukivoice.blog66.fc2.com/",
-      "url": "http://blog-imgs-46-origin.fc2.com/t/s/u/tsukivoice/css/c6dfc.css",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
