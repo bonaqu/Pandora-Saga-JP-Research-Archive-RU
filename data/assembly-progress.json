@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "asOf": "2026-11-30",
+  "status": "private-offline-assembly-not-publication",
+  "sourceRunIds": [
+    "46334190110",
+    "46335209665",
+    "46336093812",
+    "46336687878",
+    "46337251440",
+    "46338883896",
+    "46340213516",
+    "46341805971",
+    "46342380090",
+    "46344705266"
+  ],
+  "formats": {
+    "html": 64,
+    "image": 14,
+    "script": 4,
+    "svg-inert": 2
+  },
+  "scopes": 31,
+  "comparedHtml": 64,
+  "improvedHtml": 34,
+  "worsenedHtml": 1,
+  "unresolvedBefore": 4291,
+  "unresolvedAfter": 4085,
+  "excludedCaptures": 4,
+  "duplicateCaptures": 0,
+  "alternateCaptures": 0,
+  "rawBytesChecked": 2400019,
+  "privateArchiveSha256": "163a61081cfe162b107393e4e933dbd36279effb9112adc05947f96c579fac2e",
+  "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. 2 исключённых WIKIWIKI HTML и 2 изображения других игр не включены. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Сборка не считается опубликованным переводом.",
+  "privateReview": {
+    "appliedHtml": 40,
+    "nodes": 3064,
+    "changedSourceHash": 31,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 24,
+    "note": "Повторно применены имеющиеся пакеты V7 и доступные локально облачные редакции, без прибавления к общему счётчику. 24 HTML не получили перевод именно в этой сборке; это не утверждение, что для них не существует отдельно сохранённой редакции."
+  }
+}

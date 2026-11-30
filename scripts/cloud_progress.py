@@ -27,19 +27,31 @@ def snapshot(directory,ready,editorial):
             run=str(report.get('sealedRun',''))
             if re.fullmatch(r'\d+',run):cloud['runId']=run
             cloud['lastCleanedHtml']=int(report.get('cleanPages',0))
+    cloud['pendingHtml']=sum(q['status']=='pending' and q['kind']=='page' for q in queue)
+    cloud['pendingAssets']=sum(q['status']=='pending' and q['kind']=='asset' for q in queue)
+    cloud['retryWithScheduledTime']=sum(q['status']=='retry' and bool(q.get('retryAfter')) for q in queue)
     result['cloud']=cloud
     return result
 def build_cloud_progress(root,ready,put,page,esc):
     editorial=json.loads((root/'data/editorial-progress.json').read_text(encoding='utf-8'))
     data=snapshot(os.environ.get('WAYBACK_STATUS_DIR'),ready,editorial)
+    assembly=json.loads((root/'data/assembly-progress.json').read_text(encoding='utf-8'))
+    data['offlineAssembly']=assembly
     pub=data['publication'];p=data['privatePrepared'];c=data['cloud']
     rows=[('Полные опубликованные игровые статьи',pub['gameArticles']),('Связанные опубликованные исторические статьи',pub['relatedArticles']),('Полностью опубликованные разделы оригинального портала',pub['fullOfficialPortalSections']),('Полностью восстановленные сайты',pub['fullSites']),('Подготовленные HTML вне публичной библиотеки',p['html']),('Обработанные текстовые узлы этих HTML',p['nodes'])]
     body='<p>Технический отчёт, не библиотека готовых переводов. Данные разделены по этапам, а приватные переводы не считаются опубликованными.</p><h2>Публикация и подготовка</h2>'
     def table(rows):return '<div class="scroll"><table><thead><tr><th>Показатель</th><th>Количество</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>' for k,v in rows)+'</tbody></table></div>'
     body+=table(rows)+'<p>Подготовленные файлы: отчёт по состоянию на '+esc(p['asOf'])+'. Возможны разные архивные снимки одной страницы и утраченные изображения.</p>'
+    body+='<h2>Объединение уже полученных исходников</h2>'
+    body+=table([('Проверенные облачные пакеты',len(assembly['sourceRunIds'])),('Собранные HTML',assembly['formats']['html']),('Области в приватной сборке',assembly['scopes']),('Страницы с восстановленными ссылками',assembly['improvedHtml']),('Неразрешённые ссылки до / после',str(assembly['unresolvedBefore'])+' / '+str(assembly['unresolvedAfter'])),('Исключённые архивные файлы',assembly['excludedCaptures'])])
+    body+='<p>'+esc(assembly['note'])+'</p>'
+    review=assembly.get('privateReview')
+    if review:
+        body+=table([('Повторно применённые русские редакции',review['appliedHtml']),('Текстовые узлы этих редакций',review['nodes']),('Изменившиеся хэши исходного HTML',review['changedSourceHash']),('Ручная проверка окончаний строк',review['manualLineEndingReviewHtml']),('Без применённого перевода в этой сборке',review['notAppliedInThisReview'])])
+        body+='<p>'+esc(review['note'])+'</p>'
     body+='<h2>Облачная очередь</h2>'
     if c:
-        body+=table([('Активные адреса',c['queue']),('Полученные HTML',c['acceptedFormats'].get('html',0)),('Полученные файлы всего',c['statusCounts'].get('accepted',0)),('Сохранённые файлы',c['retained']),('Ожидающие',c['statusCounts'].get('pending',0)),('Повторные попытки',c['statusCounts'].get('retry',0)),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
+        body+=table([('Активные адреса',c['queue']),('Полученные HTML',c['acceptedFormats'].get('html',0)),('Полученные файлы всего',c['statusCounts'].get('accepted',0)),('Сохранённые файлы',c['retained']),('Ожидающие HTML',c['pendingHtml']),('Ожидающие ресурсы',c['pendingAssets']),('Повторные попытки',c['statusCounts'].get('retry',0)),('С заданным сроком повтора',c['retryWithScheduledTime']),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
         if c['checkpointCommit']:body+='<p>Снимок очереди: <code>'+esc(c['checkpointCommit'])+'</code></p>'
         if c['runId']:body+='<p>Последняя подтверждённая пачка: <a href="https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/'+esc(c['runId'])+'">'+esc(c['runId'])+'</a>.</p>'
         if not c['reportMatchesCheckpoint']:body+='<p>Итоговый отчёт не совпал с checkpoint; приведены только счётчики очереди.</p>'
