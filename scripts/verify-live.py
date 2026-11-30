@@ -25,6 +25,7 @@ for attempt in range(6):
         assert 'id="private-review-file"' in reader and 'sandbox="allow-same-origin"' in reader
         assert 'allow-scripts' not in reader and 'не отправляется на сервер' in reader
         assert 'openReview' in get('private-review.js')
+        assert 'id="private-prepared-count"' in home
         assert 'Полных локальных страниц об игре:' in home and 'Связанных исторических статей:' in home
         nav=home.split('<nav aria-label="Основная навигация">',1)[1].split('</nav>',1)[0]
         assert 'Исследование' not in nav and 'queue.html' not in nav

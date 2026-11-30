@@ -71,7 +71,9 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution,ready):
     body='<p>Русские версии японских сайтов Pandora Saga. Все опубликованные страницы открываются здесь, без внешнего переводчика.</p><p><strong id="localization-count">Полных локальных страниц об игре: '+str(game_count)+'</strong> · <span id="context-count">Связанных исторических статей: '+str(context_count)+'</span></p>'
     body+='<p class="meta">Известных записей в очереди: '+str(len(rows))+'. Это не число восстановленных сайтов.</p>'
     if not published:body+='<p class="notice" id="no-localizations">Готовых полных русских страниц пока нет. Найденные адреса, архивные снимки и конспекты не выдаются за переводы.</p>'
-    body+='<article><h2>Личный просмотр подготовленных копий</h2><p>Если у вас есть ZIP приватной сборки, откройте его прямо на этом сайте. Это не общедоступная публикация архивных материалов.</p><p><a class="read-primary" href="private-review.html">Открыть архивный ZIP</a></p></article>'
+    private_data=json.loads((root/'data'/'assembly-progress.json').read_text(encoding='utf-8'))
+    private_review=private_data['privateReview']
+    body+='<article><h2>Личный просмотр подготовленных копий</h2><p id="private-prepared-count">Подготовлено русских HTML в текущей приватной сборке: '+str(private_review['appliedHtml'])+' / '+str(private_data['formats']['html'])+'.</p><p>Если у вас есть ZIP приватной сборки, откройте его прямо на этом сайте. Это не общедоступная публикация архивных материалов.</p><p><a class="read-primary" href="private-review.html">Открыть архивный ZIP</a></p></article>'
     body+=''.join(published)+'<p class="meta"><a href="portal-preview/index.html">Макет официального портала</a> — отдельная техническая реконструкция, не готовый перевод.</p>'
     home=page('Русские сайты Pandora Saga',body)
     put('library.html',home);put('index.html',home)

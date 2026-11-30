@@ -378,6 +378,7 @@ if 'localStaticPilot' in assembly:
     assert len(pilot['ciphertextSha256'])==64 and all(ch in '0123456789abcdef' for ch in pilot['ciphertextSha256'])
     assert pilot['ciphertextBytes']>0 and pilot['encryptedParts']==(pilot['ciphertextBytes']+262143)//262144
     assert pilot['note']
+assert ('Подготовлено русских HTML в текущей приватной сборке: '+str(review['appliedHtml'])+' / '+str(assembly['formats']['html'])) in home
 if 'topicAudit' in assembly:
     topic=assembly['topicAudit']
     evidence=json.loads((Path(__file__).resolve().parents[1]/topic['source']).read_text(encoding='utf-8'))
