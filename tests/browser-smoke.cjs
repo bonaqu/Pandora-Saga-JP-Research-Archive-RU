@@ -68,8 +68,18 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await privateFrame.locator('script,iframe,meta[http-equiv="refresh"]').count(),0);
  await privateFrame.locator('#next').click();await privateFrame.locator('#target').waitFor();
  assert.equal(await page.locator('#private-review-page').inputValue(),p2);
+ await page.locator('#private-review-back').click();await privateFrame.locator('#one').waitFor();
+ assert.equal(await page.locator('#private-review-page').inputValue(),p1);
+ await page.locator('#private-review-forward').click();await privateFrame.locator('#target').waitFor();
+ assert.equal(await page.locator('#private-review-page').inputValue(),p2);
  await privateFrame.locator('#back').click();await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page').inputValue(),p1);
+ assert(await page.locator('#private-review-forward').isDisabled());
+ await page.locator('#private-review-visual').selectOption('missing');assert.equal(await page.locator('#private-review-page option').count(),1);assert.equal(await page.locator('#private-review-page').inputValue(),p1);
+ await page.locator('#private-review-visual').selectOption('no-reported-missing');await privateFrame.locator('#target').waitFor();
+ assert.equal(await page.locator('#private-review-page option').count(),1);
+ await privateFrame.locator('#back').click();await privateFrame.locator('#one').waitFor();
+ assert.equal(await page.locator('#private-review-visual').inputValue(),'');
  await page.locator('#private-review-search').fill('нет-такой-страницы');
  assert.equal(await page.locator('#private-review-frame').isVisible(),false);
  await page.locator('#private-review-search').fill('');
