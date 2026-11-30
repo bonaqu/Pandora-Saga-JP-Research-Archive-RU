@@ -55,6 +55,7 @@ jobs:
             scripts/navigation_dependency_report.py
             scripts/build_private_review.py
             scripts/audit_private_assets.py
+            scripts/audit_private_browser.py
             scripts/requirements-visual-audit.txt
             scripts/cloud_wayback.py
             scripts/fetch_wayback_site.py
