@@ -73,7 +73,7 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution,ready):
     if not published:body+='<p class="notice" id="no-localizations">Готовых полных русских страниц пока нет. Найденные адреса, архивные снимки и конспекты не выдаются за переводы.</p>'
     private_data=json.loads((root/'data'/'assembly-progress.json').read_text(encoding='utf-8'))
     private_review=private_data['privateReview']
-    body+='<article><h2>Личный просмотр подготовленных копий</h2><p id="private-prepared-count">Подготовлено русских HTML в текущей приватной сборке: '+str(private_review['appliedHtml'])+' / '+str(private_data['formats']['html'])+'.</p><p>Если у вас есть ZIP приватной сборки, откройте его прямо на этом сайте. Это не общедоступная публикация архивных материалов.</p><p><a class="read-primary" href="private-review.html">Открыть архивный ZIP</a></p></article>'
+    body+='<article><h2>Личный просмотр подготовленных копий</h2><p id="private-prepared-count">Подготовлено русских HTML в текущей приватной сборке: '+str(private_review['appliedHtml'])+' / '+str(private_data['formats']['html'])+'.</p><p>Если у вас есть ZIP приватной сборки, откройте его прямо на этом сайте. Это не общедоступная публикация архивных материалов.</p><p><a class="read-primary" href="private-review.html">Открыть архивный ZIP</a> · <a href="archive-catalog.html">Указатель подготовленных страниц</a></p></article>'
     body+=''.join(published)+'<p class="meta"><a href="portal-preview/index.html">Макет официального портала</a> — отдельная техническая реконструкция, не готовый перевод.</p>'
     home=page('Русские сайты Pandora Saga',body)
     put('library.html',home);put('index.html',home)

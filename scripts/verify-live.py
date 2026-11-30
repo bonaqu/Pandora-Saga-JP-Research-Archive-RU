@@ -29,7 +29,10 @@ for attempt in range(6):
         assert all(x in reader for x in ('private-review-save','private-review-forget','private-review-language','private-review-prev','private-review-next','private-review-bookmark'))
         assert 'indexedDB.open' in get('private-review.js')
         assert 'Русские сайты' in home
-        assert 'href="private-review.html"' in home
+        assert 'href="private-review.html"' in home and 'href="archive-catalog.html"' in home
+        catalog=json.loads(get('archive-catalog.json'))
+        assert catalog['status']=='local-archive-catalog-only'
+        assert get('archive-catalog.html').count('class="archive-catalog-entry"')==len(catalog['pages'])
         reader=get('private-review.html')
         assert 'id="private-review-file"' in reader and 'sandbox="allow-same-origin"' in reader
         assert 'allow-scripts' not in reader and 'не отправляется на сервер' in reader

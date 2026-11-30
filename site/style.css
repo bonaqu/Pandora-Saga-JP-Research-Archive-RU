@@ -23,3 +23,5 @@ main:has(>.local-edition){max-width:1600px;padding-top:10px}main:has(>.local-edi
 .private-review-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}.private-review-controls label{display:grid;gap:6px;min-width:0}.private-review-controls input,.private-review-controls select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}#private-review-file{max-width:100%}#private-review-frame[hidden],#private-review-controls[hidden]{display:none}#private-review-details{overflow-wrap:anywhere}main:has(#private-review-frame){max-width:1600px}
 
 .private-review-storage{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.private-review-storage button:disabled{opacity:.55;cursor:not-allowed}#private-review-storage-status{overflow-wrap:anywhere}.private-review-controls .private-review-storage{grid-column:1/-1;margin:0}
+
+.archive-catalog-entry[hidden]{display:none!important}.archive-catalog-entry h3{overflow-wrap:anywhere}
