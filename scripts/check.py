@@ -52,6 +52,11 @@ assert len(views)==len(rows)
 assert len(list((root/'translated').glob('*.html')))==len(rows)
 local=json.loads((root/'localization-index.json').read_text(encoding='utf-8'))['pages']
 ready={e['sourceId'] for e in local}
+from publication_manifest import verify_publication
+publication=verify_publication(lambda p:(root/p).read_bytes(),json.loads((root/'release.json').read_text(encoding='utf-8')))
+actual_local={p.relative_to(root).as_posix() for folder in ('localized','local-content') for p in (root/folder).rglob('*') if p.is_file()}
+assert actual_local=={f['path'] for f in publication['files'] if f['path'].startswith(('localized/','local-content/'))}
+print('Public reader and localization manifest:',publication['localizedPages'],'editions,',len(publication['files']),'files checked')
 assert {x['id'] for x in views if x['mode']=='local-reviewed'}==ready
 assert all(x['localPath']==('localized/'+x['id']+'.html' if x['id'] in ready else None) for x in views)
 assert len(list((root/'localized').glob('*.html')))==len(ready)
