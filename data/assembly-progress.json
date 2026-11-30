@@ -19,28 +19,61 @@
     "46397330100",
     "46403008043",
     "46405615561",
-    "46408490355"
+    "46408490355",
+    "46410135174"
   ],
   "formats": {
-    "html": 110,
-    "image": 23,
+    "html": 115,
+    "image": 24,
     "script": 5,
-    "css": 7,
+    "css": 8,
     "svg-inert": 2
   },
   "scopes": 38,
-  "comparedHtml": 110,
-  "improvedHtml": 75,
+  "comparedHtml": 115,
+  "improvedHtml": 81,
   "worsenedHtml": 1,
-  "unresolvedBefore": 8424,
-  "unresolvedAfter": 7771,
+  "unresolvedBefore": 9594,
+  "unresolvedAfter": 8921,
   "excludedCaptures": 4,
   "duplicateCaptures": 0,
   "alternateCaptures": 0,
-  "rawBytesChecked": 5089211,
-  "privateArchiveSha256": "e75aef5f48e3d34522560509876aaa256d54a9bdb5f632548263157c0cf24518",
+  "rawBytesChecked": 5737092,
+  "privateArchiveSha256": "7c182da17fe1a56616d0e8c2be6a584ad71e445916989c863e94c13085ebc812",
   "note": "Объединены уже полученные и расшифрованные пакеты; исходники не изменены. 2 исключённых WIKIWIKI HTML и 2 изображения других игр не включены. У одного HTML число неразрешённых ссылок выросло на 2 из-за этих двух изображений. Числа учитывают уникальные URL в пределах каждой HTML, не уникальные по всем сайтам. Сборка не считается опубликованным переводом.",
   "privateReview": {
+    "appliedHtml": 75,
+    "nodes": 5648,
+    "changedSourceHash": 63,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 40,
+    "verifiedEditorialBundles": 18,
+    "verifiedEditorialPages": 40,
+    "verifiedEditorialNodes": 2980,
+    "failedEditorialBundles": 0,
+    "note": "В сборке после пачки 20 проверены все 18 зашифрованных редакторских пакетов. 75 из 115 HTML получили русскую редакцию; остальные 40 остаются японскими исходниками. Все 57 официальных HTML этой сборки переведены по доступному тексту. Это не весь исторический портал, не подтверждение сохранности оригинальной графики и не публичные копии. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Исторический FAQ отражает требования своего времени, а не рекомендации по безопасности современного ПК; неподтверждённые названия отдельных навыков — редакционные варианты.",
+    "navigation": {
+      "localHtmlLinks": 792,
+      "missingLocalHtmlTargets": 0,
+      "conflictingEditions": 0,
+      "cleanedPages": 115,
+      "archiveSha256": "403894be7565a005150c388bc129c192aecec79b97a4e24a8517bfca59cb83f5",
+      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
+    },
+    "officialHtmlTranslated": 57,
+    "officialHtmlTotal": 57,
+    "visual": {
+      "imageElements": 3094,
+      "placeholderImages": 2982,
+      "pagesWithPlaceholders": 114,
+      "stylesheetLinks": 59,
+      "localAssetReferences": 3261,
+      "missingLocalAssetTargets": 0,
+      "emptyCssReferences": 231,
+      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
+    }
+  },
+  "previousReview": {
     "appliedHtml": 72,
     "nodes": 5071,
     "changedSourceHash": 60,
@@ -52,66 +85,34 @@
     "failedEditorialBundles": 0,
     "note": "В сборке после пачки 19 проверены все 15 зашифрованных редакторских пакетов. 72 из 110 HTML получили редакцию; 38 остаются японскими исходниками. Из 56 официальных HTML 54 имеют редакцию. Новые шесть HTML фан-блогов увеличили знаменатель, ранее применённые редакции сохранены. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Это не готовность всего исторического портала и не публичные копии.",
     "navigation": {
-      "localHtmlLinks": 697,
+      "localHtmlLinks": 792,
       "missingLocalHtmlTargets": 0,
       "conflictingEditions": 0,
-      "cleanedPages": 110,
-      "archiveSha256": "2088430d89a8a508db6f534d5ab94f7dda60ed33ccad994451753674f66d4b09",
+      "cleanedPages": 115,
+      "archiveSha256": "403894be7565a005150c388bc129c192aecec79b97a4e24a8517bfca59cb83f5",
       "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
     },
     "officialHtmlTranslated": 54,
     "officialHtmlTotal": 56,
     "visual": {
-      "imageElements": 2843,
-      "placeholderImages": 2731,
-      "pagesWithPlaceholders": 109,
-      "stylesheetLinks": 55,
-      "localAssetReferences": 3005,
+      "imageElements": 3094,
+      "placeholderImages": 2982,
+      "pagesWithPlaceholders": 114,
+      "stylesheetLinks": 59,
+      "localAssetReferences": 3261,
       "missingLocalAssetTargets": 0,
-      "emptyCssReferences": 225,
-      "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
-    }
-  },
-  "previousReview": {
-    "appliedHtml": 72,
-    "nodes": 5071,
-    "changedSourceHash": 60,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 32,
-    "verifiedEditorialBundles": 15,
-    "verifiedEditorialPages": 37,
-    "verifiedEditorialNodes": 2403,
-    "failedEditorialBundles": 0,
-    "note": "В сборке после пачки 18 проверены все 15 зашифрованных редакторских пакетов. 72 из 104 HTML получили редакцию; 32 остаются японскими исходниками. 54 из 56 официальных HTML имеют русскую редакцию. Два явно проверенных случая CRCRLF; конфликтующих совместимых редакций нет. Это не готовность всего исторического портала и не публичные копии.",
-    "navigation": {
-      "localHtmlLinks": 697,
-      "missingLocalHtmlTargets": 0,
-      "conflictingEditions": 0,
-      "cleanedPages": 110,
-      "archiveSha256": "2088430d89a8a508db6f534d5ab94f7dda60ed33ccad994451753674f66d4b09",
-      "note": "Проверены существующие href на локальные HTML без учёта фрагментов; исходно отсутствующие архивные ссылки исключены очисткой и учитываются отдельно. Не означает полной сохранности внешних сайтов."
-    },
-    "officialHtmlTranslated": 54,
-    "officialHtmlTotal": 56,
-    "visual": {
-      "imageElements": 2843,
-      "placeholderImages": 2731,
-      "pagesWithPlaceholders": 109,
-      "stylesheetLinks": 55,
-      "localAssetReferences": 3005,
-      "missingLocalAssetTargets": 0,
-      "emptyCssReferences": 225,
+      "emptyCssReferences": 231,
       "note": "Проверены сохранённые ссылки HTML, srcset и распознаваемые ссылки CSS. Заглушки считаются по элементам img, а не уникальным файлам; пустые ссылки CSS учитываются отдельно. Это структурная проверка, не визуальная идентичность."
     },
-    "assembledHtml": 104,
-    "sourceRunId": "46405615561"
+    "assembledHtml": 110,
+    "sourceRunId": "46408490355"
   },
   "visualRecovery": {
-    "officialHtmlChecked": 56,
+    "officialHtmlChecked": 57,
     "officialHtmlWithRestoredMainCss": 48,
     "eligiblePriorityUrls": 71,
-    "priorityUrlsThroughCss": 51,
-    "sourceRunId": "46408490355",
-    "note": "Получены main.css, top.css, sub.css. В пачках 18–19 восстановлены четыре изображения оформления и дополнительные CSS. В пачке 19 получены job_scout.jpg и index_head_bg.gif. other.css и многие изображения ещё отсутствуют. Зависимость CSS не доказывает фактическую отрисовку конкретного ресурса."
+    "priorityUrlsThroughCss": 50,
+    "sourceRunId": "46410135174",
+    "note": "Получены main.css, top.css, sub.css. В пачке 20 восстановлен bg_story.jpg; other.css и многие изображения ещё отсутствуют. Зависимость CSS не доказывает фактическую отрисовку конкретного ресурса."
   }
 }
