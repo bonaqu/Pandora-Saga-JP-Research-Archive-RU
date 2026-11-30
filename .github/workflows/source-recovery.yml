@@ -1,0 +1,33 @@
+name: Encrypted source recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [bonaqu_projects]
+    paths:
+      - 'scripts/export_source_packages.py'
+      - '.github/workflows/source-recovery.yml'
+      - 'data/assembly-progress.json'
+concurrency:
+  group: encrypted-source-recovery
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  export:
+    if: github.ref == 'refs/heads/bonaqu_projects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export verified encrypted source packages from fixed checkpoint
+        run: |
+          git fetch --depth=1 --no-tags origin refs/heads/raw-wayback-dump
+          python scripts/export_source_packages.py export --ref FETCH_HEAD --expected data/assembly-progress.json --output "$RUNNER_TEMP/source-recovery.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-source-recovery
+          path: ${{ runner.temp }}/source-recovery.zip
+          if-no-files-found: error
+          retention-days: 3
