@@ -170,16 +170,27 @@ def source_limit(record):
     if (record.get('requested')=='http://kamome.2ch.net/test/read.cgi/net/1311407571/' and
         record.get('sha256')=='963fe99be61cb37faa4a09e7e4cb92277ea858879850937a15e7ac13f21a728e'):
         return 'first-post-only-archive-gate'
+    if (record.get('requested')=='http://eritto.blog25.fc2.com/' and
+        record.get('sha256')=='aaeae179d7836c7d319d40ad5f770d0935019cafd64e215cd0d79c5d0fab2df3'):
+        return 'password-gated-entry'
     return None
+
+def limit_label(row):
+    reason=row.get('sourceLimit')
+    return {'first-post-only-archive-gate':'Снимок содержит только первое сообщение и архивное ограничение доступа',
+            'password-gated-entry':'В списке записей есть материал, закрытый паролем или доступный друзьям блога'}.get(reason,'Ограниченный снимок' if reason else '')
 
 def edition_workload(rows):
     pending=[r for r in rows if r['status']!='translated']
     limited=[r for r in pending if r.get('sourceLimit')]
+    limited_done=[r for r in rows if r['status']=='translated' and r.get('sourceLimit')]
     return {'sourceNodes':sum(r['sourceNodes'] for r in rows),
             'untranslatedNodes':sum(r['sourceNodes'] for r in pending),
             'untranslatedHtml':len(pending),
             'limitedUntranslatedHtml':len(limited),
-            'limitedUntranslatedNodes':sum(r['sourceNodes'] for r in limited)}
+            'limitedUntranslatedNodes':sum(r['sourceNodes'] for r in limited),
+            'limitedTranslatedHtml':len(limited_done),
+            'limitedTranslatedNodes':sum(r['sourceNodes'] for r in limited_done)}
 
 def review_index(rows):
     """Static scope navigation with distinct text and visual coverage."""
@@ -189,7 +200,7 @@ def review_index(rows):
     pending=[r for r in rows if r['status']!='translated']
     queue=[]
     for row in sorted(pending,key=lambda r:(bool(r.get('sourceLimit')),r.get('sourceNodes',0),r['url'])):
-        limit=' · Снимок содержит только первое сообщение и архивное ограничение доступа' if row.get('sourceLimit') else ''
+        limit=' · '+html.escape(limit_label(row)) if row.get('sourceLimit') else ''
         queue.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+html.escape(row.get('title') or row['url'])+'</a><small>Узлов к переводу: '+str(row.get('sourceNodes',0))+' · Снимок: '+html.escape(row.get('capture','') or 'не указан')+limit+'</small></li>')
     queue_html='<details id="pending" open><summary>Без русской редакции — '+str(len(pending))+' HTML</summary><p>Сортировка по количеству доступных японских узлов; известные ограниченные снимки в конце. Число узлов не равно объёму всей исторической страницы.</p><ol>'+''.join(queue)+'</ol></details>'
     for scope,items in sorted(groups.items(),key=lambda x:(x[0]!='pandorasaga.com/',x[0])):
@@ -197,10 +208,11 @@ def review_index(rows):
         links=[]
         for row in sorted(items,key=lambda x:(x['status']!='translated',x['url'])):
             label={'translated':'Русская редакция','conflicting-compatible-editions':'Конфликт редакций'}.get(row['status'],'Японский исходник — редакция не применена')
+            if row.get('sourceLimit') and row['status']=='translated':label='Русская редакция доступного текста — ограниченный снимок'
             v=row['visual']
             name=html.escape(row.get('title') or row['url'])
             url=html.escape(row['url'])
-            links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+name+'</a> <span class="status">'+label+'</span><small>'+url+' · Изображения без явной заглушки: '+str(v['imageElements']-v['placeholderImages'])+' / '+str(v['imageElements'])+' · Снимок: '+html.escape(row.get('capture','') or 'не указан')+' · Исходных японских узлов: '+str(row.get('sourceNodes',0))+(' · Отсутствующих фрагментов переходов: '+str(len(row['missingFragments'])) if row.get('missingFragments') else '')+'</small></li>')
+            links.append('<li><a href="'+html.escape(row['path'],quote=True)+'">'+name+'</a> <span class="status">'+label+'</span><small>'+url+' · Изображения без явной заглушки: '+str(v['imageElements']-v['placeholderImages'])+' / '+str(v['imageElements'])+' · Снимок: '+html.escape(row.get('capture','') or 'не указан')+' · Исходных японских узлов: '+str(row.get('sourceNodes',0))+(' · '+html.escape(limit_label(row)) if row.get('sourceLimit') else '')+(' · Отсутствующих фрагментов переходов: '+str(len(row['missingFragments'])) if row.get('missingFragments') else '')+'</small></li>')
         sections.append('<details'+(' open' if scope=='pandorasaga.com/' else '')+'><summary>'+html.escape(scope)+' — '+str(done)+' / '+str(len(items))+' HTML с редакцией</summary><ul>'+''.join(links)+'</ul></details>')
     done=sum(x['status']=='translated' for x in rows)
     return ('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Закрытая проверка Pandora Saga</title><style>body{font:16px/1.6 sans-serif;max-width:1000px;margin:2em auto;padding:0 1em;color:#20242a}details{border:1px solid #ccc;border-radius:8px;margin:.75em 0;padding:.6em 1em}summary{cursor:pointer;font-weight:bold}li{overflow-wrap:anywhere;margin:.7em 0}small{display:block;color:#555}.status{font-size:.85em;color:#4a4a4a}</style><h1>Закрытая проверка Pandora Saga</h1><p>Это индекс локальной проверки, не опубликованные копии. Русских редакций: '+str(done)+' / '+str(len(rows))+' HTML. Отсутствие заглушки не подтверждает полное восстановление оформления.</p><p><a href="#pending">К очереди редакций</a></p>'+queue_html+''.join(sections)+'</html>')

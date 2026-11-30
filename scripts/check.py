@@ -307,6 +307,10 @@ if 'workload' in review:
     assert w['untranslatedHtml']==review['notAppliedInThisReview']
     assert 0<=w['limitedUntranslatedHtml']<=w['untranslatedHtml']
     assert 0<=w['limitedUntranslatedNodes']<=w['untranslatedNodes']
+    if 'limitedTranslatedHtml' in w:
+        assert 0<=w['limitedTranslatedHtml']<=review['appliedHtml']
+        assert 0<=w['limitedTranslatedNodes']<=review['nodes']
+        assert (w['limitedTranslatedHtml']==0)==(w['limitedTranslatedNodes']==0)
 previous=assembly.get('previousReview')
 if previous and 'navigation' in previous:
     assert previous['navigation']['cleanedPages']==previous['assembledHtml']
