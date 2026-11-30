@@ -265,7 +265,7 @@ assert 'Автоматически' in (root/'portal-preview/wars.html').read_te
 
 progress=json.loads((root/'cloud-progress.json').read_text(encoding='utf-8'))
 assert progress['publication']['gameArticles']+progress['publication']['relatedArticles']==len(ready)
-assert progress['privatePrepared']['html']==53 and progress['privatePrepared']['nodes']==6799
+assert progress['privatePrepared']['html']==54 and progress['privatePrepared']['nodes']==7009
 assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
     cp=progress['cloud'];assert sum(cp['statusCounts'].values())==cp['queue']
