@@ -66,7 +66,12 @@ def decode(raw,charset=None):
     m=re.search(r'''charset\s*=\s*["']?\s*([a-zA-Z0-9_-]+)''',head,re.I)
     declared=m[1] if m else None
     aliases={'shift_jis':'cp932','shift-jis':'cp932','sjis':'cp932','windows-31j':'cp932','x-sjis':'cp932','euc-jp':'euc_jp'}
-    for enc in dict.fromkeys(['utf-8-sig',declared,charset]):
+    encodings=['utf-8-sig',declared,charset]
+    for enc in (declared,charset):
+        normalized=enc.lower().replace('-','_') if enc else ''
+        if normalized in ('euc_jp','eucjp'):encodings.append('euc_jis_2004')
+        if normalized in ('shift_jis','sjis','cp932','windows_31j','x_sjis'):encodings.append('shift_jis_2004')
+    for enc in dict.fromkeys(encodings):
         if not enc:continue
         try:return raw.decode(aliases.get(enc.lower(),enc)),enc
         except (UnicodeError,LookupError):pass
@@ -90,7 +95,7 @@ def links(soup,base):
             if not isinstance(v,str) or v.startswith('#'):continue
             u=original(v,base)
             if excluded(u):continue
-            if t.name=='a' and attr=='href':yield u,'page'
+            if t.name=='a' and attr=='href':yield u,'asset' if Path(urlsplit(u).path).suffix.lower() in ASSET_SUFFIXES else 'page'
             elif t.name=='link' and attr=='href' and not set(t.get('rel') or []) & {'stylesheet','icon','shortcut','apple-touch-icon'}:continue
             elif t.name=='script' and ARCHIVE_SCRIPT.search(v):continue
             else:yield u,'asset'
