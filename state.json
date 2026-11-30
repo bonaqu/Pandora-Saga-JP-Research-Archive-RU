@@ -1337,10 +1337,10 @@
       "period": "post-service-capture",
       "retainedRun": "46336093812"
     },
-    "898c185b1bdfa013b4783e6b": {
+    "47057cf33221cd263ac002a0": {
       "url": "https://ash.jp/~tukuyomi/",
       "stamp": "20101128",
-      "scope": "ash.jp/",
+      "scope": "ash.jp/~tukuyomi/",
       "kind": "page",
       "provenance": "registry:028",
       "priority": 4,
@@ -1353,18 +1353,20 @@
       "sha256": "5a8dc10066e565f8901cd33d0d2df4fa21c6e2dafab164811e712280ece9534c",
       "retained": true,
       "period": "historical",
-      "retainedRun": "46335209665"
+      "retainedRun": "46335209665",
+      "externalAsset": false
     },
-    "8fce3dce75b9aaf16e9e7793": {
+    "d2398b51bdd735808f42ad6c": {
       "url": "https://blog.livedoor.jp/mmo_matome/archives/1477121.html",
       "stamp": "20101128",
-      "scope": "blog.livedoor.jp/mmo_matome/",
+      "scope": "blog.livedoor.jp/mmo_matome/archives/1477121.html",
       "kind": "page",
       "provenance": "registry:031",
       "priority": 4,
       "status": "retry",
       "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "externalAsset": false
     },
     "aa7ed7bbccb9d874876cd96d": {
       "url": "https://kako.5ch.io/test/read.cgi/net/1321364782",
@@ -1407,8 +1409,10 @@
       "provenance": "registry:036",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "b7ce70b1f31b4f6f40eb25c0": {
       "url": "https://mamakame09.exblog.jp/8427210/",
@@ -1443,10 +1447,10 @@
       "attempts": 1,
       "reason": "HTTP Error 404: NOT FOUND"
     },
-    "0b266f2d6a5bdc1f50856d09": {
+    "ae0a86dc483bc453a35a9d4d": {
       "url": "https://kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "stamp": "20101128",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "page",
       "provenance": "registry:040",
       "priority": 4,
@@ -1460,7 +1464,8 @@
       "sha256": "d968a8386aadd8dc4e3a2795420fda2863bcbc3d37859febb98d9172579a19cf",
       "retained": true,
       "period": "post-service-capture",
-      "retainedRun": "46337251440"
+      "retainedRun": "46337251440",
+      "externalAsset": false
     },
     "54e613422bed9729b152a266": {
       "url": "http://jbbs.livedoor.jp/game/40362/",
@@ -1538,16 +1543,19 @@
       "period": "historical",
       "retainedRun": "46338883896"
     },
-    "de2495cd21bc8d621f38641f": {
+    "24cd7517694bae73fc99c218": {
       "url": "https://plaza.rakuten.co.jp/seiryuweb/diary/200802030002/",
       "stamp": "20101128",
-      "scope": "plaza.rakuten.co.jp/seiryuweb/",
+      "scope": "plaza.rakuten.co.jp/seiryuweb/diary/200802030002",
       "kind": "page",
       "provenance": "registry:171",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "externalAsset": false,
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "d81c8f5b9d48bf1231e95594": {
       "url": "https://eritto.blog.fc2.com/blog-entry-162.html",
@@ -1666,16 +1674,17 @@
       "attempts": 1,
       "reason": "<urlopen error timed out>"
     },
-    "72ddb25fc66302012568908f": {
+    "cf2824a60c1f3ca73c856e50": {
       "url": "https://walkure.seesaa.net/category/4442856-1.html",
       "stamp": "20101128",
-      "scope": "walkure.seesaa.net/",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
       "kind": "page",
       "provenance": "registry:204",
       "priority": 4,
       "status": "retry",
       "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "reason": "<urlopen error timed out>",
+      "externalAsset": false
     },
     "abd6a561456738e701c29364": {
       "url": "https://mmofan.blog39.fc2.com/blog-entry-3220.html",
@@ -1745,7 +1754,7 @@
       "provenance": "registry:228",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "reason": "HTTP Error 404: NOT FOUND"
     },
     "f8023759cd49c17e6cc77efd": {
@@ -1800,8 +1809,10 @@
       "provenance": "registry:233",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "0386603e25f08e4aafd12c48": {
       "url": "https://ameblo.jp/mazka-klein",
@@ -2437,16 +2448,17 @@
       "attempts": 1,
       "reason": "<urlopen error timed out>"
     },
-    "62fb6cfd5bc909aaedc8d4b7": {
+    "efd8d094655dc2294dfe922b": {
       "url": "https://plaza.rakuten.co.jp/seiryuweb/diary/ctgylist/?ctgy=7",
       "stamp": "20101128",
-      "scope": "plaza.rakuten.co.jp/seiryuweb/",
+      "scope": "plaza.rakuten.co.jp/seiryuweb/diary/ctgylist?ctgy=7",
       "kind": "page",
       "provenance": "registry:362",
       "priority": 4,
       "status": "retry",
       "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "reason": "<urlopen error timed out>",
+      "externalAsset": false
     },
     "b8c9b759426ebe5d71730e7f": {
       "url": "http://guild.mmo-station.com/room/4098",
@@ -2477,9 +2489,17 @@
       "kind": "page",
       "provenance": "registry:365",
       "priority": 4,
-      "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "status": "accepted",
+      "attempts": 2,
+      "reason": "<urlopen error timed out>",
+      "actual": "http://poporu24.blog13.fc2.com/",
+      "capture": "20190806133603",
+      "format": "html",
+      "bytes": 31133,
+      "sha256": "33b277b0ac99e0948847202cbff476bf4caf5a0ce9d7539984913d2a8696f522",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46340213516"
     },
     "0eab5054c2f25685cc7fcf33": {
       "url": "http://rainac.blog136.fc2.com/",
@@ -2561,16 +2581,19 @@
       "period": "historical",
       "retainedRun": "46335209665"
     },
-    "a6d32dc69e4bf52f43d93bc0": {
+    "17d50ab014f631f37600e14e": {
       "url": "https://noskill.blog113.fc2.com/?date=200802",
       "stamp": "20101128",
-      "scope": "noskill.blog113.fc2.com/",
+      "scope": "noskill.blog113.fc2.com/?date=200802",
       "kind": "page",
       "provenance": "registry:402",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "<urlopen error timed out>"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "externalAsset": false,
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "d9e30bee9488e80542289f13": {
       "url": "https://azolt.blog10.fc2.com/blog-entry-171.html",
@@ -2591,8 +2614,10 @@
       "provenance": "registry:417",
       "priority": 4,
       "status": "retry",
-      "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "attempts": 2,
+      "reason": "HTTP Error 404: NOT FOUND",
+      "availabilityChecked": true,
+      "availabilityHint": null
     },
     "da4bcfbfff9af67512db2510": {
       "url": "http://pandorasaga.com/favicon.ico",
@@ -5170,24 +5195,6 @@
       "period": "historical",
       "retainedRun": "46336687878"
     },
-    "47057cf33221cd263ac002a0": {
-      "url": "https://ash.jp/~tukuyomi/",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/~tukuyomi/",
-      "kind": "page",
-      "provenance": "registry:028",
-      "priority": 2,
-      "status": "retry",
-      "attempts": 2,
-      "actual": "http://ash.jp/~tukuyomi/",
-      "capture": "20100731034441",
-      "format": "html",
-      "bytes": 3567,
-      "sha256": "5a8dc10066e565f8901cd33d0d2df4fa21c6e2dafab164811e712280ece9534c",
-      "retained": false,
-      "period": "historical",
-      "reason": "<urlopen error timed out>"
-    },
     "abd9789d0b02e61e0a9b8d42": {
       "url": "https://www.kyodemo.net/sdemo/r/net/1265339764/",
       "stamp": "20101128",
@@ -5232,10 +5239,10 @@
       "attempts": 1,
       "reason": "<urlopen error timed out>"
     },
-    "66b796d5bfdf2fdcb5bbe715": {
+    "d43577745e44d6f1a4d37a53": {
       "url": "http://guild.mmo-station.com/room/4098",
       "stamp": "20101128",
-      "scope": "guild.mmo-station.com/room/",
+      "scope": "guild.mmo-station.com/room/4098/",
       "kind": "page",
       "provenance": "registry:363",
       "priority": 4,
@@ -5248,7 +5255,8 @@
       "sha256": "2420e9090e3dab329eab1707caa96afd362a989e990e3bfbef2bdf4d3470a64f",
       "retained": true,
       "period": "historical",
-      "retainedRun": "46334190110"
+      "retainedRun": "46334190110",
+      "externalAsset": false
     },
     "cc3f8a4127f31e3a2001c7b0": {
       "url": "https://www.kyodemo.net/sdemo/r/net/1269851858/",
@@ -7072,36 +7080,6 @@
       "status": "pending",
       "attempts": 0
     },
-    "49d5a92a9ecb4f8cb4d102d0": {
-      "url": "http://guild.mmo-station.com/room/all/guild/",
-      "stamp": "20121130023847",
-      "scope": "guild.mmo-station.com/room/",
-      "kind": "page",
-      "provenance": "internal:b9aa0663b46e646446ceda8f",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0
-    },
-    "cfe5e019f9803ebe1e242277": {
-      "url": "http://guild.mmo-station.com/room/all/community/",
-      "stamp": "20121130023847",
-      "scope": "guild.mmo-station.com/room/",
-      "kind": "page",
-      "provenance": "internal:b9aa0663b46e646446ceda8f",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0
-    },
-    "751f280362bbaa1d1832d788": {
-      "url": "http://guild.mmo-station.com/room/chara/4098",
-      "stamp": "20121130023847",
-      "scope": "guild.mmo-station.com/room/",
-      "kind": "page",
-      "provenance": "internal:b9aa0663b46e646446ceda8f",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0
-    },
     "19607e045204bbcd0db66c3e": {
       "url": "http://guild.mmo-station.com/bbs/list/guest/4098",
       "stamp": "20121130023847",
@@ -7241,183 +7219,6 @@
       "priority": 25,
       "status": "pending",
       "attempts": 0
-    },
-    "ca517521db3275e6f41d0f33": {
-      "url": "http://ash.jp/~tukuyomi/style.css",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "91b42cdb70d02e7cc62fa3a9": {
-      "url": "http://ash.jp/~tukuyomi/img/back.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "3244c9730e65b630d57b021e": {
-      "url": "http://ash.jp/~tukuyomi/img/head_top.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "63539ad4d4ea110794abead0": {
-      "url": "http://ash.jp/~tukuyomi/img/back_left.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "e1998ec9b806f6fbc19b0d13": {
-      "url": "http://ash.jp/~tukuyomi/img/menu_01a.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "640d93fe935f64815939a0d9": {
-      "url": "http://ash.jp/~tukuyomi/cgi-bin/bbs/petit.cgi",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "page",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "4e66b155c47f117e58095748": {
-      "url": "http://ash.jp/~tukuyomi/img/menu_02a.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "fb440c8372d65f60dc18f93b": {
-      "url": "http://ash.jp/~tukuyomi/img/menu_03a.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "f45400e3b9befcb181d33146": {
-      "url": "http://ash.jp/~tukuyomi/img/back_img.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "3c8913487d77a96c600656ed": {
-      "url": "http://ash.jp/~tukuyomi/img/top.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "1730d2b107ecbe86e63a2f09": {
-      "url": "http://ash.jp/~tukuyomi/img/title_01.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "retry",
-      "attempts": 1,
-      "externalAsset": false,
-      "reason": "<urlopen error timed out>"
-    },
-    "86775075e722887ed8e1ccb4": {
-      "url": "http://ash.jp/~tukuyomi/img/tframe_top.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "3d7a5202c7171237aad18286": {
-      "url": "http://ash.jp/~tukuyomi/img/tframe_left.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "3dd191fda0614d441028badc": {
-      "url": "http://ash.jp/~tukuyomi/img/tframe_right.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "2855964333012fbafb8ed510": {
-      "url": "http://ash.jp/~tukuyomi/img/tframe_bottom.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "a24f887e3126bfb330e06659": {
-      "url": "http://ash.jp/~tukuyomi/img/back_foot.jpg",
-      "stamp": "20100731034441",
-      "scope": "ash.jp/",
-      "kind": "asset",
-      "provenance": "internal:ca5151f9c81b5667a103f2ea",
-      "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
     },
     "e9b7d3dbde5889b5ce0ee6ea": {
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/favicon.ico",
@@ -8568,9 +8369,10 @@
       "kind": "asset",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
     },
     "1c3b361308da0ee9bb609e0e": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-184.html",
@@ -13774,10 +13576,10 @@
       "period": "historical",
       "retainedRun": "46336687878"
     },
-    "4381087a692bf17371edf344": {
+    "f8923c966b94acff32325d0a": {
       "url": "https://blog.livedoor.jp/botnews/archives/2008-02.html",
       "stamp": "20080229",
-      "scope": "blog.livedoor.jp/botnews/",
+      "scope": "blog.livedoor.jp/botnews/archives/2008-02.html",
       "kind": "page",
       "provenance": "search:パンドラサーガ 2008 運営 ニュース",
       "priority": 2,
@@ -14656,32 +14458,21 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "b6e0fc954f122beb000dbe7c": {
+    "c610e3c81d2edc36515da101": {
       "url": "http://blog.livedoor.jp/botnews/site.css",
       "stamp": "20080413125347",
-      "scope": "blog.livedoor.jp/botnews/",
+      "scope": "blog.livedoor.jp/botnews/archives/2008-02.html",
       "kind": "asset",
       "provenance": "internal:c9f3b10deb9de84e1314733d",
       "priority": 8,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": true
     },
-    "ae94a9631d28721f2ecbb36b": {
-      "url": "http://blog.livedoor.jp/botnews/",
-      "stamp": "20080413125347",
-      "scope": "blog.livedoor.jp/botnews/",
-      "kind": "page",
-      "provenance": "internal:c9f3b10deb9de84e1314733d",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "904b9bd891659545eba1abfa": {
+    "38bdceee1fe055aaff7550b9": {
       "url": "http://image.blog.livedoor.jp/botnews/imgs/b/2/b2602931.jpg",
       "stamp": "20080413125347",
-      "scope": "blog.livedoor.jp/botnews/",
+      "scope": "blog.livedoor.jp/botnews/archives/2008-02.html",
       "kind": "asset",
       "provenance": "internal:c9f3b10deb9de84e1314733d",
       "priority": 8,
@@ -14689,10 +14480,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "aee11f05787d708d7af705d3": {
+    "c3c7626f6bb76c547ec16728": {
       "url": "http://image.blog.livedoor.jp/botnews/imgs/b/2/b2602931-s.jpg",
       "stamp": "20080413125347",
-      "scope": "blog.livedoor.jp/botnews/",
+      "scope": "blog.livedoor.jp/botnews/archives/2008-02.html",
       "kind": "asset",
       "provenance": "internal:c9f3b10deb9de84e1314733d",
       "priority": 8,
@@ -14700,10 +14491,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "aa1b589dde8ec86bb517cf44": {
+    "b82f1b800181cbcba81f9ac5": {
       "url": "http://blog.livedoor.jp/botnews/archives/64953381.html",
       "stamp": "20080413125347",
-      "scope": "blog.livedoor.jp/botnews/",
+      "scope": "blog.livedoor.jp/botnews/archives/64953381.html",
       "kind": "page",
       "provenance": "internal:c9f3b10deb9de84e1314733d",
       "priority": 15,
@@ -14711,10 +14502,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "aa42455f63c05de70de8ef5a": {
+    "33cfdeda2be77c53a9f9961e": {
       "url": "http://blog.livedoor.jp/botnews/archives/64953345.html",
       "stamp": "20080413125347",
-      "scope": "blog.livedoor.jp/botnews/",
+      "scope": "blog.livedoor.jp/botnews/archives/64953345.html",
       "kind": "page",
       "provenance": "internal:c9f3b10deb9de84e1314733d",
       "priority": 15,
@@ -14722,10 +14513,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "2a8998a591c5de2065614d81": {
+    "af5655b926421125391eb9f3": {
       "url": "http://blog.livedoor.jp/botnews/archives/64944744.html",
       "stamp": "20080413125347",
-      "scope": "blog.livedoor.jp/botnews/",
+      "scope": "blog.livedoor.jp/botnews/archives/64944744.html",
       "kind": "page",
       "provenance": "internal:c9f3b10deb9de84e1314733d",
       "priority": 15,
@@ -14733,10 +14524,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "1d9715da2acdd0291bd3f9a5": {
+    "e630e6591aa95f57e3bc6426": {
       "url": "http://blog.livedoor.jp/botnews/archives/64938217.html",
       "stamp": "20080413125347",
-      "scope": "blog.livedoor.jp/botnews/",
+      "scope": "blog.livedoor.jp/botnews/archives/64938217.html",
       "kind": "page",
       "provenance": "internal:c9f3b10deb9de84e1314733d",
       "priority": 15,
@@ -14744,10 +14535,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "1c9275de346d78a94c6922a2": {
+    "6fb8afdcfed511e0334ca607": {
       "url": "http://parts.blog.livedoor.jp/js/c.js",
       "stamp": "20080413125347",
-      "scope": "blog.livedoor.jp/botnews/",
+      "scope": "blog.livedoor.jp/botnews/archives/2008-02.html",
       "kind": "asset",
       "provenance": "internal:c9f3b10deb9de84e1314733d",
       "priority": 8,
@@ -16429,9 +16220,10 @@
       "kind": "asset",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
     },
     "94735bc78ec8d381f14cf100": {
       "url": "https://stat.ameba.jp/user_images/20150625/22/mazka-klein/5b/01/p/t02200185_0800067313347828803.png?caw=800",
@@ -17002,10 +16794,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "ae57b5762709b7bdcbb4fe4e": {
+    "b6ed017193beb8612c143b8c": {
       "url": "https://cdn-static.kakuyomu.jp/css/kakuyomu.css?19Nv1pi1DGIN",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17013,10 +16805,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "bcdbecc2d6dbdb66e241b777": {
+    "329c4b5ad183885a3f964327": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/app-256.png?eAT04G0Rt23A",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17024,10 +16816,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "2a27137954683a7e1a44c5fd": {
+    "a96ca980535a5b10ea6e2643": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-180.png?jD1Ujts_O5bh",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17035,10 +16827,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "b799315c5a9e3bf5a5bd99eb": {
+    "688bf34f63e851c3bbe17f70": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-152.png?tcQNUOKPRkaP",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17046,10 +16838,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "762e5df5ecf8cc16b5d7b8ae": {
+    "2c41d7f70089591146dcf29b": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-120.png?mh0uoEa8gNOP",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17057,10 +16849,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "4ae6c9505450d5331847c501": {
+    "20f0d9ee97ac3f6cc9e5523a": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-76.png?erVa27mMO7Yf",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17068,10 +16860,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "a59408565c4a8a9fbb09a848": {
+    "2e17b97bf43f9410213aa15d": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/ios-60.png?rlrrWzJp_nxx",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17079,10 +16871,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "d9f946ecf3fbd481458ac619": {
+    "d9d976faab9426015be80d1f": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/favicons/favicon.ico?XLwj7_gTNs6l",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17090,21 +16882,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "b5db12756e87d49bbd92b346": {
-      "url": "https://kakuyomu.jp/works/16817139556104175824",
-      "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
-      "kind": "page",
-      "provenance": "internal:7fb1da5913b1fb8b531eece2",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "abf76d153227397962cf9cae": {
+    "a8ded551448143e5a1a41dad": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/kakuyomu-logo.png?TdK0yPPPxQpL",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17112,10 +16893,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "d44d02a097069a88b98328d6": {
+    "d7e90bc6eeea7cf2d50a6517": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/kakuyomu-logo-white.png?T3ntA90tKsfr",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17123,10 +16904,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "bff9f19dcd97227ef60b8b6e": {
+    "90e72d774f3c9e004fafa663": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/kakuyomu-logo-vertical.png?4XjP-Yp1C7vk",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17134,10 +16915,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "17817982421c895c42a2896f": {
+    "e500f6ee33673ae84a28ebdc": {
       "url": "https://cdn-static.kakuyomu.jp/images/brand/kakuyomu-logo-vertical-white.png?pkO2EG0ZcKkw",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17146,10 +16927,10 @@
       "externalAsset": true,
       "reason": "<urlopen error timed out>"
     },
-    "66e43fba22e90febdde93f06": {
+    "5ae415b60fb0e00c60979efe": {
       "url": "https://kakuyomu.jp/works/16817139556104175824/episodes/16817139558170807356",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558170807356",
       "kind": "page",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 15,
@@ -17157,10 +16938,10 @@
       "attempts": 0,
       "externalAsset": false
     },
-    "7a102bbccffad93ada91c06e": {
+    "b00870c1f2f31ee57bfb012b": {
       "url": "https://cdn-static.kakuyomu.jp/images/common/twitter.svg?6HNMM7yn1Omi",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17168,10 +16949,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "eedbc3208a5dd53a04afb556": {
+    "72b3507239dee75faee03da7": {
       "url": "https://cdn-static.kakuyomu.jp/images/common/facebook.svg?HBZKEAk14_W5",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17179,10 +16960,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "9c192b3ff7d575e7f545d650": {
+    "705f91a4fa8f525240373af7": {
       "url": "https://cdn-static.kakuyomu.jp/images/common/hatena-bookmark.svg?34xd1EhI3Atx",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17190,10 +16971,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "1460cb4ac1076fe6f73d6d00": {
+    "7334bed4953efcdffcb0413a": {
       "url": "https://cdn-static.kakuyomu.jp/js/gift.bundle.js?VLjcpoAMg6SN",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17202,10 +16983,10 @@
       "externalAsset": true,
       "reason": "<urlopen error timed out>"
     },
-    "c31a43700abcbf84893aa065": {
+    "668757b613bb176ea5d46357": {
       "url": "https://cdn-static.kakuyomu.jp/images/common/app-store-badge.svg?jAhXGigHvs2D",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17213,10 +16994,10 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "547d33ffaa7dc5f7e2fe235e": {
+    "511eb47bec7da9d13e805fdd": {
       "url": "https://cdn-static.kakuyomu.jp/images/common/google-play-badge.svg?ASMXdeUGELZu",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -17224,32 +17005,22 @@
       "attempts": 0,
       "externalAsset": true
     },
-    "2aca5133a43047fe31f316ce": {
-      "url": "https://kakuyomu.jp/works/16817139556104175824/reviews",
-      "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
-      "kind": "page",
-      "provenance": "internal:7fb1da5913b1fb8b531eece2",
-      "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
-    },
-    "694630336c21eaa3f278ee28": {
+    "03814401f4414cf80665420b": {
       "url": "https://cdn-static.kakuyomu.jp/js/kakuyomu.js?gpida_3zT0sG",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
     },
-    "bd31653a3fe75a2cf912be2c": {
+    "f2d3c8588c0bf009f229d8ea": {
       "url": "https://b.st-hatena.com/js/bookmark_button.js",
       "stamp": "20220912221159",
-      "scope": "kakuyomu.jp/works/16817139556104175824/",
+      "scope": "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
       "kind": "asset",
       "provenance": "internal:7fb1da5913b1fb8b531eece2",
       "priority": 8,
@@ -18678,6 +18449,2726 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false
+    },
+    "3f5894a10e23799c5cb67390": {
+      "url": "https://seesaawiki.jp/w/caster5mg2007/bbs/17688/",
+      "stamp": "20101128",
+      "scope": "seesaawiki.jp/w/caster5mg2007/",
+      "kind": "page",
+      "provenance": "registry:445",
+      "priority": 4,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
+    },
+    "b9e880fb307dfbe4138d1a31": {
+      "url": "https://www.4gamer.net/games/042/G004203/20090416008/",
+      "stamp": "20090416",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "search:パンドラサーガ 最強クラン 決定戦 インタビュー",
+      "priority": 2,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://www.4gamer.net/games/042/G004203/20090416008/",
+      "capture": "20090419161111",
+      "format": "html",
+      "bytes": 100097,
+      "sha256": "c596b8af024013f09b543ee36013d5f6648782f638a00ceb5a9a70b9b2474163",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46340213516"
+    },
+    "9336b5fd5c19626de26adf0d": {
+      "url": "https://www.inside-games.jp/article/2007/12/10/25626.html",
+      "stamp": "20071210",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "page",
+      "provenance": "search:パンドラサーガ クローズドβ 2次職 鍛錬",
+      "priority": 2,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://www.inside-games.jp/article/2007/12/10/25626.html",
+      "capture": "20091223210518",
+      "format": "html",
+      "bytes": 42220,
+      "sha256": "091d7c94cf5f77f4030ab1a9a7be2ca2e306add60472f063372be1ea120fea67",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46340213516"
+    },
+    "c1707fbc82c3cc43f304027e": {
+      "url": "https://game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "stamp": "20090918",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "page",
+      "provenance": "search:パンドラサーガ 2009 アップデート レポート",
+      "priority": 2,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "capture": "20170808045725",
+      "format": "html",
+      "bytes": 126078,
+      "sha256": "1a3d328d9efca18cb67d0cda9cfd4529b3ba9a1d3f096c66702fde8df389eafd",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46340213516"
+    },
+    "e3655517fa811868c3e04de4": {
+      "url": "https://game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "stamp": "20081031",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "page",
+      "provenance": "search:パンドラサーガ 2008 アップデート レポート",
+      "priority": 2,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "capture": "20081211172432",
+      "format": "html",
+      "bytes": 66571,
+      "sha256": "aa21ce1eebba780b7dba485c141a8d0ca5bf00354c55209112597185a33f1258",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46340213516"
+    },
+    "97a8ee994a18f0ee8c576348": {
+      "url": "http://www.inside-games.jp/base/scripts/javascript.js",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "120535f93f0652216b559ebe": {
+      "url": "http://www.inside-games.jp/base/images/header_logo.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "d2d89985a8a62d7281c3715b": {
+      "url": "http://uac.advertising.com/wrapper/aceUAC.js",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "64f1cb700fd15b21f4772cb6": {
+      "url": "http://www.inside-games.jp/base/images/navi_main00.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "35680ce6c90fddf42a1b61bf": {
+      "url": "http://www.inside-games.jp/base/images/navi_main01.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "da6b8de04df71a00a91e98ee": {
+      "url": "http://www.inside-games.jp/base/images/navi_main02.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6fb08b366ec45d85b7dde623": {
+      "url": "http://www.inside-games.jp/base/images/navi_main04.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "502905062c50a2d19003d1ad": {
+      "url": "http://www.inside-games.jp/base/images/navi_main05.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "250c7e7c7c2e0dacd25ae88e": {
+      "url": "http://www.inside-games.jp/base/images/navi_main06.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e529cecb9d5dd6b150b884f9": {
+      "url": "http://www.inside-games.jp/base/images/navi_main07.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "eb1e9ff794f201679153e9cc": {
+      "url": "http://www.inside-games.jp/base/images/navi_main08.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4bad6cce4ac30503567ed3f1": {
+      "url": "http://www.inside-games.jp/base/images/navi_main09.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c3db9c8f84efae356affcac6": {
+      "url": "http://www.inside-games.jp/base/images/function_search_title.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6202985670c0a0b8c99d23d2": {
+      "url": "http://www.inside-games.jp/base/images/function_rss_icon.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5d95554247501b6339c7b559": {
+      "url": "http://i.yimg.jp/images/sicons/ybm16.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "574709633c8430d56ecee375": {
+      "url": "http://www.inside-games.jp/base/images/article_hatena.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6334d5f1c5751d12acebd74f": {
+      "url": "http://www.inside-games.jp/base/images/bukumatch_16x16.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0cde6494df72c778f658d895": {
+      "url": "http://parts.blog.livedoor.jp/img/cmn/clip_16_16_w.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://parts.blog.livedoor.jp/img/cmn/clip_16_16_w.gif",
+      "capture": "20100205131503",
+      "format": "image",
+      "bytes": 391,
+      "sha256": "f8f9959e4f7ba55f057b974afd57bed9877b705ea03e4d3462954ed21025a3a3",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46340213516"
+    },
+    "e03f274d85b45f5eb181d6df": {
+      "url": "http://www.inside-games.jp/base/images/article_delicious.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d506d53b7b843ab3ea1434fe": {
+      "url": "http://www.inside-games.jp/base/images/twitter_80x16.jpg",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b5abfe576a6369bf4e34617c": {
+      "url": "http://www.inside-games.jp/base/images/page_left_title04.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "044604de65d29db5ebb0dfb3": {
+      "url": "http://www.inside-games.jp/imgs/thumbnail/28921.jpg",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "26bf95f6ba8cb976b30865c9": {
+      "url": "http://www.inside-games.jp/imgs/list/22326.jpg",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6f5186257fd52ff0f7ff1dd3": {
+      "url": "http://www.inside-games.jp/imgs/list/22268.jpg",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c7d291545414de19df2b9c6a": {
+      "url": "http://www.inside-games.jp/images/rank.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a5e2dbb560da1af3c25ae01c": {
+      "url": "http://www.inside-games.jp/images/game.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b0dfcce7c60657b4668ec5e3": {
+      "url": "http://www.inside-games.jp/images/wish.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b3a0c499d7512b4e5b0c57d1": {
+      "url": "http://www.inside-games.jp/base/images/footer_logo.gif",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6e28d7af66003b6d29f0ef76": {
+      "url": "http://img.ak.impact-ad.jp/imd/bta_both.js",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c87d4845735a042c5ff3dfc0": {
+      "url": "http://f1.nakanohito.jp/lit/index.js",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/article/2007/12/10/25626.html",
+      "kind": "asset",
+      "provenance": "internal:b23a05f830dd6658953d886e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8de19d74c402104f8116f8a7": {
+      "url": "http://www.inside-games.jp/game/img/13351/28921.html",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/game/img/13351/28921.html",
+      "kind": "page",
+      "provenance": "link:b23a05f830dd6658953d886e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b2a47c9a6808bfafbdb6fe13": {
+      "url": "http://www.inside-games.jp/game/13351.html",
+      "stamp": "20091223210518",
+      "scope": "www.inside-games.jp/game/13351.html",
+      "kind": "page",
+      "provenance": "link:b23a05f830dd6658953d886e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dd432ddec82d43f45e1db09b": {
+      "url": "http://www.4gamer.net/image/button_leftmenu_yahoo.gif",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "807252f526f8fc305ac078e1": {
+      "url": "http://www.4gamer.net/games/005/G000546/20090327067/TN/001.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "95e05283a854bc70c1b35f9e": {
+      "url": "http://www.4gamer.net/games/080/G008001/20090319002/TN/001.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b6791b7a6b22feb68e0a0a2b": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090326045/",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "43020cee1b6b80294ff3a1a6": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=007",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2fc7d04ebcfc6eb6301501ba": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/007.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2a5bd3f431c3a4d95c2a899a": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/002.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b4b4662a7fc8f0c83f0d2a3e": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=008",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "da2dbe3a1938d6b78128064e": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/008.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9154d1e89cb717656aae5cf2": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/003.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2fa5ecbc6f01f206f0762a72": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=009",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "134964a0f3cff6d976a3b60e": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/009.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "374bb0ff40c4158b960d95f0": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=010",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "26b432c58f2c669606595e95": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/010.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9161bb369cb41ed26c8e7bf3": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=011",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d5f785d45d36b411d67d8b55": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/011.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cfe5c169bca082a4d0b160dd": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=012",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "303d5c42023711ebc1d0442e": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/012.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9def71e6dbad4e4ca4e70cec": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=013",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "daecac4f7e3199f1e5d66693": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/013.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5e1fe64592c9b7806887b715": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/004.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "dcf00b67a9cc8335917cd4a1": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=014",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4a32300777b956629ca33a67": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/014.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "56e54324fda12a1a35b5d27a": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=015",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "page",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d46454ab91f5dc35c9ac9315": {
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/TN/015.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "41dd097bcb4332bf3dfc19ad": {
+      "url": "http://www.4gamer.net/image/button_affiliate_yahoo.gif",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "152c98ce51108d74b31cbafa": {
+      "url": "http://www.4gamer.net/games/040/G004099/20090418003/TN/018.gif",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://www.4gamer.net/games/040/G004099/20090418003/TN/018.gif",
+      "capture": "20210922153740",
+      "format": "image",
+      "bytes": 10852,
+      "sha256": "126c23ab4615e1d340547bbe321666c85dcf5d67dff921ad069a1489c1a02a23",
+      "retained": true,
+      "period": "post-service-capture",
+      "retainedRun": "46340213516"
+    },
+    "178296c4d8ea609e488587c5": {
+      "url": "http://www.4gamer.net/games/036/G003691/20090417015/TN/001.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "91461b3214639c4a364bb59c": {
+      "url": "http://www.4gamer.net/games/050/G005019/20090416057/TN/021.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "159bcb5b830f9bbe46a8014b": {
+      "url": "http://www.4gamer.net/games/040/G004096/20090415039/TN/020.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://www.4gamer.net/games/040/G004096/20090415039/TN/020.jpg",
+      "capture": "20110729195517",
+      "format": "image",
+      "bytes": 4403,
+      "sha256": "7f6ea3736b46cf713e945300e4d1f35349cebf729d0accd23d5aa2ee376be713",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46340213516"
+    },
+    "5c13aaa762c6d81370ddb051": {
+      "url": "http://www.4gamer.net/games/072/G007207/20090416063/TN/043.jpg",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e66c02ff97c8958705e37650": {
+      "url": "http://www.4gamer.net/games/024/G002426/20090414009/TN/001.gif",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2cadaf97c0cf6e0d8170e380": {
+      "url": "http://www.4gamer.net/games/023/G002336/20090410070/TN/001.gif",
+      "stamp": "20090419161111",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "internal:26674b9eea3a87e05278bf80",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9ef78469cd2f98e07c25950e": {
+      "url": "https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b2cfe92ac9707dc2abff462c": {
+      "url": "http://game.watch.impress.co.jp/css/gmw/p02/article.css?v=20170713",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f13ca4d43fe3d05b7e1ab0e4": {
+      "url": "http://d-cache.microad.jp/js/td_iw_access.js",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "609ee8b6e87e9efab4dd1c60": {
+      "url": "http://cdn.cxense.com/cx.js",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9d94c69a31e69a028b61b0b8": {
+      "url": "http://www.googletagservices.com/tag/js/gpt.js",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ab3e0d4f8dfcde11529689d6": {
+      "url": "http://game.watch.impress.co.jp/include/auto/watch/js/cx-scrolldepth.js",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "96d2d801e24fd365e1349b90": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/headline.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1101d93e5f11747bd8780b61": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/clw.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "af65983754f93217417837f0": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/pcw.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "03eaee26646c7065c9c9314d": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/dcw.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "1ceaf0f0565ede75fbe9110f": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/ah.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e9bbb86b0623f74a680f33d6": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/avw.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "155c4f9458481918f21cb5f8": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/gmw.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/gmw.20161117.svg",
+      "capture": "20170807111918",
+      "format": "svg-inert",
+      "bytes": 4723,
+      "sha256": "afb5a55faec1a65400043fd00d9ba5e781bf15dc39d6176341f751adf32d6a2d",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46340213516"
+    },
+    "3294afc28d2958c586008850": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/ktw.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2e5701f71bad4f69a8ec63a7": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/iw.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2d694472b9ed84eebcad00c1": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/wf.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c508f8109d446fb4cc450244": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/kdw.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "78161b2c132ef8b684fe888d": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/car.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "fd26be7425e966dbed84ec61": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/trw.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4484cbf95a8e1a1ef359a8b6": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/video.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3b296ad6cfa270845087e617": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/ntp.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "437928d62b47ee46d7c90ef0": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/sng.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f6fc334a66515be6d40f115e": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/dkr.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4b8c20b687e0ee113fb9af16": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/grf.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "42377c5a2a3e21c04fc6a32a": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/qfr.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d6a578e038196606ca6a1cc9": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/vr.20161117.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5d124998fe750ce72849abf7": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/drone.20170419.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4720f47afe79ece68002be47": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/kodomo_it.20170419.svg",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d006479aaa4d3c6a7abe3689": {
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/icon/loading.png",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ef174cf7f2fcd2a97e799273": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogs01.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2be4c4110002ba9285429d84": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu229.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d6504135a813b6ad0413f14e": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu227.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4c6feef3967c78b3446a0472": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu230.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "86a9e48ce1fe468723499a84": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu004.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "fd4debd037d46c1555dcf3c9": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu028.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d8497905ee7220af00fcc7de": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu013.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "dd372d0e21d2d6ebedb15a90": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu029.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "aa275ed6e0abda1b0173c0fb": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu224.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e5265000feb5a5b4e496bfd2": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu117.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e809f55c9d094dedcd874d96": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu201.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "89068b5c4df204f28c838b39": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu210.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c4fa0a3eee0f8b1b0a411be5": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu213.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0494c5bd9064355405aed697": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu047.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "HTTP Error 404: NOT FOUND"
+    },
+    "a7031079dbf5191f12de8b2e": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu220.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7426785910edd5b4eaa81b21": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu221.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "aae7edc3ae4ddb6a739a9f95": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu139.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b3c6197b9b955b667bbc0866": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu185.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "125e5b3a872f68f29b2a0737": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu065.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "HTTP Error 404: NOT FOUND"
+    },
+    "1612440658e51ce5845d097c": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu172.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "bbcf3dcb02e0620c6d937f73": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu223.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "311c1e55593452e6d8503a11": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu209.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "aec77f8928fbdbd51371ba29": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu069.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6d3244899e105f76b0aa2447": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu184.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3dc18c44987dc1527a86c796": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu148.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3c58eaed8af0dfaa394caad6": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu077.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "31164ca32407ffff7b48abbd": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu003.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "55c0d2ce1acb17c24cc57df4": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu133.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4e28b8a99e49807842f34e4f": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu078.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "00812badd2cbf6f9ded2e33c": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu079.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "HTTP Error 404: NOT FOUND"
+    },
+    "57cb64ffb86b3df4957e5d05": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu155.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f7b1bbeef10c1fb6fcd8c728": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu173.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4419daf610711e334d98f128": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu142.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6c2849817fc45468c4835c1e": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu135.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f4420187422adb0ead3ef3b5": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu054.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e5b2414b6d622e83e2fff461": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu085.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "57160e7eafaeab70b8bf3e02": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu174.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1c5d10a61fb9b3229a6ca5a1": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu088.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c859fb1f8513c22c525b9d82": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu207.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d811b372bd62745827aa482b": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu136.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "66de53b1ead1c60ce50dc4b0": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu180.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "11926d3bf6d0c4412e307df9": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu116.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "63a50639e9cbd4f6e48e4629": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu187.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1d0a02464a571270e466f212": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu120.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "44524385ad458cff92739515": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu045.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0285cd9fff3a1cc8cb035d5d": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu216.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "b867e742b37e7e5ea0c64fe7": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu100.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "101092cf3c13473e827fb365": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu102.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "HTTP Error 404: NOT FOUND"
+    },
+    "19015033af6416b08cb915ae": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu219.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5e3996a7b820d94c51b26305": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu099.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f45b7526d40b4b695c0f461c": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu108.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "be8eb3a3ba9280e645d7136e": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu199.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "00c3d5b4bbc407e0ec8bc280": {
+      "url": "http://game.watch.impress.co.jp/img/gmw/docs/316/732/ogu197.gif",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "20fe934ef18ac8ab1e7f2778": {
+      "url": "http://widgets.outbrain.com/outbrain.js",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1fc88cd783940a0e51f9c604": {
+      "url": "http://yads.c.yimg.jp/js/yads-async.js",
+      "stamp": "20170808045725",
+      "scope": "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
+      "kind": "asset",
+      "provenance": "internal:13453b501505560f8eb265af",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "419bda94b3cf98e4b5148bf0": {
+      "url": "http://g2.hangame.co.jp/community/noticebbs.nhn?m=read&gameid=G2_NOTICE&docid=706131",
+      "stamp": "20170808045725",
+      "scope": "g2.hangame.co.jp/",
+      "kind": "page",
+      "provenance": "link:13453b501505560f8eb265af",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ad953723330172dd9f7355ec": {
+      "url": "http://game.watch.impress.co.jp/gif/gamelogo.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "15db901bd94a04b38bc2e9f6": {
+      "url": "http://game.watch.impress.co.jp/gif/clear.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "6d86ca5f29cde4c5bcc281bd": {
+      "url": "http://game.watch.impress.co.jp/docs/20081031/ogs01.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3f8a014d51c00b7ccf3d7872": {
+      "url": "http://game.watch.impress.co.jp/docs/20081031/ogs02.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0ea48a3179e17be6a5c6fb0a": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu126.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu126.gif",
+      "capture": "20141213004155",
+      "format": "image",
+      "bytes": 15876,
+      "sha256": "68d4d47b04d127de8333a3e4b6ae9a44abbe12d5766c905a00977b3277144f62",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46340213516"
+    },
+    "2997098c0d3a6e82eadaade6": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu192.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "91938b7103ee9d0c735bcb99": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu190.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7954c82660d63eb7bc80a871": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu139.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f74576055ef7f0cb50ec43fe": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu184.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "81d6b6bde8a9e6065c78612e": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu191.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "85dede9e1da4a74c47993df5": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu155.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3cec9b4d3653863e516fabe5": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu173.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2ab3f6662f283686fb47d65f": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu180.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "fbc53a0b86322f100cf3a984": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu164.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f3e344b526daa747bb23a02a": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu182.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "dff383dedc56f46642af0d87": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu186.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6aa9a7dc925e65db57d18cb6": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu004.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4a8101e95a6ef17f4bdf9af9": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu028.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "91a6275c50bac5177c85ac18": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu029.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8040c990271cae24b19b24f6": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu036.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b88dc28da8015ce07d39f815": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu166.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9662b0e0bce93bc8ea1e9e0a": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu047.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "59eb42c01904de324e1b1ce0": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu168.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e7c1177785deef99dae7a9d9": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu064.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ee462ed117a640d457b4df89": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu122.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "481704638e4f60081b0d5c8e": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu007.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9ee2a95fc2d577c8d02650ff": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu069.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "73b2e85a6fa7ed6414d071fb": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu043.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7d3dff4cfca3fdc4b0f17028": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu071.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5b1601b21b9cc41648e5dd81": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu073.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4a8ffd720b135b8a7fd61c35": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu076.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "812025a14c41003c2527819f": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu044.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5c55d06dbed4016259c5e387": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu079.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f85e373d3608aa135cfc5163": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu080.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4676d36f1d80f195ccaf5686": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu010.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3d8b5370d5d59482ccc1c443": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu135.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "38c000a7e145037c28ad0a9c": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu141.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5c98c58772fa47ef6b55baa3": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu046.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e5bd0264b07f5a983e2bcab6": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu176.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0ef60b888f0bcbaacb36a31e": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu149.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "b504a14fa3117003afd9f1e2": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu181.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e899600bf25b8caebe8298e5": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu157.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c3f166f56e2ce4a6ee85adb9": {
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu051.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a3b617d2f63f43f07f721e0f": {
+      "url": "http://pc.watch.impress.co.jp/header/spacer/clear.gif",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ed3f4575a693f9267b8f2c3d": {
+      "url": "http://img.ij.impact-ad.jp/bta/p/IT.IMPRESS.js",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "asset",
+      "provenance": "internal:144737ac6b5c4560cbf4158e",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d48f844e72591bf493ebf0ba": {
+      "url": "http://www.aeria.jp/",
+      "stamp": "20081211172432",
+      "scope": "www.aeria.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "81db504e9b1ba322c9c046d6": {
+      "url": "http://www.imazic.com/",
+      "stamp": "20081211172432",
+      "scope": "www.imazic.com/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "68a5e80534fd14e628a76ec6": {
+      "url": "http://sephiroth.aeriagames.jp/",
+      "stamp": "20081211172432",
+      "scope": "sephiroth.aeriagames.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0a1b59077dabb544a9a3bf45": {
+      "url": "http://www.nexon.co.jp/",
+      "stamp": "20081211172432",
+      "scope": "www.nexon.co.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e6bba1980888509db5026729": {
+      "url": "http://www.ndoors.com/eng/",
+      "stamp": "20081211172432",
+      "scope": "www.ndoors.com/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f3c44784410682ca14e00c0b": {
+      "url": "http://atlantica.nexon.co.jp/",
+      "stamp": "20081211172432",
+      "scope": "atlantica.nexon.co.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a7f5398a361bd90a2ec2ad0e": {
+      "url": "http://game.watch.impress.co.jp/docs/20081016/atla.htm",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081016/atla.htm",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b66ba8424cc8ddb3595fe6e5": {
+      "url": "http://www.gamania.co.jp/",
+      "stamp": "20081211172432",
+      "scope": "www.gamania.co.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b07b8bcd268f04fd590c883f": {
+      "url": "http://bs.gamania.co.jp/",
+      "stamp": "20081211172432",
+      "scope": "bs.gamania.co.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4feb2a38e9cb2c1aba97e720": {
+      "url": "http://game.watch.impress.co.jp/docs/20080311/bshadow.htm",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20080311/bshadow.htm",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b217a9e736f1fe78d0cd1b01": {
+      "url": "http://bs.gamania.co.jp/news/event.asp?id=19750&pg=1",
+      "stamp": "20081211172432",
+      "scope": "bs.gamania.co.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0a27c9f918fc1c6051be8eee": {
+      "url": "http://www.qentertainment.com/",
+      "stamp": "20081211172432",
+      "scope": "www.qentertainment.com/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "afe2f4960bbee8eeaf729163": {
+      "url": "http://www.uj.com.tw/uj/index.aspx",
+      "stamp": "20081211172432",
+      "scope": "www.uj.com.tw/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ca9c7a12db953a7bd7d6d7f9": {
+      "url": "http://www.angelloveonline.jp/",
+      "stamp": "20081211172432",
+      "scope": "www.angelloveonline.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a90cbc6c3f223115c3b2dec0": {
+      "url": "http://www.angelloveonline.jp/information/info.php?Num=757",
+      "stamp": "20081211172432",
+      "scope": "www.angelloveonline.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5cd9d74fb40b5a2e91224e72": {
+      "url": "http://www.gameon.co.jp/",
+      "stamp": "20081211172432",
+      "scope": "www.gameon.co.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2fa968cc39d2bcf5434bfcb0": {
+      "url": "http://www.lizardinteractive.com/",
+      "stamp": "20081211172432",
+      "scope": "www.lizardinteractive.com/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2e1a3a429fd0b0015ee560bf": {
+      "url": "http://www.cronous.jp/",
+      "stamp": "20081211172432",
+      "scope": "www.cronous.jp/",
+      "kind": "page",
+      "provenance": "link:144737ac6b5c4560cbf4158e",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "16522013daaa825365075c15": {
+      "url": "http://blog-imgs-66.fc2.com/p/o/p/poporu24/css/e3ea3.css",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "HTTP Error 404: NOT FOUND"
+    },
+    "dd40cf3efb74b1a203fb78bf": {
+      "url": "https://static.fc2.com/css_cn/common/headbar/120710style.css",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "86bf6eebc5e69bb743a704c9": {
+      "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a8e7f59040f870795f5d59fd": {
+      "url": "http://poporu24.blog13.fc2.com/blog-entry-4.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "15bcc8369dd0ce632e5bb816": {
+      "url": "http://static.fc2.com/css/blog/entry_adult.css",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "238d8e40523c13e0cc22f43f": {
+      "url": "http://imp-adedge.i-mobile.co.jp/script/imp_spot_define.js?20160817",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7eea85ae3f3f4798fc7d8744": {
+      "url": "http://poporu24.blog13.fc2.com/blog-category-1.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "84684ae6fdbd493c1cb35304": {
+      "url": "http://poporu24.blog13.fc2.com/blog-entry-3.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1b4a4e674716e07cee49209b": {
+      "url": "http://poporu24.blog13.fc2.com/blog-entry-2.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "36cbfda890435d46a3581b10": {
+      "url": "http://poporu24.blog13.fc2.com/blog-entry-1.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2e7a250c19e8995537e75901": {
+      "url": "https://blog-imgs-46.fc2.com/p/o/p/poporu24/pnd_20131215_013500s.png",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6e024813d2db2fb1e6dd6456": {
+      "url": "http://poporu24.blog13.fc2.com/blog-date-201410.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "98590a72a725ac89334f37c6": {
+      "url": "http://poporu24.blog13.fc2.com/blog-date-201409.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b8221904e7de3521f8cefa94": {
+      "url": "http://poporu24.blog13.fc2.com/blog-date-201403.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "24357affef359ebf2520c110": {
+      "url": "http://poporu24.blog13.fc2.com/blog-category-0.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0ac69d875ba877f6ce1a4e15": {
+      "url": "http://poporu24.blog13.fc2.com/blog-category-2.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d968e0d4e785135c05a9e106": {
+      "url": "http://poporu24.blog13.fc2.com/blog-category-3.html",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b1485b983011a6bfb42027fa": {
+      "url": "http://poporu24.blog13.fc2.com/?mode=friends",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "303d6330be28666f2f25f65f": {
+      "url": "https://blog-imgs-35.fc2.com/p/o/p/poporu24/499c0c00.jpg",
+      "stamp": "20190806133603",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:0f0b38610d01fff4aa6122f9",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "32eadedaa59733fbd7ac167e": {
+      "url": "http://blog.livedoor.jp/botnews/archives/2008-02.html",
+      "stamp": "20080413125347",
+      "scope": "blog.livedoor.jp/botnews/archives/2008-02.html",
+      "kind": "page",
+      "provenance": "cdx:blog.livedoor.jp/botnews/archives/2008-02.html",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cf5fd606f20744b3cf19ee3e": {
+      "url": "http://game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "stamp": "20081211172432",
+      "scope": "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "kind": "page",
+      "provenance": "cdx:game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "priority": 18,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
     }
   },
   "index": {
@@ -18735,10 +21226,6 @@
       "attempts": 1,
       "error": "<urlopen error timed out>"
     },
-    "ash.jp/": {
-      "attempts": 1,
-      "error": "The read operation timed out"
-    },
     "azolt.blog10.fc2.com/": {
       "attempts": 1,
       "error": "<urlopen error timed out>"
@@ -18751,15 +21238,7 @@
       "attempts": 1,
       "error": "<urlopen error timed out>"
     },
-    "blog.livedoor.jp/mmo_matome/": {
-      "attempts": 1,
-      "error": "<urlopen error timed out>"
-    },
     "blog.livedoor.jp/ryu06online/": {
-      "attempts": 1,
-      "error": "<urlopen error timed out>"
-    },
-    "blog.livedoor.jp/botnews/": {
       "attempts": 1,
       "error": "<urlopen error timed out>"
     },
@@ -18818,37 +21297,52 @@
     "eritto.blog.fc2.com/": {
       "attempts": 1,
       "error": "The read operation timed out"
+    },
+    "blog.livedoor.jp/botnews/archives/2008-02.html": {
+      "attempts": 1,
+      "cursor": null,
+      "complete": true,
+      "rows": 1
+    },
+    "game.watch.impress.co.jp/docs/20081031/on1031.htm": {
+      "attempts": 1,
+      "cursor": null,
+      "complete": true,
+      "rows": 1
     }
   },
   "verifiedScopes": [
     "1st.geocities.jp/hp_peacemaker/",
     "ameblo.jp/mazka-klein/",
     "ameblo.jp/psdk/",
-    "ash.jp/",
     "ash.jp/~tukuyomi/",
-    "blog.livedoor.jp/botnews/",
+    "blog.livedoor.jp/botnews/archives/2008-02.html",
     "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
     "feireng.blog.fc2.com/",
+    "game.watch.impress.co.jp/docs/20081031/on1031.htm",
+    "game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
     "gccs7051.blog49.fc2.com/",
-    "guild.mmo-station.com/room/",
+    "guild.mmo-station.com/room/4098/",
     "highlander.sokushinbutsu.com/",
     "iktusn0124.web.fc2.com/",
-    "kakuyomu.jp/works/16817139556104175824/",
+    "kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
     "mmofan.blog39.fc2.com/",
     "mmosansaku.blog.fc2.com/",
     "pandorasaga.blog.jp/",
     "pandorasaga.com/",
     "peacemaker33.blog.fc2.com/",
+    "poporu24.blog13.fc2.com/",
     "rainac.blog136.fc2.com/",
     "sassimasen.blog43.fc2.com/",
     "slmoon.blog21.fc2.com/",
     "snkkkkk.blog15.fc2.com/",
     "www.4gamer.net/games/042/G004203/",
+    "www.inside-games.jp/article/2007/12/10/25626.html",
     "zenosan.blog9.fc2.com/"
   ],
   "privateTargets": [],
   "lastIndexResult": {
-    "attempted": 5,
-    "succeeded": 0
+    "attempted": 2,
+    "succeeded": 2
   }
 }

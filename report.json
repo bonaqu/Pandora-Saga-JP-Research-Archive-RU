@@ -5,105 +5,145 @@
     "indexes": 0
   },
   "privateRemoved": 0,
+  "scopeMigration": {
+    "moved": 54,
+    "removed": 6,
+    "resetIndexes": 3
+  },
   "requests": 45,
   "availabilityChecks": 5,
-  "availabilityHits": 3,
+  "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 1574,
-  "queueAfter": 1700,
+  "queueBefore": 1682,
+  "queueAfter": 1916,
   "statusCounts": {
-    "accepted": 57,
-    "retry": 147,
-    "pending": 1493,
+    "accepted": 67,
+    "retry": 166,
+    "pending": 1680,
     "rejected-topic": 1,
     "rejected-language": 2
   },
   "acceptedThisRun": {
-    "html": 3,
-    "image": 3,
-    "script": 1
+    "html": 5,
+    "image": 4,
+    "svg-inert": 1
   },
-  "cleanPages": 3,
-  "verifiedScopes": 24,
-  "cdxComplete": 1,
-  "cdxChecked": 34,
+  "cleanPages": 5,
+  "verifiedScopes": 27,
+  "cdxComplete": 3,
+  "cdxChecked": 33,
   "cleanup": [
     {
-      "site": "feireng.blog.fc2.com--63531915",
+      "site": "game.watch.impress.co.jp-docs-20081031-on1031.htm-d4a23b39",
       "status": "cleaned",
       "pages": 1,
       "files": 2,
       "generation": "clean"
     },
     {
-      "site": "pandorasaga.blog.jp--a1650c45",
+      "site": "game.watch.impress.co.jp-docs-updateinfo-online-316732.html-35f3ce03",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
       "generation": "clean"
     },
     {
-      "site": "zenosan.blog9.fc2.com--3c667835",
+      "site": "poporu24.blog13.fc2.com--fb48f66d",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "www.4gamer.net-games-042-G004203--1897d4da",
       "status": "cleaned",
       "pages": 1,
       "files": 3,
+      "generation": "clean"
+    },
+    {
+      "site": "www.inside-games.jp-article-2007-12-10-25626.html-0c628407",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 2,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://pandorasaga.blog.jp/",
+      "url": "https://www.inside-games.jp/article/2007/12/10/25626.html",
       "format": "html",
-      "capture": "20140812234542",
-      "sha256": "2e58b6bbf8335c2dc510e00c3455f74dfa52adf01777976e9f86744f4b4a3dbf",
-      "bytes": 37078
+      "capture": "20091223210518",
+      "sha256": "091d7c94cf5f77f4030ab1a9a7be2ca2e306add60472f063372be1ea120fea67",
+      "bytes": 42220
     },
     {
-      "url": "http://feireng.blog.fc2.com/",
+      "url": "https://www.4gamer.net/games/042/G004203/20090416008/",
       "format": "html",
-      "capture": "20140804015849",
-      "sha256": "4736717a086207507bcc56f2e08bec02bd27f8051783c3e6b34b7f816f695129",
-      "bytes": 27498
+      "capture": "20090419161111",
+      "sha256": "c596b8af024013f09b543ee36013d5f6648782f638a00ceb5a9a70b9b2474163",
+      "bytes": 100097
     },
     {
-      "url": "http://zenosan.blog9.fc2.com/",
+      "url": "https://game.watch.impress.co.jp/docs/updateinfo/online/316732.html",
       "format": "html",
-      "capture": "20140804012153",
-      "sha256": "f7dd42c535102fb9abba37fb9e4033aad1a602eaddf38808529537391fc599e4",
-      "bytes": 42965
+      "capture": "20170808045725",
+      "sha256": "1a3d328d9efca18cb67d0cda9cfd4529b3ba9a1d3f096c66702fde8df389eafd",
+      "bytes": 126078
     },
     {
-      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/xxxs.jpg",
+      "url": "https://game.watch.impress.co.jp/docs/20081031/on1031.htm",
+      "format": "html",
+      "capture": "20081211172432",
+      "sha256": "aa21ce1eebba780b7dba485c141a8d0ca5bf00354c55209112597185a33f1258",
+      "bytes": 66571
+    },
+    {
+      "url": "http://poporu24.blog13.fc2.com/",
+      "format": "html",
+      "capture": "20190806133603",
+      "sha256": "33b277b0ac99e0948847202cbff476bf4caf5a0ce9d7539984913d2a8696f522",
+      "bytes": 31133
+    },
+    {
+      "url": "http://parts.blog.livedoor.jp/img/cmn/clip_16_16_w.gif",
       "format": "image",
-      "capture": "20140901102737",
-      "sha256": "ced5a529d7e2270663d6c79424c571e2b1db97b8f1a3b97580385f1661ac8ba5",
-      "bytes": 3257
+      "capture": "20100205131503",
+      "sha256": "f8f9959e4f7ba55f057b974afd57bed9877b705ea03e4d3462954ed21025a3a3",
+      "bytes": 391
     },
     {
-      "url": "http://blog-imgs-61.fc2.com/t/e/s/test0006/fc2_bottom_bnr_close.png",
+      "url": "http://game.watch.impress.co.jp/docs/backno/rensai/ogu/ogu126.gif",
       "format": "image",
-      "capture": "20140804021930",
-      "sha256": "5b20a3e55eda8ed582681eb9a05069aaaf5da9c12d9b9d6769cfc05ebb539993",
-      "bytes": 429
+      "capture": "20141213004155",
+      "sha256": "68d4d47b04d127de8333a3e4b6ae9a44abbe12d5766c905a00977b3277144f62",
+      "bytes": 15876
     },
     {
-      "url": "http://blog-imgs-66.fc2.com/z/e/n/zenosan/2014030817453669fs.jpg",
+      "url": "http://www.4gamer.net/games/040/G004099/20090418003/TN/018.gif",
       "format": "image",
-      "capture": "20140901091316",
-      "sha256": "34468d70e9908c63e43b84270b0f2c125c2d9218889fbad37cde714a87a1ec37",
-      "bytes": 29244
+      "capture": "20210922153740",
+      "sha256": "126c23ab4615e1d340547bbe321666c85dcf5d67dff921ad069a1489c1a02a23",
+      "bytes": 10852
     },
     {
-      "url": "http://static.fc2.com/js/blog/ad_ref.js?20121115",
-      "format": "script",
-      "capture": "20140804021922",
-      "sha256": "e1156155a3ebefa4308df4dfbac8ad51c6a91196ff88c777daff52c2bcc2cbf6",
-      "bytes": 3649
+      "url": "http://game.watch.impress.co.jp/img/watch/parts/g-nav/gmw.20161117.svg",
+      "format": "svg-inert",
+      "capture": "20170807111918",
+      "sha256": "afb5a55faec1a65400043fd00d9ba5e781bf15dc39d6176341f751adf32d6a2d",
+      "bytes": 4723
+    },
+    {
+      "url": "http://www.4gamer.net/games/040/G004096/20090415039/TN/020.jpg",
+      "format": "image",
+      "capture": "20110729195517",
+      "sha256": "7f6ea3736b46cf713e945300e4d1f35349cebf729d0accd23d5aa2ee376be713",
+      "bytes": 4403
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "sealedRun": "46338883896",
+  "sealedRun": "46340213516",
   "sealedParts": 1,
-  "sealedBytes": 131228,
+  "sealedBytes": 302691,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }
