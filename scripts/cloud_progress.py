@@ -115,7 +115,7 @@ def build_cloud_progress(root,ready,put,page,esc):
         body+=table([('Активные адреса',c['queue']),('Полученные HTML',c['acceptedFormats'].get('html',0)),('Полученные файлы всего',c['statusCounts'].get('accepted',0)),('Сохранённые файлы',c['retained']),('Ожидающие HTML',c['pendingHtml']),('Ожидающие ресурсы',c['pendingAssets']),('Повторные попытки',c['statusCounts'].get('retry',0)),('С заданным сроком повтора',c['retryWithScheduledTime']),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
         lanes=c['pendingAssetLanes']
         body+=table([('Ожидающие стили и шрифты',lanes.get('layout',0)),('Ожидающие изображения',lanes.get('image',0)),('Прочие ожидающие ресурсы',lanes.get('inert-or-unknown',0)),('Полученные CSS',c['acceptedFormats'].get('css',0)),('Полученные шрифты',c['acceptedFormats'].get('font',0)),('Полученные изображения',c['acceptedFormats'].get('image',0))])
-        body+=table([('Приоритетные цели навигации в очереди',c['navigationPrioritized'])])
+        body+=table([('Приоритетные цели навигации в очереди',c['navigationPrioritized']),('Приоритетные общие ресурсы других сайтов в очереди',c['fanVisualPrioritized'])])
         if c.get('serviceRetryAfter'):
             try:until=datetime.fromtimestamp(c['serviceRetryAfter'],timezone.utc).isoformat()
             except (ValueError,OverflowError,OSError):until=str(c['serviceRetryAfter'])
