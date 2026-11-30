@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 from email.utils import parsedate_to_datetime
 from collections import Counter
 from pathlib import Path
-from urllib.parse import urlencode,quote,urlsplit
+from urllib.parse import urlencode,quote,urlsplit,unquote
 from import_common import *
 from fetch_wayback_site import Fetcher,StopImport,save_manifest
 from import_wayback import recover
@@ -113,24 +113,51 @@ def unrelated_game_asset(url):
     return bool(m and m[1].upper()!='G004203')
 
 MMOFAN_SCOPE='mmofan.blog39.fc2.com/'
+SLMOON_SCOPE='slmoon.blog21.fc2.com/'
+MIXED_BLOG_SCOPES={MMOFAN_SCOPE,SLMOON_SCOPE}
 
-def mmofan_topic_audit(state,doc):
-    """Retain reviewed raw captures; quarantine six off-topic hashes and prune
+def mixed_blog_topic_audit(state,doc,scope,version_key):
+    """Retain reviewed raw captures; quarantine reviewed off-topic hashes and prune
     only legacy discoveries from the reviewed pages, not independent seeds.
     """
-    if doc.get('version')!=1 or doc.get('scope')!=MMOFAN_SCOPE:raise ValueError('invalid MMOfan audit')
+    if doc.get('version')!=1 or doc.get('scope')!=scope:raise ValueError('invalid mixed blog audit')
     rejected={r['url']:r['sha256'] for r in doc['reviewedUnrelated']}
     allowed=set(doc['retainedDiscoveryUrls'])
     parents={'internal:'+key(u) for u in [doc['retainedSource'],*rejected]}
     quarantined=0;removed=0
     for ident,q in list(state['queue'].items()):
-        if q['scope']!=MMOFAN_SCOPE:continue
+        if q['scope']!=scope:continue
         if q['status']=='accepted' and q.get('format')=='html' and q['url'] in rejected and q.get('sha256')==rejected[q['url']]:
             q.update(status='rejected-topic',reason='reviewed capture concerns another game');quarantined+=1
-        elif state.get('mmofanAuditVersion',0)<1 and q['status'] in ('pending','retry') and q.get('provenance') in parents and q['url'] not in allowed:
+        elif state.get(version_key,0)<1 and q['status'] in ('pending','retry') and q.get('provenance') in parents and q['url'] not in allowed:
             del state['queue'][ident];removed+=1
-    state['mmofanAuditVersion']=1
+    state[version_key]=1
     return {'quarantined':quarantined,'removedUnverifiedDiscoveries':removed}
+
+def mmofan_topic_audit(state,doc):
+    return mixed_blog_topic_audit(state,doc,MMOFAN_SCOPE,'mmofanAuditVersion')
+
+def slmoon_topic_audit(state,doc):
+    return mixed_blog_topic_audit(state,doc,SLMOON_SCOPE,'slmoonAuditVersion')
+
+def slmoon_links(view,url):
+    # This mixed-topic blog includes ads, general categories and unrelated tags
+    # even inside articles. Keep direct FC2 visual assets and thematic page links.
+    page_urls=set()
+    current=urlsplit(url)
+    for tag in view.find_all('a',href=True):
+        target=original(tag['href'],url)
+        if not target or not within(target,SLMOON_SCOPE,'page'):continue
+        parsed=urlsplit(target)
+        label=tag.get_text(' ',strip=True)
+        if GAME.search(label) or GAME.search(unquote(parsed.query)) or (parsed.path,parsed.query)==(current.path,current.query):
+            page_urls.add(target)
+    for target,kind in links(view,url):
+        parsed=urlsplit(target);host=parsed.hostname or ''
+        if kind=='page' and target in page_urls:
+            yield target,kind
+        elif kind=='asset' and host.endswith('.fc2.com') and Path(parsed.path).suffix.lower() in {'.png','.jpg','.jpeg','.gif','.css','.ico','.webp','.svg','.woff','.woff2','.ttf'}:
+            yield target,kind
 
 def discovery_view(soup,url):
     """Use article content for discovery only; original captured HTML is untouched."""
@@ -148,6 +175,9 @@ def discovery_view(soup,url):
             main=soup.select_one('article:not(body), #main')
     elif h=='mmofan.blog39.fc2.com':
         main=soup.select_one('#box_main')
+    elif h=='slmoon.blog21.fc2.com':
+        matches=[x for x in soup.select('#center .ently_outline') if any(GAME.search(t.get_text(' ',strip=True)) for t in x.select('h2.ently_title'))]
+        main=BeautifulSoup(''.join(str(t) for t in matches),'html.parser')
     elif h in ('www.inside-games.jp','inside-games.jp'):
         main=soup.select_one('#article, article')
     else:return soup
@@ -161,6 +191,8 @@ def relevant(soup,url,verified):
     title=soup.title.get_text(' ',strip=True) if soup.title else ''
     body=(soup.body or soup).get_text(' ',strip=True)
     h=urlsplit(url).hostname or ''
+    if h=='slmoon.blog21.fc2.com':
+        return bool(GAME.search(title) and any(GAME.search(t.get_text(' ',strip=True)) for t in soup.select('#center .ently_outline h2.ently_title')))
     if h=='mmofan.blog39.fc2.com':
         main=soup.select_one('#box_main')
         return bool(GAME.search(title) and main and main.select_one('.entry_title'))
@@ -542,6 +574,7 @@ def run(args,fetch):
     scope_migration=migrate_scopes(state)
     unrelated_removed=prune_unrelated_game_assets(state)
     mixed_topic_audit=mmofan_topic_audit(state,json.loads((ROOT/'data/mmofan-topic-audit.json').read_text(encoding='utf-8')))
+    slmoon_audit=slmoon_topic_audit(state,json.loads((ROOT/'data/slmoon-topic-audit.json').read_text(encoding='utf-8')))
     seed_mode(state,args.mode,args.url)
     recovered_network=restore_network_retries(state)
     if args.retain:
@@ -586,9 +619,9 @@ def run(args,fetch):
             state['privateTargets']=sorted(set(state.get('privateTargets',[]))|set(private_targets(soup,actual)))
             private_removed+=prune_private(state)
             view=discovery_view(soup,actual)
-            for u,k in links(view,actual):
+            for u,k in (slmoon_links(view,actual) if q['scope']==SLMOON_SCOPE else links(view,actual)):
                 queue_add(state,u,stamp,k,q['scope'],'internal:'+key(q['url']),15 if k=='page' else 8)
-            for u in candidates(view,actual):
+            for u in (() if q['scope']==SLMOON_SCOPE else candidates(view,actual)):
                 queue_add(state,u,stamp,provenance='link:'+key(q['url']),priority=25)
         elif q['scope'] not in verified:
             q.update(status='pending',reason='wait for JP page');return
@@ -658,7 +691,7 @@ def run(args,fetch):
             if index_count>=index_budget or stop:break
             # The host contains hundreds of unrelated game categories; only follow
             # topic-verified article/category discovery rather than a whole-host CDX.
-            if sc==MMOFAN_SCOPE:continue
+            if sc in MIXED_BLOG_SCOPES:continue
             old=state['index'].get(sc,{})
             if not index_retry_ready(old,time.time()):continue
             index_count+=1
@@ -703,7 +736,7 @@ def run(args,fetch):
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     if state.get('serviceRetryAfter'):
         summary.update(serviceRetryAfter=state['serviceRetryAfter'],serviceStopCode=state.get('serviceStopCode'),serviceCooldownActive=bool(active_service_cooldown(state,time.time())))
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
