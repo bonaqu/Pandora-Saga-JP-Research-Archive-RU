@@ -283,6 +283,18 @@ assert review['changedSourceHash']<=review['appliedHtml']
 assert review['manualLineEndingReviewHtml']<=review['changedSourceHash']
 assert review['nodes']<=progress['privatePrepared']['nodes']
 assert review['failedEditorialBundles']==0
+previous=assembly.get('previousReview')
+if previous and 'navigation' in previous:
+    assert previous['navigation']['cleanedPages']==previous['assembledHtml']
+    assert previous['appliedHtml']+previous['notAppliedInThisReview']==previous['assembledHtml']
+if 'sharedStaticRecovery' in assembly:
+    shared=assembly['sharedStaticRecovery']
+    assert 0<shared['scopeCount']<=assembly['scopes']
+    assert 0<shared['htmlCount']<=assembly['formats']['html']
+    assert 0<shared['uniqueFiles']<=assembly['formats']['image']+assembly['formats']['css']
+    assert shared['distinctPageResourceReferences']>=shared['htmlCount']
+    assert shared['restoredImageElements']>=0 and shared['restoredStylesheetLinks']>=0
+
 if 'visual' in review:
     v=review['visual']
     assert 0<=v['placeholderImages']<=v['imageElements']
