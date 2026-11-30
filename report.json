@@ -13,10 +13,10 @@
   "unrelatedGameRemoved": 0,
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 71,
-  "requests": 2,
+  "requests": 0,
   "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "CDX HTTP 503; stopped safely",
+  "stop": "archive service cooldown (HTTP 503); no requests before epoch 1796044230.0",
   "queueBefore": 3044,
   "queueAfter": 3044,
   "statusCounts": {
@@ -34,5 +34,8 @@
   "cdxChecked": 66,
   "cleanup": [],
   "captures": [],
-  "storage": "private-retention-requested"
+  "storage": "private-retention-requested",
+  "serviceRetryAfter": 1796044230.0,
+  "serviceStopCode": 503,
+  "serviceCooldownActive": true
 }
