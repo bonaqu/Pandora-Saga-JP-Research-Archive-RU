@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "sourceRun": "46380381746",
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "publicFullTranslationsAdded": 0,
+  "pages": [
+    {
+      "id": "0d3d675f3ac43bd710a5d679",
+      "title": "Кто такие GM",
+      "sourceUrl": "https://pandorasaga.com/support/support4_1.html",
+      "capture": "20101128012841",
+      "sourceRun": "46380381746",
+      "rawSha256": "ff5d1cc2556788df810cd842f9ba22e29b25e3d217b888eb8dc64fde2199573b",
+      "cleanSha256": "d087342af735ee8fdd47bd0d33f355ae4366a0cfc2f07b3b33d50cc6b92958f8",
+      "translatedSha256": "e7cb6ac94bb51cc07f97ef878c7f701e29406eced7a71dfded1b85f4bae031c2",
+      "nodes": 87,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 0,
+      "missingImageElements": 9,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "ba92908e862d9bbc20de7fd0",
+      "title": "Список фан-сайтов",
+      "sourceUrl": "https://pandorasaga.com/community/fansite_list.action",
+      "capture": "20101128005919",
+      "sourceRun": "46380381746",
+      "rawSha256": "fa7b9e090f153c33694af1f0971279c9be8f65f564fa8faa06a842a096bc11b4",
+      "cleanSha256": "0e9412882f7b69c2e1aff1d0386f168854859e96ed6f2a490488737135219a9c",
+      "translatedSha256": "551a3d6dcd185686516801ded9a38af95eebcd6ef46496865af3962df2075acc",
+      "nodes": 101,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 19,
+      "missingImageElements": 47,
+      "publication": "private-editorial-prepared"
+    },
+    {
+      "id": "7291106582ab056b9c002ff1",
+      "title": "Галерея скриншотов — страница 2",
+      "sourceUrl": "http://pandorasaga.com/community/screen_shot_list.action?page=2",
+      "capture": "20101127200544",
+      "sourceRun": "46380381746",
+      "rawSha256": "809772019955982b63f7eacea6da7246f15eca8be6200db8c636ed3c84034a4b",
+      "cleanSha256": "25461b8139287051986b193786d2dc74bedc78724b6a435fb68c6e1f93487037",
+      "translatedSha256": "1fd399f64caec31c691b95960af10b2163f0b21503a3bd577f2299768ba570a8",
+      "nodes": 54,
+      "structureVerified": true,
+      "retainedJapaneseNameNodes": 4,
+      "missingImageElements": 34,
+      "publication": "private-editorial-prepared"
+    }
+  ],
+  "zipSha256": "46fbd340452ef43a3abd4d8413bcee550876e4207e464b666e1b808e4fc6bb40",
+  "ciphertextSha256": "cf12e09651b531dfd002f48171fe7f3e14c3f742e594b74ad1eaac0190f18317",
+  "ciphertextBytes": 6819
+}
