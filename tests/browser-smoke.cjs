@@ -65,6 +65,15 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.waitForFunction(()=>!document.getElementById('private-review-forget').disabled);
  await page.reload();await page.locator('#private-review-controls').waitFor({state:'visible'});await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page option').count(),2);
+ await page.locator('#private-review-next').click();await privateFrame.locator('#target').waitFor();
+ const pageHash='#page='+ '2'.repeat(24);
+ assert.equal(await page.locator('#private-review-bookmark').getAttribute('href'),pageHash);
+ await page.locator('#private-review-bookmark').click();assert.equal(new URL(page.url()).hash,pageHash);
+ await page.reload();await privateFrame.locator('#target').waitFor();
+ assert.equal(await page.locator('#private-review-page').inputValue(),p2);
+ await page.goto(base+'/private-review.html#page='+ '3'.repeat(24));
+ await page.waitForFunction(()=>document.getElementById('private-review-bookmark-status').textContent.includes('отсутствует'));
+ await page.goto(base+'/private-review.html');await privateFrame.locator('#one').waitFor();
  await page.locator('#private-review-close').click();assert.equal(await page.locator('#private-review-controls').isVisible(),false);
  await page.locator('#private-review-restore').click();await privateFrame.locator('#one').waitFor();
  await page.locator('#private-review-forget').click();await page.waitForFunction(()=>document.getElementById('private-review-storage-status').textContent.includes('удалена'));
