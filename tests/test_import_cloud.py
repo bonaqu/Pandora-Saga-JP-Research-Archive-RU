@@ -149,6 +149,21 @@ class CloudTests(unittest.TestCase):
         self.assertEqual((q['status'],q['attempts']),('pending',0))
         for field in ('retryAfter','networkFailures','availabilityChecked','reason'):
             self.assertNotIn(field,q)
+    def test_visual_asset_slots(self):
+        def item(name,kind,priority=8):
+            return name,{'url':'https://example.jp/'+name,'kind':kind,'priority':priority,'attempts':0}
+        page=item('guide.html','page',15)
+        css=item('style.css?v=1','asset',8)
+        image=item('image.PNG','asset',8)
+        script=item('script.js','asset',1)
+        items=[page,css,image,script]
+        self.assertEqual([choose_capture(items,i)[0] for i in range(6)],['guide.html','guide.html','style.css?v=1','guide.html','guide.html','image.PNG'])
+        self.assertEqual([choose_capture(items[1:],i)[0] for i in range(4)],['style.css?v=1','image.PNG','style.css?v=1','image.PNG'])
+        self.assertEqual(choose_capture([page,image,script],2)[0],'image.PNG')
+        self.assertEqual(choose_capture([page,css,script],5)[0],'style.css?v=1')
+        self.assertEqual(choose_capture([script],0)[0],'script.js')
+        self.assertEqual(visual_asset_lane({'url':'https://example.jp/font.woff2'}),'layout')
+        self.assertEqual(visual_asset_lane({'url':'https://example.jp/old.svg'}),'inert-or-unknown')
     def test_capture_scheduler_balances_lanes(self):
         pending=[('a',{'kind':'asset','priority':8,'attempts':0}),('p',{'kind':'page','priority':15,'attempts':0}),('r',{'kind':'page','priority':1,'attempts':2})]
         self.assertEqual([choose_capture(pending,i)[1]['kind'] for i in range(6)],['page','page','asset','page','page','asset'])

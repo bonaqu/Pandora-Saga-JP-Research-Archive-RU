@@ -288,6 +288,8 @@ if progress['cloud'] is not None:
     cp=progress['cloud'];assert sum(cp['statusCounts'].values())==cp['queue']
     assert sum(cp['acceptedFormats'].values())==cp['statusCounts'].get('accepted',0)
     assert cp['pendingHtml']+cp['pendingAssets']==cp['statusCounts'].get('pending',0)
+    assert sum(cp['pendingAssetLanes'].values())==cp['pendingAssets']
+    assert set(cp['pendingAssetLanes']) <= {'layout','image','inert-or-unknown'}
     assert cp['retryWithScheduledTime']<=cp['statusCounts'].get('retry',0)
 
 # Verify source facts and exact honor terminology without promoting to a full mirror.

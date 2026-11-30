@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,os,re
 from collections import Counter
+from cloud_wayback import visual_asset_lane
 STATUSES={'accepted','pending','retry','unresolved','rejected-topic','rejected-language'}
 FORMATS={'html','image','script','css','font','svg-inert'}
 def snapshot(directory,ready,editorial):
@@ -29,6 +30,7 @@ def snapshot(directory,ready,editorial):
             cloud['lastCleanedHtml']=int(report.get('cleanPages',0))
     cloud['pendingHtml']=sum(q['status']=='pending' and q['kind']=='page' for q in queue)
     cloud['pendingAssets']=sum(q['status']=='pending' and q['kind']=='asset' for q in queue)
+    cloud['pendingAssetLanes']=dict(Counter(visual_asset_lane(q) for q in queue if q['status']=='pending' and q['kind']=='asset'))
     cloud['retryWithScheduledTime']=sum(q['status']=='retry' and bool(q.get('retryAfter')) for q in queue)
     result['cloud']=cloud
     return result
@@ -49,9 +51,14 @@ def build_cloud_progress(root,ready,put,page,esc):
     if review:
         body+=table([('Повторно применённые русские редакции',review['appliedHtml']),('Текстовые узлы этих редакций',review['nodes']),('Изменившиеся хэши исходного HTML',review['changedSourceHash']),('Ручная проверка окончаний строк',review['manualLineEndingReviewHtml']),('Без применённого перевода в этой сборке',review['notAppliedInThisReview'])])
         body+='<p>'+esc(review['note'])+'</p>'
+    previous=assembly.get('previousReview')
+    if previous:
+        body+='<p>Предыдущая независимая проверка: '+esc(previous['appliedHtml'])+' из '+esc(previous['assembledHtml'])+' HTML; '+esc(previous['nodes'])+' узлов. Не суммировать проверки разных сборок.</p>'
     body+='<h2>Облачная очередь</h2>'
     if c:
         body+=table([('Активные адреса',c['queue']),('Полученные HTML',c['acceptedFormats'].get('html',0)),('Полученные файлы всего',c['statusCounts'].get('accepted',0)),('Сохранённые файлы',c['retained']),('Ожидающие HTML',c['pendingHtml']),('Ожидающие ресурсы',c['pendingAssets']),('Повторные попытки',c['statusCounts'].get('retry',0)),('С заданным сроком повтора',c['retryWithScheduledTime']),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
+        lanes=c['pendingAssetLanes']
+        body+=table([('Ожидающие стили и шрифты',lanes.get('layout',0)),('Ожидающие изображения',lanes.get('image',0)),('Прочие ожидающие ресурсы',lanes.get('inert-or-unknown',0)),('Полученные CSS',c['acceptedFormats'].get('css',0)),('Полученные шрифты',c['acceptedFormats'].get('font',0)),('Полученные изображения',c['acceptedFormats'].get('image',0))])
         if c['checkpointCommit']:body+='<p>Снимок очереди: <code>'+esc(c['checkpointCommit'])+'</code></p>'
         if c['runId']:body+='<p>Последняя подтверждённая пачка: <a href="https://github.com/bonaqu/Pandora-Saga-JP-Research-Archive-RU/actions/runs/'+esc(c['runId'])+'">'+esc(c['runId'])+'</a>.</p>'
         if not c['reportMatchesCheckpoint']:body+='<p>Итоговый отчёт не совпал с checkpoint; приведены только счётчики очереди.</p>'
