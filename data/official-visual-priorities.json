@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "sourceRunId": "46507977573",
-  "assemblySha256": "963c5b7b6c9e018f735b0b4dbef0be777417775ebb7c2f4f53a7874ce9400192",
+  "sourceRunId": "46519054743",
+  "assemblySha256": "bae72f8f7670b69f9864b8234aa8ebf3fb86c9dbc7b471c3a01f99e54a4d5478",
   "method": "Distinct official HTML pages with an exact missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles are visited once. Eligible pending/retry URLs only, minimum five pages.",
-  "officialHtmlChecked": 69,
+  "officialHtmlChecked": 70,
   "rows": [
     {
       "url": "http://pandorasaga.com/img/beginner/beg_course_bottom.jpg",
@@ -319,38 +319,38 @@
     },
     {
       "url": "http://pandorasaga.com/img/index/index_start_game.gif",
-      "referenceCount": 19,
-      "directPages": 19,
+      "referenceCount": 20,
+      "directPages": 20,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/main.css",
-      "referenceCount": 19,
-      "directPages": 19,
+      "referenceCount": 20,
+      "directPages": 20,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/other.css",
-      "referenceCount": 19,
-      "directPages": 19,
+      "referenceCount": 20,
+      "directPages": 20,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/index_diary.gif",
-      "referenceCount": 14,
-      "directPages": 14,
+      "referenceCount": 15,
+      "directPages": 15,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/sub/ber_community03.jpg",
-      "referenceCount": 7,
-      "directPages": 7,
+      "referenceCount": 8,
+      "directPages": 8,
       "cssDependentPages": 0
     },
     {
       "url": "http://pandorasaga.com/img/sub/go_next.jpg",
-      "referenceCount": 7,
-      "directPages": 7,
+      "referenceCount": 8,
+      "directPages": 8,
       "cssDependentPages": 0
     },
     {
@@ -379,12 +379,6 @@
     },
     {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata07.jpg",
-      "referenceCount": 5,
-      "directPages": 5,
-      "cssDependentPages": 0
-    },
-    {
-      "url": "https://pandorasaga.com/img/sub/ber_guide05.jpg",
       "referenceCount": 5,
       "directPages": 5,
       "cssDependentPages": 0
