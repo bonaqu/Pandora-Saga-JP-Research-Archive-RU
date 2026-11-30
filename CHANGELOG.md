@@ -1,3 +1,7 @@
+## PR #40 — confirmed snapshots and scope isolation
+
+- Reuse 47 exact capture dates supplied by the user; 8 additional search-derived candidate addresses; isolate multi-topic sites and forum threads; allow post-service Japanese archive captures with separate label.
+
 ## PR #39 — JP-only cloud pipeline
 
 - Bounded/resumable CDX and internal-link crawling, content language/topic checks, candidate discovery, bootstrap push and scheduled continuation, public metadata-only checkpoint and private-only source retention.

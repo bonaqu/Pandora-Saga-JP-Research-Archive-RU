@@ -22,6 +22,18 @@ class CloudTests(unittest.TestCase):
         self.assertFalse(within('https://wikiwiki.jp/common/assets/skin.css','wikiwiki.jp/pandoras/','page'))
         self.assertEqual(safe_scope('https://kako.5ch.io/test/read.cgi/net/1321364782'),'kako.5ch.io/test/read.cgi/net/1321364782/')
         self.assertFalse(within('https://kako.5ch.io/test/read.cgi/net/999','kako.5ch.io/test/read.cgi/net/1321364782/'))
+    def test_confirmed_captures_and_multitopic_scope(self):
+        state=fresh_state();seed_mode(state,'bootstrap')
+        captures=json.loads((ROOT/'data/confirmed-import-captures.json').read_text(encoding='utf-8'))['rows']
+        self.assertEqual(len(captures),47)
+        self.assertEqual(len({x['url'] for x in captures}),47)
+        q=state['queue'][key('pandorasaga.com/|http://pandorasaga.com/top/information_detail.action?id=6729')]
+        self.assertEqual(q['stamp'],'20130507123015')
+        self.assertEqual(safe_scope('https://ja.wikipedia.org/wiki/Pandora'),'ja.wikipedia.org/wiki/Pandora')
+        self.assertFalse(within('https://ja.wikipedia.org/wiki/Other','ja.wikipedia.org/wiki/Pandora'))
+        self.assertFalse(within('https://www.kyodemo.net/sdemo/r/net/99/','www.kyodemo.net/sdemo/r/net/1269851858/'))
+        self.assertEqual(safe_scope('https://news.pandorasaga.com/news/1'),'pandorasaga.com/')
+        self.assertIsNone(safe_scope('https://www.youtube.com/watch?v=abc'))
     def test_private_guard(self):
         from retain_private_wayback import private_repo
         from unittest.mock import patch
