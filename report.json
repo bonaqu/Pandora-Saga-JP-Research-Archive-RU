@@ -1,5 +1,5 @@
 {
-  "mode": "all_jp_sources",
+  "mode": "bootstrap",
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -23,30 +23,131 @@
   "visualPrioritized": 69,
   "fanVisualPrioritized": 36,
   "navigationPrioritized": 17,
-  "requests": 0,
+  "requests": 45,
+  "priorityReplayBeforeIndex": 9,
   "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "archive service cooldown (HTTP 503); no requests before epoch 1796058254.2920144",
+  "stop": "request budget reached",
   "queueBefore": 2546,
-  "queueAfter": 2546,
+  "queueAfter": 2674,
   "statusCounts": {
-    "accepted": 166,
-    "retry": 460,
+    "accepted": 175,
+    "retry": 486,
     "rejected-language": 3,
     "unresolved": 14,
     "rejected-topic": 13,
-    "pending": 1890
+    "pending": 1983
   },
-  "acceptedThisRun": {},
-  "cleanPages": 0,
-  "verifiedScopes": 38,
+  "acceptedThisRun": {
+    "html": 8,
+    "image": 1
+  },
+  "cleanPages": 8,
+  "verifiedScopes": 39,
   "cdxComplete": 11,
-  "cdxChecked": 84,
-  "cleanup": [],
-  "captures": [],
-  "storage": "private-retention-requested",
+  "cdxChecked": 89,
+  "cleanup": [
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 3,
+      "files": 4,
+      "generation": "clean"
+    },
+    {
+      "site": "sassimasen.blog43.fc2.com--2210ff04",
+      "status": "cleaned",
+      "pages": 2,
+      "files": 2,
+      "generation": "clean"
+    },
+    {
+      "site": "tsukivoice.blog66.fc2.com--a3f390db",
+      "status": "cleaned",
+      "pages": 2,
+      "files": 2,
+      "generation": "clean"
+    },
+    {
+      "site": "www.4gamer.net-games-042-G004203--1897d4da",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    }
+  ],
+  "captures": [
+    {
+      "url": "http://tsukivoice.blog66.fc2.com/blog-entry-203.html",
+      "format": "html",
+      "capture": "20121127052011",
+      "sha256": "a411713f2cec7f9709eb33a715cbe8990bca7b8b711e0d3edeb914ecf4edec6d",
+      "bytes": 51687
+    },
+    {
+      "url": "http://sassimasen.blog43.fc2.com/blog-category-3.html",
+      "format": "html",
+      "capture": "20081214215711",
+      "sha256": "beec8416af193408f245234158ba2e4ef798a0c86b053b6eea71fdb6f28d205c",
+      "bytes": 20580
+    },
+    {
+      "url": "http://sassimasen.blog43.fc2.com/blog-entry-76.html",
+      "format": "html",
+      "capture": "20081214213333",
+      "sha256": "8e22e1738afb3e7e06883ae30e9c8f4559a033cd1e4b08ddfaf490ad2d8aa131",
+      "bytes": 21352
+    },
+    {
+      "url": "http://tsukivoice.blog66.fc2.com/blog-entry-204.html",
+      "format": "html",
+      "capture": "20121116010143",
+      "sha256": "5be5ec98e164819fec2db669b40849e976c69faaff60fce8c656c45879a6b6b3",
+      "bytes": 46918
+    },
+    {
+      "url": "http://pandorasaga.com/beginner/beg_guide03.html",
+      "format": "html",
+      "capture": "20101127205250",
+      "sha256": "c85911601f849347de8c770dbcc7e50ac586c31a7bd5539a17372cf2f9c30de9",
+      "bytes": 20119
+    },
+    {
+      "url": "https://www.4gamer.net/games/042/G004203/20130808088/",
+      "format": "html",
+      "capture": "20130810010253",
+      "sha256": "7ba682fecca7550c945930b1663786af323326e643fc3a367650cea85024ce2d",
+      "bytes": 126447
+    },
+    {
+      "url": "http://pandorasaga.com/community/fansite_list.action?page=4",
+      "format": "html",
+      "capture": "20101127211149",
+      "sha256": "dc6fdefa3b2067d6f36707ea7a1db4d7d05a0201054faf99e8405e1a7383e97b",
+      "bytes": 15685
+    },
+    {
+      "url": "https://pandorasaga.com/img/sub/go_back.jpg",
+      "format": "image",
+      "capture": "20101127095836",
+      "sha256": "1ef9142e717d54740cd315b4aaf1ed85e7591430d1a2d5667439160e3f7cdd84",
+      "bytes": 1962
+    },
+    {
+      "url": "http://pandorasaga.com/community/fansite_list.action?page=2",
+      "format": "html",
+      "capture": "20101127211845",
+      "sha256": "75cad58e1cb9e1f58fd622ed261bdf4de6d35f565421d2375a1f667db9947e4a",
+      "bytes": 19825
+    }
+  ],
+  "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796058254.2920144,
   "serviceStopCode": 503,
-  "serviceCooldownActive": true,
-  "stateSha256": "678868be6748c46c0b082f3761a16a33f51cb77494488ffa8e38146ebf723a8c"
+  "serviceCooldownActive": false,
+  "sealedRun": "46471243000",
+  "sealedParts": 1,
+  "sealedBytes": 179368,
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "stateSha256": "dd210703de2fe71e43f879b18dc16db6409f8c5cbb9c9704483997adc1cdc91a"
 }
