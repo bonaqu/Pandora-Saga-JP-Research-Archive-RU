@@ -1225,8 +1225,9 @@
       "kind": "page",
       "provenance": "registry:025",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "14e0234880b0f94f1323ba5c": {
       "url": "https://ameblo.jp/psdk/entry-11094674438.html",
@@ -1263,8 +1264,16 @@
       "kind": "page",
       "provenance": "registry:028",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "http://ash.jp/~tukuyomi/",
+      "capture": "20100731034441",
+      "format": "html",
+      "bytes": 3567,
+      "sha256": "5a8dc10066e565f8901cd33d0d2df4fa21c6e2dafab164811e712280ece9534c",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46335209665"
     },
     "fa220555ac9f389406fe40c2": {
       "url": "https://wikiwiki.jp/pandoras/%E3%82%AF%E3%83%A9%E3%83%B3%E6%83%85%E5%A0%B1",
@@ -1294,8 +1303,9 @@
       "kind": "page",
       "provenance": "registry:031",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "aa7ed7bbccb9d874876cd96d": {
       "url": "https://kako.5ch.io/test/read.cgi/net/1321364782",
@@ -1524,8 +1534,9 @@
       "kind": "page",
       "provenance": "registry:200",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "rejected-topic",
+      "attempts": 1,
+      "reason": "no game evidence"
     },
     "5b982b4a5590f52cdd34ae55": {
       "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1199082745",
@@ -1604,8 +1615,9 @@
       "kind": "page",
       "provenance": "registry:219",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "redirect outside intended site"
     },
     "e8f6e0f7456c40cc33a7bb56": {
       "url": "https://wikiwiki.jp/dowa/連合クラン案内/募集中テーブル",
@@ -1635,8 +1647,9 @@
       "kind": "page",
       "provenance": "registry:227",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "464888b3d501c92ea9c1d262": {
       "url": "http://xcirnox.blog86.fc2.com/",
@@ -2154,8 +2167,9 @@
       "kind": "page",
       "provenance": "registry:275",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "6a0ffa4272782a6a160518f9": {
       "url": "http://eritto.blog25.fc2.com/",
@@ -2197,8 +2211,9 @@
       "kind": "page",
       "provenance": "registry:279",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "fa7d2129f416b0734e1c1ed4": {
       "url": "https://wikiwiki.jp/dowa/キャラ育成室",
@@ -2373,8 +2388,16 @@
       "kind": "page",
       "provenance": "registry:378",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "accepted",
+      "attempts": 1,
+      "actual": "http://pandorasaga.blog.jp/archives/18252539.html",
+      "capture": "20150912092641",
+      "format": "html",
+      "bytes": 30702,
+      "sha256": "b58bab4089289ed1da4918c3f1346ef5d1e86da7de8e2f2fd150b2b5cbd6a555",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46335209665"
     },
     "a6d32dc69e4bf52f43d93bc0": {
       "url": "https://noskill.blog113.fc2.com/?date=200802",
@@ -2383,8 +2406,9 @@
       "kind": "page",
       "provenance": "registry:402",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "d9e30bee9488e80542289f13": {
       "url": "https://azolt.blog10.fc2.com/blog-entry-171.html",
@@ -5039,8 +5063,9 @@
       "kind": "page",
       "provenance": "registry:270",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "9637efe28a182e6ae38bda5a": {
       "url": "http://wiki.livedoor.jp/bandaidyu/",
@@ -5049,8 +5074,9 @@
       "kind": "page",
       "provenance": "registry:272",
       "priority": 4,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>"
     },
     "66b796d5bfdf2fdcb5bbe715": {
       "url": "http://guild.mmo-station.com/room/4098",
@@ -12052,6 +12078,666 @@
       "priority": 25,
       "status": "pending",
       "attempts": 0
+    },
+    "ca517521db3275e6f41d0f33": {
+      "url": "http://ash.jp/~tukuyomi/style.css",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "91b42cdb70d02e7cc62fa3a9": {
+      "url": "http://ash.jp/~tukuyomi/img/back.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3244c9730e65b630d57b021e": {
+      "url": "http://ash.jp/~tukuyomi/img/head_top.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "63539ad4d4ea110794abead0": {
+      "url": "http://ash.jp/~tukuyomi/img/back_left.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e1998ec9b806f6fbc19b0d13": {
+      "url": "http://ash.jp/~tukuyomi/img/menu_01a.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "640d93fe935f64815939a0d9": {
+      "url": "http://ash.jp/~tukuyomi/cgi-bin/bbs/petit.cgi",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "page",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4e66b155c47f117e58095748": {
+      "url": "http://ash.jp/~tukuyomi/img/menu_02a.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b06fcefb36b20643728bf0f5": {
+      "url": "http://ash.jp/~tukuyomi/cgi-bin/gate/gate.cgi",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "page",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fb440c8372d65f60dc18f93b": {
+      "url": "http://ash.jp/~tukuyomi/img/menu_03a.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f45400e3b9befcb181d33146": {
+      "url": "http://ash.jp/~tukuyomi/img/back_img.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3c8913487d77a96c600656ed": {
+      "url": "http://ash.jp/~tukuyomi/img/top.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1730d2b107ecbe86e63a2f09": {
+      "url": "http://ash.jp/~tukuyomi/img/title_01.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "86775075e722887ed8e1ccb4": {
+      "url": "http://ash.jp/~tukuyomi/img/tframe_top.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3d7a5202c7171237aad18286": {
+      "url": "http://ash.jp/~tukuyomi/img/tframe_left.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3dd191fda0614d441028badc": {
+      "url": "http://ash.jp/~tukuyomi/img/tframe_right.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2855964333012fbafb8ed510": {
+      "url": "http://ash.jp/~tukuyomi/img/tframe_bottom.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a24f887e3126bfb330e06659": {
+      "url": "http://ash.jp/~tukuyomi/img/back_foot.jpg",
+      "stamp": "20100731034441",
+      "scope": "ash.jp/",
+      "kind": "asset",
+      "provenance": "internal:ca5151f9c81b5667a103f2ea",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e9b7d3dbde5889b5ce0ee6ea": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/favicon.ico",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b3253f55c565d2e8b2b63600": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1ef6b88481f93eb040cbb03e": {
+      "url": "http://parts.blog.livedoor.jp/css/template.css?v=20130404",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1f3a94c73dea980f8bc92d96": {
+      "url": "http://pandorasaga.blog.jp/site.css?_=20140425152133",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3a8accdb6821e276f708068d": {
+      "url": "http://parts.blog.livedoor.jp/js/emoji.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "ee125dfd712f0f7175186901": {
+      "url": "http://parts.blog.livedoor.jp/js/misc.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9fba7ed5334aff21c0e7ac0b": {
+      "url": "http://parts.blog.livedoor.jp/js/usr/import.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "96b53ee291ec3eb98614210e": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/3/3/33a480f5.jpg",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "61404672f4401fa08cd8bd3f": {
+      "url": "http://parts.blog.livedoor.jp/js/c2.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c17f8b87fce9b410b2cec01d": {
+      "url": "http://parts.blog.livedoor.jp/js/smartphone.js?v=20131007",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5b685d2829c334376b0ba649": {
+      "url": "http://pandorasaga.blog.jp/settings/header.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8795ba65fd56f7305682f32a": {
+      "url": "http://pandorasaga.blog.jp/settings/ad.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a6d3082c66e5b219577f8c78": {
+      "url": "http://pandorasaga.blog.jp/",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "de51703233cdff46a07a113e": {
+      "url": "http://pandorasaga.blog.jp/archives/18252539.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ae6a20dbe9812c30a2263c56": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/9/a/9a6d696c.jpg",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "883cb10b7a7a2f87b90492c1": {
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/9/a/9a6d696c-s.jpg",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "052115000e20e7418da528d5": {
+      "url": "http://parts.blog.livedoor.jp/js/related_articles.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0ccaef8b3420ccc342afd435": {
+      "url": "http://platform.twitter.com/widgets.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "afab02a4c424b21616b1f6fd": {
+      "url": "http://pandorasaga.blog.jp/archives/18327328.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0c698398b31a4459cdb6509b": {
+      "url": "http://pandorasaga.blog.jp/archives/26757525.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "213a304c7db4b43b60afe4cc": {
+      "url": "http://parts.blog.livedoor.jp/img/face/5.gif",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "92221fe4e73e2d527c13c775": {
+      "url": "http://parts.blog.livedoor.jp/js/comment_loop.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b19272ab9b8062b1ff55ae37": {
+      "url": "http://parts.blog.livedoor.jp/js/comment.0.2.js?v=20130430",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "502b1b0be6f5548db02ca514": {
+      "url": "http://parts.blog.livedoor.jp/plugin/ldblog_calendar_plugin.js",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1091ff60daac947b86bb6f8b": {
+      "url": "http://pandorasaga.blog.jp/archives/29106971.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5bd74006f13c1a09bbe991d1": {
+      "url": "http://pandorasaga.blog.jp/archives/16823101.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "922854ff11a36173efa60a4f": {
+      "url": "http://pandorasaga.blog.jp/archives/16088056.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a7717d7ab180e19296660c18": {
+      "url": "http://pandorasaga.blog.jp/archives/15181366.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "982f4d5f31423c2e541741df": {
+      "url": "http://pandorasaga.blog.jp/archives/14960558.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "967572850f6f3d749b41fee1": {
+      "url": "http://pandorasaga.blog.jp/archives/14708972.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "24885094b944ae5dc212c429": {
+      "url": "http://pandorasaga.blog.jp/archives/14280916.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f0649c0f73ce0d66c9e77302": {
+      "url": "http://pandorasaga.blog.jp/archives/2015-05.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "52408649fad52e9a5648940e": {
+      "url": "http://pandorasaga.blog.jp/archives/2015-04.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6a310c378f76f07d5dd859db": {
+      "url": "http://pandorasaga.blog.jp/archives/2014-12.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "583e0ce873f416f2a8f70dc5": {
+      "url": "http://pandorasaga.blog.jp/archives/2014-11.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b8c29958a28be7a91d953581": {
+      "url": "http://pandorasaga.blog.jp/archives/2014-10.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b6d0352c60fba77a7237376b": {
+      "url": "http://pandorasaga.blog.jp/archives/2014-09.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cc17cfde07b084a8b20a9145": {
+      "url": "http://pandorasaga.blog.jp/archives/2014-06.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5c3fd3b3c0fcf41736ba5733": {
+      "url": "http://pandorasaga.blog.jp/archives/2014-05.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ded923f6951e6b4fd2d21a90": {
+      "url": "http://pandorasaga.blog.jp/archives/cat_333014.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a04486f3eeabf5050dbde1ac": {
+      "url": "http://pandorasaga.blog.jp/archives/cat_544658.html",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "page",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "41b1635dca7880d1961f3e30": {
+      "url": "http://parts.blog.livedoor.jp/img/usr/cmn/logo_blog_premium.png",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c091370ce19696b01e22ccb5": {
+      "url": "http://t.blog.livedoor.jp/u.gif",
+      "stamp": "20150912092641",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:11167dcb369de074d2036e30",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
     }
   },
   "index": {
@@ -12116,13 +12802,27 @@
     "slmoon.blog21.fc2.com/": {
       "attempts": 1,
       "error": "<urlopen error timed out>"
+    },
+    "ameblo.jp/pi-ling/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "ameblo.jp/ss1017crazy/": {
+      "attempts": 1,
+      "error": "<urlopen error timed out>"
+    },
+    "ash.jp/": {
+      "attempts": 1,
+      "error": "The read operation timed out"
     }
   },
   "verifiedScopes": [
     "ameblo.jp/psdk/",
+    "ash.jp/",
     "ash.jp/~tukuyomi/",
     "gccs7051.blog49.fc2.com/",
     "guild.mmo-station.com/room/",
+    "pandorasaga.blog.jp/",
     "pandorasaga.com/",
     "rainac.blog136.fc2.com/",
     "slmoon.blog21.fc2.com/",
