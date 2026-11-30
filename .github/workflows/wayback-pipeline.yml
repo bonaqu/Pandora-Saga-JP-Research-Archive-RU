@@ -8,6 +8,7 @@ on:
       - 'data/cloud-discovery-seeds.json'
       - 'data/confirmed-import-captures.json'
       - 'data/official-visual-priorities.json'
+      - 'data/official-navigation-priorities.json'
       - 'scripts/seal_wayback.py'
       - 'data/cloud-recipient-cert.pem'
   workflow_dispatch:
