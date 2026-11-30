@@ -4952,8 +4952,9 @@
       "kind": "page",
       "provenance": "internal:5134ffb08ae02d6b04589e51",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "449cd8fd9b7edf8d41bbf2b6": {
       "url": "http://gccs7051.blog49.fc2.com/blog-date-201004.html",
@@ -5726,8 +5727,11 @@
       "kind": "page",
       "provenance": "internal:4eafb2265bc7e94669d380f7",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125066.8661299
     },
     "aa56fcbb69a147155db54c4d": {
       "url": "http://ameblo.jp/psdk/archive1-201001.html",
@@ -5766,8 +5770,11 @@
       "kind": "page",
       "provenance": "internal:4eafb2265bc7e94669d380f7",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124923.2203035
     },
     "9e68605c2a0d267b27dc2991": {
       "url": "http://ameblo.jp/psdk/archive1-200909.html",
@@ -6778,8 +6785,11 @@
       "kind": "page",
       "provenance": "internal:bd93c1d04a7eeae374023c3b",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125167.023188
     },
     "3677d619fa17083dfb03e907": {
       "url": "http://slmoon.blog21.fc2.com/blog-category-110.html",
@@ -7259,8 +7269,11 @@
       "kind": "page",
       "provenance": "internal:bd93c1d04a7eeae374023c3b",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124776.1265616
     },
     "202d7e39e63672ffe81c8d5b": {
       "url": "http://slmoon.blog21.fc2.com/blog-category-51.html",
@@ -7499,8 +7512,11 @@
       "kind": "page",
       "provenance": "internal:bd93c1d04a7eeae374023c3b",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124947.437667
     },
     "675b22811dc2003fdefd4dde": {
       "url": "http://slmoon.blog21.fc2.com/?tag=%CE%F8%B0%A6",
@@ -8260,9 +8276,12 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125079.0176861
     },
     "5bd74006f13c1a09bbe991d1": {
       "url": "http://pandorasaga.blog.jp/archives/16823101.html",
@@ -8602,9 +8621,12 @@
       "kind": "page",
       "provenance": "internal:6bbab03118272bbad28ef292",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125120.176813
     },
     "daaa295a53ecc0464e5c8f1d": {
       "url": "http://mmosansaku.blog.fc2.com/blog-category-0.html",
@@ -9750,9 +9772,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124836.484326
     },
     "c40a1b436bfce485f6643b82": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-141.html",
@@ -9904,9 +9929,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124983.768918
     },
     "4ff59b79e07d60c56df4d055": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-231.html",
@@ -10366,9 +10394,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124812.3403115
     },
     "0d326f9c897be55d86f197ac": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-472.html",
@@ -10377,9 +10408,17 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://mmofan.blog39.fc2.com/blog-category-472.html",
+      "capture": "20130424071540",
+      "format": "html",
+      "bytes": 144030,
+      "sha256": "9c60d7257f4f525fb7ad97be01dacc3146175f5e602502e0e5836797ddb865ef",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46410135174"
     },
     "b8ce7681196305245561d6cc": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-542.html",
@@ -10586,9 +10625,12 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124800.2826424
     },
     "6c0574faf16fd87c25b3a94e": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-212.html",
@@ -10787,9 +10829,17 @@
       "kind": "page",
       "provenance": "internal:2a7fca0d9cd866ff1c84a53a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://mmofan.blog39.fc2.com/blog-category-238.html",
+      "capture": "20130424024756",
+      "format": "html",
+      "bytes": 153347,
+      "sha256": "f2e3c6cf41ade86cfdcaf842969a6760edf9b78a4bc481d2d5b45deec4f3c290",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46410135174"
     },
     "73abadd64eee3eaaf1d3bd72": {
       "url": "http://mmofan.blog39.fc2.com/blog-category-47.html",
@@ -12321,9 +12371,12 @@
       "kind": "asset",
       "provenance": "internal:aace597d5ac333f19d49b95c",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124860.6652746
     },
     "445c99547ad23f1489e59cdc": {
       "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
@@ -12571,9 +12624,10 @@
       "kind": "page",
       "provenance": "internal:aace597d5ac333f19d49b95c",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "872182c87a75969a5e09be60": {
       "url": "http://peacemaker33.blog.fc2.com/img/pnd_20130616_003034.png/",
@@ -13077,9 +13131,17 @@
       "kind": "asset",
       "provenance": "internal:0a00aad0dbd2513e915d8601",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://parts.blog.livedoor.jp/css/comment2/icon.css?v=20180704",
+      "capture": "20190222022435",
+      "format": "css",
+      "bytes": 1124,
+      "sha256": "08736c069567e231f48318f92def7845ecdabeeefe9a6decc54011ee521e07e5",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46410135174"
     },
     "45f42d9f540ff779a0c5d331": {
       "url": "http://pandorasaga.blog.jp/site.css?_=20180802181445",
@@ -14106,9 +14168,10 @@
       "kind": "page",
       "provenance": "internal:0faa4f1501677be70128d7b5",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "ce59bbb800420733074deff9": {
       "url": "http://snkkkkk.blog15.fc2.com/blog-date-201006.html",
@@ -14820,9 +14883,10 @@
       "kind": "page",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "d2046dbda3c2e187accd55da": {
       "url": "http://www.4gamer.net/games/042/G004203/20090424001/TN/001.jpg",
@@ -16590,9 +16654,12 @@
       "kind": "asset",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124908.6321929
     },
     "3b001718795714c382e4f966": {
       "url": "https://stat100.ameba.jp/p_skin/kirakira_usr_ad/css/type_a.css",
@@ -16626,9 +16693,12 @@
       "kind": "page",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124879.454813
     },
     "d571e8ddb13b32620126191d": {
       "url": "https://stat100.ameba.jp/blog/img/blog_top/btn_link_blog.gif",
@@ -17176,9 +17246,12 @@
       "kind": "asset",
       "provenance": "internal:e13e7a7d09e704e6b50123c4",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125054.8167636
     },
     "bda66d059edf07ef0e376ed6": {
       "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-28.html",
@@ -18080,9 +18153,12 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124848.590987
     },
     "0454484421b5e2747bbf08ef": {
       "url": "http://feireng.blog.fc2.com/blog-entry-16.html",
@@ -18302,9 +18378,12 @@
       "kind": "asset",
       "provenance": "internal:c500bcb4c1d72a75b48e3f40",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124971.6674016
     },
     "1ddb892f4db5d1a4ec604bac": {
       "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
@@ -18631,9 +18710,10 @@
       "kind": "page",
       "provenance": "internal:c500bcb4c1d72a75b48e3f40",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "6f25399263e9669ea6479ea4": {
       "url": "http://zenosan.blog9.fc2.com/blog-date-201312.html",
@@ -25775,9 +25855,12 @@
       "kind": "page",
       "provenance": "internal:6957791308dfe8554b7a2f79",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125020.3562975
     },
     "c5543c21c68c4726995ac7e7": {
       "url": "http://ma2dairake.web.fc2.com/gazoh/human_male_1.jpg",
@@ -27415,9 +27498,17 @@
       "kind": "page",
       "provenance": "internal:62af8db9820b286b588680a0",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://pandorasaga.com/community/community3_4b.html",
+      "capture": "20101128041103",
+      "format": "html",
+      "bytes": 9215,
+      "sha256": "9ae2a4916788534d96d150be9e1e446a8fe318c7b1b6226067373e6f2be6dc93",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46410135174"
     },
     "1d3fb3de9aa1d7a95691a0cc": {
       "url": "https://pandorasaga.com/community/community3_4c.html",
@@ -28632,7 +28723,6 @@
       "status": "accepted",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "actual": "http://pandorasaga.com/img/index/index_head_bg.gif",
       "capture": "20101127214518",
       "format": "image",
@@ -28700,10 +28790,13 @@
       "kind": "asset",
       "provenance": "css:a030fc04977ec992a4f679f3",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125008.3044417
     },
     "0e8e90d6624809ee2eea1c70": {
       "url": "http://pandorasaga.com/img/index/index_info_bottom.gif",
@@ -28844,10 +28937,13 @@
       "kind": "asset",
       "provenance": "css:a030fc04977ec992a4f679f3",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125154.9239295
     },
     "e7c29fbf8de111c49df6ffc7": {
       "url": "http://pandorasaga.com/img/index/index_news_ber.jpg",
@@ -28933,10 +29029,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124171.6389377
+      "retryAfter": 1796124171.6389377,
+      "visualReferenceCount": 48
     },
     "a4e03dc3eabe968beae719dc": {
       "url": "http://pandorasaga.com/img/gungho/gu_menu_bg.jpg",
@@ -29324,10 +29420,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124290.5966535
+      "retryAfter": 1796124290.5966535,
+      "visualReferenceCount": 48
     },
     "7e675adcdc22478ac78da99f": {
       "url": "http://pandorasaga.com/img/sub/sub_main_bottom.gif",
@@ -29372,10 +29468,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124891.5765593
     },
     "a2c4c8c2735839fb704b981a": {
       "url": "http://pandorasaga.com/img/sub/h2_back.jpg",
@@ -29423,10 +29522,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125091.0762446
     },
     "4f9c969e7d908c50a8fae69c": {
       "url": "http://pandorasaga.com/img/beginner/mainte.jpg",
@@ -29438,10 +29540,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124362.975324
+      "retryAfter": 1796124362.975324,
+      "visualReferenceCount": 48
     },
     "e27a9b4e21ba1c6007e0c028": {
       "url": "http://pandorasaga.com/img/beginner/q.jpg",
@@ -29543,10 +29645,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124244.3370957
+      "retryAfter": 1796124244.3370957,
+      "visualReferenceCount": 48
     },
     "c3f026b1e1366dd5a1d15f9a": {
       "url": "http://pandorasaga.com/img/gamedata/job_acolyte.jpg",
@@ -29570,7 +29672,6 @@
       "status": "accepted",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "actual": "http://pandorasaga.com/img/gamedata/job_scout.jpg",
       "capture": "20101127212328",
       "format": "image",
@@ -29599,10 +29700,18 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "accepted",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "actual": "http://pandorasaga.com/img/whats/bg_story.jpg",
+      "capture": "20101127213252",
+      "format": "image",
+      "bytes": 117333,
+      "sha256": "0147425266f4559bf6b2f7ad1d63c7ad1c7477246c23f013c5b5270a112b5953",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46410135174"
     },
     "a4ea29eab0b7766e9160e97f": {
       "url": "http://pandorasaga.com/img/beginner/beginner_top.jpg",
@@ -29669,10 +29778,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124935.3377264
     },
     "c54c23de519db1b66403ef3a": {
       "url": "http://pandorasaga.com/img/beginner/beginner_come_bottom.jpg",
@@ -29693,10 +29805,13 @@
       "kind": "asset",
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48
+      "visualReferenceCount": 48,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124824.4113238
     },
     "a1db3671dc77f5e45c153014": {
       "url": "http://pandorasaga.com/img/beginner/beg_course_bottom.jpg",
@@ -29720,10 +29835,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "visualReferenceCount": 48,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124463.9224646
+      "retryAfter": 1796124463.9224646,
+      "visualReferenceCount": 48
     },
     "09ae0607c03a9fb22043a8f2": {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata06.jpg",
@@ -30458,9 +30573,12 @@
       "kind": "asset",
       "provenance": "internal:56dc2ebc526b33f96388a51f",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125108.1276505
     },
     "d0ac77de5d806d2a2820b019": {
       "url": "https://parts.blog.livedoor.jp/js/jquery-1.11.1.min.js",
@@ -32818,9 +32936,12 @@
       "kind": "page",
       "provenance": "internal:b2bf54ca62b6e5e824e17267",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125032.4110456
     },
     "e890227c4420831fe5ba453d": {
       "url": "http://slmoon.blog21.fc2.com/?tag=%E6%9D%B1%E6%B4%8B%E9%A2%A8",
@@ -33790,9 +33911,17 @@
       "kind": "page",
       "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://mmofan.blog39.fc2.com/blog-entry-5328.html",
+      "capture": "20130427065355",
+      "format": "html",
+      "bytes": 111884,
+      "sha256": "5641b2edbeabe0ef696a19a0559cd92d4e63cb601a45840deb7abbced0a3a408",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46410135174"
     },
     "a5203811b37ef9d0105ddf6f": {
       "url": "http://mmofan.blog39.fc2.com/category332-1.html",
@@ -33889,9 +34018,12 @@
       "kind": "page",
       "provenance": "internal:7d6f1db3c1c4f0c340eacfba",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124995.8752434
     },
     "876cb6303f207bde55a30ee4": {
       "url": "http://mmofan.blog39.fc2.com/blog-entry-11504.html",
@@ -34002,6 +34134,950 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": true
+    },
+    "6dd4154c8cd7394ede4c2884": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9969.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5379ad10b41f42655ff4d079": {
+      "url": "http://blog-imgs-44-origin.fc2.com/m/m/o/mmofan/2012042701.jpg",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4b1cc7bdd54c2a56fb914414": {
+      "url": "http://blog-imgs-44-origin.fc2.com/m/m/o/mmofan/2012042701s.jpg",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "285e0c421f464c72aa1f35dc": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9880.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ba9baefa164dd11af627701e": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9664.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "78d6b494204f3058157c1bf6": {
+      "url": "http://blog-imgs-44-origin.fc2.com/m/m/o/mmofan/2012011202.jpg",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "37e496f647f140c5f2cdaa63": {
+      "url": "http://blog-imgs-44-origin.fc2.com/m/m/o/mmofan/2012011202s.jpg",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "fb56d1dacda5b2b814da7d32": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9630.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "25d9662e0e330f4245b2f426": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9513.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a313b4a17d18b34d9318f2be": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9424.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cb81ef625724eee5a7c16268": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9402.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "91124271712d387e5c8601b6": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9387.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f450343c3af15b841968ab0d": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7494.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f177ee786744809d965f9884": {
+      "url": "http://blog-imgs-45-origin.fc2.com/m/m/o/mmofan/2010100601.jpg",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "68612ca0cf9b174a9fd45ad3": {
+      "url": "http://blog-imgs-45-origin.fc2.com/m/m/o/mmofan/2010100601s.jpg",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2463a9422981d11d31370ca9": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7427.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "571290b2e51c42d26c15683e": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-6676.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ce851a03dee8c520b3cbcf48": {
+      "url": "http://blog-imgs-38-origin.fc2.com/m/m/o/mmofan/2010040201.jpg",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e8d1c909c81f87ee110d8c97": {
+      "url": "http://blog-imgs-38-origin.fc2.com/m/m/o/mmofan/2010040201s.jpg",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7aa9e229e24e320fd34203e4": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11519.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "89bb3866354224b99275d6b8": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11518.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a8cc0cc1f1d7d57bbb19515d": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11517.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4652736b39f2cd835d7fe8fe": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11516.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ebf9d780b7c3433496e23710": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11515.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4af7cee424fe683d85936e2c": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11514.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1a6f05007826c2ff4fcf88f5": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11513.html",
+      "stamp": "20130424071540",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:5f5eaa99e15b0d848932f6c5",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4be96dc6d405d936652d55f0": {
+      "url": "http://jbbs.livedoor.jp/netgame/9792/",
+      "stamp": "20130424071540",
+      "scope": "jbbs.livedoor.jp/netgame/9792/",
+      "kind": "page",
+      "provenance": "link:5f5eaa99e15b0d848932f6c5",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5e59e2b2b05b9503ef08fda6": {
+      "url": "http://parts.blog.livedoor.jp/fonts/comment2/icon.ttf?1he83s",
+      "stamp": "20190222022435",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "css:bbd018a73f7c266611eadfdc",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124788.2123046
+    },
+    "aa6fe4adacc170d25e52b010": {
+      "url": "http://parts.blog.livedoor.jp/fonts/comment2/icon.woff?1he83s",
+      "stamp": "20190222022435",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "css:bbd018a73f7c266611eadfdc",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "1fe0dc177ee145b5205bf28e": {
+      "url": "http://parts.blog.livedoor.jp/fonts/comment2/icon.svg?1he83s",
+      "stamp": "20190222022435",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "css:bbd018a73f7c266611eadfdc",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6270537fccb0f3a50dc6dde7": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11318.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ad58b9ffcbea6cf0ccb267db": {
+      "url": "http://blog-imgs-52-origin.fc2.com/m/m/o/mmofan/2013031401.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d1a633ab379eb38ce573c209": {
+      "url": "http://blog-imgs-52-origin.fc2.com/m/m/o/mmofan/2013031401s.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8aa0009b50523f398254595a": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11215.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d48d38e79a6a5648b5c76649": {
+      "url": "http://blog-imgs-26-origin.fc2.com/m/m/o/mmofan/20070604008.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a5ebc188aded14569269c386": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-10404.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5f3d4870bc3a818f06d3c77b": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-10059.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ea08a2719559b60813e7040d": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9913.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f8cb823547b208630d844268": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9510.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cfc8a89c7cb9639d5ab4ff3d": {
+      "url": "http://blog-imgs-44-origin.fc2.com/m/m/o/mmofan/2012020803.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "78a85858576cbf01ea149bf5": {
+      "url": "http://blog-imgs-44-origin.fc2.com/m/m/o/mmofan/2012020803s.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3524eaedb4cb27d532ca0268": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9273.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "388adc681d4b1b39dc5e26f6": {
+      "url": "http://blog-imgs-26-origin.fc2.com/m/m/o/mmofan/20070604008s.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b0c3555f58998b16c188fbcf": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-9132.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7d80200b144ef1c2dee5852e": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-8932.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1ef0a2ab5ff86c4640a10892": {
+      "url": "http://blog-imgs-35-origin.fc2.com/m/m/o/mmofan/2011080301.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "cc41329d75447fa6a0e90f90": {
+      "url": "http://blog-imgs-35-origin.fc2.com/m/m/o/mmofan/2011080301s.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "40c753cfeb63699373e8dadb": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-8660.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3fd75527136987092e807b42": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-8535.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d05be6f5dde62f5b4a4d97bc": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2008121105.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8f2b3d264bb4cd3259296276": {
+      "url": "http://blog-imgs-31-origin.fc2.com/m/m/o/mmofan/2008121105s.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "8893446bbe83cb96824fdf8f": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7958.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "43bbf96282cc0b508302486d": {
+      "url": "http://blog-imgs-42-origin.fc2.com/m/m/o/mmofan/2011020902.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4ae2c1f908c1ba0ebd622ae1": {
+      "url": "http://blog-imgs-42-origin.fc2.com/m/m/o/mmofan/2011020902s.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "56f604f726b4e78ea2cec8af": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7933.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0ac884ca9acea3ec0e98701c": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7564.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://mmofan.blog39.fc2.com/blog-entry-7564.html",
+      "capture": "20130430130133",
+      "format": "html",
+      "bytes": 110948,
+      "sha256": "ffd3bae97f8e043cae99a128c5ba3f9d5b207a16ed8bfead807ff1cd3e01e0a3",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46410135174"
+    },
+    "39f05a2f5dcea7987e15b874": {
+      "url": "http://blog-imgs-26-origin.fc2.com/m/m/o/mmofan/2007060116.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "e7845dfc3ccfeab0620ab2bb": {
+      "url": "http://blog-imgs-26-origin.fc2.com/m/m/o/mmofan/2007060116s.jpg",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a2da9af3ab425a90ff4fe235": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7527.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "11ca0105271cb5526c751708": {
+      "url": "http://mmofan.blog39.fc2.com/category238-1.html",
+      "stamp": "20130424024756",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:6b4e45ba9889590aa41d20ed",
+      "priority": 15,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796125142.8117573
+    },
+    "f0a8ff773712ddeb03050006": {
+      "url": "http://blog-imgs-57-origin.fc2.com/m/m/o/mmofan/css/ce47a.css",
+      "stamp": "20130430130133",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:833dc5f1dc0d4ad8d944df33",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "9c1ef1034213d48338d025ed": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-3321.html",
+      "stamp": "20130430130133",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:833dc5f1dc0d4ad8d944df33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0f7a73323be10235edc600d9": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7436.html",
+      "stamp": "20130430130133",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:833dc5f1dc0d4ad8d944df33",
+      "priority": 15,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124959.5407746
+    },
+    "d13f41efc312cd866a02c1dc": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7302.html",
+      "stamp": "20130430130133",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:833dc5f1dc0d4ad8d944df33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "03370c675d5fc73875fc651f": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7291.html",
+      "stamp": "20130430130133",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:833dc5f1dc0d4ad8d944df33",
+      "priority": 15,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796124764.0686355
+    },
+    "213dde38b56cf51941a33162": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7237.html",
+      "stamp": "20130430130133",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:833dc5f1dc0d4ad8d944df33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3ca5bfb9b4f1bc4f1752cffe": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11536.html",
+      "stamp": "20130430130133",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:833dc5f1dc0d4ad8d944df33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "357afab53825aff34a9fd1c4": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11535.html",
+      "stamp": "20130430130133",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:833dc5f1dc0d4ad8d944df33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5b4ae9ccf0d124d20449c4a7": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-11534.html",
+      "stamp": "20130430130133",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:833dc5f1dc0d4ad8d944df33",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8156993612f7b0c0162d1f6e": {
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-3392.html",
+      "stamp": "20130427065355",
+      "scope": "mmofan.blog39.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:e64f5968ac51b95ee437fcc9",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d55669cc8ffc816c3d3b6818": {
+      "url": "http://pandorasaga.com/community/community3_4c.html",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "31f8afdd54e3ff3ade275762": {
+      "url": "http://pandorasaga.com/community/community3_4d.html",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "68f1c05cc0cacc5a9c13fa38": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_03.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "835ba6d47707fd6674785635": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_03s.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e2cbd55723e6668b1beb1160": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_01.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0576953ccc6b60b245d56226": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_01s.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "65fa41d176f68e12084ac670": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_02.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "58429f765ff3da400e0d0c01": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_02s.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5f75b0539d1b4234df68156f": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_05.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f50068de0fd5d1410b2e93a2": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_05s.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d369f8f85d24621b4f0834c5": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_06.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "93e970d352cd68e4d4bef4d2": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_06s.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "26a73ab5b6f0624d80a87f8b": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_04.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "53c31f39da4b64208d708a6b": {
+      "url": "http://pandorasaga.com/img/community/concept/art_monster_04s.jpg",
+      "stamp": "20101128041103",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:53813153fe3169b1c9eecaa2",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
     }
   },
   "index": {
@@ -34318,6 +35394,18 @@
       "consecutiveFailures": 1,
       "error": "The read operation timed out",
       "retryAfter": 1796124090.7442038
+    },
+    "mosshari.blog78.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "The read operation timed out",
+      "retryAfter": 1796124719.5193968
+    },
+    "mxrx.blog56.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "The read operation timed out",
+      "retryAfter": 1796124731.6852574
     }
   },
   "verifiedScopes": [

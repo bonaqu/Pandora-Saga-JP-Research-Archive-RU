@@ -12,142 +12,107 @@
   },
   "unrelatedGameRemoved": 0,
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 73,
+  "visualPrioritized": 71,
   "requests": 45,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 2790,
-  "queueAfter": 2960,
+  "queueBefore": 2960,
+  "queueAfter": 3044,
   "statusCounts": {
-    "accepted": 147,
-    "retry": 316,
+    "accepted": 154,
+    "retry": 352,
     "rejected-language": 3,
     "unresolved": 14,
     "rejected-topic": 2,
-    "pending": 2478
+    "pending": 2519
   },
   "acceptedThisRun": {
-    "css": 2,
-    "html": 6,
-    "image": 2
+    "html": 5,
+    "css": 1,
+    "image": 1
   },
-  "cleanPages": 6,
+  "cleanPages": 5,
   "verifiedScopes": 38,
   "cdxComplete": 6,
-  "cdxChecked": 63,
+  "cdxChecked": 65,
   "cleanup": [
     {
       "site": "mmofan.blog39.fc2.com--749d6539",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "pandorasaga.blog.jp--a1650c45",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 2,
-      "generation": "clean"
-    },
-    {
-      "site": "pandorasaga.com--3a38b18f",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 2,
-      "generation": "clean"
-    },
-    {
-      "site": "slmoon.blog21.fc2.com--888704a1",
       "status": "cleaned",
       "pages": 4,
       "files": 4,
       "generation": "clean"
     },
     {
-      "site": "www.onlinegamer.jp-game-1000000347-25909374",
+      "site": "pandorasaga.blog.jp--a1650c45",
       "status": "cleaned",
       "pages": 0,
       "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 2,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://parts.blog.livedoor.jp/css/comment2/icon.css?v=20180704",
+      "url": "http://mmofan.blog39.fc2.com/blog-category-472.html",
+      "format": "html",
+      "capture": "20130424071540",
+      "sha256": "9c60d7257f4f525fb7ad97be01dacc3146175f5e602502e0e5836797ddb865ef",
+      "bytes": 144030
+    },
+    {
+      "url": "http://parts.blog.livedoor.jp/css/comment2/icon.css?v=20180704",
       "format": "css",
-      "capture": "20221204210805",
+      "capture": "20190222022435",
       "sha256": "08736c069567e231f48318f92def7845ecdabeeefe9a6decc54011ee521e07e5",
       "bytes": 1124
     },
     {
-      "url": "http://slmoon.blog21.fc2.com/?tag=%C2%E5%CD%FD%CF%AA%C5%B7",
+      "url": "http://mmofan.blog39.fc2.com/blog-category-238.html",
       "format": "html",
-      "capture": "20130429204722",
-      "sha256": "0d8e92c5c1c87ed47d9a7797ea1b64c95ee7cd6be0d9b6ef05868b56469df5ea",
-      "bytes": 206630
+      "capture": "20130424024756",
+      "sha256": "f2e3c6cf41ade86cfdcaf842969a6760edf9b78a4bc481d2d5b45deec4f3c290",
+      "bytes": 153347
     },
     {
-      "url": "http://slmoon.blog21.fc2.com/blog-entry-536.html",
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-7564.html",
       "format": "html",
-      "capture": "20130624131545",
-      "sha256": "b5334e35c1d9d9cea5710e5fd8c1f317b989065f73958ff647d406524460adfb",
-      "bytes": 155974
+      "capture": "20130430130133",
+      "sha256": "ffd3bae97f8e043cae99a128c5ba3f9d5b207a16ed8bfead807ff1cd3e01e0a3",
+      "bytes": 110948
     },
     {
-      "url": "http://pandorasaga.com/img/index/index_head_bg.gif",
+      "url": "http://pandorasaga.com/img/whats/bg_story.jpg",
       "format": "image",
-      "capture": "20101127214518",
-      "sha256": "d3f8e576c0e5ceb1d3e6efd43fea40892fbe623c8b4199f59e714dc1c780090c",
-      "bytes": 155629
+      "capture": "20101127213252",
+      "sha256": "0147425266f4559bf6b2f7ad1d63c7ad1c7477246c23f013c5b5270a112b5953",
+      "bytes": 117333
     },
     {
-      "url": "http://slmoon.blog21.fc2.com/?tag=%E8%B2%BF%E6%98%93",
+      "url": "http://mmofan.blog39.fc2.com/blog-entry-5328.html",
       "format": "html",
-      "capture": "20130624040128",
-      "sha256": "8d17fce9a467117724667f154123c7fe245f999ffb62d70fdcc5ce70e6f55c8d",
-      "bytes": 167801
+      "capture": "20130427065355",
+      "sha256": "5641b2edbeabe0ef696a19a0559cd92d4e63cb601a45840deb7abbced0a3a408",
+      "bytes": 111884
     },
     {
-      "url": "http://slmoon.blog21.fc2.com/blog-category-62.html",
+      "url": "https://pandorasaga.com/community/community3_4b.html",
       "format": "html",
-      "capture": "20130429194626",
-      "sha256": "b89a479e90abebd0822ddf089cc01b5eb897e2fd86682e005853671faeccd419",
-      "bytes": 173658
-    },
-    {
-      "url": "http://mmofan.blog39.fc2.com/blog-category-332.html",
-      "format": "html",
-      "capture": "20130424014021",
-      "sha256": "5510134b68d95813430967c873f324923f41b06ced7e65ac3756577d77685547",
-      "bytes": 154670
-    },
-    {
-      "url": "http://pandorasaga.com/img/gamedata/job_scout.jpg",
-      "format": "image",
-      "capture": "20101127212328",
-      "sha256": "98cf2229d24a04d0365037a972d05b73d1c52b493959de800554b0aa2a2ffe96",
-      "bytes": 68352
-    },
-    {
-      "url": "http://pandorasaga.blog.jp/archives/26757525.html",
-      "format": "html",
-      "capture": "20150912092645",
-      "sha256": "0314c8dd3d60075aba9d42e91e78bc6b775e289b1580143978b2697039dc3c22",
-      "bytes": 29365
-    },
-    {
-      "url": "https://www.onlinegamer.jp/css/reset.css",
-      "format": "css",
-      "capture": "20220705040903",
-      "sha256": "680ed68fd197b29900fdd24f833df7e3ef52f40d710114a164a4a917b16d950f",
-      "bytes": 818
+      "capture": "20101128041103",
+      "sha256": "9ae2a4916788534d96d150be9e1e446a8fe318c7b1b6226067373e6f2be6dc93",
+      "bytes": 9215
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "sealedRun": "46408490355",
+  "sealedRun": "46410135174",
   "sealedParts": 1,
-  "sealedBytes": 757058,
+  "sealedBytes": 417892,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5"
 }
