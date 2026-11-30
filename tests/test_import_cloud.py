@@ -53,6 +53,20 @@ class CloudTests(unittest.TestCase):
         state=fresh_state();seed_mode(state,'discover_new_jp_sites')
         self.assertTrue(any('dainsleif.nobody.jp' in q['url'] for q in state['queue'].values()))
         self.assertTrue(any('seesaawiki.jp/w/caster5mg2007/' in q['url'] for q in state['queue'].values()))
+    def test_member_only_board_not_discovered(self):
+        state=fresh_state()
+        state['queue']={'private':{'url':'http://iktusn0124.bbs.fc2.com/','scope':'iktusn0124.bbs.fc2.com/','status':'pending'}}
+        self.assertEqual(prune_private(state),1)
+        self.assertFalse(queue_add(state,'http://iktusn0124.bbs.fc2.com/'))
+        self.assertTrue(queue_add(state,'http://iktusn.bbs.fc2.com/'))
+        self.assertFalse(queue_add(state,'http://ash.jp/~tukuyomi/cgi-bin/gate/gate.cgi'))
+        soup=BeautifulSoup('<a href="https://secret.example/bbs"><img alt="メンバー掲示板"></a><a href="https://open.example/bbs">一般掲示板</a><a href="https://clan.example/"><img alt="クランバナー"></a>','html.parser')
+        state['privateTargets']=list(private_targets(soup,'https://test.jp/'))
+        self.assertEqual(state['privateTargets'],['https://secret.example/bbs'])
+        self.assertNotIn('https://secret.example/bbs',list(candidates(soup,'https://test.jp/')))
+        self.assertIn('https://open.example/bbs',list(candidates(soup,'https://test.jp/')))
+        self.assertIn('https://clan.example/',list(candidates(soup,'https://test.jp/')))
+        self.assertFalse(queue_add(state,'https://secret.example/bbs'))
     def test_confirmed_captures_and_multitopic_scope(self):
         state=fresh_state();seed_mode(state,'bootstrap')
         captures=json.loads((ROOT/'data/confirmed-import-captures.json').read_text(encoding='utf-8'))['rows']

@@ -1,3 +1,7 @@
+## PR #45 — public clan links and members-only boundaries
+
+- Prioritize nine discovered public links from Ikkitousen, including public BBS. Detect member-only link labels and remove known private endpoints from active checkpoint. Preserve public forums and all other allowed sites.
+
 ## PR #44 — alternative Japanese sources
 
 - Add 12 non-WIKIWIKI search candidates and precise shared-site/query scopes; block excluded redirects before network; prioritize high-value retries and protect verified capture dates.
