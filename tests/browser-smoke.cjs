@@ -26,6 +26,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const directory=page.locator('#reader-directory');assert.equal(await directory.locator('.reader-directory-item').count(),new Set(catalog.pages.map(p=>p.scope)).size);
  await page.locator('#reader-directory-search').fill('market2');assert.equal(await directory.locator('.reader-directory-item:visible').count(),1);
  await page.locator('#reader-directory-search').fill('');assert.equal(await directory.locator('.reader-directory-item:visible').count(),new Set(catalog.pages.map(p=>p.scope)).size);
+ await page.locator('#reader-directory-pages').click();assert.equal(await directory.locator('.reader-directory-page:visible').count(),catalog.pages.length);await page.locator('#reader-directory-search').fill('market2');assert.equal(await directory.locator('.reader-directory-page:visible').count(),catalog.pages.filter(p=>p.scope==='market2.info/').length);await page.locator('#reader-directory-search').fill('');await page.locator('#reader-directory-sites').click();
  const archiveMenu=page.locator('#site-chooser');await archiveMenu.locator('summary').click();
  const menuSearch=page.locator('#site-chooser-search');await menuSearch.fill('market2');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),1);await menuSearch.fill('нет-такого-архива-xyz');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),0);await menuSearch.fill('');
  const officialEntry=archiveMenu.locator('a').filter({hasText:'Официальный сайт Pandora Saga'});assert.equal(await officialEntry.count(),1);
@@ -63,12 +64,15 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#private-review-body-search').check();
  await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page option').count(),1);
+ assert((await page.locator('.reader-search-snippet').first().textContent()).includes('Русский текст'));
+ await page.locator('#private-review-search').fill('текст русский');assert.equal(await page.locator('#private-review-page option').count(),1);
  await page.locator('#private-review-search').fill('parent.document.body');
  assert.equal(await page.locator('#private-review-page option').count(),0);
  await page.locator('#private-review-search').fill('');
  await page.locator('#private-review-body-search').uncheck();
  await privateFrame.locator('#one').waitFor();
  assert.equal(await privateFrame.locator('#one').evaluate(e=>getComputedStyle(e).color),'rgb(17, 34, 51)');
+ await page.locator('#reader-find-toggle').click();await page.locator('#reader-find-input').fill('фон');assert.equal(await page.locator('#reader-find-count').textContent(),'1 / 2');await page.locator('#reader-find-next').click();assert.equal(await page.locator('#reader-find-count').textContent(),'2 / 2');await page.locator('#reader-find-input').fill('missing-xyz');assert.equal(await page.locator('#reader-find-count').textContent(),'Нет совпадений');await page.locator('#reader-find-close').click();
  await privateFrame.locator('#image').evaluate(e=>e.decode());
  assert.equal(await privateFrame.locator('#image').evaluate(e=>e.naturalWidth),1);
  assert.equal(await privateFrame.locator('#external').getAttribute('href'),null);
