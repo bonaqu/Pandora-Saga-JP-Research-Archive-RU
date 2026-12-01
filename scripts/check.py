@@ -231,6 +231,8 @@ assert 'id="private-review-file"' in private_reader and 'sandbox="allow-same-ori
 assert 'allow-scripts' not in private_reader and 'не отправляется на сервер' in private_reader
 assert (root/'private-review.js').is_file()
 assert 'id="private-review-body-search"' in private_reader and 'id="private-review-version"' in private_reader
+assert 'id="private-review-auto-save"' in private_reader and 'id="private-review-update-status"' in private_reader
+assert 'id="site-chooser-search"' in home
 assert not (root/'review-manifest.json').exists() and not (root/'raw_import').exists()
 print('Game-first reader navigation and separate context counter checked')
 

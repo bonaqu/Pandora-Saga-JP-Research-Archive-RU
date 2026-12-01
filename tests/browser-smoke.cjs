@@ -21,6 +21,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  if(local.length){await page.locator('header .nav-menu summary').first().click();assert.equal(await page.locator('.nav-menu[open]').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('.nav-menu[open]').count(),0);}
  const {zip,fixture,p1,p2}=require('./private-review.test.cjs');
  const archiveMenu=page.locator('#site-chooser');await archiveMenu.locator('summary').click();
+ const menuSearch=page.locator('#site-chooser-search');await menuSearch.fill('market2');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),1);await menuSearch.fill('нет-такого-архива-xyz');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),0);await menuSearch.fill('');
  const officialEntry=archiveMenu.locator('a').filter({hasText:'Официальный сайт Pandora Saga'});assert.equal(await officialEntry.count(),1);
  const menuCatalog=JSON.parse(await fs.readFile(path.join(root,'archive-catalog.json'),'utf8'));const officialHomes=menuCatalog.pages.filter(x=>x.scope==='pandorasaga.com/'&&x.status==='translated'&&!x.limited&&/^https?:\/\/pandorasaga\.com\/support\/support6_1\.html$/.test(x.officialRoute));
  const officialHref=await officialEntry.getAttribute('href');assert(officialHomes.some(x=>'private-review.html#site='+x.id===officialHref));assert((await officialEntry.textContent()).includes('вход: карта сайта'));
@@ -100,10 +101,27 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await page.locator('#private-review-language').inputValue(),'');
  await page.locator('#private-review-next').click();await privateFrame.locator('#target').waitFor();
  await page.locator('#private-review-prev').click();await privateFrame.locator('#one').waitFor();
+ // A corrupt replacement cannot close an already verified view.
+ await page.locator('#private-review-focus').click();assert.equal(await page.locator('#private-review-drop').isVisible(),false);await page.locator('#private-review-focus').click();assert.equal(await page.locator('#private-review-drop').isVisible(),true);
+ await page.locator('#private-review-file').setInputFiles({name:'invalid.zip',mimeType:'application/zip',buffer:Buffer.from('bad ZIP')});
+ await page.waitForFunction(()=>document.getElementById('private-review-update-status').textContent.includes('Текущая копия не изменена'));
+ await privateFrame.locator('#one').waitFor();
+ assert.equal(await page.locator('#private-review-page').inputValue(),p1);
+ await page.locator('#private-review-auto-save').check();
  await page.locator('#private-review-save').click();
  await page.waitForFunction(()=>!document.getElementById('private-review-forget').disabled);
+ // Valid replacement keeps the current page and refreshes the explicitly saved copy.
+ await page.locator('#private-review-next').click();await privateFrame.locator('#target').waitFor();
+ const replacement=zip(fixture(),{deflate:false});
+ await page.locator('#private-review-file').setInputFiles({name:'updated-review.zip',mimeType:'application/zip',buffer:replacement});
+ await page.waitForFunction(()=>document.getElementById('private-review-update-status').textContent.includes('Сохранённая копия обновлена'));
+ await privateFrame.locator('#target').waitFor();
+ assert.equal(await page.locator('#private-review-page').inputValue(),p2);
+ assert((await page.locator('#private-review-version').textContent()).includes('updated-review.zip'));
+ await page.locator('#private-review-prev').click();await privateFrame.locator('#one').waitFor();
  await page.reload();await page.locator('#private-review-controls').waitFor({state:'visible'});await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page option').count(),2);
+ assert((await page.locator('#private-review-version').textContent()).includes('updated-review.zip'));assert(await page.locator('#private-review-auto-save').isChecked());
  await page.goto(base+'/private-review.html#site='+ '1'.repeat(24));await privateFrame.locator('#one').waitFor();
  await page.waitForFunction(()=>document.getElementById('private-review-language').value==='ru');
  assert.equal(await page.locator('#private-review-scope').inputValue(),'example.jp/');
