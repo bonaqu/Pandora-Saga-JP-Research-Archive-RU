@@ -30,13 +30,19 @@ async function importKey(pem){
   if(key.algorithm.modulusLength!==3072)fail('Неверный размер ключа просмотрщика');
   return key;
 }
+async function unwrap(m,key){
+  let raw;
+  try{raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},key,decode64(m.wrappedKey));}
+  catch{fail('Ключ не подходит к этой сборке. Выберите именно личный ключ просмотрщика, а не ключ облачного импорта.');}
+  try{return await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);}
+  finally{new Uint8Array(raw).fill(0);}
+}
 async function decrypt(m,cipher,key){
   validate(m);
   if(cipher.byteLength!==m.ciphertextBytes||await sha(cipher)!==m.ciphertextSha256)fail('Облачная копия повреждена');
-  let raw;
-  try{raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},key,decode64(m.wrappedKey));}
-  catch{fail('Ключ не подходит к этой сборке');}
-  const aes=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);new Uint8Array(raw).fill(0);
+  return decryptAuthenticated(m,cipher,await unwrap(m,key));
+}
+async function decryptAuthenticated(m,cipher,aes){
   let clear;
   try{clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode64(m.nonce),tagLength:128},aes,cipher);}
   catch{fail('Проверка подлинности архива не пройдена');}
@@ -74,7 +80,10 @@ async function download(key,progress=()=>{},currentHash='',record=null){
       throw e;
     }
     if(currentHash===m.zipSha256)return {manifest:m,unchanged:true};
-    if(record){try{return await cachedRelease(record,key,m);}catch{/* Cache is stale or invalid; download authenticated bytes. */}}
+    if(record){try{progress(0,m.parts.length,'cache');return await cachedRelease(record,key,m);}catch{/* Cache is stale or invalid; download authenticated bytes. */}}
+    progress(0,m.parts.length,'key');
+    const aes=await unwrap(m,key);
+    progress(0,m.parts.length,'parts');
     const cipher=new Uint8Array(m.ciphertextBytes),offsets=[];let offset=0;
     for(const p of m.parts){offsets.push(offset);offset+=p.bytes;}
     let next=0,done=0;
@@ -84,7 +93,7 @@ async function download(key,progress=()=>{},currentHash='',record=null){
         const b=await boundedFetch(partUrl,p.bytes,ctrl.signal);
         if(b.byteLength!==p.bytes)fail(p.file+': неверный размер ('+b.byteLength+' вместо '+p.bytes+' байт)');
         if(await sha(b)!==p.sha256)fail(p.file+': контрольная сумма не совпадает');
-        cipher.set(b,offsets[i]);progress(++done,m.parts.length);
+        cipher.set(b,offsets[i]);progress(++done,m.parts.length,'parts');
       }
     }
     try{await Promise.all(Array.from({length:Math.min(4,m.parts.length)},()=>worker()));}
@@ -93,7 +102,9 @@ async function download(key,progress=()=>{},currentHash='',record=null){
       if(!currentHash&&record){try{return {...await cachedRelease(record,key),offline:true};}catch{}}
       throw e;
     }
-    return {manifest:m,blob:new Blob([await decrypt(m,cipher,key)],{type:'application/zip'}),record:{version:1,manifest:m,cipher}};
+    progress(m.parts.length,m.parts.length,'decrypt');
+    if(cipher.byteLength!==m.ciphertextBytes||await sha(cipher)!==m.ciphertextSha256)fail('Облачная копия повреждена');
+    return {manifest:m,blob:new Blob([await decryptAuthenticated(m,cipher,aes)],{type:'application/zip'}),record:{version:1,manifest:m,cipher}};
   }finally{clearTimeout(timer);ctrl.abort();}
 }
 async function storage(action,slot,value){
