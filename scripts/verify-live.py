@@ -1,5 +1,5 @@
 """Check actual public Pages bytes after deploy; no external translation or source crawling."""
-import hashlib, json, os, sys, time
+import gzip, hashlib, json, os, sys, time
 from pathlib import Path
 from publish_reader_release import validate_release
 from publication_manifest import verify_publication
@@ -8,12 +8,19 @@ from urllib.parse import urljoin, urlsplit
 base=sys.argv[1].rstrip('/')+'/'
 assert urlsplit(base).scheme=='https'
 expected=os.environ['GITHUB_SHA']
-def get_bytes(path):
-    with urlopen(Request(urljoin(base,path),headers={'User-Agent':'PandoraArchive-CI/1.0','Cache-Control':'no-cache'}),timeout=15) as res:
+def get_bytes(path,compressed=False):
+    headers={'User-Agent':'PandoraArchive-CI/1.0','Cache-Control':'no-cache'}
+    if compressed:headers['Accept-Encoding']='gzip'
+    with urlopen(Request(urljoin(base,path),headers=headers),timeout=15) as res:
         assert res.status==200
         assert urlsplit(res.url).hostname==urlsplit(base).hostname
         assert urlsplit(res.url).path.startswith(urlsplit(base).path)
-        return res.read()
+        raw=res.read()
+        if compressed and res.headers.get('Content-Encoding')=='gzip':
+            decoded=gzip.decompress(raw)
+            print('Live gzip transport:',path.split('?')[0],len(raw),'encoded /',len(decoded),'decoded')
+            return decoded
+        return raw
 def get(path):
     return get_bytes(path).decode('utf-8')
 for attempt in range(6):
@@ -47,7 +54,7 @@ for attempt in range(6):
         assert get_bytes('reader-release/manifest.json'+query)==(root/'data'/'reader-release'/'manifest.json').read_bytes()
         cipher_hash=hashlib.sha256()
         for part in encrypted['parts']:
-            raw=get_bytes('reader-release/'+part['file']+query)
+            raw=get_bytes('reader-release/'+part['file']+query,compressed=True)
             assert len(raw)==part['bytes'] and hashlib.sha256(raw).hexdigest()==part['sha256']
             cipher_hash.update(raw)
         assert cipher_hash.hexdigest()==encrypted['ciphertextSha256']
