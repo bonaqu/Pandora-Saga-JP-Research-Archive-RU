@@ -149,7 +149,10 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(unexpected,0);
  // Actual WebCrypto decryption + local key persistence in the real reader.
  const {encryptedFixture}=require('./reader-cloud-fixture.cjs');
- const cloudFixture=encryptedFixture(zip(fixture()));
+ const cloudRows=fixture();
+ // Historical CSS can be non-UTF-8; a single asset must not stop opening the archive.
+ const cssRow=cloudRows.find(r=>r[0].endsWith('.css'));cssRow[1]=Buffer.concat([Buffer.from(cssRow[1]),Buffer.from([0x81,0x40])]);
+ const cloudFixture=encryptedFixture(zip(cloudRows));
  let active=cloudFixture,corrupt=false,cloudRequests=0;
  const {gzipSync}=require('node:zlib');
  let oversize=false,offline=false;
@@ -169,6 +172,10 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    res.end(encoded);
  };
  await page.goto(base+'/private-review.html#site='+ '1'.repeat(24));
+ await page.locator('#reader-cloud-key').setInputFiles({name:'invalid.pem',mimeType:'application/x-pem-file',buffer:Buffer.from('not a key')});
+ await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Не удалось подключить ключ'));
+ assert.equal(cloudRequests,0);
+ assert.equal(await page.locator('#reader-cloud-key').isDisabled(),false);
  await page.locator('#reader-cloud-key').setInputFiles({name:'reader.pem',mimeType:'application/x-pem-file',buffer:Buffer.from(cloudFixture.pem)});
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Подключено к GitHub'));
  await privateFrame.locator('#one').waitFor();
