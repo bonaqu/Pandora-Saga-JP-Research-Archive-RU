@@ -26,104 +26,107 @@
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 57,
-  "fanVisualPrioritized": 53,
+  "fanVisualPrioritized": 52,
   "navigationPrioritized": 17,
   "requests": 45,
-  "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 0,
+  "priorityReplayBeforeIndex": 2,
+  "availabilityChecks": 2,
   "availabilityHits": 0,
   "stop": "request budget reached",
   "queueBefore": 2924,
-  "queueAfter": 2924,
+  "queueAfter": 3060,
   "statusCounts": {
-    "accepted": 233,
-    "retry": 705,
+    "accepted": 239,
+    "retry": 721,
     "rejected-language": 7,
-    "unresolved": 19,
+    "unresolved": 23,
     "rejected-topic": 17,
-    "pending": 1943
+    "pending": 2053
   },
   "acceptedThisRun": {
-    "image": 6
+    "html": 3,
+    "font": 1,
+    "image": 1,
+    "css": 1
   },
-  "cleanPages": 0,
-  "verifiedScopes": 43,
+  "cleanPages": 3,
+  "verifiedScopes": 45,
   "cdxComplete": 15,
-  "cdxChecked": 115,
+  "cdxChecked": 117,
   "cleanup": [
     {
-      "site": "blog.goo.ne.jp-toumakdk--c44078e5",
+      "site": "ameblo.jp-ougonnoyoakedan--19569d0c",
       "status": "cleaned",
-      "pages": 0,
+      "pages": 1,
       "files": 3,
       "generation": "clean"
     },
     {
-      "site": "pandorasaga.blog.jp--a1650c45",
+      "site": "ameblo.jp-psdk--af6418f0",
       "status": "cleaned",
-      "pages": 0,
+      "pages": 1,
       "files": 2,
       "generation": "clean"
     },
     {
-      "site": "pandorasaga.com--3a38b18f",
+      "site": "gahdis.blog8.fc2.com--d6dbb3b0",
       "status": "cleaned",
-      "pages": 0,
+      "pages": 1,
       "files": 1,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/f/0/f06ebd9d-s.jpg",
-      "format": "image",
-      "capture": "20210115083650",
-      "sha256": "865d88b691660f48096cbefe9a0da149911fc14ffc49ac09ecba44d603489325",
-      "bytes": 40355
+      "url": "https://ameblo.jp/psdk/",
+      "format": "html",
+      "capture": "20201103071644",
+      "sha256": "e30b0f0c759d196846e47f3d26476dd2b56e042ca32d3222b34b3c47e340f3ec",
+      "bytes": 86391
     },
     {
-      "url": "https://blogimg.goo.ne.jp/img/portal/misc/side/twitter_logo.gif",
-      "format": "image",
-      "capture": "20251104070009",
-      "sha256": "c909ab9fbe428ccc5cc6f7c27e819baa9c07a803d1be651362112ad4217056d4",
-      "bytes": 3931
+      "url": "http://ameblo.jp/ougonnoyoakedan",
+      "format": "html",
+      "capture": "20100126124521",
+      "sha256": "a8b743a554893fdee6683feff2d5e4b3d3441e181e0f5aa3f191ff7fb727bbe9",
+      "bytes": 34800
     },
     {
-      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/2/5/25567c8e-s.jpg",
-      "format": "image",
-      "capture": "20210115083706",
-      "sha256": "2786fb0d747dde6e3bc488e46ac3be5acd0d0c0d1fbe0cf83135b354214d12c3",
-      "bytes": 34811
+      "url": "http://gahdis.blog8.fc2.com/",
+      "format": "html",
+      "capture": "20090707210049",
+      "sha256": "72bc06d5303a58659cd397c5a014b138b62acac8d6865a8901d1f6ac40ee6007",
+      "bytes": 44168
     },
     {
-      "url": "https://blogimg.goo.ne.jp/img_emoji/star.gif",
-      "format": "image",
-      "capture": "20251104085006",
-      "sha256": "e7461dda51f540287c0cae5f26af3ada9526dbccf2b0a1498cf4a85b1f5518d2",
-      "bytes": 1243
+      "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.woff",
+      "format": "font",
+      "capture": "20201103072720",
+      "sha256": "bd865746ad27f4c9069e58181ad6f65ccbd3504926199c63c1d545b8556dce1f",
+      "bytes": 26204
     },
     {
-      "url": "https://blogimg.goo.ne.jp/images/icon_poweredbygooblog.gif",
+      "url": "http://stat.ameba.jp/p_skin/cmn/img/xml2_icon.gif",
       "format": "image",
-      "capture": "20251103173305",
-      "sha256": "e4e1b58932aaa1fa53615ae1234dc973d1a472efb6822ccf8cfd19938f5f7fa1",
-      "bytes": 4443
+      "capture": "20100412223105",
+      "sha256": "b566651cc286c437fcec86c057bd7750d98da0e9fb0371155cba6dcde47278e2",
+      "bytes": 465
     },
     {
-      "url": "http://pandorasaga.com/img/fansite_img/120.JPG",
-      "format": "image",
-      "capture": "20101127211223",
-      "sha256": "f8ce39c2f496b0bc36e23813c32c038de21adca6d0f487a39b69b489a281b236",
-      "bytes": 3307
+      "url": "http://stat.ameba.jp/p_skin/cmn/css/defaultad.css",
+      "format": "css",
+      "capture": "20100413034540",
+      "sha256": "94e4d9445d2550f6746261807ed75055c02e851e921cf407713177ad9fbf8502",
+      "bytes": 2538
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "46556479203",
+  "sealedRun": "46566774080",
   "sealedParts": 1,
-  "sealedBytes": 169519,
+  "sealedBytes": 142960,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "36af89c2cd0638a7f018fd3b71201ae523c151b4fcea32a34509240527f3ff9f"
+  "stateSha256": "eca44915b499477898e81eaa3682cdaed2239e0aa3d4b1395f8d5147dddc0665"
 }
