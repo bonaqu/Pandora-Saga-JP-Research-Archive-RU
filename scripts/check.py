@@ -222,7 +222,7 @@ catalog=json.loads((root/'archive-catalog.json').read_text(encoding='utf-8'))
 validate_catalog(catalog,json.loads((Path(__file__).resolve().parents[1]/'data'/'assembly-progress.json').read_text(encoding='utf-8')))
 for label,sites in reader_site_groups(catalog):
     assert all('private-review.html#site='+x['id'] in home for x in sites)
-assert all(x['status']=='translated' for x in catalog['pages'] if 'private-review.html#site='+x['id'] in home)
+assert {x['scope'] for x in catalog['pages'] if 'private-review.html#site='+x['id'] in home}=={x['scope'] for x in catalog['pages']}
 catalog_html=(root/'archive-catalog.html').read_text(encoding='utf-8')
 assert catalog_html.count('class="archive-catalog-entry"')==len(catalog['pages'])
 assert all('private-review.html#page='+r['id'] in catalog_html for r in catalog['pages'])
