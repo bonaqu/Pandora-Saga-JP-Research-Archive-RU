@@ -297,12 +297,14 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#private-review-search').fill('Fixture 137');assert.equal(await page.locator('#reader-page-list button').count(),1);
  await page.locator('#reader-clear-filters').click();assert.equal(await page.locator('#reader-page-list button').count(),138);
  await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),true);
+ await page.locator('#reader-filters').evaluate(e=>e.open=false);
+ const selectedInView=await page.locator('#reader-page-list button[aria-current=page]').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.closest('#reader-page-list').getBoundingClientRect();return a.top>=b.top-1&&a.bottom<=b.bottom+1});assert(selectedInView,'active page must stay visible');
  const screenshotDir=process.env.READER_VISUAL_DIR;
  const bounds=await page.locator('#private-review-frame').boundingBox();assert(bounds.y+bounds.height<=768+2,'reading frame must fit viewport');assert(bounds.height>350);
  if(screenshotDir){await fs.mkdir(screenshotDir,{recursive:true});await page.screenshot({path:path.join(screenshotDir,'reader-desktop-fixture.png')});}
  await page.locator('#reader-sidebar-toggle').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);await page.locator('#reader-sidebar-toggle').click();
  await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));assert.equal(await page.locator('#reader-page-list').isVisible(),false);
- const mobileBounds=await page.locator('#private-review-frame').boundingBox();assert(mobileBounds.y+mobileBounds.height<=846);assert(mobileBounds.height>350);
+ const mobileBounds=await page.locator('#private-review-frame').boundingBox();assert(mobileBounds.y+mobileBounds.height<=846);assert(mobileBounds.height>500,'mobile reading area should occupy most of the viewport');
  if(screenshotDir)await page.screenshot({path:path.join(screenshotDir,'reader-mobile-fixture.png')});
  await page.locator('#reader-sidebar-toggle').click();assert(await page.locator('#reader-page-list').isVisible());await page.locator('#reader-page-list button').filter({hasText:'Fixture 138'}).click();await privateFrame.getByText('Fixture 138',{exact:true}).waitFor();assert.equal(await page.locator('#reader-page-list').isVisible(),false);
  await page.setViewportSize({width:1366,height:768});
