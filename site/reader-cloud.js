@@ -26,7 +26,7 @@ async function importKey(pem){
   if(typeof pem!=='string'||pem.length>8192)fail('Выберите файл ключа просмотрщика .pem');
   const match=pem.trim().match(/^-----BEGIN PRIVATE KEY-----\s+([A-Za-z0-9+/=\r\n]+)\s+-----END PRIVATE KEY-----$/);
   if(!match)fail('Нужен ключ просмотрщика в формате PKCS#8 PEM');
-  const key=await crypto.subtle.importKey('pkcs8',decode64(match[1].replace(/\s/g,'')),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+  let key;try{key=await crypto.subtle.importKey('pkcs8',decode64(match[1].replace(/\s/g,'')),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);}catch{fail('Не удалось прочитать RSA-ключ просмотрщика. Нужен исходный файл PKCS#8 PEM, а не сертификат или ключ облачного импорта.');}
   if(key.algorithm.modulusLength!==3072)fail('Неверный размер ключа просмотрщика');
   return key;
 }
@@ -99,15 +99,17 @@ async function download(key,progress=()=>{},currentHash='',record=null){
 async function storage(action,slot,value){
   if(!['get','put','delete'].includes(action)||!['reader','cipher'].includes(slot))fail('Некорректная операция хранилища');
   const db=await new Promise((resolve,reject)=>{
-    const req=indexedDB.open('pandora-reader-key-v1',1);let blocked=false;
+    const req=indexedDB.open('pandora-reader-key-v1',1);let stopped=false;
+    const timer=setTimeout(()=>{stopped=true;reject(new Error('Хранилище ключа не отвечает'));},5000);
     req.onupgradeneeded=()=>req.result.createObjectStore('keys');
-    req.onsuccess=()=>{if(blocked)req.result.close();else resolve(req.result);};req.onerror=()=>reject(req.error);req.onblocked=()=>{blocked=true;reject(new Error('Хранилище ключа занято'));};
+    req.onsuccess=()=>{clearTimeout(timer);if(stopped)req.result.close();else resolve(req.result);};req.onerror=()=>{clearTimeout(timer);reject(req.error);};req.onblocked=()=>{clearTimeout(timer);stopped=true;reject(new Error('Хранилище ключа занято'));};
   });
   try{return await new Promise((resolve,reject)=>{
     const tx=db.transaction('keys',action==='get'?'readonly':'readwrite'),s=tx.objectStore('keys');
     const req=action==='get'?s.get(slot):action==='put'?s.put(value,slot):s.delete(slot);
     if(action==='delete'&&slot==='reader')s.delete('cipher');
-    tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Операция отменена'));
+    const timer=setTimeout(()=>{try{tx.abort();}catch{}reject(new Error('Хранилище ключа не отвечает'));},5000);
+    tx.oncomplete=()=>{clearTimeout(timer);resolve(req.result);};tx.onerror=()=>{clearTimeout(timer);reject(tx.error);};tx.onabort=()=>{clearTimeout(timer);reject(tx.error||new Error('Операция отменена'));};
   });}finally{db.close();}
 }
 const keyStore=(action,key)=>storage(action,'reader',key);

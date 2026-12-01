@@ -73,3 +73,8 @@ test('encrypted cache revalidates the bytes and remote manifest before reuse',as
  const other=encryptedFixture(clear,f.pair);await assert.rejects(cloud.cachedRelease(record,key,other.manifest),/другая версия/);
  record.cipher[0]^=1;await assert.rejects(cloud.cachedRelease(record,key),/повреждена/);
 });
+
+test('malformed PKCS8 reports a reader-specific error rather than a bare WebCrypto exception',async()=>{
+ const cloud=require('../site/reader-cloud.js');
+ await assert.rejects(cloud.importKey('-----BEGIN PRIVATE KEY-----\nAQID\n-----END PRIVATE KEY-----'),/Не удалось прочитать RSA-ключ просмотрщика/);
+});
