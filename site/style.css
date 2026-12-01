@@ -265,3 +265,5 @@ main:has(.library-hero)>h1{margin:4px 0 9px;font-size:.95rem}
 }
 
 .reader-icon{display:inline-block;vertical-align:-3px;flex-shrink:0}
+
+.reader-lightbox-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.reader-lightbox-actions button{font-size:.84rem;padding:5px 10px}.reader-lightbox-actions button:disabled{opacity:.42;cursor:default}#reader-image-counter{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted);white-space:nowrap}#reader-image-caption{font-size:.87rem;overflow-wrap:anywhere;min-width:0}#reader-image-dialog .reader-gallery-head{align-items:center;flex-wrap:wrap}
