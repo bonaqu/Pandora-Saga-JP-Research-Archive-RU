@@ -19,93 +19,148 @@
     "quarantined": 0,
     "removedUnverifiedDiscoveries": 0
   },
+  "zoomeTopicAudit": {
+    "quarantined": 3,
+    "removedUnverifiedDiscoveries": 214,
+    "resetIndexes": 0
+  },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 57,
-  "fanVisualPrioritized": 39,
+  "fanVisualPrioritized": 37,
   "navigationPrioritized": 17,
   "requests": 45,
   "priorityReplayBeforeIndex": 2,
-  "availabilityChecks": 3,
+  "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 2821,
-  "queueAfter": 2972,
+  "queueBefore": 2774,
+  "queueAfter": 2924,
   "statusCounts": {
-    "accepted": 221,
-    "retry": 618,
+    "accepted": 226,
+    "retry": 635,
     "rejected-language": 6,
-    "unresolved": 17,
-    "rejected-topic": 14,
-    "pending": 2096
+    "unresolved": 19,
+    "rejected-topic": 17,
+    "pending": 2021
   },
   "acceptedThisRun": {
-    "image": 2,
-    "html": 3
+    "image": 1,
+    "html": 6,
+    "css": 1
   },
-  "cleanPages": 3,
+  "cleanPages": 6,
   "verifiedScopes": 43,
-  "cdxComplete": 11,
-  "cdxChecked": 103,
+  "cdxComplete": 12,
+  "cdxChecked": 105,
   "cleanup": [
     {
-      "site": "pandorasaga.com--3a38b18f",
+      "site": "blog.goo.ne.jp-toumakdk--c44078e5",
       "status": "cleaned",
-      "pages": 0,
+      "pages": 2,
       "files": 2,
       "generation": "clean"
     },
     {
-      "site": "www.zoome.jp--8bc02114",
+      "site": "feireng.blog.fc2.com--63531915",
       "status": "cleaned",
-      "pages": 3,
-      "files": 3,
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.blog.jp--a1650c45",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "sassimasen.blog43.fc2.com--2210ff04",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "www.4gamer.net-games-042-G004203--1897d4da",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 2,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://pandorasaga.com/img/fansite_img/180.gif",
+      "url": "https://pandorasaga.com/img/gamedata/item16.jpg",
       "format": "image",
-      "capture": "20101128010006",
-      "sha256": "7d5c98505ea62c6fb545eb74338bfa3ddfb65bd88a95e7dd6b81ee99acb88bf9",
-      "bytes": 6655
+      "capture": "20101128005319",
+      "sha256": "adb29a4fd9ff2e2c3a6970529349086d049145956fe75e788de17307755d5d0c",
+      "bytes": 3737
     },
     {
-      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23",
+      "url": "http://blog.goo.ne.jp/toumakdk/1",
       "format": "html",
-      "capture": "20100308202938",
-      "sha256": "a0bde3b32c38103a11f07450059d3862aeee00a938f343b571b46f746fd819d0",
-      "bytes": 57528
+      "capture": "20251113105057",
+      "sha256": "909347921a18399b78e9ca4f1dee4520738ddbcdc47d3b8b9bf5c976750f61d8",
+      "bytes": 78075
     },
     {
-      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23&tag_id=897&order=1",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/6ad8ea4d6a7ea7f7ea72677e8f3fa987",
       "format": "html",
-      "capture": "20110823133732",
-      "sha256": "71d4a582959d46371f9d13807f40d1d0446217e3567150901f1fbccab219c2f0",
-      "bytes": 36060
+      "capture": "20251113105941",
+      "sha256": "557c04f0277c3df0ae4dc43235db521364956955ca581ffb9ac6c4f4feb35a4c",
+      "bytes": 34183
     },
     {
-      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23&tag_id=846&order=1",
+      "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=009",
       "format": "html",
-      "capture": "20110907092633",
-      "sha256": "1562f29db9b24b27b429a63c35d4f14ad718a762d6d4a5ca6bada6869ce197c3",
-      "bytes": 187659
+      "capture": "20190823205144",
+      "sha256": "2b066cfd8034ccb0ce4d3ac8e460725d3a0c71c01ada558c3c4d11cfb157c52f",
+      "bytes": 37642
     },
     {
-      "url": "https://pandorasaga.com/img/screen_shot_img/113.jpg",
-      "format": "image",
-      "capture": "20101127142442",
-      "sha256": "34ff5b65f5c457fd6db328b52db76b55fa42624d5eba70e16261d6afeb6b5da3",
-      "bytes": 125638
+      "url": "https://www.4gamer.net/css/common_screenshot.css",
+      "format": "css",
+      "capture": "20190826072744",
+      "sha256": "e364e8cd4a9ab82cc22fa68d8496b21b459966a3beb9275f89c05803ed45f954",
+      "bytes": 93346
+    },
+    {
+      "url": "http://pandorasaga.blog.jp/archives/49014680.html",
+      "format": "html",
+      "capture": "20190214160112",
+      "sha256": "995cb4e5de8c48d71699d73b89a335355b0d6e780371e06bdcf226218bfa83d3",
+      "bytes": 27365
+    },
+    {
+      "url": "http://feireng.blog.fc2.com/blog-entry-11.html",
+      "format": "html",
+      "capture": "20190721050812",
+      "sha256": "1875305f6236d629c2ceb8daf0ad26afec74b78605fa6906c51774cbdd4afc6e",
+      "bytes": 24720
+    },
+    {
+      "url": "http://sassimasen.blog43.fc2.com/blog-entry-66.html",
+      "format": "html",
+      "capture": "20081113121227",
+      "sha256": "ebc088b42504baf5f589780a6dde3e87c078dcacd4a186bb6455be9ed91b3f7c",
+      "bytes": 25738
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "46539286842",
+  "sealedRun": "46544454472",
   "sealedParts": 1,
-  "sealedBytes": 346034,
+  "sealedBytes": 177254,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "144cafe778d62d135376f292532c54c7ed8e17882481128e9ff06f7c2749ada1"
+  "stateSha256": "33eea60970eef2cb7b2b27da5dcc8aae65285d16b26f425aa645c5436fc30350"
 }
