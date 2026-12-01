@@ -1,141 +1,125 @@
 {
   "version": 1,
   "algorithm": "RSA-OAEP-3072-SHA256+A256GCM",
-  "zipSha256": "66ba30179631335f9edf914cfc9ccd588fa4203930484944d74ac4d0dcb8eef1",
-  "zipBytes": 4081782,
-  "ciphertextSha256": "fbb129baf791764d0f9264fa01d9c0f519d64f23084c69217dffb358c32ba876",
-  "ciphertextBytes": 4081798,
-  "wrappedKey": "mwcMhtZacgi9AbaHKtcXqRDskLfNtuucFMvwnN38JH/ApUZVcpNEFbudOl7QVh69fGuRtPs/3/kQEkucm0CMUO9xu6O1tDujTiHGb7ku5ym3pbrSIS44s8nBVgFkKcQu1kQBpNVAIz2/xMnC43UgzDoZEHcjHrMoOKJ9jcLjJ4WnGvcQkkYLTNNDpJoG3ASfnGF+TZXPk/sSYBskKGF6xgXGlJ/OrCkRU5IMRHTF0on3DaQzwU8/SHGoe3/+WPguPqHBx+REoY1FBpPq4xq+U1cYTjIheKilMaBFt7nGbdAAg/M8iRJV9PelHlxI/5qtJaaESAo+Nev5FsKPA4FnHb+sGP2uXOkZuSZAi11n5ZmNODsLT89YpvgoqwphNOVLmeDBOEajFrKWcoBdw0HF6p8oeFj3vflsJM+9FedmtGDcXTQLwepDjbEHeiNDViB53R2gzKHy9i4Xm4lmFmXxyjQZUMgs2UqVgUgqZBqLgBkNIaZ8yQj6qa7BjEeScI6u",
-  "nonce": "PVpuKmt3DNB42WOX",
-  "filename": "Pandora-Saga-RU-Private-Review-130-r30.zip",
-  "pages": 132,
-  "translated": 130,
+  "zipSha256": "8d3ffec219a4c773e246609396a7878cfbeb52b4d588aa67b4624148ad89d339",
+  "zipBytes": 4169226,
+  "ciphertextSha256": "b80b777d09a65c5764d13116d57dd6a8bbdf65368e5ae7107e4242f2d35d9d66",
+  "ciphertextBytes": 4169242,
+  "wrappedKey": "CvsRL+ZvKdOIEblk3M7ZlqRMGPvnKbIBbGeyxHEBF0xULDUUWQuPY5l/RelFhwNkNcBzWgvfFJ7AUwW4eI5YgWVoI7F31oJzNR3+DNTtCzutAtkLKy4nflJZ7PgBAV/FPE5DlFCcu/71q8WHVakZUWtVJYPI6ljJxL7iLfx06r97Wi9W1jCIoTDviOGbWTA9CUqSsCrFhtLcukVILiIK8ZhLxkLaYd5F0aXrEbWxG1tOVnc2Pf3y9GOOmtRq6oeAgQT8aAJoaHsqIeniJ8Fp/uZZsJfq9z3Nr4vNk6CltL7ZBLHRfjdAjKXYQsQ9me6GdJLdXFt5uJJGzRNTT7Ps0yuWPF/1v86nMARbpI8lrrMhWJqC8BFPK600G1cAeJC38HysVQCn/nGdAT/u+WePh++aENo8dpD9jz/QqN2walKxgCZobPfX5ljdtjWqlpWp+yywIod5ItgMZ0tUYEBzFzuXLSzZpj8IWmjQsW23jZ8FkncubK1Vn0VRZmrTIpZ2",
+  "nonce": "v/BdhtvxKrUtzUeP",
+  "filename": "Pandora-Saga-RU-Private-Review-136-r32.zip",
+  "pages": 138,
+  "translated": 136,
   "parts": [
     {
       "file": "part-000.bin",
       "bytes": 196608,
-      "sha256": "0a681d2470fde140fec165f594ce7f0466ccc96a1ec58ca67501f22dcb17bb67",
-      "gitSha": "fb3bfac6003090f51cc0765295d7c8bec02ae406"
+      "sha256": "8794ace20512c0cf26b732764e5d1ace702537f362774a1420fb67d3306c5eaa"
     },
     {
       "file": "part-001.bin",
       "bytes": 196608,
-      "sha256": "fe63b8940895d1a4eedc15666714688ee0b90fe086a9bf475081a054ffafa63e",
-      "gitSha": "f4ccfb6633f46900a22047e9f6cfa28c3e40fc74"
+      "sha256": "d4dfe679b5bd5fb8c24cbc8d65b17e83b3dc568489bf6d5368e13eb2834c289c"
     },
     {
       "file": "part-002.bin",
       "bytes": 196608,
-      "sha256": "32f6ec91f02afb1af43fc20065a8b712ab088fe48b21bd89fdc87949a1614926",
-      "gitSha": "3f1f46bebdef8d5ea1ebf83b4f5a5cdf9a03fd67"
+      "sha256": "9468fcba25b0d9fdf53b92c0a97483ad66b20548a46c4cdcd443f14eb0cf6312"
     },
     {
       "file": "part-003.bin",
       "bytes": 196608,
-      "sha256": "d5f6d3b48607b4b98f8ca15df175cc87ba98f045dd39c54e55c201c089c982cb",
-      "gitSha": "6d25ef5475278d9c768aef980878b382e4839b18"
+      "sha256": "a485149c0c33833278dbee2932ecb492288853a47ba5a46291dfa286395cac59"
     },
     {
       "file": "part-004.bin",
       "bytes": 196608,
-      "sha256": "e1e8829981b696b87a945e3ed5aeac05ff1d9669081cec0bd74f09812635a6de",
-      "gitSha": "ad8533684e193d5ce1d8dcaa5bab14f272b2ead7"
+      "sha256": "ba6e5aa088fac6ff659bf7d0a4d43ae28eef609d6af2d613edcd89e4f2e8bf28"
     },
     {
       "file": "part-005.bin",
       "bytes": 196608,
-      "sha256": "24bbb949b394f8fd8a45414cade8f7c86a3b83d537f9452ff02145e7fe76cc00",
-      "gitSha": "f515c69440fb30cad6a957eff017a4dbf20f46c4"
+      "sha256": "c26697553c3aee9735a8190597494438cc5d05863af3dff1cddab0a903226b27"
     },
     {
       "file": "part-006.bin",
       "bytes": 196608,
-      "sha256": "c697cd5247d1dd8952a6aa0c05c8d3e26d6d56d4b51b6f95e5e0ea9776d20ca4",
-      "gitSha": "fd38aa215e352a47461842a824c77cc5b06d9fb3"
+      "sha256": "3c261b0e48eb66d51ef509b3e03dacccda9bb67180aac6740d3af4be5cda171d"
     },
     {
       "file": "part-007.bin",
       "bytes": 196608,
-      "sha256": "b75c8e8e68385661db98d4e3d475e48c4d4d5ac155e2f2be2a1f55cef5b5713a",
-      "gitSha": "096e81eddb1199469ae17baa035eb6c6263b1d9a"
+      "sha256": "1d9e84f3e63f93a3f291ad2d75a57fa3705117ef99333674e23580a1f3835ea3"
     },
     {
       "file": "part-008.bin",
       "bytes": 196608,
-      "sha256": "f6514a737408f2e04cafa9cf1932947b9e1b276d6edf5ffe23e41b6668c16566",
-      "gitSha": "1de36771f1327c8c762726aa6cc88ed831ff6c15"
+      "sha256": "29204a1ed6cd5cfe2e1f044fad6c162bf55a53cfe301f1a13ea3126b175c229a"
     },
     {
       "file": "part-009.bin",
       "bytes": 196608,
-      "sha256": "394ce5a1a83c14ce0b709d6b65bd0a67ba23ace21632944e99fe4e7c4d3c4b56",
-      "gitSha": "8d4eafe13bdc3c63ec5f00c93412cb5770750c62"
+      "sha256": "34a02d2b5ac33a7bfea41ecd33b34784516540419f880afd307040e6129ac98f"
     },
     {
       "file": "part-010.bin",
       "bytes": 196608,
-      "sha256": "ce2bf3ad825d50b4756600805317ec0b02e87e9dfa7ef2e72e576c6018e42f92",
-      "gitSha": "90709cc05d6edb388634edc9cf06cec0328d8590"
+      "sha256": "399ab138dc83b5fb89353fb1bb240f5db074378883b03c67e8e5a7f3352c79b6"
     },
     {
       "file": "part-011.bin",
       "bytes": 196608,
-      "sha256": "fe15b4c8fc259f1cfef0886e86c0ec426c8d645e4f2a0bd8421f402eefd116a0",
-      "gitSha": "e1b31bea602a4aa61d47b002b8b1c857005d499a"
+      "sha256": "e9b1f6da23318f015e1148fc2cbce85149be4ba5eea9bdbed4fab551680de4dc"
     },
     {
       "file": "part-012.bin",
       "bytes": 196608,
-      "sha256": "1578bc9696d96cf5b04e2eb2b8021fe57c2b0265e76ced38741294cb757dda93",
-      "gitSha": "44e949af698f839b82e8bea6eb7f962ba17257ad"
+      "sha256": "c1a7157fa9645525bd1beb5cfbfa4a2abc17f3654e3f99e789a98e55a3fad844"
     },
     {
       "file": "part-013.bin",
       "bytes": 196608,
-      "sha256": "56a91820ab4fed0a29437ba2aa62c3bef37c96d051f460ba73bab21bb04f6688",
-      "gitSha": "86d470a60cf0c4b791a52dec5631338f4089b2e0"
+      "sha256": "9ebfc7caecbff3957667475dbfb56079a80eac5289a072e71e3e78224403593f"
     },
     {
       "file": "part-014.bin",
       "bytes": 196608,
-      "sha256": "51236b9ccda5f1a050866a211a75f4b190ae3f659c9dcadd9479996b5027859b",
-      "gitSha": "6485fd6706d614179c79dec8293437965f2ecca2"
+      "sha256": "72def3fa7691e80fed291c03ce1aeb3aa1fbc4a4c9a2819e476c9f8bb32b0adc"
     },
     {
       "file": "part-015.bin",
       "bytes": 196608,
-      "sha256": "f41e0baacb9d0ac690f44cf0984ffb84f9a87022e05c7ac819320b3719cc1f1b",
-      "gitSha": "3b37f903dd11035585f8b2ff209b1daaba65e553"
+      "sha256": "ec44b145727ded8028bb9c29b92d607775828b7beca440edd9e7c0baddaa8877"
     },
     {
       "file": "part-016.bin",
       "bytes": 196608,
-      "sha256": "98297b115fa19ceff45ff8bfdef0b5003a75b806214b77d637e223e93ea3295e",
-      "gitSha": "1ad3fa70e93a53a3a99cc9f6cc51156860727143"
+      "sha256": "1c5b29991c7e8cd7c64263197bc019872cea34645bb7f43085cb561b1d4ab025"
     },
     {
       "file": "part-017.bin",
       "bytes": 196608,
-      "sha256": "cb72d8913bb04b9118ba04265085c2573a4eaea2ec75b5d7c1885927336bb259",
-      "gitSha": "aa71b32aefa68c8066a6f1321d9eb57de6de1931"
+      "sha256": "91f36cda709650e67de2008dab8d3b092c992629961ce9e1edf1bd6232cbd12e"
     },
     {
       "file": "part-018.bin",
       "bytes": 196608,
-      "sha256": "e2dba9cfa8a296343bc088eef7e30f9a9a246c17a14e2e3edc1b29f268a55927",
-      "gitSha": "169848bdfcae50a2f825976bb86ccbca868e7644"
+      "sha256": "db85b10fe0afc8cfaa7bb6a8efcd341a0ebf0be47fd941f29b1b96ef81bfbcca"
     },
     {
       "file": "part-019.bin",
       "bytes": 196608,
-      "sha256": "20ecf4199c8b4307f32ac26908dd8fd619685a3daa354dab45b2e9068c205295",
-      "gitSha": "738409642f8e9aaf40be20cd1f6c0cb0e4a019a8"
+      "sha256": "aee6e5c237c8d4e438f00b8e0e7f9e8fbd7ae1d1d379d878de8cc2c7f02e0d4b"
     },
     {
       "file": "part-020.bin",
-      "bytes": 149638,
-      "sha256": "75d6e809244e4893528dbfa28bbe3ccfabc36b8ed385be70f2368ad9b9b08798",
-      "gitSha": "5775c91bdda4ee148d158d071d1ca33d8eb92fef"
+      "bytes": 196608,
+      "sha256": "785813a60fd877b040594850e4d7e696c6969091626a9cfa805a8d3ea91a29cb"
+    },
+    {
+      "file": "part-021.bin",
+      "bytes": 40474,
+      "sha256": "3b85323884d38d769289a994e1b1724f253775613c47ba93f89d67006a90cd2e"
     }
   ]
 }

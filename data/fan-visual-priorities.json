@@ -1,66 +1,66 @@
 {
   "version": 1,
-  "sourceRunId": "46539286842",
-  "assemblySha256": "05b4e12598fa00d89c9f273c6fd36919222afec65c9f41975eade8fd9244005f",
+  "sourceRunId": "46545060229",
+  "assemblySha256": "0c3d3469cac53dbe6666fcb357383734f6771dbbd80a5d97be58029be3ac12bc",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
-  "nonOfficialHtmlChecked": 61,
+  "nonOfficialHtmlChecked": 67,
   "nonOfficialScopesChecked": 42,
   "rows": [
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
-      "referenceCount": 9,
-      "directPages": 9,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/favicon.ico",
-      "referenceCount": 9,
-      "directPages": 9,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/3/3/33a480f5.jpg",
-      "referenceCount": 9,
-      "directPages": 9,
+      "referenceCount": 10,
+      "directPages": 10,
       "cssDependentPages": 0
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/css/f2c32.css",
-      "referenceCount": 5,
-      "directPages": 5,
+      "referenceCount": 6,
+      "directPages": 6,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://parts.blog.livedoor.jp/css/comment2/heart.css?v=20180704",
-      "referenceCount": 5,
-      "directPages": 5,
+      "referenceCount": 6,
+      "directPages": 6,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://parts.blog.livedoor.jp/css/template.css?v=201811061019",
-      "referenceCount": 5,
-      "directPages": 5,
+      "referenceCount": 6,
+      "directPages": 6,
       "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://parts.blog.livedoor.jp/fonts/comment2/icon.ttf?1he83s",
-      "referenceCount": 5,
+      "referenceCount": 6,
       "directPages": 0,
-      "cssDependentPages": 5
+      "cssDependentPages": 6
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "https://parts.blog.livedoor.jp/css/template_6thgen.css",
-      "referenceCount": 5,
+      "referenceCount": 6,
       "directPages": 0,
-      "cssDependentPages": 5
+      "cssDependentPages": 6
     },
     {
       "scope": "pandorasaga.blog.jp/",
@@ -74,6 +74,41 @@
       "url": "http://parts.blog.livedoor.jp/css/template.css?v=20130404",
       "referenceCount": 4,
       "directPages": 4,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://blog-imgs-24.fc2.com/s/a/s/sassimasen/200db887.jpg",
+      "referenceCount": 4,
+      "directPages": 4,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://blog43.fc2.com/image/powered.gif",
+      "referenceCount": 4,
+      "directPages": 4,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://blog43.fc2.com/image/w-black.gif",
+      "referenceCount": 4,
+      "directPages": 4,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "sassimasen.blog43.fc2.com/",
+      "url": "http://sassimasen.blog43.fc2.com/template/cool_black/style.css",
+      "referenceCount": 4,
+      "directPages": 4,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "http://static.fc2.com/css/blog/entry_adult.css",
+      "referenceCount": 3,
+      "directPages": 3,
       "cssDependentPages": 0
     },
     {
@@ -91,8 +126,22 @@
       "cssDependentPages": 0
     },
     {
-      "scope": "sassimasen.blog43.fc2.com/",
-      "url": "http://blog-imgs-24.fc2.com/s/a/s/sassimasen/200db887.jpg",
+      "scope": "feireng.blog.fc2.com/",
+      "url": "https://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "https://blog-imgs-60.fc2.com/f/e/i/feireng/xxxs.jpg",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
@@ -100,27 +149,6 @@
     {
       "scope": "sassimasen.blog43.fc2.com/",
       "url": "http://blog-imgs-40.fc2.com/s/a/s/sassimasen/(harituke.jpg",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "sassimasen.blog43.fc2.com/",
-      "url": "http://blog43.fc2.com/image/powered.gif",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "sassimasen.blog43.fc2.com/",
-      "url": "http://blog43.fc2.com/image/w-black.gif",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "sassimasen.blog43.fc2.com/",
-      "url": "http://sassimasen.blog43.fc2.com/template/cool_black/style.css",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
@@ -175,29 +203,141 @@
       "cssDependentPages": 0
     },
     {
-      "scope": "feireng.blog.fc2.com/",
-      "url": "http://static.fc2.com/css/blog/entry_adult.css",
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://adcdn.goo.ne.jp/images/0common/blog_ad.min.css",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "feireng.blog.fc2.com/",
-      "url": "https://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/css/user_template/left_2c-v2.css",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "feireng.blog.fc2.com/",
-      "url": "https://blog-imgs-60.fc2.com/f/e/i/feireng/xxxs.jpg",
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/tpl_master/css/d3f38a909b9b419b014f0989606997f2.css",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
-      "scope": "feireng.blog.fc2.com/",
-      "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blogimg.goo.ne.jp/images/icon_poweredbygooblog.gif",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blogimg.goo.ne.jp/img/portal/misc/side/twitter_logo.gif",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blogimg.goo.ne.jp/img/static/blog/btn_rss.gif",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blogimg.goo.ne.jp/img/static/blog/mod_global_header_goo_logo.gif",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blogimg.goo.ne.jp/img_emoji/m_0151.gif",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blogimg.goo.ne.jp/img_emoji/star.gif",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/img/icon/x_logo.png",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/img/icon/x_logo.png?e8328c18f",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://u.xgoo.jp/img/sns/button/facebook.png",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://u.xgoo.jp/img/sns/button/hatena.png",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://u.xgoo.jp/img/sns/button/line.png",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/3/03522bc6-s.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/3/03522bc6.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/2/5/25567c8e-s.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/2/5/25567c8e.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/f/0/f06ebd9d-s.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/f/0/f06ebd9d.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
@@ -226,20 +366,6 @@
     {
       "scope": "tsukivoice.blog66.fc2.com/",
       "url": "http://blog-imgs-29-origin.fc2.com/0/1/0/010101/mn_tp01.jpg",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "tsukivoice.blog66.fc2.com/",
-      "url": "http://blog-imgs-30-origin.fc2.com/t/s/u/tsukivoice/8c5cbc23.jpg",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "tsukivoice.blog66.fc2.com/",
-      "url": "http://blog-imgs-31.fc2.com/t/s/u/tsukivoice/blog3.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
