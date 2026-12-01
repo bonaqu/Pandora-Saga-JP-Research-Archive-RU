@@ -80,6 +80,14 @@ function visualState(page){
   if(!v||!good(v.placeholderImages)||!good(v.emptyCssReferences))return 'unknown';
   return v.placeholderImages||v.emptyCssReferences?'missing':'no-reported-missing';
 }
+function officialPageTitle(title,crumb,news,url){
+  const clean=x=>typeof x==='string'?x.replace(/\s+/g,' ').trim().slice(0,200):'';
+  const label=clean(news)||clean(crumb).split(/[＞>]/)[0].trim();
+  let route='';try{const u=new URL(url);if(['pandorasaga.com','www.pandorasaga.com'].includes(u.hostname)&&['http:','https:'].includes(u.protocol))route=u.pathname+u.search;}catch{}
+  if(!label&&route==='/')return 'Входная заставка';
+  if(label)return label+(route?' · '+route:'');
+  return clean(title);
+}
 function navigationHistory(limit=256){
   if(!Number.isSafeInteger(limit)||limit<1)throw new Error('Invalid history limit');
   let entries=[],index=-1;
@@ -118,7 +126,7 @@ async function archiveCache(action,value){
   const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('pandora-private-review-v1',1);let blocked=false;r.onupgradeneeded=()=>{r.result.createObjectStore('archives')};r.onsuccess=()=>{if(blocked)r.result.close();else resolve(r.result);};r.onerror=()=>reject(r.error);r.onblocked=()=>{blocked=true;reject(new Error('Локальное хранилище занято'));};});
   try{return await new Promise((resolve,reject)=>{const tx=db.transaction('archives',action==='get'?'readonly':'readwrite'),store=tx.objectStore('archives'),r=action==='get'?store.get('current'):action==='put'?store.put(value,'current'):store.delete('current');tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error||r.error);tx.onabort=()=>reject(tx.error||new Error('Операция отменена'));});}finally{db.close();}
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={readZip,openReview,resolveLocal,rewriteCss,localImage,localSrcset,crc32,sha256,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,visualState,navigationHistory};
+if(typeof module!=='undefined'&&module.exports)module.exports={readZip,openReview,resolveLocal,rewriteCss,localImage,localSrcset,crc32,sha256,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,visualState,navigationHistory,officialPageTitle};
 if(typeof document==='undefined')return;
 const el=id=>document.getElementById(id);if(!el('private-review-file'))return;
 const file=el('private-review-file'),search=el('private-review-search'),scope=el('private-review-scope'),select=el('private-review-page'),status=el('private-review-status'),details=el('private-review-details'),frame=el('private-review-frame'),controls=el('private-review-controls');
@@ -174,7 +182,17 @@ function scrollFragment(doc,fragment){
   if(target){target.scrollIntoView();return true;}
   return id.toLowerCase()==='top'?top():false;
 }
-function archiveTitle(p){if(p.title.trim())return pageLabel(p);const t=document.createElement('template');t.innerHTML=decoder.decode(review.entries.get(p.path));const h=t.content.querySelector('h1')||t.content.querySelector('h2');return pageLabel(p,h?.textContent||'');}
+function archiveTitle(p){
+  const official=p.scope==='pandorasaga.com/';
+  if(!official&&p.title.trim())return pageLabel(p);
+  const t=document.createElement('template');t.innerHTML=decoder.decode(review.entries.get(p.path));
+  if(official){
+    const news=t.content.querySelector('.topics_title')?.textContent||'',crumb=t.content.querySelector('.page_pankuzu')?.textContent||'';
+    const title=officialPageTitle(p.title,crumb,news,p.url);
+    if(title)return title;
+  }
+  const h=t.content.querySelector('h1')||t.content.querySelector('h2');return pageLabel(p,h?.textContent||'');
+}
 function syncNav(){prev.disabled=select.selectedIndex<=0;next.disabled=select.selectedIndex<0||select.selectedIndex>=select.options.length-1;back.disabled=!history.canMove(-1);forward.disabled=!history.canMove(1);}
 function detailText(p){return (p.status==='translated'?'Русская редакция':'Японский исходник')+' · '+p.scope+(p.capture?' · снимок '+p.capture:'')+(p.sourceLimit?' · ограниченный снимок':'')+(visualState(p)==='unknown'?' · нет статистики оформления':' · заглушек: '+p.visual.placeholderImages+' · пустых CSS-ссылок: '+p.visual.emptyCssReferences);}
 function show(path,fragment='',record=true){
