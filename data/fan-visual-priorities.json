@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceRunId": "46545060229",
-  "assemblySha256": "0c3d3469cac53dbe6666fcb357383734f6771dbbd80a5d97be58029be3ac12bc",
+  "sourceRunId": "46556479203",
+  "assemblySha256": "eeb48afb6ac7783952ee35b825fd273378d2a522b1058a02095f4e4d578f640a",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
   "nonOfficialHtmlChecked": 67,
   "nonOfficialScopesChecked": 42,
@@ -225,20 +225,6 @@
     },
     {
       "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blogimg.goo.ne.jp/images/icon_poweredbygooblog.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blogimg.goo.ne.jp/img/portal/misc/side/twitter_logo.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
       "url": "https://blogimg.goo.ne.jp/img/static/blog/btn_rss.gif",
       "referenceCount": 2,
       "directPages": 2,
@@ -254,13 +240,6 @@
     {
       "scope": "blog.goo.ne.jp/toumakdk/",
       "url": "https://blogimg.goo.ne.jp/img_emoji/m_0151.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blogimg.goo.ne.jp/img_emoji/star.gif",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
@@ -316,21 +295,7 @@
     },
     {
       "scope": "pandorasaga.blog.jp/",
-      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/2/5/25567c8e-s.jpg",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/2/5/25567c8e.jpg",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/f/0/f06ebd9d-s.jpg",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
