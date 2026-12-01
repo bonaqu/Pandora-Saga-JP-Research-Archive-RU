@@ -1,5 +1,7 @@
 """Check actual public Pages bytes after deploy; no external translation or source crawling."""
-import json, os, sys, time
+import hashlib, json, os, sys, time
+from pathlib import Path
+from publish_reader_release import validate_release
 from publication_manifest import verify_publication
 from urllib.request import Request, urlopen
 from urllib.parse import urljoin, urlsplit
@@ -37,6 +39,19 @@ for attempt in range(6):
         assert 'id="private-review-file"' in reader and 'sandbox="allow-same-origin"' in reader
         assert 'allow-scripts' not in reader and 'не отправляется на сервер' in reader
         assert 'openReview' in get('private-review.js')
+        assert 'id="reader-cloud-key"' in reader and 'reader-cloud.js' in reader
+        root=Path(__file__).resolve().parents[1]
+        encrypted=validate_release(root/'data'/'reader-release')
+        query='?commit='+expected
+        assert get_bytes('reader-cloud.js'+query)==(root/'site'/'reader-cloud.js').read_bytes()
+        assert get_bytes('reader-release/manifest.json'+query)==(root/'data'/'reader-release'/'manifest.json').read_bytes()
+        cipher_hash=hashlib.sha256()
+        for part in encrypted['parts']:
+            raw=get_bytes('reader-release/'+part['file']+query)
+            assert len(raw)==part['bytes'] and hashlib.sha256(raw).hexdigest()==part['sha256']
+            cipher_hash.update(raw)
+        assert cipher_hash.hexdigest()==encrypted['ciphertextSha256']
+        print('Live encrypted review verified:',encrypted['translated'],'/',encrypted['pages'],len(encrypted['parts']),'parts',encrypted['zipSha256'])
         assert 'id="private-prepared-count"' in home
         assert 'Полных локальных страниц об игре:' in home and 'Связанных исторических статей:' in home
         nav=home.split('<nav aria-label="Основная навигация">',1)[1].split('</nav>',1)[0]
