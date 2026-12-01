@@ -1,7 +1,7 @@
 """Check actual public Pages bytes after deploy; no external translation or source crawling."""
 import gzip, hashlib, json, os, sys, time
 from pathlib import Path
-from publish_reader_release import validate_release
+from publish_reader_release import validate_release,verify_catalog_binding
 from publication_manifest import verify_publication
 from urllib.request import Request, urlopen
 from urllib.parse import urljoin, urlsplit
@@ -49,6 +49,12 @@ for attempt in range(6):
         assert 'id="reader-cloud-key"' in reader and 'reader-cloud.js' in reader
         root=Path(__file__).resolve().parents[1]
         encrypted=validate_release(root/'data'/'reader-release')
+        verify_catalog_binding(encrypted,catalog)
+        for name in ('reader-cloud.js','private-review.js'):
+            script=(root/'site'/name).read_bytes()
+            version=hashlib.sha256(script).hexdigest()[:16]
+            assert name+'?v='+version in reader
+            assert get_bytes(name+'?v='+version)==script
         query='?commit='+expected
         assert get_bytes('reader-cloud.js'+query)==(root/'site'/'reader-cloud.js').read_bytes()
         assert get_bytes('reader-release/manifest.json'+query)==(root/'data'/'reader-release'/'manifest.json').read_bytes()

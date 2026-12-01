@@ -1,6 +1,6 @@
 """Bind the actual public reader and all released editions to a release manifest.
 
-Private archive ZIPs, source captures, keys and ciphertext are never inputs.
+Private plaintext ZIPs, source captures and keys are never inputs; the cloud loader and ciphertext manifest are public integrity inputs.
 """
 import hashlib
 import json
@@ -8,7 +8,7 @@ import re
 from pathlib import PurePosixPath
 
 BASE_FILES = frozenset(('index.html','library.html','private-review.html',
-                        'private-review.js','style.css','nav.js','localization-index.json',
+                        'private-review.js','reader-cloud.js','reader-release/manifest.json','style.css','nav.js','localization-index.json',
                         'archive-catalog.html','archive-catalog.json','archive-catalog.js'))
 ASSETS = frozenset(('.css','.png','.jpg','.jpeg','.gif','.webp','.avif',
                     '.woff','.woff2','.mp4','.webm','.ogg'))

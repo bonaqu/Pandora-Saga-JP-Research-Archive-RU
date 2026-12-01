@@ -25,7 +25,7 @@ class PublicationManifestTests(unittest.TestCase):
         self.assertEqual(verify_publication(files.__getitem__,r)['localizedPages'],1)
         self.assertEqual(build_manifest(files.__getitem__,'abc'),files['publication-manifest.json'])
     def test_corrupted_asset_or_page(self):
-        for path in ('localized/7.html','local-content/example/style.css','private-review.js'):
+        for path in ('localized/7.html','local-content/example/style.css','private-review.js','reader-cloud.js','reader-release/manifest.json'):
             files=fixture();r=release(files);files[path]+=b'changed'
             with self.assertRaisesRegex(ValueError,'SHA-256'):
                 verify_publication(files.__getitem__,r)
