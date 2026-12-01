@@ -27,10 +27,10 @@
       "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
-      "attempts": 3,
+      "attempts": 4,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095947.6988451,
+      "networkFailures": 2,
+      "retryAfter": 1796269078.2538157,
       "navigationReferenceCount": 49
     },
     "df86a4cc9254b86f872217eb": {
@@ -41,10 +41,10 @@
       "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
-      "attempts": 3,
+      "attempts": 4,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095983.9111533
+      "networkFailures": 2,
+      "retryAfter": 1796269166.5148163
     },
     "59d3ec2e709627847b066947": {
       "url": "https://pandorasaga.com/gamedata/gamedata1_1.html",
@@ -90,12 +90,16 @@
       "kind": "page",
       "provenance": "user-confirmed-capture",
       "priority": 1,
-      "status": "retry",
-      "attempts": 3,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095898.7075598,
-      "navigationReferenceCount": 5
+      "status": "accepted",
+      "attempts": 4,
+      "actual": "https://pandorasaga.com/gamedata/gamedata1_3.html",
+      "capture": "20101127234652",
+      "format": "html",
+      "bytes": 9780,
+      "sha256": "5ee83a261397d9a1ed36f5900b3a7f2c9c6a051d7560bd7cb8792ebf72f51ad2",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46569695600"
     },
     "fb53e9d0e767331b8b1ddf3f": {
       "url": "https://pandorasaga.com/gamedata/gamedata1_4.html",
@@ -105,10 +109,10 @@
       "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
-      "attempts": 3,
+      "attempts": 4,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095995.9665055,
+      "networkFailures": 2,
+      "retryAfter": 1796269130.1829453,
       "navigationReferenceCount": 5
     },
     "e361cbfb707962e31bb900c5": {
@@ -303,10 +307,10 @@
       "provenance": "user-confirmed-capture",
       "priority": 1,
       "status": "retry",
-      "attempts": 3,
+      "attempts": 4,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095959.76472,
+      "networkFailures": 2,
+      "retryAfter": 1796269090.3783045,
       "navigationReferenceCount": 49
     },
     "3a5b9678e79040bd92688bd8": {
@@ -353,12 +357,16 @@
       "kind": "page",
       "provenance": "registry:282",
       "priority": 1,
-      "status": "retry",
-      "attempts": 3,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095886.5622394,
-      "navigationReferenceCount": 6
+      "status": "accepted",
+      "attempts": 4,
+      "actual": "https://pandorasaga.com/beginner/beginner5_1.html",
+      "capture": "20101127224154",
+      "format": "html",
+      "bytes": 11415,
+      "sha256": "d972b1982f6a595688a8f558a066365c97423d18e0ff2ed1d80ba8fa117bf1c9",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46569695600"
     },
     "33cd56cd5e84163228491e48": {
       "url": "https://pandorasaga.com/beginner/beginner5_3.html",
@@ -1831,14 +1839,12 @@
       "kind": "page",
       "provenance": "registry:031",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
+      "status": "unresolved",
+      "attempts": 3,
+      "reason": "HTTP Error 404: NOT FOUND",
       "externalAsset": false,
       "availabilityChecked": true,
-      "availabilityHint": null,
-      "networkFailures": 1,
-      "retryAfter": 1796095656.7519696
+      "availabilityHint": null
     },
     "aa7ed7bbccb9d874876cd96d": {
       "url": "https://kako.5ch.io/test/read.cgi/net/1321364782",
@@ -1876,13 +1882,11 @@
       "kind": "page",
       "provenance": "registry:035",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
+      "status": "unresolved",
+      "attempts": 3,
+      "reason": "HTTP Error 404: NOT FOUND",
       "availabilityChecked": true,
-      "availabilityHint": null,
-      "networkFailures": 1,
-      "retryAfter": 1796095642.1639228
+      "availabilityHint": null
     },
     "42366c11119de083344e0ffe": {
       "url": "https://ameblo.jp/kamowiz/entry-10074780227.html",
@@ -1930,13 +1934,11 @@
       "kind": "page",
       "provenance": "registry:039",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
+      "status": "unresolved",
+      "attempts": 3,
+      "reason": "HTTP Error 404: NOT FOUND",
       "availabilityChecked": true,
-      "availabilityHint": null,
-      "networkFailures": 1,
-      "retryAfter": 1796095671.3404243
+      "availabilityHint": null
     },
     "ae0a86dc483bc453a35a9d4d": {
       "url": "https://kakuyomu.jp/works/16817139556104175824/episodes/16817139558796277957",
@@ -2034,10 +2036,10 @@
       "provenance": "registry:066",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095803.8414302
+      "networkFailures": 2,
+      "retryAfter": 1796269041.940358
     },
     "2b1378fa337dd026c4be6042": {
       "url": "https://pandorasaga.blog.jp/",
@@ -2084,12 +2086,12 @@
       "provenance": "registry:180",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
       "availabilityChecked": true,
       "availabilityHint": null,
-      "networkFailures": 1,
-      "retryAfter": 1796095698.0481522
+      "networkFailures": 2,
+      "retryAfter": 1796269005.5302203
     },
     "ce200922fc0eaf55b4902174": {
       "url": "https://pandorasaga.blog.jp/archives/14960558.html",
@@ -2196,10 +2198,10 @@
       "provenance": "registry:202",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095815.9072437
+      "networkFailures": 2,
+      "retryAfter": 1796269054.0368426
     },
     "ee8c783803866c451f41c025": {
       "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/",
@@ -2226,12 +2228,17 @@
       "kind": "page",
       "provenance": "registry:204",
       "priority": 4,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
+      "status": "accepted",
+      "attempts": 3,
       "externalAsset": false,
-      "networkFailures": 1,
-      "retryAfter": 1796095627.5860107
+      "actual": "http://walkure.seesaa.net/category/4442856-1.html",
+      "capture": "20100105132011",
+      "format": "html",
+      "bytes": 48818,
+      "sha256": "22a2f7630d9d195f6ab5679d89d57b4ab4a9f246e5013a0d9ed5d337c966cf99",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46569695600"
     },
     "abd6a561456738e701c29364": {
       "url": "https://mmofan.blog39.fc2.com/blog-entry-3220.html",
@@ -2331,11 +2338,16 @@
       "kind": "page",
       "provenance": "user-confirmed-capture",
       "priority": 3,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095615.4595253
+      "status": "accepted",
+      "attempts": 3,
+      "actual": "http://tsukivoice.blog66.fc2.com/",
+      "capture": "20121116150618",
+      "format": "html",
+      "bytes": 49030,
+      "sha256": "04dd44c8dae43a1bad5c82e5792643e44ebee9b2cbbf6a2086b4eea427ffa935",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46569695600"
     },
     "d805d5aaadca5fe49302c289": {
       "url": "http://tendoublog.blog121.fc2.com/",
@@ -2345,10 +2357,10 @@
       "provenance": "registry:231",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095683.427514
+      "networkFailures": 2,
+      "retryAfter": 1796268993.4707828
     },
     "3114a7ca7aa60eca507350bf": {
       "url": "http://jin666666.blog24.fc2.com/",
@@ -2707,10 +2719,10 @@
       "provenance": "registry:254",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095733.4011514
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 2,
+      "retryAfter": 1796269029.8245227
     },
     "361e11d23299866c2406920e": {
       "url": "http://maria942.blog129.fc2.com/",
@@ -2812,10 +2824,10 @@
       "provenance": "registry:261",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095862.4102805
+      "networkFailures": 2,
+      "retryAfter": 1796269178.5899343
     },
     "5bfc0e4782950242645b1311": {
       "url": "http://daijiten.dip.jp/pandorasaga/",
@@ -3131,10 +3143,10 @@
       "provenance": "registry:358",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095850.3291683
+      "attempts": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 2,
+      "retryAfter": 1796269066.1371977
     },
     "efd8d094655dc2294dfe922b": {
       "url": "https://plaza.rakuten.co.jp/seiryuweb/diary/ctgylist/?ctgy=7",
@@ -3324,10 +3336,10 @@
       "provenance": "registry:403",
       "priority": 4,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796095710.114548
+      "networkFailures": 2,
+      "retryAfter": 1796269017.6752586
     },
     "42547c92712bee6461682a69": {
       "url": "https://ameblo.jp/ss1017crazy/entry-11908322516.html",
@@ -4933,8 +4945,11 @@
       "kind": "page",
       "provenance": "internal:5134ffb08ae02d6b04589e51",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182945.3337011
     },
     "cf76e6964940d4858c4da522": {
       "url": "http://gccs7051.blog49.fc2.com/blog-date-201201.html",
@@ -5127,8 +5142,11 @@
       "kind": "page",
       "provenance": "internal:5134ffb08ae02d6b04589e51",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182933.2195373
     },
     "75ae588fb2da5dc4330c2faa": {
       "url": "http://gccs7051.blog49.fc2.com/blog-date-201003.html",
@@ -6136,8 +6154,9 @@
       "kind": "page",
       "provenance": "internal:4eafb2265bc7e94669d380f7",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0
+      "status": "retry",
+      "attempts": 1,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "2d5da429ebad8d4cc254c005": {
       "url": "http://ameblo.jp/psdk/entry-11139411084.html",
@@ -8832,9 +8851,12 @@
       "kind": "page",
       "provenance": "internal:aace597d5ac333f19d49b95c",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182981.77173
     },
     "f47033b5706a40468e097d33": {
       "url": "http://peacemaker33.blog.fc2.com/blog-category-8.html",
@@ -8981,9 +9003,17 @@
       "kind": "asset",
       "provenance": "internal:98145c679e2663889e587a24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "https://stat100.ameba.jp/common_style/img/favicon.ico",
+      "capture": "20220518125632",
+      "format": "image",
+      "bytes": 17542,
+      "sha256": "e39235bca3d312618405bb5362545ea6354575b6dea6bf1543c7878bd9a6f549",
+      "retained": true,
+      "period": "post-service-capture",
+      "retainedRun": "46569695600"
     },
     "51e65391055a68c74e668b03": {
       "url": "https://stat100.ameba.jp/ameblo/pc/css/templateStd-1.29.1.css",
@@ -9011,7 +9041,8 @@
       "externalAsset": true,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796161535.5520375
+      "retryAfter": 1796161535.5520375,
+      "fanVisualReferenceCount": 2
     },
     "fd2e9809ca8d54c3da695f94": {
       "url": "https://c.stat100.ameba.jp/ameblo/assets/651be1d206dd4b0315e54872fc48818d.svg",
@@ -10045,9 +10076,12 @@
       "kind": "page",
       "provenance": "internal:0faa4f1501677be70128d7b5",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182909.0087135
     },
     "a41a8dbddda5522fbe837833": {
       "url": "http://snkkkkk.blog15.fc2.com/blog-entry-270.html",
@@ -10392,9 +10426,12 @@
       "kind": "page",
       "provenance": "internal:0faa4f1501677be70128d7b5",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182845.923116
     },
     "9a1a0fea36f1c96352281134": {
       "url": "http://snkkkkk.blog15.fc2.com/blog-date-201004.html",
@@ -13166,9 +13203,12 @@
       "kind": "page",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182969.5656168
     },
     "17fcc92e282fafcd7809f256": {
       "url": "https://ameblo.jp/mazka-klein/page-4.html",
@@ -13290,9 +13330,12 @@
       "kind": "page",
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796183013.2541442
     },
     "6ac37f65925828cc8c7a8736": {
       "url": "http://stat.ameba.jp/user_images/20150704/04/mazka-klein/cd/b5/j/o0800106613355750906.jpg",
@@ -15288,9 +15331,12 @@
       "kind": "page",
       "provenance": "internal:c500bcb4c1d72a75b48e3f40",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182896.93311
     },
     "dd0f1da05b78aeb54b32ec3a": {
       "url": "http://zenosan.blog9.fc2.com/blog-date-201301.html",
@@ -20039,9 +20085,12 @@
       "kind": "page",
       "provenance": "internal:5cf6ab69ab7239be6077d31a",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182814.9617836
     },
     "8a59026b169c9c3600f0cf5b": {
       "url": "http://pansagakal.blog62.fc2.com/blog-date-200912.html",
@@ -22567,9 +22616,12 @@
       "kind": "asset",
       "provenance": "internal:6957791308dfe8554b7a2f79",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182957.476701
     },
     "bfb713ab6bd849fb64b7c1af": {
       "url": "http://ma2dairake.web.fc2.com/gazoh/menri.jpg",
@@ -22672,9 +22724,12 @@
       "kind": "page",
       "provenance": "internal:cd8be9994b91744116359d2d",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182872.6936545
     },
     "9c1e7e6998f0cbf3300eae0b": {
       "url": "http://ecx.images-amazon.com/images/I/41EjvOeEpCL._SL160_.jpg",
@@ -30065,9 +30120,17 @@
       "kind": "asset",
       "provenance": "internal:d2720ac0d7c9e18d35796214",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://pandorasaga.com/img/support/D.jpg",
+      "capture": "20101128043316",
+      "format": "image",
+      "bytes": 3886,
+      "sha256": "efc46b60f76eedb154e0fe57f0f84776d33b5355d754ef99cd36907e5649024d",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "46569695600"
     },
     "007eab8d9e85e55fb97f44f8": {
       "url": "http://pandorasaga.com/beginner/beginner5_3.html",
@@ -33437,9 +33500,12 @@
       "kind": "asset",
       "provenance": "internal:891c88698b5f512f24ed7554",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182884.795835
     },
     "14556497255e011d55b7011c": {
       "url": "http://pandorasaga.com/img/info_image_img/441.gif",
@@ -35803,9 +35869,10 @@
       "kind": "page",
       "provenance": "internal:c57f142de7668be0e3642099",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "d2e153de6baf8a629d3302f4": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-63.html",
@@ -35880,9 +35947,10 @@
       "kind": "asset",
       "provenance": "internal:34cb349e13ffa8400a344d33",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "unsupported"
     },
     "1e49bf9fd39e70f81fb09894": {
       "url": "https://stat100.ameba.jp/ameblo/pc/css/templateStd-1.23.0.css",
@@ -36161,9 +36229,12 @@
       "kind": "asset",
       "provenance": "internal:f21a2b0c7e16c576c5aea5eb",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182921.100658
     },
     "a78b66bec196a7dcd8db0fe3": {
       "url": "http://stat100.ameba.jp/p_skin/cmn/css/ban.css",
@@ -36520,9 +36591,12 @@
       "kind": "page",
       "provenance": "internal:f21a2b0c7e16c576c5aea5eb",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182860.5165846
     },
     "3dd82974bedf367dc5e75ced": {
       "url": "http://ameblo.jp/ougonnoyoakedan/entry-10378142607.html",
@@ -37006,9 +37080,10 @@
       "kind": "asset",
       "provenance": "internal:01961e46ef1bba32f9f55a98",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: Not Found"
     },
     "840a9ebe0994ec2e3edc6c20": {
       "url": "http://blog-imgs-27.fc2.com/g/a/h/gahdis/20081126112024.jpg",
@@ -37240,9 +37315,10 @@
       "kind": "page",
       "provenance": "internal:01961e46ef1bba32f9f55a98",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "de0f1e600a17bda06a63837b": {
       "url": "http://blog-imgs-27-origin.fc2.com/g/a/h/gahdis/7060313a.jpg",
@@ -37400,6 +37476,1511 @@
       "kind": "page",
       "provenance": "link:01961e46ef1bba32f9f55a98",
       "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e1baad617e93db6d2f203e76": {
+      "url": "http://tsukivoice.blog66.fc2.com/page-1.html",
+      "stamp": "20121116150618",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:ef65b2bf51dfec8a7207a6ab",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2ec1ee12bf75854422b89432": {
+      "url": "http://walkure.seesaa.net/styles-index.css",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182790.7559192
+    },
+    "ae691894d7d6a449542cedb2": {
+      "url": "http://blog.seesaa.jp/contents/js/ad_plugin.js",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4316d974cd95f6ecfebe738c": {
+      "url": "http://walkure.up.seesaa.net/image/note1.gif",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d4a75faf45fcb6cfdd443f8e": {
+      "url": "http://walkure.seesaa.net/category/4442856-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "page",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3c23d956ae7eb818ad11f649": {
+      "url": "http://walkure.up.seesaa.net/image/PandoraSaga202007-12-232019-05-05-70.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "2cdad16ebff2379c0da325ec": {
+      "url": "http://walkure.up.seesaa.net/image/PandoraSaga202007-12-232019-05-05-70-thumbnail2.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c3848aa2b27076e2080f8d17": {
+      "url": "http://walkure.up.seesaa.net/image/pandorasaga.gif",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b657b4438fd29c7ce1e4c2bc": {
+      "url": "http://walkure.up.seesaa.net/image/pnd_20071219_205741.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "67de29c987d689f8a93f4ae1": {
+      "url": "http://walkure.up.seesaa.net/image/pnd_20071219_205741-thumbnail2.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "bb3f867935070be7b62d12a4": {
+      "url": "http://walkure.up.seesaa.net/image/pnd_20071219_205633.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6fba416e71aa53164338e525": {
+      "url": "http://walkure.up.seesaa.net/image/pnd_20071219_205633-thumbnail2.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6d49f0fe30351091d8119730": {
+      "url": "http://walkure.up.seesaa.net/image/pnd_20071219_204923.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7e194232e9943da3ce2e5d64": {
+      "url": "http://walkure.up.seesaa.net/image/pnd_20071219_204923-thumbnail2.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f97bf69f1216411ad014f1fa": {
+      "url": "http://walkure.up.seesaa.net/image/pnd_20071219_211041.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c8803f4094a9a74cabb91102": {
+      "url": "http://walkure.up.seesaa.net/image/pnd_20071219_211041-thumbnail2.jpg",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "41debd04ba3bec626c5a0828": {
+      "url": "http://blog.seesaa.jp/images_e/100.gif",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "bf2a9914e42b2c1c64adbae6": {
+      "url": "http://blog.seesaa.jp/img/seesaablog.gif",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5fffe3f0bd2a50e1f40089c6": {
+      "url": "http://match.seesaa.jp/-/js/square_viasearch_seesaa.js",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "kind": "asset",
+      "provenance": "internal:2adec1327513bb2981212982",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a43efd984e7d8d4903cbfee8": {
+      "url": "http://jbbs.livedoor.jp/game/990/",
+      "stamp": "20100105132011",
+      "scope": "jbbs.livedoor.jp/game/990/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a917db5e4012da879d8e25ea": {
+      "url": "http://walkure.seesaa.net/category/497007-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/497007-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "044b884c3418185ba1df4d43": {
+      "url": "http://walkure.seesaa.net/category/497127-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/497127-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ead8fc7dd0a1403a26674755": {
+      "url": "http://walkure.seesaa.net/category/5672902-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/5672902-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4c113e30aee3af23ed09d92d": {
+      "url": "http://walkure.seesaa.net/category/4442859-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/4442859-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6da178ba0e2f3aaf0e3e88b1": {
+      "url": "http://walkure.seesaa.net/category/5672903-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/5672903-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d342c84cc583d9b5882cd71b": {
+      "url": "http://walkure.seesaa.net/category/2489717-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/2489717-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f96cc1dff316ed197bae4379": {
+      "url": "http://walkure.seesaa.net/category/1038958-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/1038958-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "89e74152040f696067f6e7d8": {
+      "url": "http://walkure.seesaa.net/category/2875313-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/2875313-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cd2c47495b3ca3e73cc068ce": {
+      "url": "http://walkure.seesaa.net/category/6290001-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/6290001-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9ef53f5bb0667298cc23c463": {
+      "url": "http://walkure.seesaa.net/category/1604782-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/1604782-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "33e2f2f35cf9c42d38262bc6": {
+      "url": "http://walkure.seesaa.net/category/699564-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/699564-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5e99bbae4d65655aba5e485b": {
+      "url": "http://walkure.seesaa.net/category/501096-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/501096-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9e39926791b1bc49ce834eed": {
+      "url": "http://walkure.seesaa.net/category/2645678-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/2645678-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "393f812c0727e4b21e967264": {
+      "url": "http://walkure.seesaa.net/category/2570771-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/2570771-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8eefe7cf2a8ee3da8421909d": {
+      "url": "http://walkure.seesaa.net/category/502317-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/502317-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b62593b0c10188e83fa72339": {
+      "url": "http://walkure.seesaa.net/category/507836-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/507836-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c0bb483f823d7709190e6431": {
+      "url": "http://walkure.seesaa.net/category/6582167-1.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/category/6582167-1.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e78917a5609f6c5273cae2d2": {
+      "url": "http://walkure.seesaa.net/article/11668824.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/11668824.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "92db1582a703265840addbab": {
+      "url": "http://ayaka43384.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "ayaka43384.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a7a0386d50908e164ec9215c": {
+      "url": "http://manaka258.blog4.petitmall.jp/",
+      "stamp": "20100105132011",
+      "scope": "manaka258.blog4.petitmall.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a335a639accccab09a3dbb5c": {
+      "url": "http://walkure.seesaa.net/article/30955262.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/30955262.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3fab2379105d8bec76bfe4e7": {
+      "url": "http://hana86954.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "hana86954.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3190feed394b0cebe6cecab5": {
+      "url": "http://walkure.seesaa.net/article/48652479.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/48652479.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "13aab4e37b167a58b9ad5838": {
+      "url": "http://miri22293.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "miri22293.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "82ba349995cd9320fdbf9a62": {
+      "url": "http://hitomi88132.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "hitomi88132.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c010290cefd03419f2933a4f": {
+      "url": "http://walkure.seesaa.net/article/48748459.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/48748459.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1bff279289fc35ef28583524": {
+      "url": "http://iopux.com/986690AF92548DB88B40/",
+      "stamp": "20100105132011",
+      "scope": "iopux.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8a53aca8c37ea77992a4dde1": {
+      "url": "http://walkure.seesaa.net/article/20981621.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/20981621.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0a3ecd3592cabf0a7711bf0f": {
+      "url": "http://chisato93839.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "chisato93839.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1ab38826efb35116f36fbc24": {
+      "url": "http://ameblo.jp/walkure/",
+      "stamp": "20100105132011",
+      "scope": "ameblo.jp/walkure/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "befc7b545cb03ae557c5b296": {
+      "url": "http://moepic.com/",
+      "stamp": "20100105132011",
+      "scope": "moepic.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "34926363b55fa5c5c42d0850": {
+      "url": "http://moewiki.usamimi.info/",
+      "stamp": "20100105132011",
+      "scope": "moewiki.usamimi.info/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9c9e72a745b6f7f691992ec5": {
+      "url": "http://walkure.seesaa.net/article/26398849.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/26398849.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "76459ec4c7bb8815fad79be5": {
+      "url": "http://mab.michikusa.jp/",
+      "stamp": "20100105132011",
+      "scope": "mab.michikusa.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f73b78d75bd4ac82e1b11887": {
+      "url": "http://dicca.org/",
+      "stamp": "20100105132011",
+      "scope": "dicca.org/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "9b8551dadbca64d7f64a4658": {
+      "url": "http://www5d.biglobe.ne.jp/~n_cave/MoE/index.html",
+      "stamp": "20100105132011",
+      "scope": "www5d.biglobe.ne.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1773fdee73f880c615694686": {
+      "url": "http://handlename.fc2web.com/",
+      "stamp": "20100105132011",
+      "scope": "handlename.fc2web.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8746f6de87a49b3f9681cb07": {
+      "url": "http://blog.livedoor.jp/meganekkomoe/",
+      "stamp": "20100105132011",
+      "scope": "blog.livedoor.jp/meganekkomoe/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "29415e7903305424494d0565": {
+      "url": "http://meankingdom.hp.infoseek.co.jp/",
+      "stamp": "20100105132011",
+      "scope": "meankingdom.hp.infoseek.co.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "966d3cb3842e200667199705": {
+      "url": "http://emanon.sblo.jp/",
+      "stamp": "20100105132011",
+      "scope": "emanon.sblo.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4216d57902516ca3fa139dac": {
+      "url": "http://kintoki.exblog.jp/",
+      "stamp": "20100105132011",
+      "scope": "kintoki.exblog.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a9a003a75a33ed84dcda605c": {
+      "url": "http://celeepic.exblog.jp/",
+      "stamp": "20100105132011",
+      "scope": "celeepic.exblog.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "488e4ae92143e027036d246b": {
+      "url": "http://www.bisuke.biz/~hibihu/",
+      "stamp": "20100105132011",
+      "scope": "www.bisuke.biz/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "77521802ab91de1a75f56d62": {
+      "url": "http://siss.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "siss.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "56cac157ea8c9c808e62ff1b": {
+      "url": "http://www.3jikai.to/nanika/",
+      "stamp": "20100105132011",
+      "scope": "www.3jikai.to/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7a95e315dc3c8bd2722d57ed": {
+      "url": "http://rith.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "rith.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "280ce88e54b4259c969e3848": {
+      "url": "http://moepic.paslog.jp/",
+      "stamp": "20100105132011",
+      "scope": "moepic.paslog.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a8d6c5c37d876f1eb1ffffe1": {
+      "url": "http://equipment.gozaru.jp/",
+      "stamp": "20100105132011",
+      "scope": "equipment.gozaru.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "400b3db93fbde1574337a8d2": {
+      "url": "http://uniuni.dfz.jp/moeclc4/",
+      "stamp": "20100105132011",
+      "scope": "uniuni.dfz.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d0dc96bacd25a1acdfd1d251": {
+      "url": "http://www.bbgames.jp/",
+      "stamp": "20100105132011",
+      "scope": "www.bbgames.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a1649234404a8cbd9ddee922": {
+      "url": "http://www.fezero.jp/",
+      "stamp": "20100105132011",
+      "scope": "www.fezero.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f663012fb3f29802c68c6f7a": {
+      "url": "http://walkure.seesaa.net/article/30718197.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/30718197.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ca48e75002f77be6d1f83aa2": {
+      "url": "http://concgate.hangame.co.jp/",
+      "stamp": "20100105132011",
+      "scope": "concgate.hangame.co.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "30d3b9ad3e0230ce999a8ee4": {
+      "url": "http://walkure.seesaa.net/article/72387451.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/72387451.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "568842c6c5e3ea7764aabfce": {
+      "url": "http://saru.square-enix.co.jp/crossgate/",
+      "stamp": "20100105132011",
+      "scope": "saru.square-enix.co.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "63e714d2df62aceb570fbc84": {
+      "url": "http://walkure.seesaa.net/article/75479334.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/75479334.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5eaae7e5f8f76a1277237758": {
+      "url": "http://www.belle-isle.jp/",
+      "stamp": "20100105132011",
+      "scope": "www.belle-isle.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f602d98af4696e5ceb9155af": {
+      "url": "http://walkure.seesaa.net/article/15531314.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/15531314.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c5212a1676be49c928d8f64c": {
+      "url": "http://www.syssupo.co.jp/bellewiki/",
+      "stamp": "20100105132011",
+      "scope": "www.syssupo.co.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "f4921541db981d9657ec2813": {
+      "url": "http://kaiou.raindrop.jp/",
+      "stamp": "20100105132011",
+      "scope": "kaiou.raindrop.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a9f8bd153c3b67794ec2d0ed": {
+      "url": "http://belleisle.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "belleisle.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "92ef8156634efd29b363e98c": {
+      "url": "http://midori.s83.xrea.com/",
+      "stamp": "20100105132011",
+      "scope": "midori.s83.xrea.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "16afc9dc84fd3eb488edea71": {
+      "url": "http://sayori-resipi.ameblo.jp/",
+      "stamp": "20100105132011",
+      "scope": "sayori-resipi.ameblo.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "ec214c6e6ee67e52b9c02924": {
+      "url": "http://automne.jugem.jp/",
+      "stamp": "20100105132011",
+      "scope": "automne.jugem.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "093183ea41b75b16b892bbbf": {
+      "url": "http://altrial.s112.xrea.com/alt/blogn/",
+      "stamp": "20100105132011",
+      "scope": "altrial.s112.xrea.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2f411a272b4dec9f526f8ae6": {
+      "url": "http://angelica.nablog.net/blog/index.html",
+      "stamp": "20100105132011",
+      "scope": "angelica.nablog.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "15dd881513043d8ff133b890": {
+      "url": "http://witchnest.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "witchnest.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e825bbe36dbdf7f2fc113247": {
+      "url": "http://kuronekotei.net/01Blog/",
+      "stamp": "20100105132011",
+      "scope": "kuronekotei.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "b6ce5375bd286ef0cd9d612b": {
+      "url": "http://kaityo.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "kaityo.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "be0f830a2b7ddcfadff136c0": {
+      "url": "http://www.guildwars.jp/",
+      "stamp": "20100105132011",
+      "scope": "www.guildwars.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "01ce6a75da7b26fa8b606cd9": {
+      "url": "http://walkure.seesaa.net/article/12289358.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/12289358.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a98b4ce1b54da7cc82bb4260": {
+      "url": "http://walkure.seesaa.net/article/12738321.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/12738321.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1a02b8b06f15e4809fdfd225": {
+      "url": "http://brking.hi5games.jp/",
+      "stamp": "20100105132011",
+      "scope": "brking.hi5games.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3a4d9fbad1573e0ebb0c7841": {
+      "url": "http://walkure.seesaa.net/article/72381798.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/72381798.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4a7305bc67b78a0afc743aad": {
+      "url": "http://netogenow.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "netogenow.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "5c952fda96bf1fbae56529d0": {
+      "url": "http://phantasystaruniverse.jp/",
+      "stamp": "20100105132011",
+      "scope": "phantasystaruniverse.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "80f7c1ce3e16044880072fb5": {
+      "url": "http://walkure.seesaa.net/article/24403607.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/24403607.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "6568f0cb71a01208858a9c3f": {
+      "url": "http://psu.fei-yen.jp/wiki/html/TOP.html",
+      "stamp": "20100105132011",
+      "scope": "psu.fei-yen.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a9f121d8d2aed12fce5443d6": {
+      "url": "http://www.oack.com/",
+      "stamp": "20100105132011",
+      "scope": "www.oack.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d0a1b72fdcfd8fc24775091b": {
+      "url": "http://d.hatena.ne.jp/salver/",
+      "stamp": "20100105132011",
+      "scope": "d.hatena.ne.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "68b982816d1b99b896091df4": {
+      "url": "http://www.playonline.com/ff11/index.shtml",
+      "stamp": "20100105132011",
+      "scope": "www.playonline.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "95d95ea73bf763bf6f6f6eec": {
+      "url": "http://walkure.seesaa.net/article/72385523.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/72385523.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "96f0d92e88cf61095f53d927": {
+      "url": "http://www.doblog.com/weblog/myblog/47182",
+      "stamp": "20100105132011",
+      "scope": "www.doblog.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "87381dfe8b677943384ed150": {
+      "url": "http://perfect-w.jp/",
+      "stamp": "20100105132011",
+      "scope": "perfect-w.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "95fe8d30becce141e6166a37": {
+      "url": "http://walkure.seesaa.net/article/33698858.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/33698858.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1f7286550b2c96f84b0b94ab": {
+      "url": "http://www.jp.uo.com/",
+      "stamp": "20100105132011",
+      "scope": "www.jp.uo.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "1c8f6f368a6203a997a97d30": {
+      "url": "http://www5a.biglobe.ne.jp/~parari/uo/",
+      "stamp": "20100105132011",
+      "scope": "www5a.biglobe.ne.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e0245ec265aae7225197d2a9": {
+      "url": "http://www.ne.jp/asahi/robin/zander/",
+      "stamp": "20100105132011",
+      "scope": "www.ne.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "4edb50bdd7cd6a6d50c5105f": {
+      "url": "http://rengokublog.ameblo.jp/",
+      "stamp": "20100105132011",
+      "scope": "rengokublog.ameblo.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "247e3842ec1e11c21b4d1eff": {
+      "url": "http://www5f.biglobe.ne.jp/~s-mirage/",
+      "stamp": "20100105132011",
+      "scope": "www5f.biglobe.ne.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "817f1dd9af2361f33c4026c3": {
+      "url": "http://blog.livedoor.jp/mamogame/",
+      "stamp": "20100105132011",
+      "scope": "blog.livedoor.jp/mamogame/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "2d5cfab65e804f84666ba13f": {
+      "url": "http://archives.mmorpgplayer.com/",
+      "stamp": "20100105132011",
+      "scope": "archives.mmorpgplayer.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "8cd1d5042fc15aad3e57ac84": {
+      "url": "http://home.att.ne.jp/surf/mirage/",
+      "stamp": "20100105132011",
+      "scope": "home.att.ne.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "a9fdbfc5d74641e01a94542a": {
+      "url": "http://www.asks.jp/users/hiro/",
+      "stamp": "20100105132011",
+      "scope": "www.asks.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "40cfbfd20951275ae2984c68": {
+      "url": "http://blog.livedoor.jp/borisgoto/",
+      "stamp": "20100105132011",
+      "scope": "blog.livedoor.jp/borisgoto/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "79ec0b952b175f140fbe1cff": {
+      "url": "http://omeme.seesaa.net/",
+      "stamp": "20100105132011",
+      "scope": "omeme.seesaa.net/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d3c728e2bc77f2f885389e8b": {
+      "url": "http://blog.livedoor.jp/mumur/",
+      "stamp": "20100105132011",
+      "scope": "blog.livedoor.jp/mumur/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e655488e2b3753423f13a1ac": {
+      "url": "http://kirik.tea-nifty.com/diary/",
+      "stamp": "20100105132011",
+      "scope": "kirik.tea-nifty.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "e34cbb143bc256e07408ff65": {
+      "url": "http://kikko.cocolog-nifty.com/kikko/",
+      "stamp": "20100105132011",
+      "scope": "kikko.cocolog-nifty.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "20d6cc5f3f53c983136cf38c": {
+      "url": "http://kabocha.org/tenpai/ragna/",
+      "stamp": "20100105132011",
+      "scope": "kabocha.org/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "d8f0244304674d512510dc93": {
+      "url": "http://d.hatena.ne.jp/Yamane_D/",
+      "stamp": "20100105132011",
+      "scope": "d.hatena.ne.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "73ecdf8b502ca14c635309be": {
+      "url": "http://yaplog.jp/grilog-bi/",
+      "stamp": "20100105132011",
+      "scope": "yaplog.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "fea66fa929696593380aea7d": {
+      "url": "http://chaos-blog.ameblo.jp/",
+      "stamp": "20100105132011",
+      "scope": "chaos-blog.ameblo.jp/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "7d2d30584e5fc33026a756f3": {
+      "url": "http://walkure.seesaa.net/tag/%83p%83%93%83h%83%89%83T%81%5B%83K",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/tag/%83p%83%93%83h%83%89%83T%81%5B%83K",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "45971de30fa8f991f62c0d51": {
+      "url": "http://www.gameplanet.jp/bbs/view.htm?b_name=report01&s_field=&s_word=&s_cate=1&page=1&seq=304&q_no=7",
+      "stamp": "20100105132011",
+      "scope": "www.gameplanet.jp/bbs/view.htm",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "daba5d4c576bfa890f293ebb": {
+      "url": "http://walkure.seesaa.net/article/72850345.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/72850345.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "482edcd88704c6aac6844706": {
+      "url": "http://walkure.seesaa.net/article/71488359.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/71488359.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "daee060d69d77a3b2cdd8598": {
+      "url": "http://walkure.seesaa.net/article/65356306.html",
+      "stamp": "20100105132011",
+      "scope": "walkure.seesaa.net/article/65356306.html",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "00fda97136967a39b7e01121": {
+      "url": "http://pandorasaga.com/top.action",
+      "stamp": "20100105132011",
+      "scope": "pandorasaga.com/",
+      "kind": "page",
+      "provenance": "link:2adec1327513bb2981212982",
+      "priority": 25,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182802.8758187
+    },
+    "43d26c0ddbc43d481ce46c60": {
+      "url": "https://pandorasaga.com/img/beginner/ttr01.jpg",
+      "stamp": "20101127224154",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:ddc1ed50e6d6dbe8bc51ae85",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "370b7decb0e318d2e2a6daec": {
+      "url": "https://pandorasaga.com/img/beginner/ttr02.jpg",
+      "stamp": "20101127224154",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:ddc1ed50e6d6dbe8bc51ae85",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "3350bd2bbc179af3fc285b53": {
+      "url": "https://pandorasaga.com/img/beginner/ttr03.jpg",
+      "stamp": "20101127224154",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:ddc1ed50e6d6dbe8bc51ae85",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "cff11b16db9582a95b66679f": {
+      "url": "https://pandorasaga.com/img/beginner/ttr04.jpg",
+      "stamp": "20101127224154",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:ddc1ed50e6d6dbe8bc51ae85",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "0164834ead99dd25ca8f620a": {
+      "url": "https://pandorasaga.com/img/beginner/ttr05.jpg",
+      "stamp": "20101127224154",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:ddc1ed50e6d6dbe8bc51ae85",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796182827.1162176
+    },
+    "98ff9bbc0c1386173f75b3ca": {
+      "url": "https://pandorasaga.com/img/beginner/ttr06.jpg",
+      "stamp": "20101127224154",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:ddc1ed50e6d6dbe8bc51ae85",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "c14c44dd185154b56ba10c4b": {
+      "url": "https://pandorasaga.com/img/gamedata/race_dwarf_t.jpg",
+      "stamp": "20101127234652",
+      "scope": "pandorasaga.com/",
+      "kind": "asset",
+      "provenance": "internal:65e0800b079db8292dd1e2db",
+      "priority": 8,
       "status": "pending",
       "attempts": 0,
       "externalAsset": false
@@ -38043,6 +39624,18 @@
       "consecutiveFailures": 1,
       "error": "<urlopen error timed out>",
       "retryAfter": 1796181291.1117716
+    },
+    "megalodon.jp/ref/2011-1201-2107-06/www6.ocn.ne.jp/~katoyuu/201111nikki.html": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796182742.3514218
+    },
+    "mmoinfo.net/news/press/pandorasaga/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796182754.4389963
     }
   },
   "verifiedScopes": [
@@ -38083,6 +39676,7 @@
     "slmoon.blog21.fc2.com/",
     "snkkkkk.blog15.fc2.com/",
     "tsukivoice.blog66.fc2.com/",
+    "walkure.seesaa.net/category/4442856-1.html",
     "wiki.livedoor.jp/bandaidyu/",
     "www.4gamer.net/games/042/G004203/",
     "www.gameoo.jp/0095",

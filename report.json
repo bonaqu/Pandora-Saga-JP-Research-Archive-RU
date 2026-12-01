@@ -26,50 +26,55 @@
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 57,
-  "fanVisualPrioritized": 52,
-  "navigationPrioritized": 17,
+  "fanVisualPrioritized": 53,
+  "navigationPrioritized": 15,
   "requests": 45,
-  "priorityReplayBeforeIndex": 2,
-  "availabilityChecks": 2,
+  "priorityReplayBeforeIndex": 6,
+  "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 2924,
-  "queueAfter": 3060,
+  "queueBefore": 3060,
+  "queueAfter": 3196,
   "statusCounts": {
-    "accepted": 239,
-    "retry": 721,
+    "accepted": 245,
+    "retry": 736,
     "rejected-language": 7,
-    "unresolved": 23,
+    "unresolved": 26,
     "rejected-topic": 17,
-    "pending": 2053
+    "pending": 2165
   },
   "acceptedThisRun": {
-    "html": 3,
-    "font": 1,
-    "image": 1,
-    "css": 1
+    "html": 4,
+    "image": 2
   },
-  "cleanPages": 3,
-  "verifiedScopes": 45,
+  "cleanPages": 4,
+  "verifiedScopes": 46,
   "cdxComplete": 15,
-  "cdxChecked": 117,
+  "cdxChecked": 119,
   "cleanup": [
     {
-      "site": "ameblo.jp-ougonnoyoakedan--19569d0c",
+      "site": "ameblo.jp-psdk--af6418f0",
       "status": "cleaned",
-      "pages": 1,
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 2,
       "files": 3,
       "generation": "clean"
     },
     {
-      "site": "ameblo.jp-psdk--af6418f0",
+      "site": "tsukivoice.blog66.fc2.com--a3f390db",
       "status": "cleaned",
       "pages": 1,
-      "files": 2,
+      "files": 1,
       "generation": "clean"
     },
     {
-      "site": "gahdis.blog8.fc2.com--d6dbb3b0",
+      "site": "walkure.seesaa.net-category-4442856-1.html-59f92650",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -78,55 +83,55 @@
   ],
   "captures": [
     {
-      "url": "https://ameblo.jp/psdk/",
+      "url": "http://tsukivoice.blog66.fc2.com/",
       "format": "html",
-      "capture": "20201103071644",
-      "sha256": "e30b0f0c759d196846e47f3d26476dd2b56e042ca32d3222b34b3c47e340f3ec",
-      "bytes": 86391
+      "capture": "20121116150618",
+      "sha256": "04dd44c8dae43a1bad5c82e5792643e44ebee9b2cbbf6a2086b4eea427ffa935",
+      "bytes": 49030
     },
     {
-      "url": "http://ameblo.jp/ougonnoyoakedan",
+      "url": "https://walkure.seesaa.net/category/4442856-1.html",
       "format": "html",
-      "capture": "20100126124521",
-      "sha256": "a8b743a554893fdee6683feff2d5e4b3d3441e181e0f5aa3f191ff7fb727bbe9",
-      "bytes": 34800
+      "capture": "20100105132011",
+      "sha256": "22a2f7630d9d195f6ab5679d89d57b4ab4a9f246e5013a0d9ed5d337c966cf99",
+      "bytes": 48818
     },
     {
-      "url": "http://gahdis.blog8.fc2.com/",
-      "format": "html",
-      "capture": "20090707210049",
-      "sha256": "72bc06d5303a58659cd397c5a014b138b62acac8d6865a8901d1f6ac40ee6007",
-      "bytes": 44168
-    },
-    {
-      "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.woff",
-      "format": "font",
-      "capture": "20201103072720",
-      "sha256": "bd865746ad27f4c9069e58181ad6f65ccbd3504926199c63c1d545b8556dce1f",
-      "bytes": 26204
-    },
-    {
-      "url": "http://stat.ameba.jp/p_skin/cmn/img/xml2_icon.gif",
+      "url": "https://stat100.ameba.jp/common_style/img/favicon.ico",
       "format": "image",
-      "capture": "20100412223105",
-      "sha256": "b566651cc286c437fcec86c057bd7750d98da0e9fb0371155cba6dcde47278e2",
-      "bytes": 465
+      "capture": "20220518125632",
+      "sha256": "e39235bca3d312618405bb5362545ea6354575b6dea6bf1543c7878bd9a6f549",
+      "bytes": 17542
     },
     {
-      "url": "http://stat.ameba.jp/p_skin/cmn/css/defaultad.css",
-      "format": "css",
-      "capture": "20100413034540",
-      "sha256": "94e4d9445d2550f6746261807ed75055c02e851e921cf407713177ad9fbf8502",
-      "bytes": 2538
+      "url": "https://pandorasaga.com/beginner/beginner5_1.html",
+      "format": "html",
+      "capture": "20101127224154",
+      "sha256": "d972b1982f6a595688a8f558a066365c97423d18e0ff2ed1d80ba8fa117bf1c9",
+      "bytes": 11415
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata1_3.html",
+      "format": "html",
+      "capture": "20101127234652",
+      "sha256": "5ee83a261397d9a1ed36f5900b3a7f2c9c6a051d7560bd7cb8792ebf72f51ad2",
+      "bytes": 9780
+    },
+    {
+      "url": "http://pandorasaga.com/img/support/D.jpg",
+      "format": "image",
+      "capture": "20101128043316",
+      "sha256": "efc46b60f76eedb154e0fe57f0f84776d33b5355d754ef99cd36907e5649024d",
+      "bytes": 3886
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "46566774080",
+  "sealedRun": "46569695600",
   "sealedParts": 1,
-  "sealedBytes": 142960,
+  "sealedBytes": 90789,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "eca44915b499477898e81eaa3682cdaed2239e0aa3d4b1395f8d5147dddc0665"
+  "stateSha256": "4558838d165ba02dc071418bbfa270b20693f6475473c3df140989b46fbc6024"
 }
