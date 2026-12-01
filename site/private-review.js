@@ -322,7 +322,7 @@ function drawPageList(rows,preferred){
  const all=[...review.pages.values()].filter(p=>!scope.value||p.scope===scope.value);
  pageCount.textContent=rows.length+' из '+all.length+' страниц · '+all.filter(p=>p.status==='translated').length+' RU';
  if(!rows.length){const hint=document.createElement('p');hint.className='meta';hint.textContent='Ничего не найдено';pageList.append(hint);}
- highlightPage(preferred);pageList.scrollTop=previousScroll;updateFavorites();
+ highlightPage(preferred);pageList.scrollTop=previousScroll;revealActivePage();updateFavorites();
 }
 const cloud=globalThis.PandoraReaderCloud,cloudInput=el('reader-cloud-key'),cloudRefresh=el('reader-cloud-refresh'),cloudForget=el('reader-cloud-forget'),cloudStatus=el('reader-cloud-status');
 const diagnosticPanel=el('reader-cloud-diagnostics'),diagnosticText=el('reader-cloud-diagnostic-text'),diagnosticCopy=el('reader-cloud-diagnostic-copy'),diagnosticResult=el('reader-cloud-diagnostic-result');
