@@ -205,6 +205,55 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.reload();await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Подключите личный ключ'));
  assert.equal(await page.locator('#private-review-controls').isVisible(),false);
  assert.equal(unexpected,0);
+ // A production-sized synthetic archive exercises 22 HTTP parts and 138 HTML entries.
+ // Do not put the owner's key or actual private HTML in CI.
+ await page.locator('.reader-manual summary').click();
+ await page.locator('#private-review-file').setInputFiles({name:'legacy.zip',mimeType:'application/zip',buffer:zip(fixture())});
+ await privateFrame.locator('#one').waitFor();
+ await page.locator('#private-review-save').click();
+ await page.waitForFunction(()=>!document.getElementById('private-review-forget').disabled);
+ const largeRows=fixture(),largeManifest=JSON.parse(largeRows[0][1]),{randomBytes,createHash,generateKeyPairSync}=require('node:crypto');
+ for(let i=3;i<=138;i++){
+   const path='raw_import/large--fixture/clean/pages/'+String(i).padStart(24,'0')+'.html';
+   const translated=i!==138,html='<html lang="'+(translated?'ru':'ja')+'"><body><h1>Fixture '+i+'</h1></body></html>';
+   largeRows.push([path,html]);
+   largeManifest.pages.push({path,title:'Fixture '+i,scope:'large.example.jp/',status:translated?'translated':'no-compatible-edition',outputSha256:createHash('sha256').update(html).digest('hex')});
+ }
+ largeRows[0][1]=JSON.stringify(largeManifest);
+ largeRows.push(['raw_import/large--fixture/clean/assets/'+'9'.repeat(24)+'.css','/*'+randomBytes(4120000).toString('base64')+'*/']);
+ const largeZip=zip(largeRows);
+ assert(largeZip.length>4000000&&largeZip.length<4500000);
+ active=encryptedFixture(largeZip,cloudFixture.pair,{partCount:22,pages:138,translated:136});cloudRequests=0;
+ // Delay a legacy restore that has already started, then explicitly select a key.
+ await page.addInitScript(()=>{
+   if(!location.pathname.endsWith('/private-review.html'))return;
+   const original=IDBFactory.prototype.open,descriptor=Object.getOwnPropertyDescriptor(IDBRequest.prototype,'onsuccess');
+   IDBFactory.prototype.open=function(name,...args){
+     const req=original.call(this,name,...args);
+     if(name==='pandora-private-review-v1'){
+       Object.defineProperty(req,'onsuccess',{configurable:true,set(fn){descriptor.set.call(req,event=>{window.__releaseLegacyRestore=()=>fn.call(req,event);});},get(){return descriptor.get.call(req);}});
+     }
+     return req;
+   };
+ });
+ const wrongKey=generateKeyPairSync('rsa',{modulusLength:3072}).privateKey.export({type:'pkcs8',format:'pem'});
+ await page.goto(base+'/private-review.html?race=1#site='+ '1'.repeat(24));
+ await page.waitForFunction(()=>typeof window.__releaseLegacyRestore==='function');
+ await page.locator('#reader-cloud-key').setInputFiles({name:'wrong.pem',mimeType:'application/x-pem-file',buffer:Buffer.from(wrongKey)});
+ await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Ключ не подходит'));
+ assert.equal(cloudRequests,1,'wrong key must fetch only the manifest');
+ await page.evaluate(()=>window.__releaseLegacyRestore());
+ await page.waitForFunction(()=>!document.getElementById('private-review-restore').disabled);
+ assert.equal(await page.locator('#private-review-controls').isVisible(),false,'stale restore must not replace explicit key selection');
+ await page.locator('#reader-cloud-key').setInputFiles({name:'reader.pem',mimeType:'application/x-pem-file',buffer:Buffer.from(active.pem)});
+ await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('136 / 138 русских HTML'));
+ await privateFrame.locator('#one').waitFor();
+ assert.equal(cloudRequests,24,'one wrong-key manifest and one manifest plus 22 verified parts');
+ await page.locator('#private-review-scope').selectOption('');
+ await page.locator('#private-review-language').selectOption('');
+ assert.equal(await page.locator('#private-review-page option').count(),138);
+ await page.locator('#reader-cloud-forget').click();
+ await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Ключ удалён'));
  cloudHttp=null;
  await page.goto(base+'/index.html');
  await page.locator('footer a[href="queue.html"]').click();

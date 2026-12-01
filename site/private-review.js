@@ -134,7 +134,7 @@ const language=el('private-review-language'),prev=el('private-review-prev'),next
 const bodySearch=el('private-review-body-search'),versionStatus=el('private-review-version'),bookmark=el('private-review-bookmark'),bookmarkStatus=el('private-review-bookmark-status');
 const back=el('private-review-back'),forward=el('private-review-forward'),visualFilter=el('private-review-visual'),history=navigationHistory();
 const updateStatus=el('private-review-update-status'),autoSave=el('private-review-auto-save'),drop=el('private-review-drop'),focus=el('private-review-focus');
-let opening=false,reviewHash='',cloudMode=false;
+let opening=false,reviewHash='',cloudMode=false,renderError='';
 const cloud=globalThis.PandoraReaderCloud,cloudInput=el('reader-cloud-key'),cloudRefresh=el('reader-cloud-refresh'),cloudForget=el('reader-cloud-forget'),cloudStatus=el('reader-cloud-status');
 let cloudKey=null,cloudBusy=false,cloudImporting=false,cloudEpoch=0;
 let textIndex=new Map(),review=null,reviewBlob=null,reviewName='',blobs=new Map(),generation=0,current=null,viewGeneration=0,hasStored=false,storageBusy=false,storageAvailable=true;
@@ -200,9 +200,9 @@ function archiveTitle(p,archive=review){
 function syncNav(){prev.disabled=select.selectedIndex<=0;next.disabled=select.selectedIndex<0||select.selectedIndex>=select.options.length-1;back.disabled=!history.canMove(-1);forward.disabled=!history.canMove(1);}
 function detailText(p){return (p.status==='translated'?'Русская редакция':'Японский исходник')+' · '+p.scope+(p.capture?' · снимок '+p.capture:'')+(p.sourceLimit?' · ограниченный снимок':'')+(visualState(p)==='unknown'?' · нет статистики оформления':' · заглушек: '+p.visual.placeholderImages+' · пустых CSS-ссылок: '+p.visual.emptyCssReferences);}
 function show(path,fragment='',record=true){
-  if(!review?.pages.has(path))return;if(record)history.visit(path,fragment);const p=review.pages.get(path);current=path;select.value=path;syncNav();details.textContent=detailText(p);bookmark.href=pageBookmark(path);bookmark.hidden=false;bookmarkStatus.textContent='';
+  if(!review?.pages.has(path))return;renderError='';if(record)history.visit(path,fragment);const p=review.pages.get(path);current=path;select.value=path;syncNav();details.textContent=detailText(p);bookmark.href=pageBookmark(path);bookmark.hidden=false;bookmarkStatus.textContent='';
   const token=++viewGeneration;frame.onload=()=>{if(token!==viewGeneration)return;const doc=frame.contentDocument;if(!doc)return;const jump=part=>{details.textContent=detailText(p)+(scrollFragment(doc,part)?'':' · Якорь отсутствует в сохранённой странице');};doc.addEventListener('click',e=>{const a=e.target.closest?.('a[data-review-path],area[data-review-path]');if(!a)return;e.preventDefault();const dest=a.getAttribute('data-review-path'),part=a.getAttribute('data-review-fragment');if(dest===current){history.visit(dest,part);syncNav();jump(part);}else navigate(dest,part);});jump(fragment);};
-  try{frame.srcdoc=renderHtml(decoder.decode(review.entries.get(path)),path);frame.hidden=false;}catch(e){frame.onload=null;frame.srcdoc='';frame.hidden=true;details.textContent=detailText(p)+' · Не удалось отобразить эту страницу: '+(e?.message||'ошибка HTML')+'. Выберите другую страницу.';}
+  try{frame.srcdoc=renderHtml(decoder.decode(review.entries.get(path)),path);frame.hidden=false;}catch(e){renderError=e?.message||'ошибка HTML';frame.onload=null;frame.srcdoc='';frame.hidden=true;details.textContent=detailText(p)+' · Не удалось отобразить эту страницу: '+renderError+'. Выберите другую страницу.';}
 }
 function searchText(p){
   if(textIndex.has(p.path))return textIndex.get(p.path);
@@ -221,7 +221,7 @@ function moveHistory(delta){const entry=history.move(delta);if(entry)navigate(en
 function openBookmark(){const hash=location.hash,site=hash.startsWith('#site=');if(!site&&!hash.startsWith('#page=')){bookmarkStatus.textContent='';return false;}if(!/^#(?:page|site)=[a-f0-9]{24}$/.test(hash)){bookmarkStatus.textContent='Некорректная ссылка на архивную страницу.';return false;}if(!review){bookmarkStatus.textContent=cloudKey?'Выбрана страница. Открываю личный архив из GitHub…':site?'Выбран сайт. Подключите личный ключ один раз: нужная русская страница откроется автоматически.':'Выбрана архивная страница. Подключите личный ключ или откройте ZIP в резервном режиме.';return false;}const path=bookmarkTarget(review.pages,hash);if(!path||(site&&review.pages.get(path).status!=='translated')){bookmarkStatus.textContent='Русская страница из ссылки отсутствует в этом ZIP или ссылка неоднозначна. Откройте актуальную сборку.';return false;}if(site){scope.value=review.pages.get(path).scope;search.value='';language.value='ru';visualFilter.value='';bodySearch.checked=false;}navigate(path);bookmarkStatus.textContent=site?(cloudMode?'Сайт открыт из GitHub и расшифрован на устройстве.':'Сайт открыт из локального архива.'):'Открыта страница из закладки.';return true;}
 function syncStorage(){const busy=opening||storageBusy;save.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;restoreSaved.disabled=busy||!storageAvailable||!hasStored;forget.disabled=busy||!storageAvailable||!hasStored;autoSave.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;save.textContent=hasStored?'Обновить сохранённую копию':'Сохранить на устройстве (для открытия из меню)';}
 function setFocus(on){document.body.classList.toggle('archive-focus',on);focus.setAttribute('aria-pressed',String(on));focus.textContent=on?'Выйти из режима чтения':'Режим чтения';}
-function resetView(){opening=false;reviewHash='';cloudMode=false;++cloudEpoch;setFocus(false);updateStatus.textContent='';history.clear();syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;frame.srcdoc='';frame.hidden=true;controls.hidden=true;details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
+function resetView(){opening=false;reviewHash='';cloudMode=false;renderError='';++cloudEpoch;setFocus(false);updateStatus.textContent='';history.clear();syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;frame.srcdoc='';frame.hidden=true;controls.hidden=true;details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
 async function saveCurrent(){
   if(!reviewBlob)return false;const blob=reviewBlob,name=reviewName,automatic=autoSave.checked;
   await archiveCache('put',{version:1,blob,name,automatic});hasStored=true;
@@ -269,7 +269,10 @@ async function loadCloud(key,remember=false){
     let cached=null;
     if(!remember){try{cached=await cloud.cacheStore('get');}catch{}}
     if(epoch!==cloudEpoch||token!==generation)return false;
-    const result=await cloud.download(key,(done,total)=>{if(epoch===cloudEpoch)cloudStatus.textContent='Загружаю и проверяю части: '+done+' / '+total;},remember||!cloudMode?'':reviewHash,cached);
+    const result=await cloud.download(key,(done,total,stage)=>{
+      if(epoch!==cloudEpoch)return;
+      cloudStatus.textContent=stage==='key'?'Проверяю соответствие ключа сборке…':stage==='cache'?'Проверяю сохранённую зашифрованную копию…':stage==='decrypt'?'Все части получены. Проверяю подлинность и расшифровываю архив…':'Ключ подходит. Загружаю и проверяю части: '+done+' / '+total;
+    },remember||!cloudMode?'':reviewHash,cached);
     if(epoch!==cloudEpoch||token!==generation)return false;
     if(!result.unchanged){
       cloudStatus.textContent='Архив расшифрован, проверяю HTML…';
@@ -284,6 +287,7 @@ async function loadCloud(key,remember=false){
     if(keySaved&&result.record){try{await cloud.cacheStore('put',result.record);}catch{storageWarning+=' Зашифрованный кэш недоступен; при повторном входе архив будет загружен снова.';}}
     if(epoch!==cloudEpoch)return false;
     cloudStatus.textContent=(result.offline?'Сеть или обновление недоступны. Открыта последняя проверенная зашифрованная копия: ':'Подключено к GitHub: ')+result.manifest.translated+' / '+result.manifest.pages+' русских HTML. '+(result.unchanged?'Уже открыта актуальная версия.':result.cached?'Сборка открыта из зашифрованного кэша.':'Сборка открыта и проверена.')+storageWarning;
+    if(renderError)cloudStatus.textContent+=' Архив расшифрован, но текущая страница не отобразилась. Выберите другую страницу; причина указана ниже.';
     if(archiveVersion(result.manifest.zipSha256,versionStatus.dataset.baseline,versionStatus.dataset.extended)==='other')cloudStatus.textContent+=' Каталог сайта новее доступной сборки; часть новых страниц может отсутствовать.';
     return true;
   }catch(e){if(epoch===cloudEpoch)cloudStatus.textContent='Не удалось открыть из GitHub: '+(e?.message||'ошибка загрузки')+(review?' Текущая копия сохранена.':'');return false;}
