@@ -263,3 +263,5 @@ main:has(.library-hero)>h1{margin:4px 0 9px;font-size:.95rem}
  .reader-directory-filters label{min-width:0;flex-basis:100%}
  .reader-directory-filters p{margin:0}
 }
+
+.reader-icon{display:inline-block;vertical-align:-3px;flex-shrink:0}
