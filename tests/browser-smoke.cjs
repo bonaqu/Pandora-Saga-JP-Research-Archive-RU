@@ -27,7 +27,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const officialEntry=archiveMenu.locator('a').filter({hasText:'Официальный сайт Pandora Saga'});assert.equal(await officialEntry.count(),1);
  const menuCatalog=JSON.parse(await fs.readFile(path.join(root,'archive-catalog.json'),'utf8'));const officialHomes=menuCatalog.pages.filter(x=>x.scope==='pandorasaga.com/'&&x.status==='translated'&&!x.limited&&/^https?:\/\/pandorasaga\.com\/support\/support6_1\.html$/.test(x.officialRoute));
  const officialHref=await officialEntry.getAttribute('href');assert(officialHomes.some(x=>'private-review.html#site='+x.id===officialHref));assert((await officialEntry.textContent()).includes('вход: карта сайта'));
- await officialEntry.click();await page.waitForURL('**/private-review.html#site=*');assert((await page.locator('#private-review-bookmark-status').textContent()).includes('Подключите личный ключ один раз'));
+ await officialEntry.click();await page.waitForURL('**/private-review.html#site=*');await page.waitForFunction(label=>document.getElementById('private-review-bookmark-status')?.textContent.includes(label),"Подключите личный ключ один раз");
  await page.goto(base+'/index.html');
  await page.locator('main a[href="archive-catalog.html"]').click();
  const catalogTotal=await page.locator('.archive-catalog-entry').count();assert(catalogTotal>0);
@@ -44,7 +44,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert(/^private-review\.html#page=[a-f0-9]{24}$/.test(catalogLink));
  await page.locator('.archive-catalog-entry:visible a').first().click();
  assert(new URL(page.url()).hash.startsWith('#page='));
- assert((await page.locator('#private-review-bookmark-status').textContent()).includes('Подключите личный ключ'));
+ await page.waitForFunction(label=>document.getElementById('private-review-bookmark-status')?.textContent.includes(label),"Подключите личный ключ");
  await page.goto(base+'/private-review.html');
  await page.locator('.reader-manual summary').click();
  let unexpected=0;await page.route('https://untrusted.invalid/**',async route=>{unexpected++;await route.abort()});
