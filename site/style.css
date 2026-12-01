@@ -51,3 +51,50 @@ body.archive-focus #private-review-frame{height:calc(100vh - 160px);min-height:3
 body.archive-focus .archive-setup{display:none}
 
 .reader-cloud-panel{padding:14px;border:1px solid #718197;border-radius:8px;margin:12px 0}.reader-cloud-panel h2{margin-top:0;font-size:1.1rem}.reader-cloud-panel input{display:block;max-width:100%;margin:8px 0}.reader-manual{margin:12px 0}.reader-manual summary{cursor:pointer;color:var(--accent)}
+
+/* Archive reading workspace: archive chrome stays separate from the captured document. */
+main:has(.reader-workspace){max-width:none;padding:12px clamp(12px,2vw,28px);width:100%}
+main:has(.reader-workspace)>h1{font-size:clamp(1.35rem,2.4vw,2rem);margin:8px 0 12px}
+.reader-settings{border:1px solid #354354;background:var(--panel);border-radius:8px;padding:8px 14px;margin:0 0 12px}
+.reader-settings>summary{font-size:.9rem;font-weight:650;color:var(--accent)}
+.reader-settings .archive-setup{max-width:780px}
+.reader-settings .reader-intro{font-size:.95rem;margin:10px 0}
+.reader-settings .reader-cloud-panel{border:0;padding:0;margin:10px 0}
+.reader-settings .reader-manual{border-top:1px solid #354354;padding-top:8px}
+.reader-workspace{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:12px;min-width:0;align-items:stretch}
+.reader-sidebar,.reader-view{min-width:0;border:1px solid #354354;background:var(--panel);border-radius:8px;overflow:hidden}
+.reader-sidebar{display:flex;flex-direction:column;max-height:calc(100dvh - 155px);min-height:440px}
+.reader-sidebar-top{padding:12px;border-bottom:1px solid #354354;display:grid;gap:8px}
+.reader-sidebar-top h2{font-size:1.04rem}
+.reader-sidebar-top label{font-size:.85rem;color:var(--muted)}
+.reader-sidebar-top input,.reader-sidebar-top select{width:100%;min-width:0;font-size:.88rem}
+.reader-filter-line{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--muted);gap:8px}
+.reader-quiet{font:inherit;border:0;background:transparent;color:var(--accent);padding:5px 7px;cursor:pointer}
+#reader-filters summary{font-size:.8rem;color:var(--accent)}
+#reader-filters .private-review-controls{grid-template-columns:1fr;gap:6px;margin-top:8px}
+#reader-filters .private-review-search-mode{display:flex;align-items:center;justify-content:space-between}
+#reader-filters .private-review-search-mode input{width:auto}
+#reader-page-list{display:block;max-width:none;width:100%;margin:0;padding:4px 8px 12px;overflow-y:auto;overscroll-behavior:contain;flex:1}
+#reader-page-list h3{margin:12px 4px 4px;font-size:.73rem;font-weight:650;color:var(--muted);overflow-wrap:anywhere}
+.reader-page-item{width:100%;text-align:left;display:grid;gap:3px;padding:8px 10px;margin:2px 0;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--fg);font:inherit;font-size:.85rem;line-height:1.35;cursor:pointer;overflow-wrap:anywhere}
+.reader-page-item:hover{background:#25354a}
+.reader-page-item[aria-current=page]{background:#263e55;border-color:#789fbd;box-shadow:inset 3px 0 #a9d8ff}
+.reader-page-item small{font-size:.72rem;color:var(--muted)}
+.reader-view{display:flex;flex-direction:column}
+.reader-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #354354;flex-wrap:wrap}
+.reader-nav-buttons,.reader-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.reader-toolbar .load-media{font-size:.85rem;padding:5px 10px;min-height:34px}
+.reader-toolbar button:disabled{opacity:.42;cursor:default}
+.reader-toolbar #private-review-focus{margin:0}
+.reader-toolbar #private-review-bookmark{font-size:.85rem;padding:4px 7px}
+.reader-heading{padding:8px 12px;border-bottom:1px solid #354354}
+.reader-heading h2{font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.reader-heading p{font-size:.75rem;line-height:1.4;margin:3px 0}
+.reader-view #private-review-frame{flex:1;height:calc(100dvh - 245px);min-height:380px;width:100%;border:0;border-radius:0}
+.reader-empty{padding:28px;color:var(--muted)}
+body.reader-open main>h1{display:none}
+body.reader-open #private-review-bookmark-status{font-size:.76rem;margin:5px 0}
+body.archive-focus .reader-settings,body.archive-focus .reader-sidebar{display:none}
+body.archive-focus .reader-workspace{grid-template-columns:minmax(0,1fr)}
+body.archive-focus .reader-view #private-review-frame{height:calc(100dvh - 140px);min-height:380px}
+@media(max-width:780px){.reader-workspace{grid-template-columns:minmax(0,1fr)}.reader-sidebar{max-height:310px;min-height:220px}.reader-view #private-review-frame{height:72dvh;min-height:360px}.reader-toolbar{padding:6px}.reader-heading{padding:8px}.reader-settings{padding:8px 10px}}

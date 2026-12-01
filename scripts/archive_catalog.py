@@ -90,8 +90,8 @@ def build_catalog(data,assembly,put,page,esc,source_rows=()):
     section_options=''.join('<option value="'+esc(k)+'">'+esc(SECTIONS[k])+'</option>' for k in sections)
     scopes=sorted({r['scope'] for r in rows})
     options=''.join('<option value="'+esc(s)+'">'+esc(s)+'</option>' for s in scopes)
-    body='<p><a href="index.html">← Библиотека</a> · <a href="private-review.html">Открыть архивный ZIP</a></p>'
-    body+='<p>Это указатель страниц локального архива, а не публикация их полного содержимого. Открытие страницы требует соответствующего ZIP на вашем устройстве.</p>'
+    body='<p><a href="index.html">← Библиотека</a> · <a href="private-review.html">Открыть архив</a></p>'
+    body+='<p>Это указатель страниц локального архива, а не публикация их полного содержимого. После подключения личного ключа страницы открываются автоматически; ZIP нужен только в резервном режиме.</p>'
     body+='<p id="archive-catalog-version" class="meta">'+('Актуальный указатель расширенной или базовой сборки.' if current else 'Указатель предыдущей сборки: состав нового ZIP может отличаться.')+'</p>'
     body+='<p><strong>'+str(len(rows))+' HTML · '+str(stats['translated'])+' русских редакций · '+str(len(scopes))+' областей</strong></p>'
     body+='<div class="private-review-controls"><label>Название, раздел или адрес <input id="archive-catalog-search" type="search"></label><label>Сайт <select id="archive-catalog-scope"><option value="">Все сайты</option>'+options+'</select></label><label>Раздел <select id="archive-catalog-section"><option value="">Все разделы</option>'+section_options+'</select></label><label>Язык <select id="archive-catalog-language"><option value="">Все</option><option value="ru">Русские редакции</option><option value="jp">Японские исходники</option></select></label></div><p id="archive-catalog-count" role="status" aria-live="polite"></p><section id="archive-catalog-list">'
@@ -103,12 +103,12 @@ def build_catalog(data,assembly,put,page,esc,source_rows=()):
         names=titles.get(route_key(route),set()) if route else set()
         title=next(iter(names)) if len(names)==1 else r['title']
         route_meta=('<p class="meta">'+esc(SECTIONS[section])+' · '+esc(route)+'</p>') if route else ''
-        body+='<article class="archive-catalog-entry" data-scope="'+esc(r['scope'])+'" data-language="'+lang+'" data-section="'+esc(section)+'"><h3>'+esc(title)+'</h3>'+route_meta+'<p class="meta">'+esc(r['scope'])+' · '+date+' · '+('Русская редакция' if lang=='ru' else 'Японский исходник')+(' · Ограниченный снимок' if r['limited'] else '')+' · Заглушек: '+str(r['placeholders'])+'</p><p><a class="read-primary" href="private-review.html#page='+r['id']+'">Открыть из своего ZIP</a></p></article>'
+        body+='<article class="archive-catalog-entry" data-scope="'+esc(r['scope'])+'" data-language="'+lang+'" data-section="'+esc(section)+'"><h3>'+esc(title)+'</h3>'+route_meta+'<p class="meta">'+esc(r['scope'])+' · '+date+' · '+('Русская редакция' if lang=='ru' else 'Японский исходник')+(' · Ограниченный снимок' if r['limited'] else '')+' · Заглушек: '+str(r['placeholders'])+'</p><p><a class="read-primary" href="private-review.html#page='+r['id']+'">Открыть страницу</a></p></article>'
     body+='</section><script src="archive-catalog.js"></script>'
     put('archive-catalog.html',page('Указатель подготовленных архивных страниц',body))
     put('archive-catalog.json',json.dumps(data,ensure_ascii=False,indent=2))
 
-# Sites with verified RU editions only; discovered URLs are not usable copies.
+# Sites with captured HTML only; discovered URLs are not usable copies.
 ARCHIVE_GROUPS=('Официальный портал','Wiki, базы и гайды','Кланы и блоги','Форумы и сообщества','Игровые медиа','Другие архивы','Ограниченные снимки (не полные копии)')
 SITE_NAMES={
     'pandorasaga.com/':'Официальный сайт Pandora Saga',
@@ -140,7 +140,7 @@ def archive_group(scope):
 def reader_site_groups(catalog):
     scopes=defaultdict(list)
     for row in catalog['pages']:
-        if row['status']=='translated':scopes[row['scope']].append(row)
+        scopes[row['scope']].append(row)
     groups=defaultdict(list)
     for scope,rows in sorted(scopes.items()):
         # The captured official root is a splash page with no recovered layout or working entry link.
@@ -152,10 +152,10 @@ def reader_site_groups(catalog):
                 preference=0 if path=='/support/support6_1.html' else 2 if path=='/' else 1
             else:
                 preference=0
-            return (x['limited'],preference,x['placeholders'],-int(x['capture']),x['id'])
+            return (x['status']!='translated',x['limited'],preference,x['placeholders'],-int(x['capture']),x['id'])
         first=min(rows,key=entry_rank)
         label=SITE_NAMES.get(scope,scope.rstrip('/'))
         group=len(ARCHIVE_GROUPS)-1 if first['limited'] else archive_group(scope)
         entry='карта сайта' if scope=='pandorasaga.com/' and urlsplit(first.get('officialRoute','')).path=='/support/support6_1.html' else ''
-        groups[group].append({'id':first['id'],'scope':scope,'name':label,'count':len(rows),'limited':first['limited'],'entry':entry})
+        groups[group].append({'id':first['id'],'scope':scope,'name':label,'count':len(rows),'translated':sum(x['status']=='translated' for x in rows),'limited':first['limited'],'entry':entry})
     return [(label,groups[i]) for i,label in enumerate(ARCHIVE_GROUPS) if groups[i]]
