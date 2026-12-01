@@ -1,5 +1,5 @@
 """Verify encrypted reader assets before copying only ciphertext into Pages."""
-import base64,hashlib,json,re,shutil
+import base64,hashlib,io,json,re,shutil,zipfile
 from pathlib import Path
 LIMIT=64*1024*1024
 def digest(b):return hashlib.sha256(b).hexdigest()
@@ -27,3 +27,45 @@ def publish(folder,output):
     m=validate_release(folder)
     shutil.copytree(folder,output)
     return m
+
+PAGE=re.compile(r'raw_import/[a-zA-Z0-9._-]+/clean/pages/[0-9a-f]{24}\.html')
+ASSET=re.compile(r'raw_import/[a-zA-Z0-9._-]+/clean/assets/(?:[0-9a-f]{24}\.(?:jpg|jpeg|png|gif|webp|ico|css|woff|woff2)|missing\.svg)')
+STATES={'translated','no-compatible-edition','conflicting-compatible-editions'}
+def review_zip_metadata(raw):
+    """Check the same archive inventory, sizes and page hashes as the browser before sealing."""
+    if not 22<=len(raw)<=LIMIT:raise ValueError('ZIP size limit')
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        members=z.infolist()
+        if not 1<=len(members)<=10000 or sum(i.file_size for i in members)>128*1024*1024:
+            raise ValueError('ZIP inventory limit')
+        names=set();htmls=set()
+        for i in members:
+            n=i.filename
+            if (n in names or i.file_size>16*1024*1024 or i.compress_type not in (0,8) or i.flag_bits & ~0x0806
+                or not (n in ('review-manifest.json','OPEN-PRIVATE-REVIEW.html') or PAGE.fullmatch(n) or ASSET.fullmatch(n))):
+                raise ValueError('Invalid ZIP entry: '+n)
+            names.add(n)
+            if PAGE.fullmatch(n):htmls.add(n)
+        if 'review-manifest.json' not in names or z.testzip() is not None:raise ValueError('Invalid ZIP integrity')
+        manifest=json.loads(z.read('review-manifest.json'))
+        if manifest.get('version')!=1 or manifest.get('status')!='private-review-only':raise ValueError('Not a review ZIP')
+        pages=manifest.get('pages')
+        if not isinstance(pages,list) or not pages:raise ValueError('Missing review pages')
+        seen=set();ids=set();translated=0
+        for p in pages:
+            n=p.get('path','')
+            if n not in htmls or n in seen or not isinstance(p.get('title'),str) or not isinstance(p.get('scope'),str) or p.get('status') not in STATES or not valid_sha(p.get('outputSha256')) or digest(z.read(n))!=p['outputSha256']:
+                raise ValueError('Invalid review page')
+            pid=Path(n).stem
+            if pid in ids:raise ValueError('Ambiguous review page ID')
+            seen.add(n);ids.add(pid);translated+=p['status']=='translated'
+        if seen!=htmls:raise ValueError('Review manifest does not match HTML inventory')
+    return {'zipSha256':digest(raw),'pages':len(seen),'translated':translated}
+
+def verify_catalog_binding(release,catalog):
+    """Never advertise a different review than the one the browser can open."""
+    pages=catalog.get('pages')
+    if not isinstance(pages,list) or release.get('zipSha256')!=catalog.get('reviewSha256'):
+        raise ValueError('Reader release and archive catalog SHA-256 mismatch; publish both in one PR')
+    if release.get('pages')!=len(pages) or release.get('translated')!=sum(p.get('status')=='translated' for p in pages):
+        raise ValueError('Reader release and archive catalog page count mismatch')
