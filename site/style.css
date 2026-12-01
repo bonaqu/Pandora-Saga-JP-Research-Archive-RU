@@ -116,3 +116,16 @@ main:has(#reader-directory){max-width:1320px}
 .reader-directory-domain,.reader-directory-meta{font-size:.77rem;color:var(--muted);overflow-wrap:anywhere}
 .reader-directory-action{margin-top:auto;padding-top:6px;color:var(--accent);font-size:.85rem;font-weight:650}
 .reader-public-editions{margin-top:24px}
+
+.reader-page-group{margin:4px 0}
+.reader-page-group>summary{padding:7px 5px;color:var(--muted);font-size:.78rem;font-weight:650;overflow-wrap:anywhere;cursor:pointer}
+.reader-shortcuts,.reader-page-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.78rem;color:var(--muted)}
+.reader-shortcuts label,.reader-page-tools label{display:flex;align-items:center;gap:5px;font-size:.78rem}
+.reader-shortcuts input,.reader-page-tools input{width:auto;margin:0;padding:0}
+.reader-zoom-label{display:flex;align-items:center;gap:4px;font-size:.78rem;color:var(--muted)}
+.reader-zoom-label select{font-size:.8rem;padding:4px 5px}
+#reader-favorite[aria-pressed=true]{color:#e8c788}
+.reader-actions .reader-quiet{font-size:.82rem}
+#reader-page-notice:empty{display:none}
+#reader-page-notice{margin:4px 0 0;color:#e8c788}
+body.archive-focus .reader-heading{padding:5px 12px}

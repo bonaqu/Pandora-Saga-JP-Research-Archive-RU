@@ -78,3 +78,11 @@ test('malformed PKCS8 reports a reader-specific error rather than a bare WebCryp
  const cloud=require('../site/reader-cloud.js');
  await assert.rejects(cloud.importKey('-----BEGIN PRIVATE KEY-----\nAQID\n-----END PRIVATE KEY-----'),/Не удалось прочитать RSA-ключ просмотрщика/);
 });
+
+test('group order and private reader state validation',()=>{
+ const {orderedGroups,safeReaderState}=require('../site/private-review.js');
+ const rows=[{g:'Новости',id:1},{g:'Игровые данные',id:2},{g:'Новости',id:3}];
+ assert.deepEqual(orderedGroups(rows,x=>x.g,['Игровые данные','Новости']).flatMap(g=>g[1]).map(x=>x.id),[2,1,3]);
+ const id='a'.repeat(24);assert.deepEqual(safeReaderState({version:1,last:'invalid',favorites:[id,id,'bad']}),{version:1,last:'',favorites:[id]});
+ assert.deepEqual(safeReaderState({version:2,last:id}),{version:1,last:'',favorites:[]});
+});
