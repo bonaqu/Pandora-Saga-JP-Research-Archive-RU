@@ -145,6 +145,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.goto(base+'/private-review.html#site='+ '1'.repeat(24));await privateFrame.locator('#one').waitFor();
  await page.waitForFunction(()=>document.getElementById('private-review-language').value==='');
  assert.equal(await page.locator('#private-review-scope').inputValue(),'example.jp/');
+ assert.equal(await page.locator('#reader-site-home').textContent(),'example.jp');await page.locator('#reader-site-home').click();await privateFrame.locator('#one').waitFor();await page.locator('#reader-all-sites').click();assert.equal(await page.locator('#private-review-scope').inputValue(),'');await page.locator('#private-review-scope').selectOption('example.jp/');await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page option').count(),2);
  await page.goto(base+'/private-review.html#site='+ '2'.repeat(24));await privateFrame.locator('#target').waitFor();
  await page.goto(base+'/private-review.html?all=1');await privateFrame.locator('#one').waitFor();
@@ -279,7 +280,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#private-review-language').selectOption('');
  assert.equal(await page.locator('#private-review-page option').count(),138);
  assert.equal(await page.locator('#reader-page-list button').count(),138);
- assert.equal(await page.locator('#reader-settings').evaluate(e=>e.open),false);
+ assert.equal(await page.locator('#reader-settings').evaluate(e=>e.open),false);assert.equal(await page.locator('#reader-connection-state').textContent(),'Предыдущая сборка');
  await page.locator('#reader-settings-summary').click();await page.locator('#reader-save-position').check();await page.locator('#reader-settings-summary').click();
  await page.locator('#reader-page-list button').filter({hasText:'Fixture 138'}).click();await privateFrame.getByText('Fixture 138',{exact:true}).waitFor();
  assert((await page.locator('#reader-page-list button[aria-current=page]').textContent()).includes('JP'));
