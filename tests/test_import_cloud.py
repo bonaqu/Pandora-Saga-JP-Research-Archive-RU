@@ -5,6 +5,45 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from cloud_wayback import *
 from bs4 import BeautifulSoup
 class CloudTests(unittest.TestCase):
+    def test_zoome_tag_boundary_and_discovery(self):
+        u='http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga'
+        self.assertEqual(safe_scope(u),'www.zoome.jp/')
+        self.assertEqual(zoome_page_kind(u+'&order=2'),'tag')
+        self.assertEqual(zoome_page_kind('http://www.zoome.jp/combine_tag_combine_list?q_tag=%A5%D1%A5%F3%A5%C9%A5%E9%A5%B5%A1%BC%A5%AC&order=1'),'tag')
+        for bad in ('http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23','http://www.zoome.jp/','http://www.zoome.jp/combine_tag_combine_list?q_tag=MMORPG',u+'&q_tag=MMORPG',u+'&session=secret','http://zoome.jp/user/'):
+            self.assertIsNone(safe_scope(bad))
+            self.assertFalse(within(bad,'www.zoome.jp/','page'))
+        soup=BeautifulSoup('<html><head><title>動画カテゴリ</title><link rel="stylesheet" href="/css/zoome.css"></head><body><aside><a href="/theme_tag_combine_list?theme_l_id=23">パンドラサーガ</a><img src="/ad.gif"></aside><div class="tagdetail_header">タグ：pandorasagaのクリップ</div><div class="tagdetail_body"><a href="'+u+'&amp;order=2">次</a><a href="http://zoome.jp/user/diary/1">PvP</a><a href="http://zoome.jp/user/">ユーザー</a><img src="/mcthumb?service=diary&amp;id1=1&amp;id2=2&amp;t=t2_1"><img src="https://ads.example.jp/ad.png"></div></body></html>','html.parser')
+        self.assertTrue(relevant(soup,u,False))
+        v=discovery_view(soup,u)
+        self.assertEqual(set(zoome_candidates(v,u)),{'http://zoome.jp/user/diary/1'})
+        self.assertEqual(set(zoome_links(v,u)),{(u+'&order=2','page'),('http://www.zoome.jp/css/zoome.css','asset'),('http://www.zoome.jp/mcthumb?service=diary&id1=1&id2=2&t=t2_1','asset')})
+        soup.select_one('.tagdetail_header').decompose()
+        self.assertFalse(relevant(soup,u,True))
+        self.assertFalse(relevant(soup,'http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23',True))
+        self.assertEqual(safe_scope('http://zoome.jp/user/diary/1'),'zoome.jp/user/diary/1')
+    def test_zoome_quarantine_preserves_archives_and_independent_seeds(self):
+        state=fresh_state()
+        root='http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga'
+        wrong='http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23'
+        def add(url,status,parent,kind='page',**kw):
+            state['queue'][url]=dict(url=url,status=status,provenance=parent,scope='www.zoome.jp/',kind=kind,**kw)
+        add(root,'accepted','registry:071',format='html',sha256='a'*64,retained=True)
+        add(wrong,'accepted','internal:'+key(root),format='html',sha256='b'*64,retained=True)
+        add(root+'&order=2','pending','internal:'+key(root))
+        add('http://zoome.jp/user/diary/1','pending','link:'+key(root))
+        add('http://zoome.jp/other/diary/2','pending','link:'+key(wrong))
+        add('http://www.zoome.jp/faq','retry','internal:'+key(root))
+        add('http://example.jp/game','pending','registry:123')
+        state['index']['www.zoome.jp/']={}
+        doc={'version':1,'scope':'www.zoome.jp/','retainedSource':root,'reviewedUnrelated':[{'url':wrong,'sha256':'b'*64}],'retainedAssetUrls':[]}
+        self.assertEqual(zoome_topic_audit(state,doc),{'quarantined':1,'removedUnverifiedDiscoveries':2,'resetIndexes':1})
+        self.assertTrue(state['queue'][wrong]['retained'])
+        self.assertEqual(state['queue'][wrong]['status'],'rejected-topic')
+        self.assertIn('http://zoome.jp/user/diary/1',state['queue'])
+        self.assertIn('http://example.jp/game',state['queue'])
+        self.assertEqual(zoome_topic_audit(state,doc),{'quarantined':0,'removedUnverifiedDiscoveries':0,'resetIndexes':0})
+
     def test_slmoon_mixed_blog_title_and_discovery(self):
         u='https://slmoon.blog21.fc2.com/blog-entry-596.html'
         wrong=BeautifulSoup('<html><title>別のゲーム</title><body><aside>パンドラサーガ</aside><div id="center"><div class="ently_outline"><h2 class="ently_title">別のゲーム</h2></div></div></body></html>','html.parser')

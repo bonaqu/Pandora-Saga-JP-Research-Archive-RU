@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 from email.utils import parsedate_to_datetime
 from collections import Counter
 from pathlib import Path
-from urllib.parse import urlencode,quote,urlsplit,unquote
+from urllib.parse import urlencode,quote,urlsplit,unquote,parse_qs
 from import_common import *
 from fetch_wayback_site import Fetcher,StopImport,save_manifest
 from import_wayback import recover
@@ -46,9 +46,28 @@ def narrowed_scope(url):
         return h+(path or '/')+('?' + u.query if u.query else '') if path or u.query else None
     return False
 
+ZOOME_HOSTS={'zoome.jp','www.zoome.jp'}
+def zoome_page_kind(url):
+    u=urlsplit(url)
+    if u.hostname not in ZOOME_HOSTS:return None
+    if u.path=='/combine_tag_combine_list':
+        for enc in ('utf-8','euc_jp'):
+            try:q=parse_qs(u.query,encoding=enc,errors='strict',keep_blank_values=True,strict_parsing=True)
+            except (UnicodeError,ValueError):continue
+            if set(q)-{'q_tag','order','page'} or any(len(v)!=1 for v in q.values()):continue
+            if not re.fullmatch(r'pandora\s*saga|パンドラ\s*サーガ|パンサガ|ぱんさが',q.get('q_tag',[''])[0],re.I):continue
+            if 'order' in q and q['order'][0] not in ('1','2','3','4'):continue
+            if 'page' in q and not re.fullmatch(r'[1-9]\d{0,3}',q['page'][0]):continue
+            return 'tag'
+    if not u.query and re.fullmatch(r'/[A-Za-z0-9_-]+/diary/\d+/?',u.path):return 'video'
+    return None
+
 def safe_scope(url):
     u=urlsplit(url);h=u.hostname or '';parts=[p for p in u.path.split('/') if p]
     if h in NO_CRAWL or excluded_source_host(h):return None
+    if h in ZOOME_HOSTS:
+        kind=zoome_page_kind(url)
+        return h+'/' if kind=='tag' else h+u.path.rstrip('/') if kind=='video' else None
     narrow=narrowed_scope(url)
     if narrow is not False:return narrow
     if h=='wiki.livedoor.jp' and (not parts or parts[0] in ('tag_guide','staff_wiki')):return None
@@ -82,6 +101,7 @@ def within(url,sc,kind='page'):
     if excluded_source_host(h) or excluded_source_host(host):return False
     if host in ('pandorasaga.com','www.pandorasaga.com') and (h=='pandorasaga.com' or h.endswith('.pandorasaga.com')):return True
     if h!=host:return False
+    if h in ZOOME_HOSTS and kind=='page' and not zoome_page_kind(url):return False
     if kind=='asset' and h=='wikiwiki.jp' and (u.path.startswith('/common/assets/') or u.path=='/common/user-favicon.ico'):
         return Path(u.path).suffix.lower() in ASSET_SUFFIXES
     prefix='/'+path
@@ -159,10 +179,56 @@ def slmoon_links(view,url):
         elif kind=='asset' and host.endswith('.fc2.com') and Path(parsed.path).suffix.lower() in {'.png','.jpg','.jpeg','.gif','.css','.ico','.webp','.svg','.woff','.woff2','.ttf'}:
             yield target,kind
 
+def zoome_topic_audit(state,doc):
+    if doc.get('version')!=1 or doc.get('scope')!='www.zoome.jp/':raise ValueError('invalid Zoome audit')
+    rejected={r['url']:r['sha256'] for r in doc['reviewedUnrelated']}
+    root=key(doc['retainedSource']);parents={root,*[key(u) for u in rejected]}
+    quarantined=removed=0
+    for ident,q in list(state['queue'].items()):
+        if q['status']=='accepted' and q.get('format')=='html' and q['url'] in rejected and q.get('sha256')==rejected[q['url']]:
+            q.update(status='rejected-topic',reason='reviewed capture is not Pandora Saga content');quarantined+=1
+        elif q['status'] in ('pending','retry') and q.get('provenance','').split(':',1)[-1] in parents:
+            host=urlsplit(q['url']).hostname
+            allowed=(q.get('provenance','').split(':',1)[-1]==root and host in ZOOME_HOSTS and (zoome_page_kind(q['url']) if q['kind']=='page' else q['url'] in doc['retainedAssetUrls']))
+            if not allowed:del state['queue'][ident];removed+=1
+    # General pages cannot enter the active queue even via independent seeds.
+    for ident,q in list(state['queue'].items()):
+        if q['status'] in ('pending','retry') and q['kind']=='page' and urlsplit(q['url']).hostname in ZOOME_HOSTS and not zoome_page_kind(q['url']):
+            del state['queue'][ident];removed+=1
+    # Reuse the exact links of the already verified tag page without another replay.
+    source=next((q for q in state['queue'].values() if q['url']==doc['retainedSource'] and q['status']=='accepted' and q.get('sha256')==doc.get('retainedSourceSha256')),None)
+    if source:
+        for u in doc.get('retainedVideoUrls',[]):
+            if zoome_page_kind(u)!='video':raise ValueError('invalid Zoome video seed')
+            scope=safe_scope(u);ident=key(scope+'|'+u)
+            old_ids=[i for i,q in state['queue'].items() if q['url']==u and q['kind']=='page' and i!=ident and q['status'] in ('pending','retry') and q.get('provenance')=='link:'+root]
+            for i in old_ids:
+                q=state['queue'].pop(i)
+                if ident not in state['queue']:state['queue'][ident]={**q,'scope':scope,'externalAsset':False}
+            queue_add(state,u,source['capture'],provenance='link:'+root,priority=25)
+    indexes=[sc for sc in state['index'] if sc.split('/',1)[0] in ZOOME_HOSTS]
+    for sc in indexes:del state['index'][sc]
+    return {'quarantined':quarantined,'removedUnverifiedDiscoveries':removed,'resetIndexes':len(indexes)}
+
+def zoome_links(view,url):
+    for target,kind in links(view,url):
+        if urlsplit(target).hostname not in ZOOME_HOSTS:continue
+        if kind=='page' and zoome_page_kind(target)=='tag':yield target,kind
+        elif kind=='asset':yield target,kind
+
+def zoome_candidates(view,url):
+    if zoome_page_kind(url)!='tag':return
+    for tag in view.select('.tagdetail_body a[href]'):
+        target=original(tag['href'],url)
+        if target and zoome_page_kind(target)=='video':yield target
+
 def discovery_view(soup,url):
     """Use article content for discovery only; original captured HTML is untouched."""
     h=urlsplit(url).hostname or ''
-    if h in ('4gamer.net','www.4gamer.net'):
+    if h in ZOOME_HOSTS:
+        main=soup.select_one('.tagdetail_body') if zoome_page_kind(url)=='tag' else soup.select_one('.diary_body, #diary_body, article, #main')
+        if main is None:main=BeautifulSoup('<body></body>','html.parser')
+    elif h in ('4gamer.net','www.4gamer.net'):
         main=soup.select_one('.maintxt')
     elif h=='game.watch.impress.co.jp':
         # Weekly multi-game reports contain one separate table per game.
@@ -191,6 +257,11 @@ def relevant(soup,url,verified):
     title=soup.title.get_text(' ',strip=True) if soup.title else ''
     body=(soup.body or soup).get_text(' ',strip=True)
     h=urlsplit(url).hostname or ''
+    if h in ZOOME_HOSTS:
+        kind=zoome_page_kind(url)
+        if kind=='tag':return bool(soup.select_one('.tagdetail_body') and any(GAME.search(t.get_text(' ',strip=True)) for t in soup.select('.tagdetail_header, .tagdetail_sub_tit')))
+        if kind=='video':return bool(GAME.search(title+' '+discovery_view(soup,url).get_text(' ',strip=True)))
+        return False
     if h=='slmoon.blog21.fc2.com':
         return bool(GAME.search(title) and any(GAME.search(t.get_text(' ',strip=True)) for t in soup.select('#center .ently_outline h2.ently_title')))
     if h=='mmofan.blog39.fc2.com':
@@ -611,6 +682,7 @@ def run(args,fetch):
     unrelated_removed=prune_unrelated_game_assets(state)
     mixed_topic_audit=mmofan_topic_audit(state,json.loads((ROOT/'data/mmofan-topic-audit.json').read_text(encoding='utf-8')))
     slmoon_audit=slmoon_topic_audit(state,json.loads((ROOT/'data/slmoon-topic-audit.json').read_text(encoding='utf-8')))
+    zoome_audit=zoome_topic_audit(state,json.loads((ROOT/'data/zoome-topic-audit.json').read_text(encoding='utf-8')))
     seed_mode(state,args.mode,args.url)
     recovered_network=restore_network_retries(state)
     if args.retain:
@@ -655,9 +727,10 @@ def run(args,fetch):
             state['privateTargets']=sorted(set(state.get('privateTargets',[]))|set(private_targets(soup,actual)))
             private_removed+=prune_private(state)
             view=discovery_view(soup,actual)
-            for u,k in (slmoon_links(view,actual) if q['scope']==SLMOON_SCOPE else links(view,actual)):
-                queue_add(state,u,stamp,k,q['scope'],'internal:'+key(q['url']),15 if k=='page' else 8)
-            for u in (() if q['scope']==SLMOON_SCOPE else candidates(view,actual)):
+            zoome=urlsplit(actual).hostname in ZOOME_HOSTS
+            for u,k in (zoome_links(view,actual) if zoome else slmoon_links(view,actual) if q['scope']==SLMOON_SCOPE else links(view,actual)):
+                queue_add(state,u,stamp,k,q['scope'] if not zoome or k=='asset' else None,'internal:'+key(q['url']),15 if k=='page' else 8)
+            for u in (zoome_candidates(view,actual) if zoome else () if q['scope']==SLMOON_SCOPE else candidates(view,actual)):
                 queue_add(state,u,stamp,provenance='link:'+key(q['url']),priority=25)
         elif q['scope'] not in verified:
             q.update(status='pending',reason='wait for JP page');return
@@ -744,7 +817,7 @@ def run(args,fetch):
             if index_count>=index_budget or stop:break
             # The host contains hundreds of unrelated game categories; only follow
             # topic-verified article/category discovery rather than a whole-host CDX.
-            if sc in MIXED_BLOG_SCOPES:continue
+            if sc in MIXED_BLOG_SCOPES or sc.split('/',1)[0] in ZOOME_HOSTS:continue
             old=state['index'].get(sc,{})
             if not index_retry_ready(old,time.time()):continue
             index_count+=1
@@ -784,7 +857,7 @@ def run(args,fetch):
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'fanVisualPrioritized':fan_visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'priorityReplayBeforeIndex':preindex_attempts,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'zoomeTopicAudit':zoome_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'fanVisualPrioritized':fan_visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'priorityReplayBeforeIndex':preindex_attempts,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     if state.get('serviceRetryAfter'):
         summary.update(serviceRetryAfter=state['serviceRetryAfter'],serviceStopCode=state.get('serviceStopCode'),serviceCooldownActive=bool(active_service_cooldown(state,time.time())))
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
