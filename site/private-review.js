@@ -137,9 +137,7 @@ function excerpt(value,query,max=140){
 }
 function findOffsets(text,query,limit=500){
  const q=String(query||'').trim();if(!q||q.length>200||limit<=0)return [];
- const escaped=q.replace(/[.*+?^${}()|[\]\\]/g,'\\function visiblePages(pages,query='',site='',language='',bodyText=null,visual=''){
-  const q=normalizeSearch(query);return [...pages].filter(p=>(!site||p.scope===site)&&(!language||(language==='ru'?p.status==='translated':p.status!=='translated'))&&(!visual||visualState(p)===visual)&&(!q||normalizeSearch([p.displayTitle||pageLabel(p),p.scope,p.url||''].join(' ')).includes(q)||(bodyText&&normalizeSearch(bodyText(p)).includes(q))));
-}'),rx=new RegExp(escaped,'giu'),out=[];
+ const escaped=[...q].map(ch=>'.*+?^${}()|[]\\'.includes(ch)?'\\'+ch:ch).join(''),rx=new RegExp(escaped,'giu'),out=[];
  for(const m of String(text).matchAll(rx)){out.push([m.index,m.index+m[0].length]);if(out.length>=limit)break;}
  return out;
 }
