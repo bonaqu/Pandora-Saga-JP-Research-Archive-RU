@@ -74,17 +74,33 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution,ready):
     private_data=json.loads((root/'data'/'assembly-progress.json').read_text(encoding='utf-8'))
     private_review=private_data['privateReview']
     body+='<article><h2>Архив сохранённых сайтов</h2><p id="private-prepared-count">Подготовлено русских HTML в текущей приватной сборке: '+str(private_review['appliedHtml'])+' / '+str(private_data['formats']['html'])+'.</p><p>Выбери сайт в шапке: публичные статьи откроются сразу, личные архивные копии — автоматически после однократного подключения ключа просмотрщика. Ручная загрузка ZIP оставлена только как резервный режим.</p><p><a class="read-primary" href="private-review.html">Открыть архив сайтов</a> · <a href="archive-catalog.html">Указатель подготовленных страниц</a></p></article>'
-    from archive_catalog import reader_site_groups
+    from archive_catalog import reader_site_groups, title_index, route_key, section_of, SECTIONS
     saved_catalog=json.loads((root/'data'/'archive-catalog.json').read_text(encoding='utf-8'))
     saved_groups=reader_site_groups(saved_catalog)
-    directory='<section id="reader-directory" aria-label="Восстановленные сайты"><div class="reader-directory-heading"><h2>Выберите сайт</h2><p class="meta">Все сохранённые источники · '+str(sum(len(items) for _,items in saved_groups))+' сайтов · '+str(len(saved_catalog['pages']))+' страниц</p></div><div class="reader-directory-filters"><label>Поиск сайта <input id="reader-directory-search" type="search" placeholder="Название или адрес"></label><label>Категория <select id="reader-directory-group"><option value="">Все категории</option>'+''.join('<option value="'+str(i)+'">'+esc(label)+'</option>' for i,(label,_) in enumerate(saved_groups))+'</select></label><p id="reader-directory-count" class="meta" role="status" aria-live="polite"></p></div>'
+    directory='<section id="reader-directory" aria-label="Восстановленные сайты"><div class="reader-directory-heading"><h2>Исторические сайты и страницы</h2><p class="meta">Все сохранённые источники · '+str(sum(len(items) for _,items in saved_groups))+' сайтов · '+str(len(saved_catalog['pages']))+' страниц</p></div><div class="reader-directory-tabs" role="group" aria-label="Режим библиотеки"><button type="button" class="load-media" id="reader-directory-sites" aria-pressed="true">Сайты</button><button type="button" class="load-media" id="reader-directory-pages" aria-pressed="false">Все страницы</button></div><div class="reader-directory-filters"><label><span id="reader-directory-search-label">Поиск сайта</span><input id="reader-directory-search" type="search" placeholder="Название или адрес"></label><label>Категория <select id="reader-directory-group"><option value="">Все категории</option>'+''.join('<option value="'+str(i)+'">'+esc(label)+'</option>' for i,(label,_) in enumerate(saved_groups))+'</select></label><p id="reader-directory-count" class="meta" role="status" aria-live="polite"></p></div>'
+    directory+='<div id="reader-directory-sites-view">'
     for i,(label,items) in enumerate(saved_groups):
         directory+='<section class="reader-directory-group" data-group="'+str(i)+'"><h3>'+esc(label)+'</h3><div class="reader-directory-grid">'
         for item in items:
             title=item['name']; scope=item['scope']; count=item['count']; ru=item['translated']
             directory+='<a class="reader-directory-item" href="private-review.html#site='+esc(item['id'])+'" data-search="'+esc(title+' '+scope)+'"><strong>'+esc(title)+'</strong><span class="reader-directory-domain">'+esc(scope)+'</span><span class="reader-directory-meta">'+str(count)+' стр. · '+str(ru)+' RU'+(' · '+str(count-ru)+' JP' if count>ru else '')+(' · Ограниченный снимок' if item['limited'] else '')+'</span><span class="reader-directory-action">Открыть сайт →</span></a>'
         directory+='</div></section>'
-    directory+='<p id="reader-directory-empty" hidden>Ничего не найдено. Измените поиск или категорию.</p></section>'
+    directory+='</div><div id="reader-directory-pages-view" hidden>'
+    known_titles=title_index(rows)
+    for i,(label,items) in enumerate(saved_groups):
+        names={x['scope']:x['name'] for x in items}
+        pages=[r for r in saved_catalog['pages'] if r['scope'] in names]
+        directory+='<section class="reader-directory-page-group" data-group="'+str(i)+'"><h3>'+esc(label)+'</h3><div class="reader-directory-page-list">'
+        for r in sorted(pages,key=lambda r:(names[r['scope']],r['title'],r['id'])):
+            route=r.get('officialRoute','')
+            candidates=known_titles.get(route_key(route),set()) if route else set()
+            title=next(iter(candidates)) if len(candidates)==1 else r['title']
+            category=SECTIONS[section_of(route)] if route else ''
+            stamp=r['capture']; date=stamp[6:8]+'.'+stamp[4:6]+'.'+stamp[:4]
+            lang='RU' if r['status']=='translated' else 'JP · нет перевода'
+            directory+='<a class="reader-directory-page" href="private-review.html#page='+esc(r['id'])+'" data-search="'+esc(title+' '+r['title']+' '+names[r['scope']]+' '+r['scope']+' '+route+' '+category)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(names[r['scope']]+(' · '+category if category else ''))+'</small></span><span class="reader-directory-page-meta">'+esc(lang+' · '+date+(' · Ограниченный снимок' if r['limited'] else ''))+'</span></a>'
+        directory+='</div></section>'
+    directory+='</div><p id="reader-directory-empty" hidden>Ничего не найдено. Измените поиск или категорию.</p></section>'
     body=directory+body
     body+='<section class="reader-public-editions"><h2>Страницы без ключа</h2>'+''.join(published)+'</section><p class="meta"><a href="portal-preview/index.html">Макет официального портала</a> — отдельная техническая реконструкция, не готовый перевод.</p>'
     home=page('Русские сайты Pandora Saga',body)

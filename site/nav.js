@@ -23,14 +23,20 @@ if(siteChooser&&siteSearch&&siteCount){
 const directory=document.getElementById('reader-directory');
 if(directory){
  const q=document.getElementById('reader-directory-search'),category=document.getElementById('reader-directory-group'),count=document.getElementById('reader-directory-count'),empty=document.getElementById('reader-directory-empty');
- const groups=[...directory.querySelectorAll('.reader-directory-group')],norm=s=>String(s).normalize('NFC').toLowerCase().trim();
+ const sites=document.getElementById('reader-directory-sites'),pages=document.getElementById('reader-directory-pages'),sitesView=document.getElementById('reader-directory-sites-view'),pagesView=document.getElementById('reader-directory-pages-view'),label=document.getElementById('reader-directory-search-label');
+ const groups=[...directory.querySelectorAll('.reader-directory-group,.reader-directory-page-group')],norm=s=>String(s).normalize('NFC').toLowerCase().trim();
+ let mode='sites';
  function filterDirectory(){
   const terms=norm(q.value).split(/\s+/).filter(Boolean);let total=0;
-  for(const g of groups){let found=0;for(const link of g.querySelectorAll('.reader-directory-item')){
+  for(const g of groups){let found=0;const isPage=g.classList.contains('reader-directory-page-group');if(isPage!==(mode==='pages'))continue;
+   for(const link of g.querySelectorAll('.reader-directory-item,.reader-directory-page')){
     link.hidden=!!category.value&&category.value!==g.dataset.group||!terms.every(t=>norm(link.dataset.search+' '+g.querySelector('h3').textContent).includes(t));
     if(!link.hidden){found++;total++;}
-  }g.hidden=!found;}
+   }g.hidden=!found;
+  }
   count.textContent='Найдено: '+total;empty.hidden=total>0;
  }
- q.addEventListener('input',filterDirectory);category.addEventListener('change',filterDirectory);filterDirectory();
+ function switchMode(next){mode=next;sitesView.hidden=mode!=='sites';pagesView.hidden=mode!=='pages';sites.setAttribute('aria-pressed',String(mode==='sites'));pages.setAttribute('aria-pressed',String(mode==='pages'));label.textContent=mode==='pages'?'Поиск страницы':'Поиск сайта';q.placeholder=mode==='pages'?'Название, сайт или раздел':'Название или адрес';filterDirectory();}
+ sites.addEventListener('click',()=>switchMode('sites'));pages.addEventListener('click',()=>switchMode('pages'));
+ q.addEventListener('input',filterDirectory);category.addEventListener('change',filterDirectory);switchMode('sites');
 }
