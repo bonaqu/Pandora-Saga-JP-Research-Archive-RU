@@ -136,7 +136,8 @@ const back=el('private-review-back'),forward=el('private-review-forward'),visual
 const updateStatus=el('private-review-update-status'),autoSave=el('private-review-auto-save'),drop=el('private-review-drop'),focus=el('private-review-focus');
 let opening=false,reviewHash='',cloudMode=false,renderError='';
 const cloud=globalThis.PandoraReaderCloud,cloudInput=el('reader-cloud-key'),cloudRefresh=el('reader-cloud-refresh'),cloudForget=el('reader-cloud-forget'),cloudStatus=el('reader-cloud-status');
-let cloudKey=null,cloudBusy=false,cloudImporting=false,cloudEpoch=0;
+const diagnosticPanel=el('reader-cloud-diagnostics'),diagnosticText=el('reader-cloud-diagnostic-text'),diagnosticCopy=el('reader-cloud-diagnostic-copy'),diagnosticResult=el('reader-cloud-diagnostic-result');
+let cloudKey=null,pendingCloudKey=null,cloudBusy=false,cloudImporting=false,cloudEpoch=0;
 let textIndex=new Map(),review=null,reviewBlob=null,reviewName='',blobs=new Map(),generation=0,current=null,viewGeneration=0,hasStored=false,storageBusy=false,storageAvailable=true;
 const TYPES={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',ico:'image/x-icon',svg:'image/svg+xml',css:'text/css',woff:'font/woff',woff2:'font/woff2'};
 const TAGS=new Set('a abbr address area article aside b big blockquote br button caption center cite code col colgroup dd del details div dl dt em fieldset figcaption figure font footer h1 h2 h3 h4 h5 h6 header hr i img input ins kbd label legend li link main map mark nav ol optgroup option p pre q rp rt ruby s samp section select small span strike strong style sub summary sup table tbody td textarea tfoot th thead time title tr tt u ul var wbr svg g path rect polygon circle ellipse line polyline text symbol use'.split(' '));
@@ -260,7 +261,7 @@ function storageError(e){storageStatus.textContent='Локальное хран�
 async function loadStored(auto=false){if(storageBusy||auto&&(cloudImporting||cloudBusy))return;storageBusy=true;syncStorage();const token=generation,epoch=cloudEpoch;try{const record=await archiveCache('get');hasStored=!!record;if(!record){storageStatus.textContent='Сохранённой копии на устройстве нет.';return;}if(record.version!==1||!(record.blob instanceof Blob)){storageStatus.textContent='Сохранённая копия повреждена. Удалите её или замените новым ZIP.';return;}if(token!==generation||auto&&(epoch!==cloudEpoch||cloudImporting||cloudBusy))return;autoSave.checked=record.automatic===true;document.querySelector('.reader-manual').open=true;await openBlob(record.blob,record.name,true);}catch(e){storageError(e);if(auto)storageAvailable=false;}finally{storageBusy=false;syncStorage();}}
 
 function followBookmark(){const opened=openBookmark();if(!opened&&cloudKey&&!cloudBusy&&!opening&&/^#(?:page|site)=[a-f0-9]{24}$/.test(location.hash))loadCloud(cloudKey);}
-function syncCloud(){const busy=cloudBusy||cloudImporting;cloudInput.disabled=busy||!cloud||!globalThis.crypto?.subtle;cloudRefresh.disabled=busy||!cloudKey;cloudForget.disabled=busy||!cloudKey;}
+function syncCloud(){const busy=cloudBusy||cloudImporting;cloudInput.disabled=busy||!cloud||!globalThis.crypto?.subtle;cloudRefresh.disabled=busy||!(cloudKey||pendingCloudKey);cloudForget.disabled=busy||!(cloudKey||pendingCloudKey);}
 async function loadCloud(key,remember=false){
   if(cloudBusy||!cloud)return false;
   const epoch=++cloudEpoch,token=generation;cloudBusy=true;syncCloud();
@@ -279,7 +280,7 @@ async function loadCloud(key,remember=false){
       if(!await openBlob(result.blob,result.manifest.filename,false,true))throw Error(updateStatus.textContent||'Архив не прошёл проверку HTML');
       if(epoch!==cloudEpoch)return false;
     }
-    cloudKey=key;
+    cloudKey=key;pendingCloudKey=null;
     let storageWarning='';
     let keySaved=true;
     if(remember){try{await cloud.keyStore('put',key);}catch{keySaved=false;storageWarning=' Ключ не удалось сохранить: при следующем посещении подключите его снова.';}}
@@ -290,29 +291,54 @@ async function loadCloud(key,remember=false){
     if(renderError)cloudStatus.textContent+=' Архив расшифрован, но текущая страница не отобразилась. Выберите другую страницу; причина указана ниже.';
     if(archiveVersion(result.manifest.zipSha256,versionStatus.dataset.baseline,versionStatus.dataset.extended)==='other')cloudStatus.textContent+=' Каталог сайта новее доступной сборки; часть новых страниц может отсутствовать.';
     return true;
-  }catch(e){if(epoch===cloudEpoch)cloudStatus.textContent='Не удалось открыть из GitHub: '+(e?.message||'ошибка загрузки')+(review?' Текущая копия сохранена.':'');return false;}
+  }catch(e){if(epoch===cloudEpoch){if(e?.code==='KEY_MISMATCH'&&pendingCloudKey===key)pendingCloudKey=null;cloudStatus.textContent='Не удалось открыть из GitHub: '+(e?.message||'ошибка загрузки')+(review?' Текущая копия сохранена.':'')+(pendingCloudKey===key?' Ключ сохранён только в памяти этой вкладки. Нажмите «Открыть / проверить обновление» для повторной попытки.':'');}return false;}
   finally{cloudBusy=false;syncCloud();}
 }
 async function initCloud(){
   syncCloud();
-  if(!cloud||!globalThis.crypto?.subtle){cloudStatus.textContent='Автоматическое открытие недоступно в этом браузере. Используйте резервный ZIP.';await loadStored(true);return;}
+  if(!globalThis.crypto?.subtle){cloudStatus.textContent='WebCrypto недоступен. Для проверки ключа и ZIP нужен современный браузер и защищённый HTTPS-адрес.';return;}
+  if(!cloud){cloudStatus.textContent='Скрипт облачного загрузчика не загружен. Обновите страницу или используйте резервный ZIP.';await loadStored(true);return;}
   const token=generation,epoch=cloudEpoch;
   try{const key=await cloud.keyStore('get');if(token!==generation||epoch!==cloudEpoch||cloudImporting)return;if(key){cloudKey=key;syncCloud();if(await loadCloud(key))return;}else cloudStatus.textContent='Подключите личный ключ один раз. После этого архив будет загружаться автоматически.';}
   catch(e){if(epoch!==cloudEpoch||cloudImporting)return;cloudStatus.textContent='Хранилище ключа недоступно. Выберите ключ заново или откройте ZIP вручную.';}
   if(token===generation&&epoch===cloudEpoch&&!review&&!cloudImporting)await loadStored(true);
 }
+function updateDiagnostics(){
+  if(!diagnosticText)return;
+  let deflate=false;try{new DecompressionStream('deflate-raw');deflate=true;}catch{}
+  const script=[...document.scripts].find(s=>s.getAttribute('src')?.startsWith('private-review.js?'));
+  const version=script?new URL(script.src).searchParams.get('v'):'unknown';
+  const yes=v=>v?'да':'нет';
+  diagnosticText.value=[
+    'Версия просмотрщика: '+version,
+    'Защищённый контекст: '+yes(globalThis.isSecureContext),
+    'WebCrypto: '+yes(globalThis.crypto?.subtle),
+    'Deflate-raw: '+yes(deflate),
+    'IndexedDB API: '+yes(globalThis.indexedDB),
+    'Облачный загрузчик: '+yes(cloud),
+    'Ключ в памяти: '+yes(cloudKey||pendingCloudKey),
+    'Проверенный архив открыт: '+yes(review),
+    'Статус: '+cloudStatus.textContent
+  ].join('\n');
+}
+if(diagnosticPanel&&diagnosticText&&diagnosticCopy){
+  diagnosticPanel.addEventListener('toggle',()=>{if(diagnosticPanel.open)updateDiagnostics();});
+  new MutationObserver(()=>{if(diagnosticPanel.open)updateDiagnostics();}).observe(cloudStatus,{childList:true,characterData:true,subtree:true});
+  diagnosticCopy.addEventListener('click',async()=>{updateDiagnostics();try{await navigator.clipboard.writeText(diagnosticText.value);diagnosticResult.textContent='Диагностика скопирована.';}catch{diagnosticText.focus();diagnosticText.select();diagnosticResult.textContent='Текст выделен. Нажмите Ctrl+C.';}});
+}
 cloudInput.addEventListener('change',async()=>{
   const selected=cloudInput.files[0];cloudInput.value='';if(!selected||cloudBusy||cloudImporting)return;
-  const epoch=++cloudEpoch;cloudImporting=true;syncCloud();cloudStatus.textContent='Проверяю выбранный ключ…';
-  try{if(selected.size>8192)throw Error('Выберите файл .pem, а не ZIP');const key=await cloud.importKey(await selected.text());if(epoch!==cloudEpoch)return;await loadCloud(key,true);}
+  const epoch=++cloudEpoch;pendingCloudKey=null;cloudImporting=true;syncCloud();cloudStatus.textContent='Проверяю выбранный ключ…';
+  try{if(selected.size>8192)throw Error('Выберите файл .pem, а не ZIP');const key=await cloud.importKey(await selected.text());if(epoch!==cloudEpoch)return;pendingCloudKey=key;await loadCloud(key,true);}
   catch(e){if(epoch===cloudEpoch)cloudStatus.textContent='Не удалось подключить ключ: '+(e?.message||'неверный файл');}
   finally{cloudImporting=false;syncCloud();}
 });
-cloudRefresh.addEventListener('click',()=>{if(cloudKey)loadCloud(cloudKey);});
+cloudRefresh.addEventListener('click',()=>{if(pendingCloudKey)loadCloud(pendingCloudKey,true);else if(cloudKey)loadCloud(cloudKey);});
 cloudForget.addEventListener('click',async()=>{
   if(cloudBusy)return;cloudBusy=true;syncCloud();
-  try{await cloud.keyStore('delete');cloudKey=null;if(cloudMode)resetView();cloudStatus.textContent='Ключ удалён с этого устройства вместе с зашифрованным кэшем. Личный архив закрыт.';}
-  catch(e){cloudStatus.textContent='Не удалось удалить ключ: '+(e?.message||'ошибка хранилища');}
+  cloudKey=null;pendingCloudKey=null;if(cloudMode)resetView();
+  try{await cloud.keyStore('delete');cloudStatus.textContent='Ключ удалён с этого устройства вместе с зашифрованным кэшем. Личный архив закрыт.';}
+  catch(e){cloudStatus.textContent='Ключ закрыт в этой вкладке, но не удалось удалить сохранённые данные: '+(e?.message||'ошибка хранилища')+'. Очистите данные этого сайта в настройках браузера, если нужно удалить сохранённый ключ.';}
   finally{cloudBusy=false;syncCloud();}
 });
 file.addEventListener('change',()=>{if(file.files.length){++cloudEpoch;const selected=file.files[0];file.value='';openBlob(selected,selected.name);}});
