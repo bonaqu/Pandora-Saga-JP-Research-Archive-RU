@@ -63,12 +63,15 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#private-review-body-search').check();
  await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page option').count(),1);
+ assert((await page.locator('.reader-search-snippet').first().textContent()).includes('русский текст'));
+ await page.locator('#private-review-search').fill('текст русский');assert.equal(await page.locator('#private-review-page option').count(),1);
  await page.locator('#private-review-search').fill('parent.document.body');
  assert.equal(await page.locator('#private-review-page option').count(),0);
  await page.locator('#private-review-search').fill('');
  await page.locator('#private-review-body-search').uncheck();
  await privateFrame.locator('#one').waitFor();
  assert.equal(await privateFrame.locator('#one').evaluate(e=>getComputedStyle(e).color),'rgb(17, 34, 51)');
+ await page.locator('#reader-find-toggle').click();await page.locator('#reader-find-input').fill('фон');assert.equal(await page.locator('#reader-find-count').textContent(),'1 / 2');await page.locator('#reader-find-next').click();assert.equal(await page.locator('#reader-find-count').textContent(),'2 / 2');await page.locator('#reader-find-input').fill('missing-xyz');assert.equal(await page.locator('#reader-find-count').textContent(),'Нет совпадений');await page.locator('#reader-find-close').click();
  await privateFrame.locator('#image').evaluate(e=>e.decode());
  assert.equal(await privateFrame.locator('#image').evaluate(e=>e.naturalWidth),1);
  assert.equal(await privateFrame.locator('#external').getAttribute('href'),null);

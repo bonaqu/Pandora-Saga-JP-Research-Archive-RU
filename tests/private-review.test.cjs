@@ -86,3 +86,5 @@ test('group order and private reader state validation',()=>{
  const id='a'.repeat(24);assert.deepEqual(safeReaderState({version:1,last:'invalid',favorites:[id,id,'bad']}),{version:1,last:'',favorites:[id]});
  assert.deepEqual(safeReaderState({version:2,last:id}),{version:1,last:'',favorites:[]});
 });
+
+test('multiword search across title and body, bounded snippets, literal find offsets',()=>{const {queryTerms,excerpt,findOffsets}=require('../site/private-review.js');const p={title:'Расы',scope:'official.jp',status:'translated'};assert.deepEqual(queryTerms(' РАСЫ  люди расы '),['расы','люди']);assert.deepEqual(visiblePages([p],'люди расы','','',()=> 'Люди и эльфы'),[p]);assert.deepEqual(visiblePages([p],'расы люди'),[]);assert(excerpt('Начало текста. Люди и эльфы','люди').includes('Люди'));assert.deepEqual(findOffsets('А. а. аб','а.'),[[0,2],[3,5]]);assert.deepEqual(findOffsets('aaaa','a',2),[[0,1],[1,2]]);});
