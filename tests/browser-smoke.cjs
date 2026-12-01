@@ -152,9 +152,10 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const cloudFixture=encryptedFixture(zip(fixture()));
  let active=cloudFixture,corrupt=false,cloudRequests=0;
  const {gzipSync}=require('node:zlib');
- let oversize=false;
+ let oversize=false,offline=false;
  cloudHttp=(req,res)=>{
    cloudRequests++;const name=new URL(req.url,'http://localhost').pathname.split('/').pop();
+   if(offline){res.statusCode=503;res.end();return;}
    if(name==='manifest.json'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(active.manifest));return;}
    const i=active.manifest.parts.findIndex(p=>p.file===name);
    if(i<0){res.statusCode=404;res.end();return;}
@@ -175,10 +176,11 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert(await page.locator('#private-review-save').isDisabled());
  assert.equal(cloudRequests,3);
  await page.reload();await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Подключено к GitHub'));await privateFrame.locator('#one').waitFor();
- assert.equal(cloudRequests,6);
- await page.locator('#reader-cloud-refresh').click();
+ assert.equal(cloudRequests,4);assert((await page.locator('#reader-cloud-status').textContent()).includes('зашифрованного кэша'));
+ offline=true;await page.reload();await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('последняя проверенная зашифрованная копия'));await privateFrame.locator('#one').waitFor();assert.equal(cloudRequests,5);
+ offline=false;await page.locator('#reader-cloud-refresh').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Уже открыта актуальная версия'));
- assert.equal(cloudRequests,7);
+ assert.equal(cloudRequests,6);
  active=encryptedFixture(zip(fixture(),{deflate:false}),cloudFixture.pair);corrupt=true;
  await page.locator('#reader-cloud-refresh').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Текущая копия сохранена'));
@@ -191,6 +193,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await privateFrame.locator('#one').waitFor();
  await page.locator('#reader-cloud-forget').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Ключ удалён'));
+ assert.equal(await page.evaluate(async()=>!!await PandoraReaderCloud.cacheStore('get')),false);
  assert.equal(await page.locator('#private-review-controls').isVisible(),false);
  await page.reload();await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Подключите личный ключ'));
  assert.equal(await page.locator('#private-review-controls').isVisible(),false);
