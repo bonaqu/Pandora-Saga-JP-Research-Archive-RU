@@ -276,6 +276,8 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#reader-favorites-only').uncheck();assert.equal(await page.locator('#reader-page-list button').count(),138);
  await page.locator('#reader-zoom').selectOption('125');assert.equal(await privateFrame.locator('html').evaluate(e=>e.style.zoom),'1.25');
  await page.locator('#reader-zoom').selectOption('100');
+ await page.locator('#reader-reading-style').check();assert.equal(await privateFrame.locator('html').getAttribute('data-reader-readable'),'true');
+ await page.locator('#reader-reading-style').uncheck();assert.equal(await privateFrame.locator('html').getAttribute('data-reader-readable'),null);
  await page.locator('#private-review-search').fill('Fixture 137');assert.equal(await page.locator('#reader-page-list button').count(),1);
  await page.locator('#reader-clear-filters').click();assert.equal(await page.locator('#reader-page-list button').count(),138);
  await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),true);

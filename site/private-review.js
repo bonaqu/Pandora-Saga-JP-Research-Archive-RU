@@ -153,6 +153,7 @@ let opening=false,reviewHash='',cloudMode=false,renderError='';
 const workspace=el('reader-workspace'),settings=el('reader-settings'),settingsSummary=el('reader-settings-summary'),pageList=el('reader-page-list'),pageCount=el('reader-page-count'),pageTitle=el('reader-current-title'),emptyView=el('reader-empty');
 const scopeNames=new Map([...scope.options].map(o=>[o.value,o.textContent]));
 const savedMode=el('reader-save-position'),favorite=el('reader-favorite'),favoritesOnly=el('reader-favorites-only'),resume=el('reader-resume'),copyLink=el('reader-copy-link'),zoom=el('reader-zoom'),linkHints=el('reader-link-hints'),pageInfo=el('reader-page-info'),notice=el('reader-page-notice');
+const readingStyle=el('reader-reading-style'),outline=el('reader-outline'),outlineList=el('reader-outline-list'),gallery=el('reader-gallery'),galleryList=el('reader-gallery-list'),galleryCount=el('reader-gallery-count'),galleryOpen=el('reader-gallery-open'),lightbox=el('reader-image-dialog'),lightboxImage=el('reader-image-full'),lightboxCaption=el('reader-image-caption');
 const PREF='pandora-reader-preferences-v1';
 let prefs={version:1,last:'',favorites:[]},rememberPosition=false;
 try{const raw=localStorage.getItem(PREF);if(raw){prefs=safeReaderState(JSON.parse(raw));rememberPosition=true;}}catch{}
@@ -172,9 +173,51 @@ function applyViewOptions(doc){
  if(!doc?.documentElement)return;
  doc.documentElement.style.zoom=String(Number(zoom.value)/100);
  if(linkHints.checked)doc.documentElement.setAttribute('data-reader-hints','true');else doc.documentElement.removeAttribute('data-reader-hints');
+ if(readingStyle.checked)doc.documentElement.setAttribute('data-reader-readable','true');else doc.documentElement.removeAttribute('data-reader-readable');
 }
 
 function scopeName(s){return scopeNames.get(s)||s.replace(/\/$/,'');}
+let outlineTargets=[],galleryItems=[];
+function resetPageTools(){
+ outlineTargets=[];galleryItems=[];outlineList.replaceChildren();outline.hidden=true;outline.open=false;
+ galleryList.replaceChildren();galleryCount.textContent='';galleryOpen.disabled=true;gallery.hidden=true;
+ if(lightbox.open)lightbox.close();lightboxImage.removeAttribute('src');lightboxCaption.textContent='';
+}
+function openImage(item){
+ if(!item||!item.src.startsWith('blob:')||!Array.from(blobs.values()).includes(item.src))return;
+ lightboxImage.src=item.src;lightboxCaption.textContent=item.label;
+ if(!lightbox.open)lightbox.showModal();
+}
+function renderGallery(){
+ galleryList.replaceChildren();
+ for(const item of galleryItems){
+  const button=document.createElement('button');button.type='button';button.className='reader-image-thumb';
+  const img=document.createElement('img');img.src=item.src;img.alt=item.label;img.loading='lazy';
+  const label=document.createElement('span');label.textContent=item.label;button.append(img,label);
+  button.addEventListener('click',()=>openImage(item));galleryList.append(button);
+ }
+}
+function refreshPageTools(doc){
+ resetPageTools();
+ const known=new Set(blobs.values()),seen=new Set();
+ for(const img of doc.querySelectorAll('img[src]')){
+  if(img.dataset.archiveMissing==='true')continue;
+  const src=img.currentSrc||img.src;
+  if(!src.startsWith('blob:')||!known.has(src)||seen.has(src))continue;
+  seen.add(src);const label=(img.getAttribute('alt')||img.getAttribute('title')||'Сохранённое изображение '+(galleryItems.length+1)).trim().slice(0,180);
+  galleryItems.push({src,label});
+ }
+ galleryCount.textContent=galleryItems.length+' сохранённых изображений · '+doc.querySelectorAll('img[data-archive-missing=true]').length+' заглушек';
+ galleryOpen.textContent='Изображения ('+galleryItems.length+')';galleryOpen.disabled=!galleryItems.length;
+ for(const node of doc.querySelectorAll('h1,h2,h3,h4,h5,h6')){
+  const label=node.textContent.trim().replace(/\s+/g,' ').slice(0,160);
+  if(!label)continue;
+  const button=document.createElement('button');button.type='button';button.textContent=label;button.className='reader-outline-item';
+  button.dataset.level=node.tagName.slice(1);button.addEventListener('click',()=>node.scrollIntoView({block:'start'}));outlineList.append(button);outlineTargets.push(node);
+  if(outlineTargets.length>=200)break;
+ }
+ outline.hidden=!outlineTargets.length;
+}
 function sectionName(p){
  if(p.scope!=='pandorasaga.com/')return scopeName(p.scope);
  try{const u=new URL(p.url);return ({gamedata:'Игровые данные',beginner:'Руководство новичка',community:'Сообщество',support:'Поддержка',shop:'Магазин',mypage:'Личный кабинет',top:'Новости'})[u.pathname.split('/')[1]]||'Главная и прочее';}catch{return 'Официальный портал';}
@@ -246,7 +289,7 @@ function renderHtml(raw,base){
   }
   const head=document.createElement('div');for(const n of [...t.content.querySelectorAll('style,link,title')])head.append(n);
   const div=document.createElement('div');div.append(t.content);
-  return '<!doctype html><html'+rootAttrs(raw,'html',base)+'><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP+'">'+head.innerHTML+'<style>html[data-reader-hints] [data-reader-unavailable]{text-decoration:underline dotted!important;cursor:not-allowed!important}html[data-reader-hints] img[data-archive-missing=true]{outline:1px dashed #9b6b32!important}</style></head><body'+rootAttrs(raw,'body',base)+'>'+div.innerHTML+'</body></html>';
+  return '<!doctype html><html'+rootAttrs(raw,'html',base)+'><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP+'">'+head.innerHTML+'<style>html[data-reader-hints] [data-reader-unavailable]{text-decoration:underline dotted!important;cursor:not-allowed!important}html[data-reader-hints] img[data-archive-missing=true]{outline:1px dashed #9b6b32!important}html[data-reader-readable],html[data-reader-readable] body{min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;background:#faf8f3!important;color:#242321!important;font:16px/1.65 system-ui,sans-serif!important}html[data-reader-readable] body{padding:18px!important;margin:0 auto!important;max-width:1100px!important}html[data-reader-readable] a[data-review-path]{color:#145c94!important;text-decoration:underline!important}html[data-reader-readable] p,html[data-reader-readable] li,html[data-reader-readable] td,html[data-reader-readable] div,html[data-reader-readable] span{color:inherit!important;line-height:1.55!important}html[data-reader-readable] img{max-width:100%!important;height:auto!important}html[data-reader-readable] table{max-width:100%!important}html[data-reader-readable] h1,html[data-reader-readable] h2,html[data-reader-readable] h3{line-height:1.3!important;color:#29241c!important}</style></head><body'+rootAttrs(raw,'body',base)+'>'+div.innerHTML+'</body></html>';
 }
 function scrollFragment(doc,fragment){
   let id=fragment;try{id=decodeURIComponent(fragment)}catch{}
@@ -270,8 +313,8 @@ function archiveTitle(p,archive=review){
 function syncNav(){prev.disabled=select.selectedIndex<=0;next.disabled=select.selectedIndex<0||select.selectedIndex>=select.options.length-1;back.disabled=!history.canMove(-1);forward.disabled=!history.canMove(1);}
 function detailText(p){const date=/^\d{14}$/.test(p.capture||'')?p.capture.slice(6,8)+'.'+p.capture.slice(4,6)+'.'+p.capture.slice(0,4):'';return (p.status==='translated'?'Русская редакция':'Японский исходник')+' · '+scopeName(p.scope)+(date?' · снимок '+date:'')+(p.sourceLimit?' · ограниченный снимок':'')+(visualState(p)==='unknown'?' · нет статистики оформления':' · заглушек: '+p.visual.placeholderImages+' · пустых CSS-ссылок: '+p.visual.emptyCssReferences);}
 function show(path,fragment='',record=true){
-  if(!review?.pages.has(path))return;renderError='';if(record)history.visit(path,fragment);const p=review.pages.get(path);current=path;select.value=path;syncNav();highlightPage(path);pageTitle.textContent=p.displayTitle;pageTitle.title=scopeName(p.scope);emptyView.hidden=true;notice.textContent='';pageInfo.textContent='';details.textContent=detailText(p);savePosition();bookmark.href=pageBookmark(path);bookmark.hidden=false;bookmarkStatus.textContent='';
-  const token=++viewGeneration;frame.onload=()=>{if(token!==viewGeneration)return;const doc=frame.contentDocument;if(!doc)return;applyViewOptions(doc);const available=doc.querySelectorAll('[data-review-path]').length,unavailable=doc.querySelectorAll('[data-reader-unavailable]').length;pageInfo.textContent=available+' локальных переходов · '+unavailable+' без сохранённого перехода';const jump=part=>{details.textContent=detailText(p)+(scrollFragment(doc,part)?'':' · Якорь отсутствует в сохранённой странице');};doc.addEventListener('click',e=>{const dead=e.target.closest?.('[data-reader-unavailable]');if(dead){e.preventDefault();notice.textContent='Эта ссылка не ведёт к сохранённой странице. Попробуйте найти нужный раздел в списке слева.';return;}const a=e.target.closest?.('a[data-review-path],area[data-review-path]');if(!a)return;notice.textContent='';e.preventDefault();const dest=a.getAttribute('data-review-path'),part=a.getAttribute('data-review-fragment');if(dest===current){history.visit(dest,part);syncNav();jump(part);}else navigate(dest,part);});jump(fragment);};
+  if(!review?.pages.has(path))return;renderError='';if(record)history.visit(path,fragment);const p=review.pages.get(path);current=path;select.value=path;syncNav();highlightPage(path);pageTitle.textContent=p.displayTitle;pageTitle.title=scopeName(p.scope);emptyView.hidden=true;notice.textContent='';pageInfo.textContent='';resetPageTools();details.textContent=detailText(p);savePosition();bookmark.href=pageBookmark(path);bookmark.hidden=false;bookmarkStatus.textContent='';
+  const token=++viewGeneration;frame.onload=()=>{if(token!==viewGeneration)return;const doc=frame.contentDocument;if(!doc)return;applyViewOptions(doc);refreshPageTools(doc);const available=doc.querySelectorAll('[data-review-path]').length,unavailable=doc.querySelectorAll('[data-reader-unavailable]').length;pageInfo.textContent=available+' локальных переходов · '+unavailable+' без сохранённого перехода';const jump=part=>{details.textContent=detailText(p)+(scrollFragment(doc,part)?'':' · Якорь отсутствует в сохранённой странице');};doc.addEventListener('click',e=>{const dead=e.target.closest?.('[data-reader-unavailable]');if(dead){e.preventDefault();notice.textContent='Эта ссылка не ведёт к сохранённой странице. Попробуйте найти нужный раздел в списке слева.';return;}const a=e.target.closest?.('a[data-review-path],area[data-review-path]');if(!a)return;notice.textContent='';e.preventDefault();const dest=a.getAttribute('data-review-path'),part=a.getAttribute('data-review-fragment');if(dest===current){history.visit(dest,part);syncNav();jump(part);}else navigate(dest,part);});jump(fragment);};
   try{frame.srcdoc=renderHtml(decoder.decode(review.entries.get(path)),path);frame.hidden=false;}catch(e){renderError=e?.message||'ошибка HTML';frame.onload=null;frame.srcdoc='';frame.hidden=true;details.textContent=detailText(p)+' · Не удалось отобразить эту страницу: '+renderError+'. Выберите другую страницу.';}
 }
 function searchText(p){
@@ -285,13 +328,13 @@ function searchText(p){
   while((node=walker.nextNode()))parts.push(node.nodeValue);
   const value=normalizeSearch(parts.join(' '));textIndex.set(p.path,value);return value;
 }
-function renderList(preferred=current,render=true){if(!review)return false;const matching=visiblePages(review.pages.values(),search.value,scope.value,language.value,bodySearch.checked?searchText:null,visualFilter.value).filter(p=>!favoritesOnly.checked||prefs.favorites.includes(pageId(p.path)));const rows=pageGroups(matching).flatMap(g=>g[1]);select.replaceChildren();for(const p of rows){const o=document.createElement('option');o.value=p.path;o.textContent=(p.status==='translated'?'RU · ':'JP · ')+p.displayTitle;select.append(o);}const found=rows.some(p=>p.path===preferred);if(found)select.value=preferred;else if(rows.length)select.value=rows[0].path;status.textContent=`${review.pages.size} HTML · ${[...review.pages.values()].filter(p=>p.status==='translated').length} русских редакций · найдено ${rows.length}`;syncNav();drawPageList(rows,select.value);if(!rows.length){frame.hidden=true;emptyView.hidden=false;pageTitle.textContent='Нет подходящих страниц';bookmark.hidden=true;bookmark.removeAttribute('href');details.textContent='Нет страниц по фильтру';}else if(render&&(current!==select.value||frame.hidden))show(select.value);return found;}
+function renderList(preferred=current,render=true){if(!review)return false;const matching=visiblePages(review.pages.values(),search.value,scope.value,language.value,bodySearch.checked?searchText:null,visualFilter.value).filter(p=>!favoritesOnly.checked||prefs.favorites.includes(pageId(p.path)));const rows=pageGroups(matching).flatMap(g=>g[1]);select.replaceChildren();for(const p of rows){const o=document.createElement('option');o.value=p.path;o.textContent=(p.status==='translated'?'RU · ':'JP · ')+p.displayTitle;select.append(o);}const found=rows.some(p=>p.path===preferred);if(found)select.value=preferred;else if(rows.length)select.value=rows[0].path;status.textContent=`${review.pages.size} HTML · ${[...review.pages.values()].filter(p=>p.status==='translated').length} русских редакций · найдено ${rows.length}`;syncNav();drawPageList(rows,select.value);if(!rows.length){resetPageTools();frame.hidden=true;emptyView.hidden=false;pageTitle.textContent='Нет подходящих страниц';bookmark.hidden=true;bookmark.removeAttribute('href');details.textContent='Нет страниц по фильтру';}else if(render&&(current!==select.value||frame.hidden))show(select.value);return found;}
 function navigate(path,fragment='',record=true){if(!renderList(path,false)){scope.value=review.pages.get(path)?.scope||'';search.value='';language.value='';visualFilter.value='';favoritesOnly.checked=false;renderList(path,false);}show(path,fragment,record);}
 function moveHistory(delta){const entry=history.move(delta);if(entry)navigate(entry.path,entry.fragment,false);}
 function openBookmark(){const hash=location.hash,site=hash.startsWith('#site=');if(!site&&!hash.startsWith('#page=')){bookmarkStatus.textContent='';return false;}if(!/^#(?:page|site)=[a-f0-9]{24}$/.test(hash)){bookmarkStatus.textContent='Некорректная ссылка на архивную страницу.';return false;}if(!review){bookmarkStatus.textContent=cloudKey?'Выбрана страница. Открываю личный архив из GitHub…':site?'Выбран сайт. Подключите личный ключ один раз: нужная русская страница откроется автоматически.':'Выбрана архивная страница. Подключите личный ключ или откройте ZIP в резервном режиме.';return false;}const path=bookmarkTarget(review.pages,hash);if(!path){bookmarkStatus.textContent='Страница из ссылки отсутствует в этом архиве или ссылка неоднозначна. Откройте актуальную сборку.';return false;}if(site){scope.value=review.pages.get(path).scope;search.value='';language.value='';visualFilter.value='';bodySearch.checked=false;favoritesOnly.checked=false;}navigate(path);bookmarkStatus.textContent=site?(cloudMode?'Сайт открыт из GitHub и расшифрован на устройстве.':'Сайт открыт из локального архива.'):'Открыта страница из закладки.';return true;}
 function syncStorage(){const busy=opening||storageBusy;save.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;restoreSaved.disabled=busy||!storageAvailable||!hasStored;forget.disabled=busy||!storageAvailable||!hasStored;autoSave.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;save.textContent=hasStored?'Обновить сохранённую копию':'Сохранить на устройстве (для открытия из меню)';}
 function setFocus(on){document.body.classList.toggle('archive-focus',on);focus.setAttribute('aria-pressed',String(on));focus.textContent=on?'Вернуть навигацию':'На весь экран';}
-function resetView(){opening=false;reviewHash='';cloudMode=false;renderError='';++cloudEpoch;setFocus(false);updateStatus.textContent='';history.clear();syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;frame.srcdoc='';frame.hidden=true;controls.hidden=true;setReaderOpen(false);pageList.replaceChildren();details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
+function resetView(){resetPageTools();opening=false;reviewHash='';cloudMode=false;renderError='';++cloudEpoch;setFocus(false);updateStatus.textContent='';history.clear();syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;frame.srcdoc='';frame.hidden=true;controls.hidden=true;setReaderOpen(false);pageList.replaceChildren();details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
 async function saveCurrent(){
   if(!reviewBlob)return false;const blob=reviewBlob,name=reviewName,automatic=autoSave.checked;
   await archiveCache('put',{version:1,blob,name,automatic});hasStored=true;
@@ -428,6 +471,10 @@ resume.addEventListener('click',()=>{const path=review&&bookmarkTarget(review.pa
 copyLink.addEventListener('click',async()=>{if(!current)return;const url=new URL(location.href);url.hash=pageBookmark(current);try{await navigator.clipboard.writeText(url.href);notice.textContent='Ссылка скопирована.';}catch{notice.textContent='Откройте «Ссылка» и скопируйте адрес из адресной строки.';}});
 zoom.addEventListener('change',()=>applyViewOptions(frame.contentDocument));
 linkHints.addEventListener('change',()=>applyViewOptions(frame.contentDocument));
+readingStyle.addEventListener('change',()=>applyViewOptions(frame.contentDocument));
+galleryOpen.addEventListener('click',()=>{gallery.hidden=!gallery.hidden;if(!gallery.hidden){renderGallery();gallery.scrollIntoView({block:'nearest'});}else galleryList.replaceChildren();});
+el('reader-gallery-close').addEventListener('click',()=>{gallery.hidden=true;galleryList.replaceChildren();galleryOpen.focus();});
+el('reader-image-close').addEventListener('click',()=>lightbox.close());lightbox.addEventListener('close',()=>{lightboxImage.removeAttribute('src');lightboxCaption.textContent='';});
 el('reader-clear-filters').addEventListener('click',()=>{search.value='';language.value='';visualFilter.value='';bodySearch.checked=false;favoritesOnly.checked=false;renderList();});
 search.addEventListener('input',()=>renderList());bodySearch.addEventListener('change',()=>renderList());scope.addEventListener('change',()=>{search.value='';language.value='';visualFilter.value='';bodySearch.checked=false;favoritesOnly.checked=false;renderList();});language.addEventListener('change',()=>renderList());visualFilter.addEventListener('change',()=>renderList());back.addEventListener('click',()=>moveHistory(-1));forward.addEventListener('click',()=>moveHistory(1));select.addEventListener('change',()=>show(select.value));prev.addEventListener('click',()=>{if(select.selectedIndex>0){select.selectedIndex--;show(select.value);}});next.addEventListener('click',()=>{if(select.selectedIndex<select.options.length-1){select.selectedIndex++;show(select.value);}});
 el('private-review-close').addEventListener('click',()=>{file.value='';resetView();});window.addEventListener('hashchange',followBookmark);document.addEventListener('click',e=>{const a=e.target.closest?.('#site-chooser a');if(a&&a.pathname===location.pathname&&a.hash===location.hash&&a.hash.startsWith('#site='))followBookmark();});bookmark.addEventListener('click',()=>{if(bookmark.hash===location.hash)openBookmark();});window.addEventListener('pagehide',clearBlobs);window.addEventListener('pageshow',e=>{if(e.persisted&&review&&current&&!frame.hidden)show(current,'',false);});syncStorage();openBookmark();initCloud();
