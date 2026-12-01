@@ -63,7 +63,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#private-review-body-search').check();
  await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page option').count(),1);
- assert((await page.locator('.reader-search-snippet').first().textContent()).includes('русский текст'));
+ assert((await page.locator('.reader-search-snippet').first().textContent()).includes('Русский текст'));
  await page.locator('#private-review-search').fill('текст русский');assert.equal(await page.locator('#private-review-page option').count(),1);
  await page.locator('#private-review-search').fill('parent.document.body');
  assert.equal(await page.locator('#private-review-page option').count(),0);
