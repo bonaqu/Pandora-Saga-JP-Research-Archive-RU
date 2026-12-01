@@ -109,7 +109,7 @@ def build_catalog(data,assembly,put,page,esc,source_rows=()):
     put('archive-catalog.json',json.dumps(data,ensure_ascii=False,indent=2))
 
 # Sites with verified RU editions only; discovered URLs are not usable copies.
-ARCHIVE_GROUPS=('Официальный портал','Wiki, базы и гайды','Кланы и блоги','Форумы и сообщества','Игровые медиа','Другие архивы')
+ARCHIVE_GROUPS=('Официальный портал','Wiki, базы и гайды','Кланы и блоги','Форумы и сообщества','Игровые медиа','Другие архивы','Ограниченные снимки (не полные копии)')
 SITE_NAMES={
     'pandorasaga.com/':'Официальный сайт Pandora Saga',
     'pandorasaga.blog.jp/':'Блог Pandora Saga',
@@ -143,8 +143,19 @@ def reader_site_groups(catalog):
         if row['status']=='translated':scopes[row['scope']].append(row)
     groups=defaultdict(list)
     for scope,rows in sorted(scopes.items()):
-        # Prefer the official home page; otherwise choose an unrestricted, relatively complete capture.
-        first=min(rows,key=lambda x:(x['limited'],section_of(x.get('officialRoute',''))!='home',x['placeholders'], -int(x['capture']),x['id']))
+        # The captured official root is a splash page with no recovered layout or working entry link.
+        # Prefer the original site map, which has working local links, then other content pages.
+        def entry_rank(x):
+            route=x.get('officialRoute','')
+            path=urlsplit(route).path
+            if scope=='pandorasaga.com/':
+                preference=0 if path=='/support/support6_1.html' else 2 if path=='/' else 1
+            else:
+                preference=0
+            return (x['limited'],preference,x['placeholders'],-int(x['capture']),x['id'])
+        first=min(rows,key=entry_rank)
         label=SITE_NAMES.get(scope,scope.rstrip('/'))
-        groups[archive_group(scope)].append({'id':first['id'],'scope':scope,'name':label,'count':len(rows),'limited':first['limited']})
+        group=len(ARCHIVE_GROUPS)-1 if first['limited'] else archive_group(scope)
+        entry='карта сайта' if scope=='pandorasaga.com/' and urlsplit(first.get('officialRoute','')).path=='/support/support6_1.html' else ''
+        groups[group].append({'id':first['id'],'scope':scope,'name':label,'count':len(rows),'limited':first['limited'],'entry':entry})
     return [(label,groups[i]) for i,label in enumerate(ARCHIVE_GROUPS) if groups[i]]

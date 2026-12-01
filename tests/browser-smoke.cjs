@@ -22,8 +22,8 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const {zip,fixture,p1,p2}=require('./private-review.test.cjs');
  const archiveMenu=page.locator('#site-chooser');await archiveMenu.locator('summary').click();
  const officialEntry=archiveMenu.locator('a').filter({hasText:'Официальный сайт Pandora Saga'});assert.equal(await officialEntry.count(),1);
- const menuCatalog=JSON.parse(await fs.readFile(path.join(root,'archive-catalog.json'),'utf8'));const officialHomes=menuCatalog.pages.filter(x=>x.scope==='pandorasaga.com/'&&x.status==='translated'&&!x.limited&&/^https?:\/\/pandorasaga\.com\/$/.test(x.officialRoute));
- const officialHref=await officialEntry.getAttribute('href');assert(officialHomes.some(x=>'private-review.html#site='+x.id===officialHref));
+ const menuCatalog=JSON.parse(await fs.readFile(path.join(root,'archive-catalog.json'),'utf8'));const officialHomes=menuCatalog.pages.filter(x=>x.scope==='pandorasaga.com/'&&x.status==='translated'&&!x.limited&&/^https?:\/\/pandorasaga\.com\/support\/support6_1\.html$/.test(x.officialRoute));
+ const officialHref=await officialEntry.getAttribute('href');assert(officialHomes.some(x=>'private-review.html#site='+x.id===officialHref));assert((await officialEntry.textContent()).includes('вход: карта сайта'));
  await officialEntry.click();await page.waitForURL('**/private-review.html#site=*');assert((await page.locator('#private-review-bookmark-status').textContent()).includes('Откройте актуальный ZIP один раз'));
  await page.goto(base+'/index.html');
  await page.locator('main a[href="archive-catalog.html"]').click();

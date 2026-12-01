@@ -56,7 +56,7 @@ def main():
     public.sort(key=lambda x:ready[x[0].split('/')[1].split('.')[0]].get('topic')=='publisher-history')
     if public:READY_MENU.append(('Публичные переводы',public))
     for label,items in reader_site_groups(archive_catalog):
-        READY_MENU.append((label, [('private-review.html#site='+x['id'],x['name'],str(x['count'])+' рус. HTML · личный архив'+(' · ограниченный снимок' if x['limited'] else '')) for x in items]))
+        READY_MENU.append((label, [('private-review.html#site='+x['id'],x['name'],str(x['count'])+' рус. HTML · личный архив'+(' · вход: '+x['entry'] if x['entry'] else '')+(' · ограниченный снимок' if x['limited'] else '')) for x in items]))
     publish_localizations(ROOT,OUT,ready,rows,put,page,esc)
     build_portal_preview(ROOT,OUT,rows,ready,put,page,esc)
     build_cloud_progress(ROOT,ready,put,page,esc)
