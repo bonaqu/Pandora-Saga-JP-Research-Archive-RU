@@ -35,3 +35,17 @@ main:has(>.local-edition){max-width:1600px;padding-top:10px}main:has(>.local-edi
 .site-menu-entry span,.site-menu-entry small{display:block;overflow-wrap:anywhere}
 .site-menu-entry small{font-size:.78rem;color:var(--muted);margin-top:3px}
 @media(max-width:600px){.site-menu-links{left:10px;right:10px;width:auto}}
+
+.site-menu-search{position:sticky;top:0;padding:5px 8px 8px;background:var(--panel);border-bottom:1px solid #354354;z-index:1}
+.site-menu-search input{width:100%;min-width:0}
+.site-menu-search .meta{margin:4px 0 0}
+.archive-drop{display:grid;gap:6px;border:1px dashed #718197;padding:12px;border-radius:8px}
+.archive-drop.is-dragging{border-color:var(--accent);background:#25354a}
+.archive-update-option{display:flex;align-items:center;gap:8px;margin:12px 0}
+.archive-update-option input{width:auto}
+#private-review-focus{margin-bottom:8px}
+body.archive-focus main{max-width:none;padding:8px 14px}
+body.archive-focus main>h1,body.archive-focus .archive-intro,body.archive-focus #private-review-drop,body.archive-focus .archive-update-option,body.archive-focus #private-review-storage-status,body.archive-focus #private-review-status,body.archive-focus #private-review-version,body.archive-focus .private-review-controls,body.archive-focus footer{display:none}
+body.archive-focus #private-review-frame{height:calc(100vh - 160px);min-height:320px}
+
+body.archive-focus .archive-setup{display:none}
