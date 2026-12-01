@@ -123,6 +123,8 @@ SITE_NAMES={
     'www.gameoo.jp/0095':'Gameoo!! JAPAN',
     'www.onlinegamer.jp/game/1000000347':'OnlineGamer',
     'www.zoome.jp/':'Zoome — видеотеги',
+    'game.watch.impress.co.jp/docs/updateinfo/online/316732.html':'GAME Watch — обзор обновлений',
+    'yuzuru.2ch.net/test/read.cgi/mmoqa/1303439478/':'2ch — вопросы по Pandora Saga, часть 16',
     '1st.geocities.jp/hp_peacemaker/':'Клан PeaceMaker',
     'highlander.sokushinbutsu.com/':'Клан Highlander',
     'iktusn0124.web.fc2.com/':'Клан Иккитосэн',

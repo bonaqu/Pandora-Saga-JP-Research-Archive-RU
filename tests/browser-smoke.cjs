@@ -22,6 +22,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await page.locator('header a[href="queue.html"],header a[href="catalog.html"]').count(),0);
  if(local.length){await page.locator('header .nav-menu summary').first().click();assert.equal(await page.locator('.nav-menu[open]').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('.nav-menu[open]').count(),0);}
  const {zip,fixture,p1,p2}=require('./private-review.test.cjs');
+ const directory=page.locator('#reader-directory');assert.equal(await directory.locator('.reader-directory-item').count(),new Set(catalog.pages.map(p=>p.scope)).size);
+ await page.locator('#reader-directory-search').fill('market2');assert.equal(await directory.locator('.reader-directory-item:visible').count(),1);
+ await page.locator('#reader-directory-search').fill('');assert.equal(await directory.locator('.reader-directory-item:visible').count(),new Set(catalog.pages.map(p=>p.scope)).size);
  const archiveMenu=page.locator('#site-chooser');await archiveMenu.locator('summary').click();
  const menuSearch=page.locator('#site-chooser-search');await menuSearch.fill('market2');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),1);await menuSearch.fill('нет-такого-архива-xyz');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),0);await menuSearch.fill('');
  const officialEntry=archiveMenu.locator('a').filter({hasText:'Официальный сайт Pandora Saga'});assert.equal(await officialEntry.count(),1);

@@ -19,3 +19,18 @@ if(siteChooser&&siteSearch&&siteCount){
   siteSearch.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){const link=siteChooser.querySelector('.site-menu-group:not([hidden]) .site-menu-entry:not([hidden])');if(link){e.preventDefault();link.focus();}}});
   filterSites();
 }
+
+const directory=document.getElementById('reader-directory');
+if(directory){
+ const q=document.getElementById('reader-directory-search'),category=document.getElementById('reader-directory-group'),count=document.getElementById('reader-directory-count'),empty=document.getElementById('reader-directory-empty');
+ const groups=[...directory.querySelectorAll('.reader-directory-group')],norm=s=>String(s).normalize('NFC').toLowerCase().trim();
+ function filterDirectory(){
+  const terms=norm(q.value).split(/\s+/).filter(Boolean);let total=0;
+  for(const g of groups){let found=0;for(const link of g.querySelectorAll('.reader-directory-item')){
+    link.hidden=!!category.value&&category.value!==g.dataset.group||!terms.every(t=>norm(link.dataset.search+' '+g.querySelector('h3').textContent).includes(t));
+    if(!link.hidden){found++;total++;}
+  }g.hidden=!found;}
+  count.textContent='Найдено: '+total;empty.hidden=total>0;
+ }
+ q.addEventListener('input',filterDirectory);category.addEventListener('change',filterDirectory);filterDirectory();
+}
