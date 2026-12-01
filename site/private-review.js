@@ -259,13 +259,17 @@ async function openBlob(blob,name,fromCache=false,fromCloud=false){
 function storageError(e){storageStatus.textContent='Локальное хранилище: '+(e?.message||'операция не выполнена')+'. ZIP можно открыть обычным способом.';}
 async function loadStored(auto=false){if(storageBusy)return;storageBusy=true;syncStorage();const token=generation;try{const record=await archiveCache('get');hasStored=!!record;if(!record){storageStatus.textContent='Сохранённой копии на устройстве нет.';return;}if(record.version!==1||!(record.blob instanceof Blob)){storageStatus.textContent='Сохранённая копия повреждена. Удалите её или замените новым ZIP.';return;}if(token!==generation)return;autoSave.checked=record.automatic===true;document.querySelector('.reader-manual').open=true;await openBlob(record.blob,record.name,true);}catch(e){storageError(e);if(auto)storageAvailable=false;}finally{storageBusy=false;syncStorage();}}
 
+function followBookmark(){const opened=openBookmark();if(!opened&&cloudKey&&!cloudBusy&&!opening&&/^#(?:page|site)=[a-f0-9]{24}$/.test(location.hash))loadCloud(cloudKey);}
 function syncCloud(){cloudInput.disabled=cloudBusy||!cloud;cloudRefresh.disabled=cloudBusy||!cloudKey;cloudForget.disabled=cloudBusy||!cloudKey;}
 async function loadCloud(key,remember=false){
   if(cloudBusy||!cloud)return false;
   const epoch=++cloudEpoch,token=generation;cloudBusy=true;syncCloud();
   cloudStatus.textContent='Получаю зашифрованный архив из GitHub…';
   try{
-    const result=await cloud.download(key,(done,total)=>{if(epoch===cloudEpoch)cloudStatus.textContent='Загружаю и проверяю части: '+done+' / '+total;},remember?'':reviewHash);
+    let cached=null;
+    if(!remember){try{cached=await cloud.cacheStore('get');}catch{}}
+    if(epoch!==cloudEpoch||token!==generation)return false;
+    const result=await cloud.download(key,(done,total)=>{if(epoch===cloudEpoch)cloudStatus.textContent='Загружаю и проверяю части: '+done+' / '+total;},remember||!cloudMode?'':reviewHash,cached);
     if(epoch!==cloudEpoch||token!==generation)return false;
     if(!result.unchanged){
       cloudStatus.textContent='Архив расшифрован, проверяю HTML…';
@@ -274,9 +278,12 @@ async function loadCloud(key,remember=false){
     }
     cloudKey=key;
     let storageWarning='';
-    if(remember){try{await cloud.keyStore('put',key);}catch{storageWarning=' Ключ не удалось сохранить: при следующем посещении подключите его снова.';}}
+    let keySaved=true;
+    if(remember){try{await cloud.keyStore('put',key);}catch{keySaved=false;storageWarning=' Ключ не удалось сохранить: при следующем посещении подключите его снова.';}}
     if(epoch!==cloudEpoch)return false;
-    cloudStatus.textContent='Подключено к GitHub: '+result.manifest.translated+' / '+result.manifest.pages+' русских HTML. '+(result.unchanged?'Уже открыта актуальная версия.':'Сборка открыта и проверена.')+storageWarning;
+    if(keySaved&&result.record){try{await cloud.cacheStore('put',result.record);}catch{storageWarning+=' Зашифрованный кэш недоступен; при повторном входе архив будет загружен снова.';}}
+    if(epoch!==cloudEpoch)return false;
+    cloudStatus.textContent=(result.offline?'Сеть или обновление недоступны. Открыта последняя проверенная зашифрованная копия: ':'Подключено к GitHub: ')+result.manifest.translated+' / '+result.manifest.pages+' русских HTML. '+(result.unchanged?'Уже открыта актуальная версия.':result.cached?'Сборка открыта из зашифрованного кэша.':'Сборка открыта и проверена.')+storageWarning;
     if(archiveVersion(result.manifest.zipSha256,versionStatus.dataset.baseline,versionStatus.dataset.extended)==='other')cloudStatus.textContent+=' Каталог сайта новее доступной сборки; часть новых страниц может отсутствовать.';
     return true;
   }catch(e){if(epoch===cloudEpoch)cloudStatus.textContent='Не удалось открыть из GitHub: '+(e?.message||'ошибка загрузки')+(review?' Текущая копия сохранена.':'');return false;}
@@ -298,7 +305,7 @@ cloudInput.addEventListener('change',async()=>{
 cloudRefresh.addEventListener('click',()=>{if(cloudKey)loadCloud(cloudKey);});
 cloudForget.addEventListener('click',async()=>{
   if(cloudBusy)return;cloudBusy=true;syncCloud();
-  try{await cloud.keyStore('delete');cloudKey=null;if(cloudMode)resetView();cloudStatus.textContent='Ключ удалён с этого устройства. Личный архив закрыт.';}
+  try{await cloud.keyStore('delete');cloudKey=null;if(cloudMode)resetView();cloudStatus.textContent='Ключ удалён с этого устройства вместе с зашифрованным кэшем. Личный архив закрыт.';}
   catch(e){cloudStatus.textContent='Не удалось удалить ключ: '+(e?.message||'ошибка хранилища');}
   finally{cloudBusy=false;syncCloud();}
 });
@@ -310,5 +317,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focus.getAttribute(
 save.addEventListener('click',async()=>{if(opening||storageBusy||!reviewBlob||cloudMode)return;storageBusy=true;syncStorage();try{await saveCurrent();}catch(e){storageError(e);}finally{storageBusy=false;syncStorage();}});
 restoreSaved.addEventListener('click',()=>loadStored());forget.addEventListener('click',async()=>{if(storageBusy)return;storageBusy=true;syncStorage();try{await archiveCache('delete');hasStored=false;autoSave.checked=false;storageStatus.textContent='Сохранённая копия удалена. Текущий просмотр можно закрыть отдельно.';}catch(e){storageError(e);}finally{storageBusy=false;syncStorage();}});
 search.addEventListener('input',()=>renderList());bodySearch.addEventListener('change',()=>renderList());scope.addEventListener('change',()=>renderList());language.addEventListener('change',()=>renderList());visualFilter.addEventListener('change',()=>renderList());back.addEventListener('click',()=>moveHistory(-1));forward.addEventListener('click',()=>moveHistory(1));select.addEventListener('change',()=>show(select.value));prev.addEventListener('click',()=>{if(select.selectedIndex>0){select.selectedIndex--;show(select.value);}});next.addEventListener('click',()=>{if(select.selectedIndex<select.options.length-1){select.selectedIndex++;show(select.value);}});
-el('private-review-close').addEventListener('click',()=>{file.value='';resetView();});window.addEventListener('hashchange',openBookmark);document.addEventListener('click',e=>{const a=e.target.closest?.('#site-chooser a');if(a&&a.pathname===location.pathname&&a.hash===location.hash&&a.hash.startsWith('#site='))openBookmark();});bookmark.addEventListener('click',()=>{if(bookmark.hash===location.hash)openBookmark();});window.addEventListener('pagehide',clearBlobs);window.addEventListener('pageshow',e=>{if(e.persisted&&review&&current&&!frame.hidden)show(current,'',false);});syncStorage();openBookmark();initCloud();
+el('private-review-close').addEventListener('click',()=>{file.value='';resetView();});window.addEventListener('hashchange',followBookmark);document.addEventListener('click',e=>{const a=e.target.closest?.('#site-chooser a');if(a&&a.pathname===location.pathname&&a.hash===location.hash&&a.hash.startsWith('#site='))followBookmark();});bookmark.addEventListener('click',()=>{if(bookmark.hash===location.hash)openBookmark();});window.addEventListener('pagehide',clearBlobs);window.addEventListener('pageshow',e=>{if(e.persisted&&review&&current&&!frame.hidden)show(current,'',false);});syncStorage();openBookmark();initCloud();
 })();

@@ -55,38 +55,64 @@ async function boundedFetch(url,max,signal){
   finally{await r.cancel().catch(()=>{});}
   const out=new Uint8Array(total);let off=0;for(const c of chunks){out.set(c,off);off+=c.length;}return out;
 }
-async function download(key,progress=()=>{},currentHash=''){
+async function cachedRelease(record,key,expected=null){
+  if(!record||record.version!==1||!(record.cipher instanceof Uint8Array))fail('Нет проверенной зашифрованной копии');
+  const m=validate(record.manifest);
+  if(expected&&(m.ciphertextSha256!==expected.ciphertextSha256||m.zipSha256!==expected.zipSha256||m.wrappedKey!==expected.wrappedKey||m.nonce!==expected.nonce))fail('Сохранена другая версия');
+  const manifest=expected||m;
+  return {manifest,blob:new Blob([await decrypt(manifest,record.cipher,key)],{type:'application/zip'}),cached:true};
+}
+async function download(key,progress=()=>{},currentHash='',record=null){
   const base=new URL('reader-release/',location.href);
   if(base.origin!==location.origin)fail('Недопустимый адрес архива');
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),90000);
   try{
-    const m=validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await boundedFetch(new URL('manifest.json',base),256*1024,ctrl.signal))));
-    if(currentHash===m.zipSha256)return {manifest:m,unchanged:true};
-    const cipher=new Uint8Array(m.ciphertextBytes);let offset=0;
-    for(const [i,p] of m.parts.entries()){
-      const partUrl=new URL(p.file,base);partUrl.searchParams.set('v',m.ciphertextSha256);
-      const b=await boundedFetch(partUrl,p.bytes,ctrl.signal);
-      if(b.byteLength!==p.bytes)fail(p.file+': неверный размер ('+b.byteLength+' вместо '+p.bytes+' байт)');
-      if(await sha(b)!==p.sha256)fail(p.file+': контрольная сумма не совпадает');
-      cipher.set(b,offset);offset+=b.length;progress(i+1,m.parts.length);
+    let m;
+    try{m=validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await boundedFetch(new URL('manifest.json',base),256*1024,ctrl.signal))));}
+    catch(e){
+      if(!currentHash&&record){try{return {...await cachedRelease(record,key),offline:true};}catch{}}
+      throw e;
     }
-    return {manifest:m,blob:new Blob([await decrypt(m,cipher,key)],{type:'application/zip'})};
+    if(currentHash===m.zipSha256)return {manifest:m,unchanged:true};
+    if(record){try{return await cachedRelease(record,key,m);}catch{/* Cache is stale or invalid; download authenticated bytes. */}}
+    const cipher=new Uint8Array(m.ciphertextBytes),offsets=[];let offset=0;
+    for(const p of m.parts){offsets.push(offset);offset+=p.bytes;}
+    let next=0,done=0;
+    async function worker(){
+      while(next<m.parts.length){
+        const i=next++,p=m.parts[i],partUrl=new URL(p.file,base);partUrl.searchParams.set('v',m.ciphertextSha256);
+        const b=await boundedFetch(partUrl,p.bytes,ctrl.signal);
+        if(b.byteLength!==p.bytes)fail(p.file+': неверный размер ('+b.byteLength+' вместо '+p.bytes+' байт)');
+        if(await sha(b)!==p.sha256)fail(p.file+': контрольная сумма не совпадает');
+        cipher.set(b,offsets[i]);progress(++done,m.parts.length);
+      }
+    }
+    try{await Promise.all(Array.from({length:Math.min(4,m.parts.length)},()=>worker()));}
+    catch(e){
+      ctrl.abort();
+      if(!currentHash&&record){try{return {...await cachedRelease(record,key),offline:true};}catch{}}
+      throw e;
+    }
+    return {manifest:m,blob:new Blob([await decrypt(m,cipher,key)],{type:'application/zip'}),record:{version:1,manifest:m,cipher}};
   }finally{clearTimeout(timer);ctrl.abort();}
 }
-async function keyStore(action,key){
-  if(!['get','put','delete'].includes(action))fail('Некорректная операция хранилища');
+async function storage(action,slot,value){
+  if(!['get','put','delete'].includes(action)||!['reader','cipher'].includes(slot))fail('Некорректная операция хранилища');
   const db=await new Promise((resolve,reject)=>{
-    const req=indexedDB.open('pandora-reader-key-v1',1);
+    const req=indexedDB.open('pandora-reader-key-v1',1);let blocked=false;
     req.onupgradeneeded=()=>req.result.createObjectStore('keys');
-    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Хранилище ключа занято'));
+    req.onsuccess=()=>{if(blocked)req.result.close();else resolve(req.result);};req.onerror=()=>reject(req.error);req.onblocked=()=>{blocked=true;reject(new Error('Хранилище ключа занято'));};
   });
   try{return await new Promise((resolve,reject)=>{
     const tx=db.transaction('keys',action==='get'?'readonly':'readwrite'),s=tx.objectStore('keys');
-    const req=action==='get'?s.get('reader'):action==='put'?s.put(key,'reader'):s.delete('reader');
+    const req=action==='get'?s.get(slot):action==='put'?s.put(value,slot):s.delete(slot);
+    if(action==='delete'&&slot==='reader')s.delete('cipher');
     tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Операция отменена'));
   });}finally{db.close();}
 }
-const api={validate,importKey,decrypt,download,keyStore,boundedFetch};
+const keyStore=(action,key)=>storage(action,'reader',key);
+const cacheStore=(action,record)=>storage(action,'cipher',record);
+const api={validate,importKey,decrypt,download,keyStore,cacheStore,boundedFetch,cachedRelease};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else globalThis.PandoraReaderCloud=Object.freeze(api);
 })();

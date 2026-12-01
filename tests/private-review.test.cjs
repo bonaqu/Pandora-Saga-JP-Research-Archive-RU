@@ -63,3 +63,13 @@ test('cloud fetch caps decoded response bytes rather than encoded HTTP Content-L
   await assert.rejects(cloud.boundedFetch(url,raw.length-1),/part-000.bin: распакованный ответ превышает/);
  }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
+
+test('encrypted cache revalidates the bytes and remote manifest before reuse',async()=>{
+ const {encryptedFixture}=require('./reader-cloud-fixture.cjs');
+ const cloud=require('../site/reader-cloud.js'),clear=zip(fixture()),f=encryptedFixture(clear),key=await cloud.importKey(f.pem);
+ const record={version:1,manifest:f.manifest,cipher:new Uint8Array(f.cipher)};
+ const cached=await cloud.cachedRelease(record,key,f.manifest);
+ assert.equal(cached.cached,true);assert.deepEqual(Buffer.from(await cached.blob.arrayBuffer()),clear);
+ const other=encryptedFixture(clear,f.pair);await assert.rejects(cloud.cachedRelease(record,key,other.manifest),/другая версия/);
+ record.cipher[0]^=1;await assert.rejects(cloud.cachedRelease(record,key),/повреждена/);
+});
