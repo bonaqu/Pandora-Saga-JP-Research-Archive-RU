@@ -1,0 +1,88 @@
+/* Owner-only release reader: ciphertext over HTTPS; the private key stays in this browser. */
+'use strict';
+(()=>{
+const LIMIT=64*1024*1024, SHA=/^[a-f0-9]{64}$/, PART=/^part-\d{3}\.bin$/;
+const fail=message=>{throw new Error(message)};
+function decode64(s){
+  if(typeof s!=='string'||s.length>16384||!/^[A-Za-z0-9+/]+={0,2}$/.test(s)||s.length%4)fail('Некорректный формат ключа или манифеста');
+  return Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+}
+async function sha(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function validate(m){
+  if(!m||m.version!==1||m.algorithm!=='RSA-OAEP-3072-SHA256+A256GCM'||!SHA.test(m.zipSha256||'')||!SHA.test(m.ciphertextSha256||'')||
+    !Number.isSafeInteger(m.zipBytes)||m.zipBytes<22||m.zipBytes>LIMIT||m.ciphertextBytes!==m.zipBytes+16||
+    !Array.isArray(m.parts)||!m.parts.length||m.parts.length>512||!/^Pandora-Saga-RU-Private-Review-[a-zA-Z0-9-]+\.zip$/.test(m.filename||'')||
+    !Number.isSafeInteger(m.pages)||m.pages<1||m.pages>10000||!Number.isSafeInteger(m.translated)||m.translated<0||m.translated>m.pages||
+    decode64(m.wrappedKey).length!==384||decode64(m.nonce).length!==12)fail('Некорректный манифест облачного архива');
+  let sum=0;
+  for(const [i,p] of m.parts.entries()){
+    if(!p||!PART.test(p.file)||p.file!=='part-'+String(i).padStart(3,'0')+'.bin'||!Number.isSafeInteger(p.bytes)||p.bytes<1||p.bytes>1024*1024||!SHA.test(p.sha256||''))fail('Некорректная часть облачного архива');
+    sum+=p.bytes;
+  }
+  if(sum!==m.ciphertextBytes)fail('Размер облачного архива не совпадает');
+  return m;
+}
+async function importKey(pem){
+  if(typeof pem!=='string'||pem.length>8192)fail('Выберите файл ключа просмотрщика .pem');
+  const match=pem.trim().match(/^-----BEGIN PRIVATE KEY-----\s+([A-Za-z0-9+/=\r\n]+)\s+-----END PRIVATE KEY-----$/);
+  if(!match)fail('Нужен ключ просмотрщика в формате PKCS#8 PEM');
+  const key=await crypto.subtle.importKey('pkcs8',decode64(match[1].replace(/\s/g,'')),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+  if(key.algorithm.modulusLength!==3072)fail('Неверный размер ключа просмотрщика');
+  return key;
+}
+async function decrypt(m,cipher,key){
+  validate(m);
+  if(cipher.byteLength!==m.ciphertextBytes||await sha(cipher)!==m.ciphertextSha256)fail('Облачная копия повреждена');
+  let raw;
+  try{raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},key,decode64(m.wrappedKey));}
+  catch{fail('Ключ не подходит к этой сборке');}
+  const aes=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);new Uint8Array(raw).fill(0);
+  let clear;
+  try{clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode64(m.nonce),tagLength:128},aes,cipher);}
+  catch{fail('Проверка подлинности архива не пройдена');}
+  if(clear.byteLength!==m.zipBytes||await sha(clear)!==m.zipSha256)fail('Контрольная сумма ZIP не совпадает');
+  return clear;
+}
+async function boundedFetch(url,max,signal){
+  const res=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal});
+  if(!res.ok)fail('Облачный архив недоступен (HTTP '+res.status+')');
+  const length=res.headers.get('content-length');if(length!==null&&Number(length)>max)fail('Ответ превышает допустимый размер');
+  if(!res.body)fail('Пустой ответ сервера');
+  const r=res.body.getReader(),chunks=[];let total=0;
+  try{while(true){const {done,value}=await r.read();if(done)break;total+=value.length;if(total>max)fail('Ответ превышает допустимый размер');chunks.push(value);}}
+  finally{await r.cancel().catch(()=>{});}
+  const out=new Uint8Array(total);let off=0;for(const c of chunks){out.set(c,off);off+=c.length;}return out;
+}
+async function download(key,progress=()=>{},currentHash=''){
+  const base=new URL('reader-release/',location.href);
+  if(base.origin!==location.origin)fail('Недопустимый адрес архива');
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),90000);
+  try{
+    const m=validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await boundedFetch(new URL('manifest.json',base),256*1024,ctrl.signal))));
+    if(currentHash===m.zipSha256)return {manifest:m,unchanged:true};
+    const cipher=new Uint8Array(m.ciphertextBytes);let offset=0;
+    for(const [i,p] of m.parts.entries()){
+      const b=await boundedFetch(new URL(p.file,base),p.bytes,ctrl.signal);
+      if(b.byteLength!==p.bytes||await sha(b)!==p.sha256)fail('Повреждена часть '+(i+1)+' облачного архива');
+      cipher.set(b,offset);offset+=b.length;progress(i+1,m.parts.length);
+    }
+    return {manifest:m,blob:new Blob([await decrypt(m,cipher,key)],{type:'application/zip'})};
+  }finally{clearTimeout(timer);ctrl.abort();}
+}
+async function keyStore(action,key){
+  if(!['get','put','delete'].includes(action))fail('Некорректная операция хранилища');
+  const db=await new Promise((resolve,reject)=>{
+    const req=indexedDB.open('pandora-reader-key-v1',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('keys');
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Хранилище ключа занято'));
+  });
+  try{return await new Promise((resolve,reject)=>{
+    const tx=db.transaction('keys',action==='get'?'readonly':'readwrite'),s=tx.objectStore('keys');
+    const req=action==='get'?s.get('reader'):action==='put'?s.put(key,'reader'):s.delete('reader');
+    tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Операция отменена'));
+  });}finally{db.close();}
+}
+const api={validate,importKey,decrypt,download,keyStore};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else globalThis.PandoraReaderCloud=Object.freeze(api);
+})();

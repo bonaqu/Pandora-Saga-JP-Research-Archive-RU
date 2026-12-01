@@ -233,6 +233,11 @@ assert (root/'private-review.js').is_file()
 assert 'id="private-review-body-search"' in private_reader and 'id="private-review-version"' in private_reader
 assert 'id="private-review-auto-save"' in private_reader and 'id="private-review-update-status"' in private_reader
 assert 'id="site-chooser-search"' in home
+from publish_reader_release import validate_release
+published_reader=validate_release(root/'reader-release')
+assert published_reader==validate_release(Path(__file__).resolve().parents[1]/'data'/'reader-release')
+assert 'id="reader-cloud-key"' in private_reader and (root/'reader-cloud.js').is_file()
+assert not (root/'reader-public.pem').exists()
 assert not (root/'review-manifest.json').exists() and not (root/'raw_import').exists()
 print('Game-first reader navigation and separate context counter checked')
 

@@ -37,3 +37,16 @@ if(require.main===module || process.env.NODE_TEST_CONTEXT){
 });
  test('local links and CSS only resolve within archive',()=>{assert.deepEqual(resolveLocal(p1,'../assets/'+ '3'.repeat(24)+'.css'),{path:css,fragment:''});assert.deepEqual(resolveLocal(p1,'#one'),{path:p1,fragment:'one'});for(const s of ['https://example.jp','//example.jp','javascript:alert(1)','../../../../../../../etc/passwd','%2e%2e/x','\\x'])assert.equal(resolveLocal(p1,s),null);const result=rewriteCss(`@import "${'3'.repeat(24)}.css";a{background:url(https://evil.invalid/x);border-image:url(blob:foreign);list-style:url(${ '4'.repeat(24)}.gif)}`,css,p=>'local:'+p);assert(result.includes('local:'+css));assert(result.includes('local:'+img));assert(!result.includes('evil.invalid'));assert(!result.includes('blob:foreign'));});
 }
+
+test('cloud release decrypts only with the correct nonextractable RSA key and authenticated bytes',async()=>{
+ const {encryptedFixture}=require('./reader-cloud-fixture.cjs');
+ const cloud=require('../site/reader-cloud.js'),clear=zip(fixture());
+ const f=encryptedFixture(clear),key=await cloud.importKey(f.pem);
+ assert.equal(key.extractable,false);
+ assert.deepEqual(Buffer.from(await cloud.decrypt(f.manifest,f.cipher,key)),clear);
+ const corrupt=Buffer.from(f.cipher);corrupt[0]^=1;
+ await assert.rejects(cloud.decrypt(f.manifest,corrupt,key),/повреждена/);
+ await assert.rejects(cloud.importKey('not a private key'));
+ const bad=structuredClone(f.manifest);bad.parts[0].file='../secret.bin';assert.throws(()=>cloud.validate(bad));
+ const wrong=encryptedFixture(clear);await assert.rejects(cloud.decrypt(f.manifest,f.cipher,await cloud.importKey(wrong.pem)),/Ключ не подходит/);
+});
