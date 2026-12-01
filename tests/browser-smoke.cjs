@@ -131,7 +131,8 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await page.locator('#private-review-scope').inputValue(),'example.jp/');
  assert.equal(await page.locator('#private-review-page option').count(),2);
  await page.goto(base+'/private-review.html#site='+ '2'.repeat(24));await privateFrame.locator('#target').waitFor();
- await page.goto(base+'/private-review.html');await privateFrame.locator('#one').waitFor();
+ await page.goto(base+'/private-review.html?all=1');await privateFrame.locator('#one').waitFor();
+ await page.locator('#reader-filters').evaluate(e=>e.open=true);
  await page.locator('#private-review-language').selectOption('');
  await page.locator('#private-review-next').click();await privateFrame.locator('#target').waitFor();
  const pageHash='#page='+ '2'.repeat(24);
@@ -258,6 +259,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await privateFrame.locator('#one').waitFor();
  assert.equal(cloudRequests,25,'wrong-key manifest, failed manifest, then retry with manifest plus 22 verified parts');
  await page.locator('#private-review-scope').selectOption('');
+ await page.locator('#reader-filters').evaluate(e=>e.open=true);
  await page.locator('#private-review-language').selectOption('');
  assert.equal(await page.locator('#private-review-page option').count(),138);
  assert.equal(await page.locator('#reader-page-list button').count(),138);
