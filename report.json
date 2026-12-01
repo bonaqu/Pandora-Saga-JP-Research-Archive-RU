@@ -1,5 +1,5 @@
 {
-  "mode": "bootstrap",
+  "mode": "all_jp_sources",
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -27,104 +27,126 @@
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 59,
   "fanVisualPrioritized": 53,
-  "navigationPrioritized": 15,
+  "navigationPrioritized": 13,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 3196,
-  "queueAfter": 3425,
+  "queueBefore": 3425,
+  "queueAfter": 3493,
   "statusCounts": {
-    "accepted": 251,
-    "retry": 739,
+    "accepted": 261,
+    "retry": 735,
     "rejected-language": 7,
-    "unresolved": 32,
+    "unresolved": 38,
     "rejected-topic": 17,
-    "pending": 2379
+    "pending": 2435
   },
   "acceptedThisRun": {
-    "html": 5,
-    "image": 1
+    "html": 6,
+    "image": 3,
+    "css": 1
   },
-  "cleanPages": 5,
+  "cleanPages": 6,
   "verifiedScopes": 48,
   "cdxComplete": 17,
-  "cdxChecked": 121,
+  "cdxChecked": 126,
   "cleanup": [
     {
-      "site": "pandorasaga.com--3a38b18f",
+      "site": "ameblo.jp-ougonnoyoakedan--19569d0c",
       "status": "cleaned",
-      "pages": 3,
-      "files": 3,
-      "generation": "clean"
-    },
-    {
-      "site": "panfal.blog49.fc2.com--97109331",
-      "status": "cleaned",
-      "pages": 1,
+      "pages": 0,
       "files": 1,
       "generation": "clean"
     },
     {
-      "site": "perlpink.blog121.fc2.com--a1e19348",
+      "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 1,
-      "files": 2,
+      "pages": 6,
+      "files": 9,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://panfal.blog49.fc2.com/",
+      "url": "http://pandorasaga.com/beginner/beginner1_1.html",
       "format": "html",
-      "capture": "20090910085944",
-      "sha256": "322ab56542a88becf879d9963ea33fea43cdd9c0da03b8bd5a0f38ac297af680",
-      "bytes": 49475
+      "capture": "20130507130040",
+      "sha256": "fe858eb9534c10ef19d076426026644f88a515509f59ae69d7b1cc9f7e8903fa",
+      "bytes": 15710
     },
     {
-      "url": "http://perlpink.blog121.fc2.com/",
-      "format": "html",
-      "capture": "20090304231033",
-      "sha256": "23fabdf788cc0c36e6f2094dbc67a1197d87eb6b728dcb15a347231c0816e119",
-      "bytes": 81503
-    },
-    {
-      "url": "https://pandorasaga.com/support/support2_1.html",
-      "format": "html",
-      "capture": "20101127212248",
-      "sha256": "dc2c96843ef1b04c9b109dd20eead98855fdecde6c70fc76000bd3552dd0cfb8",
-      "bytes": 13371
-    },
-    {
-      "url": "https://pandorasaga.com/beginner/beginner3_4.html",
-      "format": "html",
-      "capture": "20101127221603",
-      "sha256": "b6ac2b70e8293659da8b08feb88376bab75fde9a0491c64ea416bf50a2f07aa9",
-      "bytes": 9763
-    },
-    {
-      "url": "http://blog-imgs-1.fc2.com/emoji/2007-06-27/123821.gif",
+      "url": "http://pandorasaga.com/img/index/new_bg.jpg",
       "format": "image",
-      "capture": "20100523132750",
-      "sha256": "3be171901d32e355bbc430936e23398adb81ed664dd73f912acca89770831688",
-      "bytes": 109
+      "capture": "20101127213354",
+      "sha256": "9aedd5c7bc1538f2f122e7c0f9de5eb04b71cdc3279c446203cbca6321336d0a",
+      "bytes": 99516
     },
     {
-      "url": "https://pandorasaga.com/community/community3_3a_001.html",
+      "url": "http://pandorasaga.com/top/diary.html",
       "format": "html",
-      "capture": "20101128022914",
-      "sha256": "cf104d8d8c8579adfb0a64c1804ad0f029605ae03bf2804490dc3695b3fcf34a",
-      "bytes": 10959
+      "capture": "20101127131230",
+      "sha256": "76b6c871dccad4898683e92b56a71c2558d89d9032be8e649497d4dfc26ca4f3",
+      "bytes": 31245
+    },
+    {
+      "url": "http://stat100.ameba.jp/p_skin/cmn/css/comment.css",
+      "format": "css",
+      "capture": "20100412223102",
+      "sha256": "a4aab7a1002652c85b1fc5f61e725f8b01f0d89e84af62e2519837c617b0f06a",
+      "bytes": 1108
+    },
+    {
+      "url": "http://pandorasaga.com/community/screen_shot_list.action?page=6",
+      "format": "html",
+      "capture": "20101127195402",
+      "sha256": "ca7a93fa38bcaf578c933d2a6e0cdf998e6c68ebf9f78755d300e7fde514860d",
+      "bytes": 13748
+    },
+    {
+      "url": "https://pandorasaga.com/img/diary/bg_diary_05t.jpg",
+      "format": "image",
+      "capture": "20101127131635",
+      "sha256": "921cb75928978e54f41b8a88d480a36ac506995b45f9b0568e42f3ef1e9a82a2",
+      "bytes": 56118
+    },
+    {
+      "url": "http://pandorasaga.com/community/community3_4.html",
+      "format": "html",
+      "capture": "20101128041623",
+      "sha256": "acdc995b7de7d5c91f410b2440c50018b3889f23b4897c76584c28dcbf9959d7",
+      "bytes": 7516
+    },
+    {
+      "url": "http://pandorasaga.com/comingsoon.action",
+      "format": "html",
+      "capture": "20090505232242",
+      "sha256": "adfc07e5282484af0af2f53b46bd9c871ef144090cb620f7164cd1c9b300b520",
+      "bytes": 5915
+    },
+    {
+      "url": "https://pandorasaga.com/img/community/wallpaper/01_2_1024x768.jpg",
+      "format": "image",
+      "capture": "20110602163516",
+      "sha256": "28430096f7ff5687201f7969ce0c9d46c3a517e44ce0a5e4e0bf3b1504928531",
+      "bytes": 153017
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata5_1.html",
+      "format": "html",
+      "capture": "20101128010448",
+      "sha256": "0c81ffccd91aedc8bc06c17af6ab48925442291128d4add020c729a5a1507d8e",
+      "bytes": 15543
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "46719836609",
+  "sealedRun": "46773773007",
   "sealedParts": 1,
-  "sealedBytes": 102357,
+  "sealedBytes": 654186,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "c01134628c50de44d4b5e0b34242891fcfaeb3388f83863707057b9a02758766"
+  "stateSha256": "798e0b10bfe74f3718865ee7629db80586fd0c2770cd4488d9e9380a00911a0b"
 }
