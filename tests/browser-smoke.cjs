@@ -231,18 +231,18 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    IDBFactory.prototype.open=function(name,...args){
      const req=original.call(this,name,...args);
      if(name==='pandora-private-review-v1'){
-       document.documentElement.dataset.legacyRestoreRequested='true';
-       Object.defineProperty(req,'onsuccess',{configurable:true,set(fn){descriptor.set.call(req,event=>setTimeout(()=>fn.call(req,event),1200));},get(){return descriptor.get.call(req);}});
+       Object.defineProperty(req,'onsuccess',{configurable:true,set(fn){descriptor.set.call(req,event=>{window.__releaseLegacyRestore=()=>fn.call(req,event);});},get(){return descriptor.get.call(req);}});
      }
      return req;
    };
  });
- await page.goto(base+'/private-review.html#site='+ '1'.repeat(24));
- await page.waitForFunction(()=>document.documentElement.dataset.legacyRestoreRequested==='true');
  const wrongKey=generateKeyPairSync('rsa',{modulusLength:3072}).privateKey.export({type:'pkcs8',format:'pem'});
+ await page.goto(base+'/private-review.html?race=1#site='+ '1'.repeat(24));
+ await page.waitForFunction(()=>typeof window.__releaseLegacyRestore==='function');
  await page.locator('#reader-cloud-key').setInputFiles({name:'wrong.pem',mimeType:'application/x-pem-file',buffer:Buffer.from(wrongKey)});
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Ключ не подходит'));
  assert.equal(cloudRequests,1,'wrong key must fetch only the manifest');
+ await page.evaluate(()=>window.__releaseLegacyRestore());
  await page.waitForFunction(()=>!document.getElementById('private-review-restore').disabled);
  assert.equal(await page.locator('#private-review-controls').isVisible(),false,'stale restore must not replace explicit key selection');
  await page.locator('#reader-cloud-key').setInputFiles({name:'reader.pem',mimeType:'application/x-pem-file',buffer:Buffer.from(active.pem)});
