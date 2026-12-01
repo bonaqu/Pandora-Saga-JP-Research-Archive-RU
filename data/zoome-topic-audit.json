@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "scope": "www.zoome.jp/",
+  "retainedSource": "http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga",
+  "retainedSourceSha256": "9aa3f361e197d678f1c1dbb7526083dc378f3e2c32a829cdba7f7f463c5ff43d",
+  "reviewedUnrelated": [
+    {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23",
+      "sha256": "a0bde3b32c38103a11f07450059d3862aeee00a938f343b571b46f746fd819d0",
+      "reason": "Общая категория 癒し; нет содержимого Pandora Saga"
+    },
+    {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23&tag_id=897&order=1",
+      "sha256": "71d4a582959d46371f9d13807f40d1d0446217e3567150901f1fbccab219c2f0",
+      "reason": "Категория 癒し, тег テスト; нет содержимого Pandora Saga"
+    },
+    {
+      "url": "http://www.zoome.jp/theme_tag_combine_list?theme_l_id=23&tag_id=846&order=1",
+      "sha256": "1562f29db9b24b27b429a63c35d4f14ad718a762d6d4a5ca6bada6869ce197c3",
+      "reason": "Общее сообщение о закрытии видеосервиса; нет содержимого Pandora Saga"
+    }
+  ],
+  "retainedAssetUrls": [
+    "http://www.zoome.jp/css/style_common.css",
+    "http://www.zoome.jp/css/zoome.css",
+    "http://www.zoome.jp/img/materials/icon_mypage.gif",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=138947&id2=1&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=176018&id2=10&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=1&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=23&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=34&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=39&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=42&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=197040&id2=43&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=11&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=12&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=15&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=4&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=223988&id2=5&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=227293&id2=5&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=227293&id2=6&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=227293&id2=7&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=227380&id2=2&t=t2_1",
+    "http://www.zoome.jp/mcthumb?service=diary&id1=227380&id2=3&t=t2_1"
+  ],
+  "retainedVideoUrls": [
+    "http://zoome.jp/1sam1/diary/5",
+    "http://zoome.jp/1sam1/diary/6",
+    "http://zoome.jp/1sam1/diary/7",
+    "http://zoome.jp/archne/diary/10",
+    "http://zoome.jp/babelun/diary/1",
+    "http://zoome.jp/babelun/diary/23",
+    "http://zoome.jp/babelun/diary/34",
+    "http://zoome.jp/babelun/diary/39",
+    "http://zoome.jp/babelun/diary/42",
+    "http://zoome.jp/babelun/diary/43",
+    "http://zoome.jp/bennie/diary/2",
+    "http://zoome.jp/bennie/diary/3",
+    "http://zoome.jp/d-zoome/diary/1",
+    "http://zoome.jp/youspandora/diary/11",
+    "http://zoome.jp/youspandora/diary/12",
+    "http://zoome.jp/youspandora/diary/15",
+    "http://zoome.jp/youspandora/diary/4",
+    "http://zoome.jp/youspandora/diary/5"
+  ]
+}
