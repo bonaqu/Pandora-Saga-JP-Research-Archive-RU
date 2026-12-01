@@ -101,7 +101,11 @@ def build_library(rows,evidence,put,page,esc,root,out,attribution,ready):
             directory+='<a class="reader-directory-page" href="private-review.html#page='+esc(r['id'])+'" data-search="'+esc(title+' '+r['title']+' '+names[r['scope']]+' '+r['scope']+' '+route+' '+category)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(names[r['scope']]+(' · '+category if category else ''))+'</small></span><span class="reader-directory-page-meta">'+esc(lang+' · '+date+(' · Ограниченный снимок' if r['limited'] else ''))+'</span></a>'
         directory+='</div></section>'
     directory+='</div><p id="reader-directory-empty" hidden>Ничего не найдено. Измените поиск или категорию.</p></section>'
-    body=directory+body
+    site_count=sum(len(items) for _,items in saved_groups)
+    page_count=len(saved_catalog['pages'])
+    ru_count=sum(r['status']=='translated' for r in saved_catalog['pages'])
+    hero='<section class="library-hero"><div><p class="library-kicker">ЯПОНСКИЙ АРХИВ · РУССКИЕ РЕДАКЦИИ</p><h2>История Pandora Saga</h2><p>Оригинальные сохранённые сайты, гайды и новости. Выберите сайт или отдельную страницу; после подключения ключа архив открывается в браузере.</p><a class="read-primary" href="private-review.html">Открыть архив</a></div><div class="library-stats"><div><strong>'+str(site_count)+'</strong><span>сайтов и областей</span></div><div><strong>'+str(page_count)+'</strong><span>сохранённых HTML</span></div><div><strong>'+str(ru_count)+'</strong><span>русских редакций</span></div></div></section>'
+    body=hero+directory+body
     body+='<section class="reader-public-editions"><h2>Страницы без ключа</h2>'+''.join(published)+'</section><p class="meta"><a href="portal-preview/index.html">Макет официального портала</a> — отдельная техническая реконструкция, не готовый перевод.</p>'
     home=page('Русские сайты Pandora Saga',body)
     put('library.html',home);put('index.html',home)

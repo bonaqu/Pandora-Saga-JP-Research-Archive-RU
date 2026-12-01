@@ -287,19 +287,31 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#reader-favorite').click();assert.equal(await page.locator('#reader-favorite').getAttribute('aria-pressed'),'true');
  await page.locator('#reader-favorites-only').check();assert.equal(await page.locator('#reader-page-list button').count(),1);
  await page.locator('#reader-favorites-only').uncheck();assert.equal(await page.locator('#reader-page-list button').count(),138);
+ await page.locator('#reader-display-menu summary').click();
  await page.locator('#reader-zoom').selectOption('125');assert.equal(await privateFrame.locator('html').evaluate(e=>e.style.zoom),'1.25');
  await page.locator('#reader-zoom').selectOption('100');
  await page.locator('#reader-reading-style').check();assert.equal(await privateFrame.locator('html').getAttribute('data-reader-readable'),'true');
  await page.locator('#reader-reading-style').uncheck();assert.equal(await privateFrame.locator('html').getAttribute('data-reader-readable'),null);
+ await page.locator('#reader-sidebar-width').fill('360');assert.equal(await page.locator('#reader-workspace').evaluate(e=>e.style.getPropertyValue('--reader-sidebar-width')),'360px');
+ await page.locator('#reader-display-menu summary').click();
  await page.locator('#private-review-search').fill('Fixture 137');assert.equal(await page.locator('#reader-page-list button').count(),1);
  await page.locator('#reader-clear-filters').click();assert.equal(await page.locator('#reader-page-list button').count(),138);
  await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),true);
- await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));await page.setViewportSize({width:1366,height:768});
+ const screenshotDir=process.env.READER_VISUAL_DIR;
+ const bounds=await page.locator('#private-review-frame').boundingBox();assert(bounds.y+bounds.height<=768+2,'reading frame must fit viewport');assert(bounds.height>350);
+ if(screenshotDir){await fs.mkdir(screenshotDir,{recursive:true});await page.screenshot({path:path.join(screenshotDir,'reader-desktop-fixture.png')});}
+ await page.locator('#reader-sidebar-toggle').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);await page.locator('#reader-sidebar-toggle').click();
+ await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));assert.equal(await page.locator('#reader-page-list').isVisible(),false);
+ const mobileBounds=await page.locator('#private-review-frame').boundingBox();assert(mobileBounds.y+mobileBounds.height<=846);assert(mobileBounds.height>350);
+ if(screenshotDir)await page.screenshot({path:path.join(screenshotDir,'reader-mobile-fixture.png')});
+ await page.locator('#reader-sidebar-toggle').click();assert(await page.locator('#reader-page-list').isVisible());await page.locator('#reader-page-list button').filter({hasText:'Fixture 138'}).click();await privateFrame.getByText('Fixture 138',{exact:true}).waitFor();assert.equal(await page.locator('#reader-page-list').isVisible(),false);
+ await page.setViewportSize({width:1366,height:768});
  await page.locator('#reader-settings-summary').click();await page.locator('#reader-cloud-forget').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Ключ удалён'));
  assert.equal(await page.evaluate(()=>localStorage.getItem('pandora-reader-preferences-v1')),null);
  cloudHttp=null;
  await page.goto(base+'/index.html');
+ if(process.env.READER_VISUAL_DIR){await page.screenshot({path:path.join(process.env.READER_VISUAL_DIR,'library-desktop.png')});await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(process.env.READER_VISUAL_DIR,'library-mobile.png')});await page.setViewportSize({width:1366,height:768});}
  await page.locator('footer a[href="queue.html"]').click();
  await page.locator('#research-tools summary').click();assert.equal(await page.locator('#research-tools a[href="catalog.html"]:visible').count(),1);
  await page.goto(base+'/queue.html');const total=await page.locator('.site-tile').count();assert(total>100);
