@@ -82,7 +82,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#reader-outline summary').click();assert.equal(await page.locator('#reader-outline-list button').first().textContent(),'Русский текст');
  await page.locator('#reader-outline-list button').first().click();await page.locator('#reader-outline summary').click();
  await page.locator('#reader-gallery-open').click();assert.equal(await page.locator('#reader-gallery-list button').count(),1);
- await page.locator('#reader-gallery-list button').first().click();assert(await page.locator('#reader-image-dialog').isVisible());
+ await page.locator('#reader-gallery-list button').first().click();assert(await page.locator('#reader-image-dialog').isVisible());assert.equal(await page.locator('#reader-image-counter').textContent(),'1 / 1');assert(await page.locator('#reader-image-prev').isDisabled());assert(await page.locator('#reader-image-next').isDisabled());
  assert((await page.locator('#reader-image-full').getAttribute('src')).startsWith('blob:'));
  await page.locator('#reader-image-close').click();await page.locator('#reader-gallery-close').click();
  assert((await privateFrame.locator('body').getAttribute('background')).startsWith('blob:'));
@@ -93,10 +93,12 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await privateFrame.locator('#responsive').evaluate(e=>e.decode());
  await privateFrame.locator('#top-link').click();assert(!(await page.locator('#private-review-details').textContent()).includes('Якорь отсутствует'));
  assert.equal(await privateFrame.locator('script,iframe,meta[http-equiv="refresh"]').count(),0);
- await privateFrame.locator('#next').click();await privateFrame.locator('#target').waitFor();
+ await privateFrame.locator('#next').evaluate(e=>{e.ownerDocument.body.style.minHeight='2500px';e.ownerDocument.scrollingElement.scrollTop=400;});
+ await privateFrame.locator('#next').evaluate(e=>e.click());await privateFrame.locator('#target').waitFor();
  assert.equal(await page.locator('#private-review-page').inputValue(),p2);
  await page.locator('#private-review-back').click();await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page').inputValue(),p1);
+ await page.waitForFunction(()=>document.getElementById('private-review-frame').contentDocument.scrollingElement.scrollTop===400);
  await page.locator('#private-review-forward').click();await privateFrame.locator('#target').waitFor();
  assert.equal(await page.locator('#private-review-page').inputValue(),p2);
  await privateFrame.locator('#back').click();await privateFrame.locator('#one').waitFor();
