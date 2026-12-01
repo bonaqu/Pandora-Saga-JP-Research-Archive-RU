@@ -73,6 +73,14 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await privateFrame.locator('#image').evaluate(e=>e.naturalWidth),1);
  assert.equal(await privateFrame.locator('#external').getAttribute('href'),null);
  assert.equal(await privateFrame.locator('#external-image').getAttribute('src'),null);
+ assert.equal(await privateFrame.locator('#external').getAttribute('data-reader-unavailable'),'true');
+ await privateFrame.locator('#external').click();assert((await page.locator('#reader-page-notice').textContent()).includes('не ведёт'));
+ await page.locator('#reader-outline summary').click();assert.equal(await page.locator('#reader-outline-list button').first().textContent(),'Русский текст');
+ await page.locator('#reader-outline-list button').first().click();await page.locator('#reader-outline summary').click();
+ await page.locator('#reader-gallery-open').click();assert.equal(await page.locator('#reader-gallery-list button').count(),1);
+ await page.locator('#reader-gallery-list button').first().click();assert(await page.locator('#reader-image-dialog').isVisible());
+ assert((await page.locator('#reader-image-full').getAttribute('src')).startsWith('blob:'));
+ await page.locator('#reader-image-close').click();await page.locator('#reader-gallery-close').click();
  assert((await privateFrame.locator('body').getAttribute('background')).startsWith('blob:'));
  assert((await privateFrame.locator('#legacy-bg').getAttribute('background')).startsWith('blob:'));
  assert.equal(await privateFrame.locator('#external-bg').getAttribute('background'),null);
