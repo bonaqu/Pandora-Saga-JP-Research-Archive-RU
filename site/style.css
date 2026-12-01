@@ -49,3 +49,5 @@ body.archive-focus main>h1,body.archive-focus .archive-intro,body.archive-focus 
 body.archive-focus #private-review-frame{height:calc(100vh - 160px);min-height:320px}
 
 body.archive-focus .archive-setup{display:none}
+
+.reader-cloud-panel{padding:14px;border:1px solid #718197;border-radius:8px;margin:12px 0}.reader-cloud-panel h2{margin-top:0;font-size:1.1rem}.reader-cloud-panel input{display:block;max-width:100%;margin:8px 0}.reader-manual{margin:12px 0}.reader-manual summary{cursor:pointer;color:var(--accent)}

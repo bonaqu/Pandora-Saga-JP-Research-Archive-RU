@@ -134,7 +134,9 @@ const language=el('private-review-language'),prev=el('private-review-prev'),next
 const bodySearch=el('private-review-body-search'),versionStatus=el('private-review-version'),bookmark=el('private-review-bookmark'),bookmarkStatus=el('private-review-bookmark-status');
 const back=el('private-review-back'),forward=el('private-review-forward'),visualFilter=el('private-review-visual'),history=navigationHistory();
 const updateStatus=el('private-review-update-status'),autoSave=el('private-review-auto-save'),drop=el('private-review-drop'),focus=el('private-review-focus');
-let opening=false,reviewHash='';
+let opening=false,reviewHash='',cloudMode=false;
+const cloud=globalThis.PandoraReaderCloud,cloudInput=el('reader-cloud-key'),cloudRefresh=el('reader-cloud-refresh'),cloudForget=el('reader-cloud-forget'),cloudStatus=el('reader-cloud-status');
+let cloudKey=null,cloudBusy=false,cloudEpoch=0;
 let textIndex=new Map(),review=null,reviewBlob=null,reviewName='',blobs=new Map(),generation=0,current=null,viewGeneration=0,hasStored=false,storageBusy=false,storageAvailable=true;
 const TYPES={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',ico:'image/x-icon',svg:'image/svg+xml',css:'text/css',woff:'font/woff',woff2:'font/woff2'};
 const TAGS=new Set('a abbr address area article aside b big blockquote br button caption center cite code col colgroup dd del details div dl dt em fieldset figcaption figure font footer h1 h2 h3 h4 h5 h6 header hr i img input ins kbd label legend li link main map mark nav ol optgroup option p pre q rp rt ruby s samp section select small span strike strong style sub summary sup table tbody td textarea tfoot th thead time title tr tt u ul var wbr svg g path rect polygon circle ellipse line polyline text symbol use'.split(' '));
@@ -216,29 +218,29 @@ function searchText(p){
 function renderList(preferred=current,render=true){if(!review)return false;const rows=visiblePages(review.pages.values(),search.value,scope.value,language.value,bodySearch.checked?searchText:null,visualFilter.value);select.replaceChildren();for(const p of rows){const o=document.createElement('option');o.value=p.path;o.textContent=(p.status==='translated'?'RU · ':'JP · ')+p.displayTitle;select.append(o);}const found=rows.some(p=>p.path===preferred);if(found)select.value=preferred;else if(rows.length)select.value=rows[0].path;status.textContent=`${review.pages.size} HTML · ${[...review.pages.values()].filter(p=>p.status==='translated').length} русских редакций · найдено ${rows.length}`;syncNav();if(!rows.length){frame.hidden=true;bookmark.hidden=true;bookmark.removeAttribute('href');details.textContent='Нет страниц по фильтру';}else if(render&&(current!==select.value||frame.hidden))show(select.value);return found;}
 function navigate(path,fragment='',record=true){if(!renderList(path,false)){scope.value='';search.value='';language.value='';visualFilter.value='';renderList(path,false);}show(path,fragment,record);}
 function moveHistory(delta){const entry=history.move(delta);if(entry)navigate(entry.path,entry.fragment,false);}
-function openBookmark(){const hash=location.hash,site=hash.startsWith('#site=');if(!site&&!hash.startsWith('#page=')){bookmarkStatus.textContent='';return false;}if(!/^#(?:page|site)=[a-f0-9]{24}$/.test(hash)){bookmarkStatus.textContent='Некорректная ссылка на архивную страницу.';return false;}if(!review){bookmarkStatus.textContent=site?'Выбран сайт. Откройте актуальный ZIP один раз и сохраните его на устройстве: нужная русская страница появится автоматически.':'Выбрана архивная страница. Откройте актуальный ZIP: нужная страница появится автоматически.';return false;}const path=bookmarkTarget(review.pages,hash);if(!path||(site&&review.pages.get(path).status!=='translated')){bookmarkStatus.textContent='Русская страница из ссылки отсутствует в этом ZIP или ссылка неоднозначна. Откройте актуальную сборку.';return false;}if(site){scope.value=review.pages.get(path).scope;search.value='';language.value='ru';visualFilter.value='';bodySearch.checked=false;}navigate(path);bookmarkStatus.textContent=site?'Сайт открыт из локального архива.':'Открыта страница из закладки.';return true;}
-function syncStorage(){const busy=opening||storageBusy;save.disabled=busy||!storageAvailable||!reviewBlob;restoreSaved.disabled=busy||!storageAvailable||!hasStored;forget.disabled=busy||!storageAvailable||!hasStored;autoSave.disabled=busy||!storageAvailable||!reviewBlob;save.textContent=hasStored?'Обновить сохранённую копию':'Сохранить на устройстве (для открытия из меню)';}
+function openBookmark(){const hash=location.hash,site=hash.startsWith('#site=');if(!site&&!hash.startsWith('#page=')){bookmarkStatus.textContent='';return false;}if(!/^#(?:page|site)=[a-f0-9]{24}$/.test(hash)){bookmarkStatus.textContent='Некорректная ссылка на архивную страницу.';return false;}if(!review){bookmarkStatus.textContent=cloudKey?'Выбрана страница. Открываю личный архив из GitHub…':site?'Выбран сайт. Подключите личный ключ один раз: нужная русская страница откроется автоматически.':'Выбрана архивная страница. Подключите личный ключ или откройте ZIP в резервном режиме.';return false;}const path=bookmarkTarget(review.pages,hash);if(!path||(site&&review.pages.get(path).status!=='translated')){bookmarkStatus.textContent='Русская страница из ссылки отсутствует в этом ZIP или ссылка неоднозначна. Откройте актуальную сборку.';return false;}if(site){scope.value=review.pages.get(path).scope;search.value='';language.value='ru';visualFilter.value='';bodySearch.checked=false;}navigate(path);bookmarkStatus.textContent=site?(cloudMode?'Сайт открыт из GitHub и расшифрован на устройстве.':'Сайт открыт из локального архива.'):'Открыта страница из закладки.';return true;}
+function syncStorage(){const busy=opening||storageBusy;save.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;restoreSaved.disabled=busy||!storageAvailable||!hasStored;forget.disabled=busy||!storageAvailable||!hasStored;autoSave.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;save.textContent=hasStored?'Обновить сохранённую копию':'Сохранить на устройстве (для открытия из меню)';}
 function setFocus(on){document.body.classList.toggle('archive-focus',on);focus.setAttribute('aria-pressed',String(on));focus.textContent=on?'Выйти из режима чтения':'Режим чтения';}
-function resetView(){opening=false;reviewHash='';setFocus(false);updateStatus.textContent='';history.clear();syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;frame.srcdoc='';frame.hidden=true;controls.hidden=true;details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
+function resetView(){opening=false;reviewHash='';cloudMode=false;++cloudEpoch;setFocus(false);updateStatus.textContent='';history.clear();syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;frame.srcdoc='';frame.hidden=true;controls.hidden=true;details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
 async function saveCurrent(){
   if(!reviewBlob)return false;const blob=reviewBlob,name=reviewName,automatic=autoSave.checked;
   await archiveCache('put',{version:1,blob,name,automatic});hasStored=true;
   storageStatus.textContent='Копия сохранена в этом браузере и будет открываться при следующем посещении. Удалите её на общем устройстве.';return true;
 }
-async function openBlob(blob,name,fromCache=false){
+async function openBlob(blob,name,fromCache=false,fromCloud=false){
   const token=++generation;opening=true;syncStorage();updateStatus.textContent='Проверяю ZIP и контрольные суммы…';
   try{
     if(!(blob instanceof Blob)||blob.size>LIMIT.zip)fail('Неверный ZIP или размер больше 64 МБ');
     const bytes=await blob.arrayBuffer(),hash=await sha256(bytes);
     if(token!==generation)return false;
-    if(review&&hash===reviewHash){updateStatus.textContent='Этот ZIP уже открыт.';return true;}
+    if(review&&hash===reviewHash){cloudMode=fromCloud;updateStatus.textContent='Этот ZIP уже открыт.';return true;}
     const opened=await openReview(bytes);
     for(const p of opened.pages.values())p.displayTitle=archiveTitle(p,opened);
     if(token!==generation)return false;
     const old=current,previousScope=scope.value,previousSearch=search.value,previousLanguage=language.value,previousVisual=visualFilter.value,previousBody=bodySearch.checked,hadReview=!!review;
     const match=archiveVersion(hash,versionStatus.dataset.baseline,versionStatus.dataset.extended);
     ++viewGeneration;frame.onload=null;frame.srcdoc='';frame.hidden=true;clearBlobs();textIndex.clear();history.clear();current=null;
-    review=opened;reviewBlob=blob;reviewHash=hash;reviewName=String(name||'archive.zip').slice(0,240);
+    review=opened;reviewBlob=blob;reviewHash=hash;cloudMode=fromCloud;reviewName=String(name||'archive.zip').slice(0,240);
     versionStatus.textContent=(match==='current-extended'?'Актуальная расширенная сборка (SHA-256 совпал).':match==='current-baseline'?'Актуальная базовая сборка (SHA-256 совпал).':'Другая версия ZIP: не совпадает с текущей сборкой сайта. Архив прошёл собственные проверки.')+' '+reviewName;
     scope.replaceChildren(new Option('Все сайты',''));for(const name of [...new Set([...review.pages.values()].map(p=>p.scope))].sort())scope.add(new Option(name,name));
     scope.value=hadReview&&[...scope.options].some(o=>o.value===previousScope)?previousScope:'';
@@ -249,20 +251,64 @@ async function openBlob(blob,name,fromCache=false){
     else if(target){renderList(target,false);openBookmark();updateStatus.textContent='Архив открыт.';}
     else{renderList();openBookmark();updateStatus.textContent=hadReview?'Архив обновлён. Предыдущая страница отсутствует в новой копии.':'Архив открыт.';}
     if(fromCache)storageStatus.textContent='Открыта сохранённая копия с этого устройства.';
-    else if(hasStored&&autoSave.checked&&storageAvailable){try{await saveCurrent();if(token===generation)updateStatus.textContent+=' Сохранённая копия обновлена.';}catch(e){if(token===generation)storageError(e);}}
+    else if(!fromCloud&&hasStored&&autoSave.checked&&storageAvailable){try{await saveCurrent();if(token===generation)updateStatus.textContent+=' Сохранённая копия обновлена.';}catch(e){if(token===generation)storageError(e);}}
     return true;
   }catch(e){if(token===generation){updateStatus.textContent='Не удалось открыть: '+e.message+(review?' Текущая копия не изменена.':'');if(!review)status.textContent='Выберите корректный ZIP приватного обзора';}return false;}
   finally{if(token===generation){opening=false;syncStorage();}}
 }
 function storageError(e){storageStatus.textContent='Локальное хранилище: '+(e?.message||'операция не выполнена')+'. ZIP можно открыть обычным способом.';}
-async function loadStored(auto=false){if(storageBusy)return;storageBusy=true;syncStorage();const token=generation;try{const record=await archiveCache('get');hasStored=!!record;if(!record){storageStatus.textContent='Сохранённой копии на устройстве нет.';return;}if(record.version!==1||!(record.blob instanceof Blob)){storageStatus.textContent='Сохранённая копия повреждена. Удалите её или замените новым ZIP.';return;}if(token!==generation)return;autoSave.checked=record.automatic===true;await openBlob(record.blob,record.name,true);}catch(e){storageError(e);if(auto)storageAvailable=false;}finally{storageBusy=false;syncStorage();}}
-file.addEventListener('change',()=>{if(file.files.length){const selected=file.files[0];file.value='';openBlob(selected,selected.name);}});
+async function loadStored(auto=false){if(storageBusy)return;storageBusy=true;syncStorage();const token=generation;try{const record=await archiveCache('get');hasStored=!!record;if(!record){storageStatus.textContent='Сохранённой копии на устройстве нет.';return;}if(record.version!==1||!(record.blob instanceof Blob)){storageStatus.textContent='Сохранённая копия повреждена. Удалите её или замените новым ZIP.';return;}if(token!==generation)return;autoSave.checked=record.automatic===true;document.querySelector('.reader-manual').open=true;await openBlob(record.blob,record.name,true);}catch(e){storageError(e);if(auto)storageAvailable=false;}finally{storageBusy=false;syncStorage();}}
+
+function syncCloud(){cloudInput.disabled=cloudBusy||!cloud;cloudRefresh.disabled=cloudBusy||!cloudKey;cloudForget.disabled=cloudBusy||!cloudKey;}
+async function loadCloud(key,remember=false){
+  if(cloudBusy||!cloud)return false;
+  const epoch=++cloudEpoch,token=generation;cloudBusy=true;syncCloud();
+  cloudStatus.textContent='Получаю зашифрованный архив из GitHub…';
+  try{
+    const result=await cloud.download(key,(done,total)=>{if(epoch===cloudEpoch)cloudStatus.textContent='Загружаю и проверяю части: '+done+' / '+total;},remember?'':reviewHash);
+    if(epoch!==cloudEpoch||token!==generation)return false;
+    if(!result.unchanged){
+      cloudStatus.textContent='Архив расшифрован, проверяю HTML…';
+      if(!await openBlob(result.blob,result.manifest.filename,false,true))throw Error('Архив не прошёл проверку HTML');
+      if(epoch!==cloudEpoch)return false;
+    }
+    cloudKey=key;
+    let storageWarning='';
+    if(remember){try{await cloud.keyStore('put',key);}catch{storageWarning=' Ключ не удалось сохранить: при следующем посещении подключите его снова.';}}
+    if(epoch!==cloudEpoch)return false;
+    cloudStatus.textContent='Подключено к GitHub: '+result.manifest.translated+' / '+result.manifest.pages+' русских HTML. '+(result.unchanged?'Уже открыта актуальная версия.':'Сборка открыта и проверена.')+storageWarning;
+    if(archiveVersion(result.manifest.zipSha256,versionStatus.dataset.baseline,versionStatus.dataset.extended)==='other')cloudStatus.textContent+=' Каталог сайта новее доступной сборки; часть новых страниц может отсутствовать.';
+    return true;
+  }catch(e){if(epoch===cloudEpoch)cloudStatus.textContent='Не удалось открыть из GitHub: '+(e?.message||'ошибка загрузки')+(review?' Текущая копия сохранена.':'');return false;}
+  finally{cloudBusy=false;syncCloud();}
+}
+async function initCloud(){
+  syncCloud();
+  if(!cloud||!globalThis.crypto?.subtle){cloudStatus.textContent='Автоматическое открытие недоступно в этом браузере. Используйте резервный ZIP.';await loadStored(true);return;}
+  const token=generation;
+  try{const key=await cloud.keyStore('get');if(token!==generation)return;if(key){cloudKey=key;syncCloud();if(await loadCloud(key))return;}else cloudStatus.textContent='Подключите личный ключ один раз. После этого архив будет загружаться автоматически.';}
+  catch(e){cloudStatus.textContent='Хранилище ключа недоступно. Можно открыть архив вручную.';}
+  if(token===generation&&!review)await loadStored(true);
+}
+cloudInput.addEventListener('change',async()=>{
+  const selected=cloudInput.files[0];cloudInput.value='';if(!selected||cloudBusy)return;
+  try{if(selected.size>8192)throw Error('Выберите файл .pem, а не ZIP');const key=await cloud.importKey(await selected.text());await loadCloud(key,true);}
+  catch(e){cloudStatus.textContent='Не удалось подключить ключ: '+(e?.message||'неверный файл');}
+});
+cloudRefresh.addEventListener('click',()=>{if(cloudKey)loadCloud(cloudKey);});
+cloudForget.addEventListener('click',async()=>{
+  if(cloudBusy)return;cloudBusy=true;syncCloud();
+  try{await cloud.keyStore('delete');cloudKey=null;if(cloudMode)resetView();cloudStatus.textContent='Ключ удалён с этого устройства. Личный архив закрыт.';}
+  catch(e){cloudStatus.textContent='Не удалось удалить ключ: '+(e?.message||'ошибка хранилища');}
+  finally{cloudBusy=false;syncCloud();}
+});
+file.addEventListener('change',()=>{if(file.files.length){++cloudEpoch;const selected=file.files[0];file.value='';openBlob(selected,selected.name);}});
 for(const type of ['dragenter','dragover'])drop.addEventListener(type,e=>{if(e.dataTransfer?.types.includes('Files')){e.preventDefault();drop.classList.add('is-dragging');e.dataTransfer.dropEffect='copy';}});
-drop.addEventListener('dragleave',()=>drop.classList.remove('is-dragging'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('is-dragging');const files=e.dataTransfer?.files;if(files?.length===1)openBlob(files[0],files[0].name);else updateStatus.textContent='Выберите один архив ZIP.';});
+drop.addEventListener('dragleave',()=>drop.classList.remove('is-dragging'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('is-dragging');const files=e.dataTransfer?.files;if(files?.length===1){++cloudEpoch;openBlob(files[0],files[0].name);}else updateStatus.textContent='Выберите один архив ZIP.';});
 focus.addEventListener('click',()=>setFocus(focus.getAttribute('aria-pressed')!=='true'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focus.getAttribute('aria-pressed')==='true')setFocus(false);});
-save.addEventListener('click',async()=>{if(opening||storageBusy||!reviewBlob)return;storageBusy=true;syncStorage();try{await saveCurrent();}catch(e){storageError(e);}finally{storageBusy=false;syncStorage();}});
+save.addEventListener('click',async()=>{if(opening||storageBusy||!reviewBlob||cloudMode)return;storageBusy=true;syncStorage();try{await saveCurrent();}catch(e){storageError(e);}finally{storageBusy=false;syncStorage();}});
 restoreSaved.addEventListener('click',()=>loadStored());forget.addEventListener('click',async()=>{if(storageBusy)return;storageBusy=true;syncStorage();try{await archiveCache('delete');hasStored=false;autoSave.checked=false;storageStatus.textContent='Сохранённая копия удалена. Текущий просмотр можно закрыть отдельно.';}catch(e){storageError(e);}finally{storageBusy=false;syncStorage();}});
 search.addEventListener('input',()=>renderList());bodySearch.addEventListener('change',()=>renderList());scope.addEventListener('change',()=>renderList());language.addEventListener('change',()=>renderList());visualFilter.addEventListener('change',()=>renderList());back.addEventListener('click',()=>moveHistory(-1));forward.addEventListener('click',()=>moveHistory(1));select.addEventListener('change',()=>show(select.value));prev.addEventListener('click',()=>{if(select.selectedIndex>0){select.selectedIndex--;show(select.value);}});next.addEventListener('click',()=>{if(select.selectedIndex<select.options.length-1){select.selectedIndex++;show(select.value);}});
-el('private-review-close').addEventListener('click',()=>{file.value='';resetView();});window.addEventListener('hashchange',openBookmark);document.addEventListener('click',e=>{const a=e.target.closest?.('#site-chooser a');if(a&&a.pathname===location.pathname&&a.hash===location.hash&&a.hash.startsWith('#site='))openBookmark();});bookmark.addEventListener('click',()=>{if(bookmark.hash===location.hash)openBookmark();});window.addEventListener('pagehide',clearBlobs);window.addEventListener('pageshow',e=>{if(e.persisted&&review&&current&&!frame.hidden)show(current,'',false);});syncStorage();openBookmark();loadStored(true);
+el('private-review-close').addEventListener('click',()=>{file.value='';resetView();});window.addEventListener('hashchange',openBookmark);document.addEventListener('click',e=>{const a=e.target.closest?.('#site-chooser a');if(a&&a.pathname===location.pathname&&a.hash===location.hash&&a.hash.startsWith('#site='))openBookmark();});bookmark.addEventListener('click',()=>{if(bookmark.hash===location.hash)openBookmark();});window.addEventListener('pagehide',clearBlobs);window.addEventListener('pageshow',e=>{if(e.persisted&&review&&current&&!frame.hidden)show(current,'',false);});syncStorage();openBookmark();initCloud();
 })();
