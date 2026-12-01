@@ -1,7 +1,7 @@
 {
   "version": 2,
   "status": "local-archive-catalog-only",
-  "reviewSha256": "129fbeedb04b667a6fb27aaf8d714b9eab5b79cc1d5f7f58042b17bed30eb27a",
+  "reviewSha256": "7956dc15a65689f172a15b435e4d44e77bc95f04a29d207c0acf3a059ef0a853",
   "pages": [
     {
       "id": "0c7c2937f38b3ae11a9652c1",
@@ -1110,7 +1110,7 @@
       "capture": "20101128043253",
       "status": "translated",
       "limited": false,
-      "placeholders": 5,
+      "placeholders": 4,
       "officialRoute": "http://pandorasaga.com/support/support1_4.html"
     },
     {
@@ -1182,6 +1182,26 @@
       "limited": false,
       "placeholders": 9,
       "officialRoute": "http://pandorasaga.com/top/information_detail.action?id=1075"
+    },
+    {
+      "id": "ddc1ed50e6d6dbe8bc51ae85",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101127224154",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 7,
+      "officialRoute": "https://pandorasaga.com/beginner/beginner5_1.html"
+    },
+    {
+      "id": "65e0800b079db8292dd1e2db",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101127234652",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 2,
+      "officialRoute": "https://pandorasaga.com/gamedata/gamedata1_3.html"
     },
     {
       "id": "5cf6ab69ab7239be6077d31a",
@@ -1301,6 +1321,26 @@
       "status": "translated",
       "limited": true,
       "placeholders": 6,
+      "officialRoute": ""
+    },
+    {
+      "id": "ef65b2bf51dfec8a7207a6ab",
+      "title": "【Тихая луна】 Заметки призрачной луны",
+      "scope": "tsukivoice.blog66.fc2.com/",
+      "capture": "20121116150618",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 10,
+      "officialRoute": ""
+    },
+    {
+      "id": "2adec1327513bb2981212982",
+      "title": "Pandora — Заметки Валькирии",
+      "scope": "walkure.seesaa.net/category/4442856-1.html",
+      "capture": "20100105132011",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 15,
       "officialRoute": ""
     },
     {
