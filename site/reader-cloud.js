@@ -33,7 +33,7 @@ async function importKey(pem){
 async function unwrap(m,key){
   let raw;
   try{raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},key,decode64(m.wrappedKey));}
-  catch{fail('Ключ не подходит к этой сборке. Выберите именно личный ключ просмотрщика, а не ключ облачного импорта.');}
+  catch{const e=new Error('Ключ не подходит к этой сборке. Выберите именно личный ключ просмотрщика, а не ключ облачного импорта.');e.code='KEY_MISMATCH';throw e;}
   try{return await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);}
   finally{new Uint8Array(raw).fill(0);}
 }

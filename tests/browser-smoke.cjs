@@ -245,10 +245,16 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.evaluate(()=>window.__releaseLegacyRestore());
  await page.waitForFunction(()=>!document.getElementById('private-review-restore').disabled);
  assert.equal(await page.locator('#private-review-controls').isVisible(),false,'stale restore must not replace explicit key selection');
+ offline=true;
  await page.locator('#reader-cloud-key').setInputFiles({name:'reader.pem',mimeType:'application/x-pem-file',buffer:Buffer.from(active.pem)});
+ await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('HTTP 503'));
+ assert.equal(await page.locator('#reader-cloud-refresh').isDisabled(),false,'pending key can retry after network failure');
+ await page.locator('#reader-cloud-diagnostics summary').click();
+ const diagnostic=await page.locator('#reader-cloud-diagnostic-text').inputValue();assert(diagnostic.includes('WebCrypto: да')&&diagnostic.includes('HTTP 503')&&!diagnostic.includes('BEGIN PRIVATE KEY'));
+ offline=false;await page.locator('#reader-cloud-refresh').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('136 / 138 русских HTML'));
  await privateFrame.locator('#one').waitFor();
- assert.equal(cloudRequests,24,'one wrong-key manifest and one manifest plus 22 verified parts');
+ assert.equal(cloudRequests,25,'wrong-key manifest, failed manifest, then retry with manifest plus 22 verified parts');
  await page.locator('#private-review-scope').selectOption('');
  await page.locator('#private-review-language').selectOption('');
  assert.equal(await page.locator('#private-review-page option').count(),138);
