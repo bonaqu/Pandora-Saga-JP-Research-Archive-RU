@@ -46,10 +46,12 @@ async function decrypt(m,cipher,key){
 async function boundedFetch(url,max,signal){
   const res=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal});
   if(!res.ok)fail('Облачный архив недоступен (HTTP '+res.status+')');
-  const length=res.headers.get('content-length');if(length!==null&&Number(length)>max)fail('Ответ превышает допустимый размер');
+  // Content-Length describes the encoded HTTP representation, not the decoded Fetch body.
+  // gzip/deflate framing can enlarge incompressible ciphertext. Cap decoded bytes instead.
+  const label=new URL(url).pathname.split('/').pop();
   if(!res.body)fail('Пустой ответ сервера');
   const r=res.body.getReader(),chunks=[];let total=0;
-  try{while(true){const {done,value}=await r.read();if(done)break;total+=value.length;if(total>max)fail('Ответ превышает допустимый размер');chunks.push(value);}}
+  try{while(true){const {done,value}=await r.read();if(done)break;total+=value.length;if(total>max)fail(label+': распакованный ответ превышает допустимый размер ('+total+' > '+max+' байт)');chunks.push(value);}}
   finally{await r.cancel().catch(()=>{});}
   const out=new Uint8Array(total);let off=0;for(const c of chunks){out.set(c,off);off+=c.length;}return out;
 }
@@ -62,8 +64,10 @@ async function download(key,progress=()=>{},currentHash=''){
     if(currentHash===m.zipSha256)return {manifest:m,unchanged:true};
     const cipher=new Uint8Array(m.ciphertextBytes);let offset=0;
     for(const [i,p] of m.parts.entries()){
-      const b=await boundedFetch(new URL(p.file,base),p.bytes,ctrl.signal);
-      if(b.byteLength!==p.bytes||await sha(b)!==p.sha256)fail('Повреждена часть '+(i+1)+' облачного архива');
+      const partUrl=new URL(p.file,base);partUrl.searchParams.set('v',m.ciphertextSha256);
+      const b=await boundedFetch(partUrl,p.bytes,ctrl.signal);
+      if(b.byteLength!==p.bytes)fail(p.file+': неверный размер ('+b.byteLength+' вместо '+p.bytes+' байт)');
+      if(await sha(b)!==p.sha256)fail(p.file+': контрольная сумма не совпадает');
       cipher.set(b,offset);offset+=b.length;progress(i+1,m.parts.length);
     }
     return {manifest:m,blob:new Blob([await decrypt(m,cipher,key)],{type:'application/zip'})};
@@ -82,7 +86,7 @@ async function keyStore(action,key){
     tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Операция отменена'));
   });}finally{db.close();}
 }
-const api={validate,importKey,decrypt,download,keyStore};
+const api={validate,importKey,decrypt,download,keyStore,boundedFetch};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else globalThis.PandoraReaderCloud=Object.freeze(api);
 })();

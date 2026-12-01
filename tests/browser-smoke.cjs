@@ -2,7 +2,9 @@ const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 (async()=>{
  const root=path.resolve('dist');
+ let cloudHttp=null;
  const server=http.createServer(async(req,res)=>{try{
+ if(cloudHttp&&new URL(req.url,'http://localhost').pathname.startsWith('/reader-release/')){cloudHttp(req,res);return;}
  const p=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(p!==root&&!p.startsWith(root+path.sep))throw Error('outside');
  const file=p===root?path.join(root,'index.html'):p;
  const ext=path.extname(file);res.setHeader('Content-Type',ext==='.html'?'text/html; charset=utf-8':ext==='.js'?'text/javascript':ext==='.css'?'text/css':'application/octet-stream');res.end(await fs.readFile(file))
@@ -25,7 +27,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const officialEntry=archiveMenu.locator('a').filter({hasText:'Официальный сайт Pandora Saga'});assert.equal(await officialEntry.count(),1);
  const menuCatalog=JSON.parse(await fs.readFile(path.join(root,'archive-catalog.json'),'utf8'));const officialHomes=menuCatalog.pages.filter(x=>x.scope==='pandorasaga.com/'&&x.status==='translated'&&!x.limited&&/^https?:\/\/pandorasaga\.com\/support\/support6_1\.html$/.test(x.officialRoute));
  const officialHref=await officialEntry.getAttribute('href');assert(officialHomes.some(x=>'private-review.html#site='+x.id===officialHref));assert((await officialEntry.textContent()).includes('вход: карта сайта'));
- await officialEntry.click();await page.waitForURL('**/private-review.html#site=*');assert((await page.locator('#private-review-bookmark-status').textContent()).includes('Подключите личный ключ один раз'));
+ await officialEntry.click();await page.waitForURL('**/private-review.html#site=*');await page.waitForFunction(label=>document.getElementById('private-review-bookmark-status')?.textContent.includes(label),"Подключите личный ключ один раз");
  await page.goto(base+'/index.html');
  await page.locator('main a[href="archive-catalog.html"]').click();
  const catalogTotal=await page.locator('.archive-catalog-entry').count();assert(catalogTotal>0);
@@ -42,7 +44,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert(/^private-review\.html#page=[a-f0-9]{24}$/.test(catalogLink));
  await page.locator('.archive-catalog-entry:visible a').first().click();
  assert(new URL(page.url()).hash.startsWith('#page='));
- assert((await page.locator('#private-review-bookmark-status').textContent()).includes('Подключите личный ключ'));
+ await page.waitForFunction(label=>document.getElementById('private-review-bookmark-status')?.textContent.includes(label),"Подключите личный ключ");
  await page.goto(base+'/private-review.html');
  await page.locator('.reader-manual summary').click();
  let unexpected=0;await page.route('https://untrusted.invalid/**',async route=>{unexpected++;await route.abort()});
@@ -149,14 +151,22 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const {encryptedFixture}=require('./reader-cloud-fixture.cjs');
  const cloudFixture=encryptedFixture(zip(fixture()));
  let active=cloudFixture,corrupt=false,cloudRequests=0;
- await page.route('**/reader-release/**',async route=>{
-   cloudRequests++;const name=new URL(route.request().url()).pathname.split('/').pop();
-   if(name==='manifest.json')return route.fulfill({contentType:'application/json',body:JSON.stringify(active.manifest)});
+ const {gzipSync}=require('node:zlib');
+ let oversize=false;
+ cloudHttp=(req,res)=>{
+   cloudRequests++;const name=new URL(req.url,'http://localhost').pathname.split('/').pop();
+   if(name==='manifest.json'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(active.manifest));return;}
    const i=active.manifest.parts.findIndex(p=>p.file===name);
-   if(i<0)return route.abort();
-   const bytes=Buffer.from(active.parts[i]);if(corrupt&&i===0)bytes[0]^=1;
-   return route.fulfill({contentType:'application/octet-stream',body:bytes});
- });
+   if(i<0){res.statusCode=404;res.end();return;}
+   let bytes=Buffer.from(active.parts[i]);if(corrupt&&i===0)bytes[0]^=1;
+   if(oversize&&i===0)bytes=Buffer.concat([bytes,Buffer.from([1])]);
+   const encoded=gzipSync(bytes);
+   assert(encoded.length>bytes.length,'fixture must reproduce gzip overhead on ciphertext');
+   res.setHeader('Content-Type','application/octet-stream');
+   res.setHeader('Content-Encoding','gzip');
+   res.setHeader('Content-Length',encoded.length);
+   res.end(encoded);
+ };
  await page.goto(base+'/private-review.html#site='+ '1'.repeat(24));
  await page.locator('#reader-cloud-key').setInputFiles({name:'reader.pem',mimeType:'application/x-pem-file',buffer:Buffer.from(cloudFixture.pem)});
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Подключено к GitHub'));
@@ -173,7 +183,10 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#reader-cloud-refresh').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Текущая копия сохранена'));
  await privateFrame.locator('#one').waitFor();
- corrupt=false;await page.locator('#reader-cloud-refresh').click();
+ corrupt=false;oversize=true;await page.locator('#reader-cloud-refresh').click();
+ await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('part-000.bin: распакованный ответ превышает допустимый размер'));
+ await privateFrame.locator('#one').waitFor();
+ oversize=false;await page.locator('#reader-cloud-refresh').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Сборка открыта и проверена'));
  await privateFrame.locator('#one').waitFor();
  await page.locator('#reader-cloud-forget').click();
@@ -182,7 +195,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.reload();await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Подключите личный ключ'));
  assert.equal(await page.locator('#private-review-controls').isVisible(),false);
  assert.equal(unexpected,0);
- await page.unroute('**/reader-release/**');
+ cloudHttp=null;
  await page.goto(base+'/index.html');
  await page.locator('footer a[href="queue.html"]').click();
  await page.locator('#research-tools summary').click();assert.equal(await page.locator('#research-tools a[href="catalog.html"]:visible').count(),1);

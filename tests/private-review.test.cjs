@@ -50,3 +50,16 @@ test('cloud release decrypts only with the correct nonextractable RSA key and au
  const bad=structuredClone(f.manifest);bad.parts[0].file='../secret.bin';assert.throws(()=>cloud.validate(bad));
  const wrong=encryptedFixture(clear);await assert.rejects(cloud.decrypt(f.manifest,f.cipher,await cloud.importKey(wrong.pem)),/Ключ не подходит/);
 });
+
+test('cloud fetch caps decoded response bytes rather than encoded HTTP Content-Length',async()=>{
+ const http=require('node:http'),{gzipSync}=require('node:zlib'),{randomBytes}=require('node:crypto');
+ const cloud=require('../site/reader-cloud.js'),raw=randomBytes(4096),encoded=gzipSync(raw);
+ assert(encoded.length>raw.length);
+ const server=http.createServer((req,res)=>{res.writeHead(200,{'Content-Encoding':'gzip','Content-Length':encoded.length});res.end(encoded);});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+  const url='http://127.0.0.1:'+server.address().port+'/part-000.bin';
+  assert.deepEqual(Buffer.from(await cloud.boundedFetch(url,raw.length)),raw);
+  await assert.rejects(cloud.boundedFetch(url,raw.length-1),/part-000.bin: распакованный ответ превышает/);
+ }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+});
