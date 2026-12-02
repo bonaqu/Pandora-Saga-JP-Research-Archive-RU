@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-02",
   "status": "private-preparation-metadata-only",
   "note": "Счётчики по проверенным отчётам V2–V7 и последующим облачным редакциям. Наличие переведённых текстовых узлов не подтверждает полную сохранность графики или право публичной публикации. Не складывать с публичным счётчиком без дедупликации. Новая пачка включает два адреса одного побайтово одинакового руководства; счётчик HTML учитывает редакции адресов, не уникальные тексты.",
   "groups": [
@@ -375,6 +375,18 @@
       "html": 4,
       "nodes": 476,
       "report": "raw-wayback-dump/editorial/batch-46569695600-four-pages/manifest.json"
+    },
+    {
+      "label": "Облачная редактура: три официальные страницы",
+      "html": 3,
+      "nodes": 161,
+      "report": "raw-wayback-dump/editorial/batch-46719836609-official-three/manifest.json"
+    },
+    {
+      "label": "Облачная редактура: шесть официальных страниц",
+      "html": 6,
+      "nodes": 361,
+      "report": "raw-wayback-dump/editorial/batch-46773773007-official-six/manifest.json"
     }
   ]
 }
