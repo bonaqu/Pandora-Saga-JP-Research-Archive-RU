@@ -442,7 +442,9 @@ function scrollFragment(doc,fragment){
   let id=fragment;try{id=decodeURIComponent(fragment)}catch{}
   const top=()=>{(doc.scrollingElement||doc.documentElement).scrollTop=0;return true;};
   if(!id)return top();
-  const target=doc.getElementById(id)||[...doc.getElementsByName(id)].find(e=>e.localName==='a');
+  let target=doc.getElementById(id)||[...doc.getElementsByName(id)].find(e=>e.localName==='a');
+  // Old official skill tables wrote name="#s301" but linked to #s301. Resolve only the unique exact literal name.
+  if(!target){const legacy=[...doc.getElementsByName('#'+id)].filter(e=>e.localName==='a');if(legacy.length===1)target=legacy[0];}
   if(target){target.scrollIntoView();return true;}
   return id.toLowerCase()==='top'?top():false;
 }

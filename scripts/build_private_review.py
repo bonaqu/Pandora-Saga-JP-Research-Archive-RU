@@ -161,7 +161,11 @@ def fragment_info(data,path):
     """Ordinary HTML fragment navigation; do not invent missing anchor IDs."""
     doc=BeautifulSoup(data,'html.parser')
     anchors={str(t['id']) for t in doc.find_all(id=True)}
-    anchors.update(str(t['name']) for t in doc.select('a[name]'))
+    named=[str(t['name']) for t in doc.select('a[name]')]
+    anchors.update(named)
+    # Match the viewer's unique, literal leading-hash fallback for malformed historical anchors.
+    from collections import Counter
+    anchors.update(name[1:] for name,count in Counter(named).items() if count==1 and name.startswith('#') and len(name)>1)
     links=[]
     for tag in doc.select('a[href]'):
         ref=urlsplit(tag['href'])
@@ -201,12 +205,16 @@ def source_limit(record):
     if (record.get('requested')=='http://tsukivoice.blog66.fc2.com/blog-entry-204.html' and
         record.get('sha256')=='5be5ec98e164819fec2db669b40849e976c69faaff60fce8c656c45879a6b6b3'):
         return 'administrator-only-comment'
+    if (record.get('requested')=='https://pandorasaga.com/mypage/mileage_item_list.action' and
+        record.get('sha256')=='01fd406da3cd37cf43d2e64155e77482dbe01faec53184bc7cdffccc4b1698a4'):
+        return 'login-required-snapshot'
     return None
 
 def limit_label(row):
     reason=row.get('sourceLimit')
     return {'first-post-only-archive-gate':'Снимок содержит только первое сообщение и архивное ограничение доступа',
             'password-gated-entry':'В списке записей есть материал, закрытый паролем или доступный друзьям блога',
+            'login-required-snapshot':'Сохранено только уведомление о необходимости входа, а не содержимое личного кабинета',
             'administrator-only-comment':'В снимке есть комментарий, доступный только администратору'}.get(reason,'Ограниченный снимок' if reason else '')
 
 def edition_workload(rows):
