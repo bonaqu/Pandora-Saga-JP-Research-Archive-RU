@@ -74,6 +74,12 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await privateFrame.locator('#one').evaluate(e=>getComputedStyle(e).color),'rgb(17, 34, 51)');
  await page.locator('#reader-find-toggle').click();await page.locator('#reader-find-input').fill('фон');assert.equal(await page.locator('#reader-find-count').textContent(),'1 / 2');await page.locator('#reader-find-next').click();assert.equal(await page.locator('#reader-find-count').textContent(),'2 / 2');await page.locator('#reader-find-input').fill('missing-xyz');assert.equal(await page.locator('#reader-find-count').textContent(),'Нет совпадений');await page.locator('#reader-find-close').click();
  assert.equal(await privateFrame.locator('html').evaluate(e=>e.ownerDocument.compatMode),'CSS1Compat');
+ assert.equal(await privateFrame.locator('#legacy-h7').textContent(),'Сохранённый нестандартный заголовок');
+ assert(await privateFrame.locator('#legacy-details p').isVisible());
+ assert.equal(await privateFrame.locator('#hidden-legacy').isVisible(),false);
+ assert.notEqual(await privateFrame.locator('#old-hr').getAttribute('noshade'),null);
+ assert.notEqual(await privateFrame.locator('#clip-text').getAttribute('data-reader-clipped'),null);
+ assert(await privateFrame.locator('#clip-text').evaluate(e=>e.clientHeight>=e.scrollHeight-3));
  assert.equal(await privateFrame.locator('#missing-img').evaluate(e=>e.getBoundingClientRect().width),48);
  assert((await privateFrame.locator('#missing-img').getAttribute('title')).includes('Утраченная иллюстрация'));
  assert(await privateFrame.locator('#image-navigation .archive-fallback-link').isVisible());
@@ -85,7 +91,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await privateFrame.locator('html').getAttribute('data-reader-readable'),'true');
  assert.equal(await privateFrame.locator('#wide-legacy').evaluate(e=>getComputedStyle(e).overflow),'visible');
  assert(await privateFrame.locator('#wide-legacy').evaluate(e=>e.getBoundingClientRect().width<=e.ownerDocument.documentElement.clientWidth));
- await page.locator('#reader-display-menu summary').click();await page.locator('#reader-reading-style').uncheck();await page.locator('#reader-adaptive-style').uncheck();assert.equal(await privateFrame.locator('html').getAttribute('data-reader-adaptive'),null);assert.equal(await privateFrame.locator('#image-navigation .archive-fallback-link').isVisible(),false);await page.locator('#reader-adaptive-style').check();await page.locator('#reader-display-menu summary').click();
+ await page.locator('#reader-display-menu summary').click();await page.locator('#reader-reading-style').uncheck();await page.locator('#reader-adaptive-style').uncheck();assert.equal(await privateFrame.locator('html').getAttribute('data-reader-adaptive'),null);assert.equal(await privateFrame.locator('#image-navigation .archive-fallback-link').isVisible(),false);assert.equal(await privateFrame.locator('#clip-text').getAttribute('data-reader-clipped'),null);await page.locator('#reader-adaptive-style').check();await page.locator('#reader-display-menu summary').click();
  await privateFrame.locator('#image').evaluate(e=>e.decode());
  assert.equal(await privateFrame.locator('#image').evaluate(e=>e.naturalWidth),1);
  assert.equal(await privateFrame.locator('#external').getAttribute('href'),null);
