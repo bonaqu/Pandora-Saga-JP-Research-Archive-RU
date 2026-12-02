@@ -73,6 +73,15 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await privateFrame.locator('#one').waitFor();
  assert.equal(await privateFrame.locator('#one').evaluate(e=>getComputedStyle(e).color),'rgb(17, 34, 51)');
  await page.locator('#reader-find-toggle').click();await page.locator('#reader-find-input').fill('фон');assert.equal(await page.locator('#reader-find-count').textContent(),'1 / 2');await page.locator('#reader-find-next').click();assert.equal(await page.locator('#reader-find-count').textContent(),'2 / 2');await page.locator('#reader-find-input').fill('missing-xyz');assert.equal(await page.locator('#reader-find-count').textContent(),'Нет совпадений');await page.locator('#reader-find-close').click();
+ assert.equal(await privateFrame.locator('html').evaluate(e=>e.ownerDocument.compatMode),'CSS1Compat');
+ assert.equal(await privateFrame.locator('#missing-img').evaluate(e=>e.getBoundingClientRect().width),48);
+ assert((await privateFrame.locator('#missing-img').getAttribute('title')).includes('Утраченная иллюстрация'));
+ assert(await page.locator('#reader-layout-repair').isVisible());
+ await page.locator('#reader-layout-repair').click();
+ assert.equal(await privateFrame.locator('html').getAttribute('data-reader-readable'),'true');
+ assert.equal(await privateFrame.locator('#wide-legacy').evaluate(e=>getComputedStyle(e).overflow),'visible');
+ assert(await privateFrame.locator('#wide-legacy').evaluate(e=>e.getBoundingClientRect().width<=e.ownerDocument.documentElement.clientWidth));
+ await page.locator('#reader-display-menu summary').click();await page.locator('#reader-reading-style').uncheck();await page.locator('#reader-adaptive-style').uncheck();assert.equal(await privateFrame.locator('html').getAttribute('data-reader-adaptive'),null);await page.locator('#reader-adaptive-style').check();await page.locator('#reader-display-menu summary').click();
  await privateFrame.locator('#image').evaluate(e=>e.decode());
  assert.equal(await privateFrame.locator('#image').evaluate(e=>e.naturalWidth),1);
  assert.equal(await privateFrame.locator('#external').getAttribute('href'),null);
