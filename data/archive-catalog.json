@@ -1,7 +1,7 @@
 {
   "version": 2,
   "status": "local-archive-catalog-only",
-  "reviewSha256": "d80b2a5dabc65ab8154ea2bd22c41d45af96550c6c213f1e3ae33ca271c66a20",
+  "reviewSha256": "95beda39449b7cb85ce02c64b03907cf6858d4137e5d9d3922bbc2dae6a324fa",
   "pages": [
     {
       "id": "0c7c2937f38b3ae11a9652c1",
@@ -1294,11 +1294,51 @@
       "officialRoute": "https://pandorasaga.com/gamedata/gamedata5_1.html"
     },
     {
+      "id": "d77411fe7ac0943201c0d9c6",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101127235436",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 11,
+      "officialRoute": "https://pandorasaga.com/gamedata/gamedata8_5.html"
+    },
+    {
+      "id": "04160a7dfc6eb0d4f531bcb0",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101127182201",
+      "status": "translated",
+      "limited": true,
+      "placeholders": 1,
+      "officialRoute": ""
+    },
+    {
+      "id": "b3e97134ea0e61a0c710e8fb",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20080212140049",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 9,
+      "officialRoute": "http://pandorasaga.com/top/information_detail.action?id=113"
+    },
+    {
+      "id": "83639e7cf5a2a8fa9600cc07",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101128002309",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 49,
+      "officialRoute": "https://pandorasaga.com/gamedata/gamedata3_4.html"
+    },
+    {
       "id": "2f13f8aaa4ff81fe7407a4bf",
-      "title": "戦争なのよね〜",
+      "title": "Вот такая война…",
       "scope": "panfal.blog49.fc2.com/",
       "capture": "20090910085944",
-      "status": "no-compatible-edition",
+      "status": "translated",
       "limited": false,
       "placeholders": 15,
       "officialRoute": ""

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceRunId": "46773773007",
-  "assemblySha256": "14a40906e7f0e0df9ed7ff2bc0a03da2a3bfa3c3ec141ebb473f74a30f15c804",
+  "sourceRunId": "46879065221",
+  "assemblySha256": "7e2ca06c197cc0f1f265bdff1dae3d523ad6db1b2f67b2eb669392bc5662c7da",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
   "nonOfficialHtmlChecked": 74,
   "nonOfficialScopesChecked": 47,
@@ -261,13 +261,6 @@
     {
       "scope": "blog.goo.ne.jp/toumakdk/",
       "url": "https://adcdn.goo.ne.jp/images/0common/blog_ad.min.css",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/css/user_template/left_2c-v2.css",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0

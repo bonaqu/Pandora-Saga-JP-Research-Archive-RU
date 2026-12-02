@@ -39,29 +39,981 @@
     "46566774080",
     "46569695600",
     "46719836609",
-    "46773773007"
+    "46773773007",
+    "46879065221"
   ],
   "formats": {
-    "html": 156,
+    "html": 160,
     "font": 3,
-    "image": 82,
+    "image": 83,
     "script": 5,
-    "css": 13,
+    "css": 14,
     "svg-inert": 2
   },
   "scopes": 49,
-  "comparedHtml": 156,
-  "improvedHtml": 124,
+  "comparedHtml": 160,
+  "improvedHtml": 128,
   "worsenedHtml": 0,
-  "unresolvedBefore": 9718,
-  "unresolvedAfter": 8302,
+  "unresolvedBefore": 9910,
+  "unresolvedAfter": 8438,
   "excludedCaptures": 18,
   "duplicateCaptures": 0,
   "alternateCaptures": [],
-  "rawBytesChecked": 8637765,
-  "privateArchiveSha256": "14a40906e7f0e0df9ed7ff2bc0a03da2a3bfa3c3ec141ebb473f74a30f15c804",
-  "note": "37 облачных пакетов. Добавлены 11 HTML, четыре изображения и CSS. Все прежние 145 страницы сохранены с прежним текстом; личный зашифрованный выпуск и каталог согласованы.",
+  "rawBytesChecked": 8737534,
+  "privateArchiveSha256": "7e2ca06c197cc0f1f265bdff1dae3d523ad6db1b2f67b2eb669392bc5662c7da",
+  "note": "38 облачных пакетов, 160 HTML; 4 новых снимка, CSS и изображение. Все прежние 152 русские редакции сохранили текст.",
   "privateReview": {
+    "appliedHtml": 157,
+    "nodes": 19923,
+    "changedSourceHash": 128,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 3,
+    "verifiedEditorialBundles": 62,
+    "verifiedEditorialPages": 122,
+    "verifiedEditorialNodes": 17268,
+    "failedEditorialBundles": 0,
+    "navigation": {
+      "localHtmlLinks": 1235,
+      "missingLocalHtmlTargets": 0,
+      "conflictingEditions": 0,
+      "fragmentLinks": 421,
+      "resolvedFragments": 409,
+      "missingFragments": 12,
+      "textFragmentDirectives": 0,
+      "pagesWithMissingFragments": 3,
+      "cleanedPages": 160,
+      "archiveSha256": "0ce7b221c2635f693e5d85dd4a1fda9025dd8fec614fef29a79bb2d4386ba5a7",
+      "note": "Проверены локальные HTML и якоря с точным правилом для ошибочных имён с ведущим #."
+    },
+    "officialHtmlTranslated": 86,
+    "officialHtmlTotal": 86,
+    "visual": {
+      "imageElements": 3638,
+      "placeholderImages": 2621,
+      "stylesheetLinks": 84,
+      "emptyCssReferences": 299,
+      "localAssetReferences": 4026,
+      "missingLocalAssetTargets": 0,
+      "pagesWithPlaceholders": 157,
+      "note": "Структурная проверка ссылок HTML/CSS, не визуальная идентичность."
+    },
+    "workload": {
+      "sourceNodes": 24287,
+      "untranslatedNodes": 4364,
+      "untranslatedHtml": 3,
+      "limitedUntranslatedHtml": 0,
+      "limitedUntranslatedNodes": 0,
+      "limitedTranslatedHtml": 4,
+      "limitedTranslatedNodes": 443
+    },
+    "assetDecodeAudit": {
+      "version": 1,
+      "status": "offline-asset-decode-only",
+      "assemblySha256": "7e2ca06c197cc0f1f265bdff1dae3d523ad6db1b2f67b2eb669392bc5662c7da",
+      "reviewSha256": "0ce7b221c2635f693e5d85dd4a1fda9025dd8fec614fef29a79bb2d4386ba5a7",
+      "pillow": "12.3.0",
+      "fontTools": "4.63.0",
+      "pages": 160,
+      "assets": 100,
+      "images": 83,
+      "onePixelImages": 3,
+      "fonts": 3,
+      "css": 14,
+      "placeholderFiles": 49,
+      "bytesChecked": 2038737,
+      "files": [
+        {
+          "path": "raw_import/ameblo.jp-mazka-klein--b4a651e7/clean/assets/ecea22382a9e9a7a06c998f7.woff",
+          "sha256": "bd865746ad27f4c9069e58181ad6f65ccbd3504926199c63c1d545b8556dce1f",
+          "bytes": 26204,
+          "format": "woff",
+          "glyphs": 193,
+          "tables": 12
+        },
+        {
+          "path": "raw_import/ameblo.jp-ougonnoyoakedan--19569d0c/clean/assets/cbe2871fb633e5d5d2cbbbbb.gif",
+          "sha256": "b566651cc286c437fcec86c057bd7750d98da0e9fb0371155cba6dcde47278e2",
+          "bytes": 465,
+          "format": "GIF",
+          "width": 80,
+          "height": 15,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/ameblo.jp-ougonnoyoakedan--19569d0c/clean/assets/2351bbdc58bfbdba0e1bc462.css",
+          "sha256": "94e4d9445d2550f6746261807ed75055c02e851e921cf407713177ad9fbf8502",
+          "bytes": 2538,
+          "cssReferences": 0,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/ameblo.jp-ougonnoyoakedan--19569d0c/clean/assets/50cd609a548430309d896742.css",
+          "sha256": "db3dc5962acc8b73c0731ec59ffb93780cf60a136fa2320ef208a6bb8ffc730f",
+          "bytes": 1046,
+          "cssReferences": 0,
+          "emptyCssReferences": 1
+        },
+        {
+          "path": "raw_import/ameblo.jp-psdk--af6418f0/clean/assets/ecea22382a9e9a7a06c998f7.woff",
+          "sha256": "bd865746ad27f4c9069e58181ad6f65ccbd3504926199c63c1d545b8556dce1f",
+          "bytes": 26204,
+          "format": "woff",
+          "glyphs": 193,
+          "tables": 12
+        },
+        {
+          "path": "raw_import/ameblo.jp-psdk--af6418f0/clean/assets/6c1f58d34037145e18255525.ico",
+          "sha256": "e39235bca3d312618405bb5362545ea6354575b6dea6bf1543c7878bd9a6f549",
+          "bytes": 17542,
+          "format": "ICO",
+          "width": 48,
+          "height": 48,
+          "framesOrIconSizes": 4
+        },
+        {
+          "path": "raw_import/blog.goo.ne.jp-toumakdk--c44078e5/clean/assets/33149f2e65cc358aa4f251b5.gif",
+          "sha256": "c909ab9fbe428ccc5cc6f7c27e819baa9c07a803d1be651362112ad4217056d4",
+          "bytes": 3931,
+          "format": "GIF",
+          "width": 16,
+          "height": 16,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/blog.goo.ne.jp-toumakdk--c44078e5/clean/assets/0fd27f44db9f44e888b52bc2.gif",
+          "sha256": "e7461dda51f540287c0cae5f26af3ada9526dbccf2b0a1498cf4a85b1f5518d2",
+          "bytes": 1243,
+          "format": "GIF",
+          "width": 17,
+          "height": 17,
+          "framesOrIconSizes": 3
+        },
+        {
+          "path": "raw_import/blog.goo.ne.jp-toumakdk--c44078e5/clean/assets/8673fb2641170be297d49a97.gif",
+          "sha256": "e4e1b58932aaa1fa53615ae1234dc973d1a472efb6822ccf8cfd19938f5f7fa1",
+          "bytes": 4443,
+          "format": "GIF",
+          "width": 145,
+          "height": 25,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/blog.goo.ne.jp-toumakdk--c44078e5/clean/assets/b3792ac477ec69cdd82ab2cc.css",
+          "sha256": "3540db0af5f6927aa9717d06e1af01b292f3f30642dc6e9a91df34d99c86656e",
+          "bytes": 312,
+          "cssReferences": 0,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/51408643af06b2fd01a782cc.jpg",
+          "sha256": "ced5a529d7e2270663d6c79424c571e2b1db97b8f1a3b97580385f1661ac8ba5",
+          "bytes": 3257,
+          "format": "JPEG",
+          "width": 93,
+          "height": 120,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/39188086572f435166277793.css",
+          "sha256": "1b8665b3f6d4b776c204854bc76a7d0cf4e5cc05454c0c75f23dbac13c747906",
+          "bytes": 5012,
+          "cssReferences": 1,
+          "emptyCssReferences": 1
+        },
+        {
+          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/843319b9ac682a049cd20671.gif",
+          "sha256": "b1442e85b03bdcaf66dc58c7abb98745dd2687d86350be9a298a1d9382ac849b",
+          "bytes": 43,
+          "format": "GIF",
+          "width": 1,
+          "height": 1,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/26a9e625d6b60d194c071d9f.jpg",
+          "sha256": "b376d71d90353d118e7396b4312c1136cb0fe9a06b2b6587f5ce75a279eb5ab8",
+          "bytes": 3071,
+          "format": "JPEG",
+          "width": 74,
+          "height": 74,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/game.watch.impress.co.jp-docs-20081031-on1031.htm-d4a23b39/clean/assets/933b952ad752f42b8340ba66.gif",
+          "sha256": "68d4d47b04d127de8333a3e4b6ae9a44abbe12d5766c905a00977b3277144f62",
+          "bytes": 15876,
+          "format": "GIF",
+          "width": 160,
+          "height": 120,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/mmosansaku.blog.fc2.com--d4071b84/clean/assets/96417e0c4a84a2903d0bfd9c.png",
+          "sha256": "1280ad5bd8e17fbf5e47f741b2815f7a090daecc3bcd8fe600d998693d69ada0",
+          "bytes": 1066,
+          "format": "PNG",
+          "width": 107,
+          "height": 8,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/ce52a5ae31ec6e26d595057a.gif",
+          "sha256": "d735d05b2300e3acbad670ae6d94da06196ce615733d4d9d30a0f96e5b05846e",
+          "bytes": 236,
+          "format": "GIF",
+          "width": 15,
+          "height": 15,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/94d2126586bf5262582e92e1.css",
+          "sha256": "8e8c5d0481c13677755a960cedb042ed927319558dfc2a8ac0acf44f8e9e13f3",
+          "bytes": 10195,
+          "cssReferences": 2,
+          "emptyCssReferences": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/5b7f0ef565d3f1580372a883.css",
+          "sha256": "33248e250a21493b8d2d9f495207d25bab97dff473263516b856bce72d87abbb",
+          "bytes": 957,
+          "cssReferences": 0,
+          "emptyCssReferences": 5
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/bbd018a73f7c266611eadfdc.css",
+          "sha256": "1a47fc938f654c3fc0e5f52c155c07521246318bb876a551160e570540a8758b",
+          "bytes": 986,
+          "cssReferences": 1,
+          "emptyCssReferences": 4
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/534176ff4e6e586da4c0176c.woff",
+          "sha256": "76564e94eb191d6bd75bf6b9c5c68c35b4fe1aa9cb34ccc3d20b8354f9b0f811",
+          "bytes": 2088,
+          "format": "woff",
+          "glyphs": 9,
+          "tables": 12
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/d13f5158b2e02c3d40041c5c.png",
+          "sha256": "191b32d6cc4ed29b6e2d9e7f6d922bbd6ce1515840d0674e8297cf72dd0433ad",
+          "bytes": 3769,
+          "format": "PNG",
+          "width": 114,
+          "height": 24,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/37b32a2b628519b32b905559.png",
+          "sha256": "1879fc5ba41fc907b3418992c75ac93b5e66bcc48ae19b0ad99758922e92f0d7",
+          "bytes": 87,
+          "format": "PNG",
+          "width": 240,
+          "height": 20,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/6c976e04fbde7719bd524f93.png",
+          "sha256": "a9d74d652e8ecd4d113a941ce2449f1e8ae1441a6378555c6f81ea486df6254f",
+          "bytes": 1944,
+          "format": "PNG",
+          "width": 70,
+          "height": 70,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/d54dcc75ff38a350004213fd.jpg",
+          "sha256": "909f9b32f7c7d50e1e6ef836132028e07af0f8b32a02a12bf561db61dcc4fa12",
+          "bytes": 24610,
+          "format": "JPEG",
+          "width": 433,
+          "height": 309,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/33734b4cc196becacfd4ceba.jpg",
+          "sha256": "865d88b691660f48096cbefe9a0da149911fc14ffc49ac09ecba44d603489325",
+          "bytes": 40355,
+          "format": "JPEG",
+          "width": 480,
+          "height": 336,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/ce57ed694742bfba79f55e24.jpg",
+          "sha256": "2786fb0d747dde6e3bc488e46ac3be5acd0d0c0d1fbe0cf83135b354214d12c3",
+          "bytes": 34811,
+          "format": "JPEG",
+          "width": 480,
+          "height": 528,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/cf8021346cb97802a1da0210.ico",
+          "sha256": "09b4503eaf6c18c8b174b296cd4f536db9db6a687e6266326f84837e0760380e",
+          "bytes": 4662,
+          "format": "ICO",
+          "width": 32,
+          "height": 32,
+          "framesOrIconSizes": 2
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/9d8e6bd40f377930e5c90db7.jpg",
+          "sha256": "fa391e3445a92d3171c6d30b48f3ad315c7aece477be407351345021f82be082",
+          "bytes": 72834,
+          "format": "JPEG",
+          "width": 560,
+          "height": 438,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/83df03b6212f26690632900a.gif",
+          "sha256": "37cce6c4cae76860856b919174dac367befbdc244cbffb7365b4437d084fcb2c",
+          "bytes": 35556,
+          "format": "GIF",
+          "width": 506,
+          "height": 98,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/58707ae5356f576111c7ff65.gif",
+          "sha256": "9459c92a12d260f0598c11bc898f885d6ad2a27bae9c86a7ccda655fab513abd",
+          "bytes": 33109,
+          "format": "GIF",
+          "width": 506,
+          "height": 98,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/cf51e28c448f9d0dff427dcf.gif",
+          "sha256": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
+          "bytes": 43,
+          "format": "GIF",
+          "width": 1,
+          "height": 1,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/b458e82fbf6446951a7c5fe5.jpg",
+          "sha256": "2e64975c14b3a0c6e91e88b74901ae3e998adcb87d136b1c41976b78f05eafa4",
+          "bytes": 68688,
+          "format": "JPEG",
+          "width": 338,
+          "height": 263,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/868942551dc19251c0b11186.jpg",
+          "sha256": "c72c7899c908a3446def858e9f1146eb3f0425837a7026f4628671b072bb0526",
+          "bytes": 6442,
+          "format": "JPEG",
+          "width": 175,
+          "height": 88,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/afaedc16536a2752545f25f4.css",
+          "sha256": "c9c3fc6b1383d73ea1895179189a3bd29d6fc30759b343b9e5db622614d58d50",
+          "bytes": 102,
+          "cssReferences": 2,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/a030fc04977ec992a4f679f3.css",
+          "sha256": "473be93ce471bf35f077851f3be76d4a84b990b3db08c31e46f4f623dcac1710",
+          "bytes": 9870,
+          "cssReferences": 9,
+          "emptyCssReferences": 35
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/414560c3d3583cf911d85be9.css",
+          "sha256": "8609a5a605dad373191c0ce2ec269f4f8265a5841df6b7dbcff2c99327e3bac4",
+          "bytes": 11422,
+          "cssReferences": 9,
+          "emptyCssReferences": 24
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/76ef9895daceac1d8f560f47.png",
+          "sha256": "a2b8f395bc811642005c9466a2be6ec338774e7490f1169d714e9de0689b0a64",
+          "bytes": 1069,
+          "format": "PNG",
+          "width": 175,
+          "height": 12,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/4c194c755d7377bf663ade66.gif",
+          "sha256": "e59adc921a30bf7a7e5dc43ce8611a9570e89c7a49c7798f1987bf818d63cfd6",
+          "bytes": 7556,
+          "format": "GIF",
+          "width": 495,
+          "height": 20,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/b6fd36a2f4a9f59c1a27d6b4.png",
+          "sha256": "fb9f1865dea0a5b58793c93e5b6854e5a06e93612b2e7b8d0f10650aebccb7fa",
+          "bytes": 4413,
+          "format": "PNG",
+          "width": 175,
+          "height": 36,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/9bd6d153ab033b7e880e39fa.jpg",
+          "sha256": "f7491c772ea906a76a8a02757fdd207f46c95162639cab7b28b599f3ad9e756b",
+          "bytes": 22949,
+          "format": "JPEG",
+          "width": 669,
+          "height": 92,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/ae71483599cacc5d88f7bdc3.jpg",
+          "sha256": "3f0138193efa9a9ec3a10b61008fd6d57a68bffb344de4344d65e972914e0f03",
+          "bytes": 13941,
+          "format": "JPEG",
+          "width": 700,
+          "height": 230,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/10341197d7c4670cf890bdac.jpg",
+          "sha256": "cd14b414988a3021bddffc533f56765577c284d8f65e30a382a5ac5a915f75f1",
+          "bytes": 5962,
+          "format": "JPEG",
+          "width": 481,
+          "height": 33,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/236e92c859381b4d33b5b983.gif",
+          "sha256": "d3f8e576c0e5ceb1d3e6efd43fea40892fbe623c8b4199f59e714dc1c780090c",
+          "bytes": 155629,
+          "format": "GIF",
+          "width": 1060,
+          "height": 340,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/71427499e23d1288d6137a3d.jpg",
+          "sha256": "98cf2229d24a04d0365037a972d05b73d1c52b493959de800554b0aa2a2ffe96",
+          "bytes": 68352,
+          "format": "JPEG",
+          "width": 650,
+          "height": 410,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/01498f0c61234c7cbb7db924.jpg",
+          "sha256": "0147425266f4559bf6b2f7ad1d63c7ad1c7477246c23f013c5b5270a112b5953",
+          "bytes": 117333,
+          "format": "JPEG",
+          "width": 650,
+          "height": 800,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/738682db23cae40f6932b159.jpg",
+          "sha256": "2af7179dbe440770c469cff5f515e9b957599f09c225e594f18289d01270c34d",
+          "bytes": 63565,
+          "format": "JPEG",
+          "width": 657,
+          "height": 550,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/3483e714659b10459040942b.jpg",
+          "sha256": "ad79a6b7946970aced16caa72563a123771c45876c0847975db35b26ab495455",
+          "bytes": 5236,
+          "format": "JPEG",
+          "width": 663,
+          "height": 33,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/fb1a564b17f0dd3c4cdf03eb.gif",
+          "sha256": "51ad79169dafff74bf54b9fb52f5baa457b8c074fc48633bc52ce4c5552f1e75",
+          "bytes": 1841,
+          "format": "GIF",
+          "width": 648,
+          "height": 3,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/b57684329c026bb7e5e22a33.gif",
+          "sha256": "c7aa6b5e5433393e73236b84fe7f0bbebce88fccfd81c0a1450c204900907e11",
+          "bytes": 4154,
+          "format": "GIF",
+          "width": 175,
+          "height": 20,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/77995e1f48b646521823bc1d.jpg",
+          "sha256": "65f4c1d39d220d470a3e0ba727d1509ee7c5b829cf194ffb675881b10ba494e7",
+          "bytes": 85954,
+          "format": "JPEG",
+          "width": 657,
+          "height": 511,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/ac3366b437537b590b2778c8.gif",
+          "sha256": "333e71984a57bdfb2e42be8f03e4f71a949fa154ef692d195a86cc9c7482645f",
+          "bytes": 27647,
+          "format": "GIF",
+          "width": 677,
+          "height": 60,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/75ea13f0c3e6d84ff65443ea.jpg",
+          "sha256": "1ef9142e717d54740cd315b4aaf1ed85e7591430d1a2d5667439160e3f7cdd84",
+          "bytes": 1962,
+          "format": "JPEG",
+          "width": 96,
+          "height": 36,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/ea3b532bb0b061f02c66188f.gif",
+          "sha256": "e226b304b4d5edce4d119aff9ec3d9d0f9121ef254780ead2d8e89490876452a",
+          "bytes": 1119,
+          "format": "GIF",
+          "width": 175,
+          "height": 12,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/235f899363b3ed890095d9ab.gif",
+          "sha256": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
+          "bytes": 43,
+          "format": "GIF",
+          "width": 1,
+          "height": 1,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/0163e00b1172c4ced2407857.gif",
+          "sha256": "3ac7ca763e829a781835916269e6087634f075c03cec918b37b6956ec56d40da",
+          "bytes": 13360,
+          "format": "GIF",
+          "width": 176,
+          "height": 86,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/205ee637c000752bb3f67120.gif",
+          "sha256": "763ee1256f8b952f22ce28e69bf82c93bdbae471b4ef59001642fe8d7dfd51f8",
+          "bytes": 13081,
+          "format": "GIF",
+          "width": 176,
+          "height": 86,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/449c946575c0cafe2dd3f640.gif",
+          "sha256": "c35a2a9616884ed0df291f66f5a71df51cbf4d0cf88fba5398febcecc8b229ae",
+          "bytes": 8533,
+          "format": "GIF",
+          "width": 176,
+          "height": 86,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/39e6809fbc96920e18949876.ico",
+          "sha256": "09b4503eaf6c18c8b174b296cd4f536db9db6a687e6266326f84837e0760380e",
+          "bytes": 4662,
+          "format": "ICO",
+          "width": 32,
+          "height": 32,
+          "framesOrIconSizes": 2
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/982233f268af5ca30f608248.gif",
+          "sha256": "cb96dc30ca36bbef5ef92e4781c00e9765b49c8b9bc614a11f7615088e469ccb",
+          "bytes": 14329,
+          "format": "GIF",
+          "width": 176,
+          "height": 137,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/4b63ef4147c420be6f7b81e4.jpg",
+          "sha256": "622a97e47c43cd38917b5006f972fd8dc1f1b1b2785b9e38604940beb987bdc4",
+          "bytes": 6138,
+          "format": "JPEG",
+          "width": 677,
+          "height": 32,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/f6fc61b232e8ef017831c800.jpg",
+          "sha256": "b87e27a1aafc63531219e12e6b18834b05bb70ec691745aa3e6d11d7928dbc68",
+          "bytes": 6254,
+          "format": "JPEG",
+          "width": 677,
+          "height": 32,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/79d520fab28462725fc3a5da.jpg",
+          "sha256": "f007d2354d49b1ca329d92f9a4cc3d93bb977221d9aa1eb61f36217a06cd4453",
+          "bytes": 5791,
+          "format": "JPEG",
+          "width": 677,
+          "height": 32,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/d2a5c13582c52c11c3b9efd4.jpg",
+          "sha256": "b3edb8a91c740fb4f34559dda13a7424941f2761083274ddf126559467cbae38",
+          "bytes": 43463,
+          "format": "JPEG",
+          "width": 560,
+          "height": 291,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/6209d1d1b84b9046619a74ae.gif",
+          "sha256": "c35a2a9616884ed0df291f66f5a71df51cbf4d0cf88fba5398febcecc8b229ae",
+          "bytes": 8533,
+          "format": "GIF",
+          "width": 176,
+          "height": 86,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/9946f35cbcbc8ee0cdcc61ef.gif",
+          "sha256": "cb96dc30ca36bbef5ef92e4781c00e9765b49c8b9bc614a11f7615088e469ccb",
+          "bytes": 14329,
+          "format": "GIF",
+          "width": 176,
+          "height": 137,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/c185ebb2f6395f998f91a694.gif",
+          "sha256": "6984e90db2cbdad741768a578cd0754a0b551e8d80ac8b72339fd54fb9e00a70",
+          "bytes": 7378,
+          "format": "GIF",
+          "width": 176,
+          "height": 86,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/47946e7d1ace14b93c7b8a0d.gif",
+          "sha256": "875c9db4d47dcbc1c2375610536cd7bba7262d1051f014b8b5be682a916b8dfa",
+          "bytes": 7735,
+          "format": "GIF",
+          "width": 178,
+          "height": 88,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/fe1fb3cdccf7fc11d34e2cfa.jpg",
+          "sha256": "5ec4e276cd6bdff730c8e34d93a26ba1c0038ccd85355a5eabe341d6098a5a5a",
+          "bytes": 10674,
+          "format": "JPEG",
+          "width": 657,
+          "height": 44,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/cf6328667ccf1fef5c9ec087.gif",
+          "sha256": "7d5c98505ea62c6fb545eb74338bfa3ddfb65bd88a95e7dd6b81ee99acb88bf9",
+          "bytes": 6655,
+          "format": "GIF",
+          "width": 200,
+          "height": 40,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/606e0faf36e134a9b08c8bf9.jpg",
+          "sha256": "34ff5b65f5c457fd6db328b52db76b55fa42624d5eba70e16261d6afeb6b5da3",
+          "bytes": 125638,
+          "format": "JPEG",
+          "width": 855,
+          "height": 513,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/87aed6ef84cf56bef6d88b12.jpg",
+          "sha256": "adb29a4fd9ff2e2c3a6970529349086d049145956fe75e788de17307755d5d0c",
+          "bytes": 3737,
+          "format": "JPEG",
+          "width": 49,
+          "height": 49,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/fd1eea80a4005f224c183033.jpg",
+          "sha256": "f8ce39c2f496b0bc36e23813c32c038de21adca6d0f487a39b69b489a281b236",
+          "bytes": 3307,
+          "format": "JPEG",
+          "width": 200,
+          "height": 40,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/4978fb4381b588265b0e95f9.jpg",
+          "sha256": "efc46b60f76eedb154e0fe57f0f84776d33b5355d754ef99cd36907e5649024d",
+          "bytes": 3886,
+          "format": "JPEG",
+          "width": 220,
+          "height": 36,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/5e4f1da0094010f4689a8673.jpg",
+          "sha256": "9aedd5c7bc1538f2f122e7c0f9de5eb04b71cdc3279c446203cbca6321336d0a",
+          "bytes": 99516,
+          "format": "JPEG",
+          "width": 510,
+          "height": 598,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/e84cc1e93b8352b14d44f621.jpg",
+          "sha256": "921cb75928978e54f41b8a88d480a36ac506995b45f9b0568e42f3ef1e9a82a2",
+          "bytes": 56118,
+          "format": "JPEG",
+          "width": 622,
+          "height": 87,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/5a1f2dff4ae91dd7927efc33.jpg",
+          "sha256": "28430096f7ff5687201f7969ce0c9d46c3a517e44ce0a5e4e0bf3b1504928531",
+          "bytes": 153017,
+          "format": "JPEG",
+          "width": 1024,
+          "height": 768,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/2ffd6a79af9888bf60d923ec.jpg",
+          "sha256": "640c6f3a9145c645a6ec26a51c970a1084077f1d16ef87efae2820c95c97238c",
+          "bytes": 5337,
+          "format": "JPEG",
+          "width": 677,
+          "height": 32,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/perlpink.blog121.fc2.com--a1e19348/clean/assets/48f6bac7faa692cedead3fd4.gif",
+          "sha256": "3be171901d32e355bbc430936e23398adb81ed664dd73f912acca89770831688",
+          "bytes": 109,
+          "format": "GIF",
+          "width": 16,
+          "height": 16,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/sassimasen.blog43.fc2.com--2210ff04/clean/assets/a51cfc89d918f8cc8295fa55.gif",
+          "sha256": "a3e729e1eef9578c576982ca3965c4911570ea52c1355e388a1626ccca029841",
+          "bytes": 1661,
+          "format": "GIF",
+          "width": 125,
+          "height": 22,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/slmoon.blog21.fc2.com--888704a1/clean/assets/57090218eb3a9316f52ad41c.jpg",
+          "sha256": "2de3a244d00cff7698575e1bc2ea7d12422179c72c2c03383a228675d635dab4",
+          "bytes": 193094,
+          "format": "JPEG",
+          "width": 1024,
+          "height": 768,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/snkkkkk.blog15.fc2.com--33c719a7/clean/assets/bdae553d84e26310296f01d7.css",
+          "sha256": "1f2d15901eaf4d9c3ab78be785a3553f7f46e165796a14a9df9807af1ec744e3",
+          "bytes": 544,
+          "cssReferences": 0,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/tsukivoice.blog66.fc2.com--a3f390db/clean/assets/e41c59d06761be0d4fab2df8.gif",
+          "sha256": "362bb1d8db70e42c016954686a625029dc96b7440c0e25ea4a2751d8973bfb53",
+          "bytes": 134,
+          "format": "GIF",
+          "width": 500,
+          "height": 10,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/tsukivoice.blog66.fc2.com--a3f390db/clean/assets/187ee13d95103189dfa41387.gif",
+          "sha256": "be54b4bf9686affadfdaaecbf6d28463c45d461945dd6fa3e01399d1bea96b3f",
+          "bytes": 399,
+          "format": "GIF",
+          "width": 500,
+          "height": 45,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/tsukivoice.blog66.fc2.com--a3f390db/clean/assets/d244a94c801a6d1bc3ff25dc.png",
+          "sha256": "599cd89dc73617ed2deb33ce9cd107ce234e82dadc89cfcdebdab5a38b2b21b6",
+          "bytes": 693,
+          "format": "PNG",
+          "width": 60,
+          "height": 24,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/tsukivoice.blog66.fc2.com--a3f390db/clean/assets/e8c836f7eb2cc762c408dbae.jpg",
+          "sha256": "cae92750b108f13465838069a4eeac87030adf495347b7913781b396dbb6937c",
+          "bytes": 778,
+          "format": "JPEG",
+          "width": 13,
+          "height": 13,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/wiki.livedoor.jp-bandaidyu--6460cdc5/clean/assets/91931b4b7a719a8b20f72fff.css",
+          "sha256": "569c45797a96fd54d8b5f6f12630fdd902ae36a35d7ca21907c8cbe5edf33c60",
+          "bytes": 3239,
+          "cssReferences": 0,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/04f2163269fa25b9bfd819e6.gif",
+          "sha256": "fa677ea5ed89121728d00e84db37f053417f149483de68845b249629d5e73805",
+          "bytes": 108,
+          "format": "GIF",
+          "width": 12,
+          "height": 13,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/4245138aff2bbc036ba3352e.gif",
+          "sha256": "cc3bf976d6a81291fdf74b3ffeb78ae1b30d13e9f10f2fd6a6ba62a6d3ee3eca",
+          "bytes": 6306,
+          "format": "GIF",
+          "width": 180,
+          "height": 54,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/9478de7c61cfda30894447a0.gif",
+          "sha256": "3a2583a56e41997be69071dab66e29cf61f409db763b18b2d38abbf35297422a",
+          "bytes": 272,
+          "format": "GIF",
+          "width": 530,
+          "height": 7,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/cdca4a7aebd3829d1ff217e7.gif",
+          "sha256": "d5a34a59fd281262cf42707a5ea3456f462918108dc63f44911b004b1788e48d",
+          "bytes": 125,
+          "format": "GIF",
+          "width": 202,
+          "height": 6,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/6dc7675de59c0f5ef4acbc9d.gif",
+          "sha256": "c0058ecc5eb2424a60bb42415fc250ea7a25a12fc298d857bc99679e5f280e64",
+          "bytes": 2704,
+          "format": "GIF",
+          "width": 212,
+          "height": 389,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/87b7a3e98409120be35e5a35.gif",
+          "sha256": "f0c2c90cc002a8369d8ac61682c785746ebeb32d76fdf301127c6d7ed26e8fb0",
+          "bytes": 111,
+          "format": "GIF",
+          "width": 786,
+          "height": 2,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/254b6de2c0015c4bcf01346a.gif",
+          "sha256": "f78db0a0fb9dd7501da744c6bfac9d4825599a0c7eaf464703b072ce7cc4189f",
+          "bytes": 2572,
+          "format": "GIF",
+          "width": 178,
+          "height": 60,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/784096ae8f418f272452a2ba.css",
+          "sha256": "109c52230ac79928cd47f50b94cfd378243cf3004a015daa75f709021835bddf",
+          "bytes": 91479,
+          "cssReferences": 0,
+          "emptyCssReferences": 78
+        },
+        {
+          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/087d589502e94057b4434803.jpg",
+          "sha256": "108b6a1e1db8307bef4f6e356e3d63340a944cf398b50a74748e06dc9898df16",
+          "bytes": 18312,
+          "format": "JPEG",
+          "width": 240,
+          "height": 173,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.inside-games.jp-article-2007-12-10-25626.html-0c628407/clean/assets/cca503921437778f3ba18f18.gif",
+          "sha256": "f8f9959e4f7ba55f057b974afd57bed9877b705ea03e4d3462954ed21025a3a3",
+          "bytes": 391,
+          "format": "GIF",
+          "width": 16,
+          "height": 16,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/www.onlinegamer.jp-game-1000000347-25909374/clean/assets/fe9cc5c97093f46a1695fa0f.css",
+          "sha256": "680ed68fd197b29900fdd24f833df7e3ef52f40d710114a164a4a917b16d950f",
+          "bytes": 818,
+          "cssReferences": 0,
+          "emptyCssReferences": 0
+        },
+        {
+          "path": "raw_import/zenosan.blog9.fc2.com--3c667835/clean/assets/08974db55e5a940258de8002.png",
+          "sha256": "5b20a3e55eda8ed582681eb9a05069aaaf5da9c12d9b9d6769cfc05ebb539993",
+          "bytes": 429,
+          "format": "PNG",
+          "width": 19,
+          "height": 18,
+          "framesOrIconSizes": 1
+        },
+        {
+          "path": "raw_import/zenosan.blog9.fc2.com--3c667835/clean/assets/1ce1f6a39a3dd1bb1cacd1c5.jpg",
+          "sha256": "34468d70e9908c63e43b84270b0f2c125c2d9218889fbad37cde714a87a1ec37",
+          "bytes": 29244,
+          "format": "JPEG",
+          "width": 167,
+          "height": 170,
+          "framesOrIconSizes": 1
+        }
+      ],
+      "note": "Декодирование исходных изображений, шрифтов и CSS; не визуальная идентичность."
+    },
+    "browserAudit": {
+      "version": 1,
+      "status": "offline-browser-preflight-only",
+      "reviewSha256": "0ce7b221c2635f693e5d85dd4a1fda9025dd8fec614fef29a79bb2d4386ba5a7",
+      "expectedPages": 160,
+      "inventoryAssetFiles": 149,
+      "renderedPages": 0,
+      "chromium": null,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "pages": [],
+      "note": "Проверен полный инвентарь 160 HTML; реальная отрисовка не подтверждена."
+    },
+    "note": "38 облачных и 62 проверенных редакторских пакета. 157 русских редакций, 19923 узла; пять новых переводов полностью применены. Ограниченный снимок личного кабинета содержит только сообщение о входе.",
+    "reviewedPrunedHtml": 1,
+    "reviewedPrunedNodes": 13
+  },
+  "previousReview": {
     "appliedHtml": 152,
     "nodes": 18756,
     "changedSourceHash": 124,
@@ -994,909 +1946,17 @@
     },
     "note": "37 облачных пакетов, 60 проверенных редакторских пакетов. 152 русские редакции, 18756 узлов; девять новых официальных HTML переведены полностью. Все прежние 145 страницы сохранены с прежним текстом.",
     "reviewedPrunedHtml": 1,
-    "reviewedPrunedNodes": 13
-  },
-  "previousReview": {
-    "appliedHtml": 143,
-    "nodes": 18234,
-    "changedSourceHash": 114,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 2,
-    "verifiedEditorialBundles": 58,
-    "verifiedEditorialPages": 108,
-    "verifiedEditorialNodes": 15579,
-    "failedEditorialBundles": 0,
-    "navigation": {
-      "localHtmlLinks": 974,
-      "missingLocalHtmlTargets": 0,
-      "conflictingEditions": 0,
-      "fragmentLinks": 342,
-      "resolvedFragments": 324,
-      "missingFragments": 18,
-      "textFragmentDirectives": 0,
-      "pagesWithMissingFragments": 4,
-      "cleanedPages": 145,
-      "archiveSha256": "44f3636e87ed36ba1c005b4ff820e52bba8d67ba3776ddbada363359848ca87b",
-      "note": "Проверены локальные HTML и якоря. Не восстановленные исторические цели не выдаются за сохранённые."
-    },
-    "officialHtmlTranslated": 73,
-    "officialHtmlTotal": 73,
-    "visual": {
-      "imageElements": 3196,
-      "placeholderImages": 2247,
-      "stylesheetLinks": 73,
-      "emptyCssReferences": 279,
-      "localAssetReferences": 3536,
-      "missingLocalAssetTargets": 0,
-      "pagesWithPlaceholders": 142,
-      "note": "Структурная проверка ссылок HTML/CSS, не визуальная идентичность."
-    },
-    "workload": {
-      "sourceNodes": 22175,
-      "untranslatedNodes": 3941,
-      "untranslatedHtml": 2,
-      "limitedUntranslatedHtml": 0,
-      "limitedUntranslatedNodes": 0,
-      "limitedTranslatedHtml": 3,
-      "limitedTranslatedNodes": 422
-    },
-    "assetDecodeAudit": {
-      "version": 1,
-      "status": "offline-asset-decode-only",
-      "assemblySha256": "fe9f1b8f2e27697d4dc06da19a1dcf9c8ae8fd839eddd7765c31bd1c8b23b9c7",
-      "reviewSha256": "44f3636e87ed36ba1c005b4ff820e52bba8d67ba3776ddbada363359848ca87b",
-      "pillow": "12.3.0",
-      "fontTools": "4.63.0",
-      "pages": 145,
-      "assets": 93,
-      "images": 78,
-      "onePixelImages": 3,
-      "fonts": 3,
-      "css": 12,
-      "placeholderFiles": 47,
-      "bytesChecked": 1723254,
-      "files": [
-        {
-          "path": "raw_import/ameblo.jp-mazka-klein--b4a651e7/clean/assets/ecea22382a9e9a7a06c998f7.woff",
-          "sha256": "bd865746ad27f4c9069e58181ad6f65ccbd3504926199c63c1d545b8556dce1f",
-          "bytes": 26204,
-          "format": "woff",
-          "glyphs": 193,
-          "tables": 12
-        },
-        {
-          "path": "raw_import/ameblo.jp-ougonnoyoakedan--19569d0c/clean/assets/cbe2871fb633e5d5d2cbbbbb.gif",
-          "sha256": "b566651cc286c437fcec86c057bd7750d98da0e9fb0371155cba6dcde47278e2",
-          "bytes": 465,
-          "format": "GIF",
-          "width": 80,
-          "height": 15,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/ameblo.jp-ougonnoyoakedan--19569d0c/clean/assets/2351bbdc58bfbdba0e1bc462.css",
-          "sha256": "94e4d9445d2550f6746261807ed75055c02e851e921cf407713177ad9fbf8502",
-          "bytes": 2538,
-          "cssReferences": 0,
-          "emptyCssReferences": 0
-        },
-        {
-          "path": "raw_import/ameblo.jp-psdk--af6418f0/clean/assets/ecea22382a9e9a7a06c998f7.woff",
-          "sha256": "bd865746ad27f4c9069e58181ad6f65ccbd3504926199c63c1d545b8556dce1f",
-          "bytes": 26204,
-          "format": "woff",
-          "glyphs": 193,
-          "tables": 12
-        },
-        {
-          "path": "raw_import/ameblo.jp-psdk--af6418f0/clean/assets/6c1f58d34037145e18255525.ico",
-          "sha256": "e39235bca3d312618405bb5362545ea6354575b6dea6bf1543c7878bd9a6f549",
-          "bytes": 17542,
-          "format": "ICO",
-          "width": 48,
-          "height": 48,
-          "framesOrIconSizes": 4
-        },
-        {
-          "path": "raw_import/blog.goo.ne.jp-toumakdk--c44078e5/clean/assets/33149f2e65cc358aa4f251b5.gif",
-          "sha256": "c909ab9fbe428ccc5cc6f7c27e819baa9c07a803d1be651362112ad4217056d4",
-          "bytes": 3931,
-          "format": "GIF",
-          "width": 16,
-          "height": 16,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/blog.goo.ne.jp-toumakdk--c44078e5/clean/assets/0fd27f44db9f44e888b52bc2.gif",
-          "sha256": "e7461dda51f540287c0cae5f26af3ada9526dbccf2b0a1498cf4a85b1f5518d2",
-          "bytes": 1243,
-          "format": "GIF",
-          "width": 17,
-          "height": 17,
-          "framesOrIconSizes": 3
-        },
-        {
-          "path": "raw_import/blog.goo.ne.jp-toumakdk--c44078e5/clean/assets/8673fb2641170be297d49a97.gif",
-          "sha256": "e4e1b58932aaa1fa53615ae1234dc973d1a472efb6822ccf8cfd19938f5f7fa1",
-          "bytes": 4443,
-          "format": "GIF",
-          "width": 145,
-          "height": 25,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/51408643af06b2fd01a782cc.jpg",
-          "sha256": "ced5a529d7e2270663d6c79424c571e2b1db97b8f1a3b97580385f1661ac8ba5",
-          "bytes": 3257,
-          "format": "JPEG",
-          "width": 93,
-          "height": 120,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/39188086572f435166277793.css",
-          "sha256": "1b8665b3f6d4b776c204854bc76a7d0cf4e5cc05454c0c75f23dbac13c747906",
-          "bytes": 5012,
-          "cssReferences": 1,
-          "emptyCssReferences": 1
-        },
-        {
-          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/843319b9ac682a049cd20671.gif",
-          "sha256": "b1442e85b03bdcaf66dc58c7abb98745dd2687d86350be9a298a1d9382ac849b",
-          "bytes": 43,
-          "format": "GIF",
-          "width": 1,
-          "height": 1,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/feireng.blog.fc2.com--63531915/clean/assets/26a9e625d6b60d194c071d9f.jpg",
-          "sha256": "b376d71d90353d118e7396b4312c1136cb0fe9a06b2b6587f5ce75a279eb5ab8",
-          "bytes": 3071,
-          "format": "JPEG",
-          "width": 74,
-          "height": 74,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/game.watch.impress.co.jp-docs-20081031-on1031.htm-d4a23b39/clean/assets/933b952ad752f42b8340ba66.gif",
-          "sha256": "68d4d47b04d127de8333a3e4b6ae9a44abbe12d5766c905a00977b3277144f62",
-          "bytes": 15876,
-          "format": "GIF",
-          "width": 160,
-          "height": 120,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/mmosansaku.blog.fc2.com--d4071b84/clean/assets/96417e0c4a84a2903d0bfd9c.png",
-          "sha256": "1280ad5bd8e17fbf5e47f741b2815f7a090daecc3bcd8fe600d998693d69ada0",
-          "bytes": 1066,
-          "format": "PNG",
-          "width": 107,
-          "height": 8,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/ce52a5ae31ec6e26d595057a.gif",
-          "sha256": "d735d05b2300e3acbad670ae6d94da06196ce615733d4d9d30a0f96e5b05846e",
-          "bytes": 236,
-          "format": "GIF",
-          "width": 15,
-          "height": 15,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/94d2126586bf5262582e92e1.css",
-          "sha256": "8e8c5d0481c13677755a960cedb042ed927319558dfc2a8ac0acf44f8e9e13f3",
-          "bytes": 10195,
-          "cssReferences": 2,
-          "emptyCssReferences": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/5b7f0ef565d3f1580372a883.css",
-          "sha256": "33248e250a21493b8d2d9f495207d25bab97dff473263516b856bce72d87abbb",
-          "bytes": 957,
-          "cssReferences": 0,
-          "emptyCssReferences": 5
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/bbd018a73f7c266611eadfdc.css",
-          "sha256": "1a47fc938f654c3fc0e5f52c155c07521246318bb876a551160e570540a8758b",
-          "bytes": 986,
-          "cssReferences": 1,
-          "emptyCssReferences": 4
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/534176ff4e6e586da4c0176c.woff",
-          "sha256": "76564e94eb191d6bd75bf6b9c5c68c35b4fe1aa9cb34ccc3d20b8354f9b0f811",
-          "bytes": 2088,
-          "format": "woff",
-          "glyphs": 9,
-          "tables": 12
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/d13f5158b2e02c3d40041c5c.png",
-          "sha256": "191b32d6cc4ed29b6e2d9e7f6d922bbd6ce1515840d0674e8297cf72dd0433ad",
-          "bytes": 3769,
-          "format": "PNG",
-          "width": 114,
-          "height": 24,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/37b32a2b628519b32b905559.png",
-          "sha256": "1879fc5ba41fc907b3418992c75ac93b5e66bcc48ae19b0ad99758922e92f0d7",
-          "bytes": 87,
-          "format": "PNG",
-          "width": 240,
-          "height": 20,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/6c976e04fbde7719bd524f93.png",
-          "sha256": "a9d74d652e8ecd4d113a941ce2449f1e8ae1441a6378555c6f81ea486df6254f",
-          "bytes": 1944,
-          "format": "PNG",
-          "width": 70,
-          "height": 70,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/d54dcc75ff38a350004213fd.jpg",
-          "sha256": "909f9b32f7c7d50e1e6ef836132028e07af0f8b32a02a12bf561db61dcc4fa12",
-          "bytes": 24610,
-          "format": "JPEG",
-          "width": 433,
-          "height": 309,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/33734b4cc196becacfd4ceba.jpg",
-          "sha256": "865d88b691660f48096cbefe9a0da149911fc14ffc49ac09ecba44d603489325",
-          "bytes": 40355,
-          "format": "JPEG",
-          "width": 480,
-          "height": 336,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.blog.jp--a1650c45/clean/assets/ce57ed694742bfba79f55e24.jpg",
-          "sha256": "2786fb0d747dde6e3bc488e46ac3be5acd0d0c0d1fbe0cf83135b354214d12c3",
-          "bytes": 34811,
-          "format": "JPEG",
-          "width": 480,
-          "height": 528,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/cf8021346cb97802a1da0210.ico",
-          "sha256": "09b4503eaf6c18c8b174b296cd4f536db9db6a687e6266326f84837e0760380e",
-          "bytes": 4662,
-          "format": "ICO",
-          "width": 32,
-          "height": 32,
-          "framesOrIconSizes": 2
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/9d8e6bd40f377930e5c90db7.jpg",
-          "sha256": "fa391e3445a92d3171c6d30b48f3ad315c7aece477be407351345021f82be082",
-          "bytes": 72834,
-          "format": "JPEG",
-          "width": 560,
-          "height": 438,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/83df03b6212f26690632900a.gif",
-          "sha256": "37cce6c4cae76860856b919174dac367befbdc244cbffb7365b4437d084fcb2c",
-          "bytes": 35556,
-          "format": "GIF",
-          "width": 506,
-          "height": 98,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/58707ae5356f576111c7ff65.gif",
-          "sha256": "9459c92a12d260f0598c11bc898f885d6ad2a27bae9c86a7ccda655fab513abd",
-          "bytes": 33109,
-          "format": "GIF",
-          "width": 506,
-          "height": 98,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/cf51e28c448f9d0dff427dcf.gif",
-          "sha256": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
-          "bytes": 43,
-          "format": "GIF",
-          "width": 1,
-          "height": 1,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/b458e82fbf6446951a7c5fe5.jpg",
-          "sha256": "2e64975c14b3a0c6e91e88b74901ae3e998adcb87d136b1c41976b78f05eafa4",
-          "bytes": 68688,
-          "format": "JPEG",
-          "width": 338,
-          "height": 263,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/868942551dc19251c0b11186.jpg",
-          "sha256": "c72c7899c908a3446def858e9f1146eb3f0425837a7026f4628671b072bb0526",
-          "bytes": 6442,
-          "format": "JPEG",
-          "width": 175,
-          "height": 88,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/afaedc16536a2752545f25f4.css",
-          "sha256": "c9c3fc6b1383d73ea1895179189a3bd29d6fc30759b343b9e5db622614d58d50",
-          "bytes": 102,
-          "cssReferences": 2,
-          "emptyCssReferences": 0
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/a030fc04977ec992a4f679f3.css",
-          "sha256": "a32ebeccdf82813993f84fecf632a0818cb1799f5a54c66203b8a01673b4fc3c",
-          "bytes": 9842,
-          "cssReferences": 8,
-          "emptyCssReferences": 36
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/414560c3d3583cf911d85be9.css",
-          "sha256": "8609a5a605dad373191c0ce2ec269f4f8265a5841df6b7dbcff2c99327e3bac4",
-          "bytes": 11422,
-          "cssReferences": 9,
-          "emptyCssReferences": 24
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/76ef9895daceac1d8f560f47.png",
-          "sha256": "a2b8f395bc811642005c9466a2be6ec338774e7490f1169d714e9de0689b0a64",
-          "bytes": 1069,
-          "format": "PNG",
-          "width": 175,
-          "height": 12,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/4c194c755d7377bf663ade66.gif",
-          "sha256": "e59adc921a30bf7a7e5dc43ce8611a9570e89c7a49c7798f1987bf818d63cfd6",
-          "bytes": 7556,
-          "format": "GIF",
-          "width": 495,
-          "height": 20,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/b6fd36a2f4a9f59c1a27d6b4.png",
-          "sha256": "fb9f1865dea0a5b58793c93e5b6854e5a06e93612b2e7b8d0f10650aebccb7fa",
-          "bytes": 4413,
-          "format": "PNG",
-          "width": 175,
-          "height": 36,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/9bd6d153ab033b7e880e39fa.jpg",
-          "sha256": "f7491c772ea906a76a8a02757fdd207f46c95162639cab7b28b599f3ad9e756b",
-          "bytes": 22949,
-          "format": "JPEG",
-          "width": 669,
-          "height": 92,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/ae71483599cacc5d88f7bdc3.jpg",
-          "sha256": "3f0138193efa9a9ec3a10b61008fd6d57a68bffb344de4344d65e972914e0f03",
-          "bytes": 13941,
-          "format": "JPEG",
-          "width": 700,
-          "height": 230,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/10341197d7c4670cf890bdac.jpg",
-          "sha256": "cd14b414988a3021bddffc533f56765577c284d8f65e30a382a5ac5a915f75f1",
-          "bytes": 5962,
-          "format": "JPEG",
-          "width": 481,
-          "height": 33,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/236e92c859381b4d33b5b983.gif",
-          "sha256": "d3f8e576c0e5ceb1d3e6efd43fea40892fbe623c8b4199f59e714dc1c780090c",
-          "bytes": 155629,
-          "format": "GIF",
-          "width": 1060,
-          "height": 340,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/71427499e23d1288d6137a3d.jpg",
-          "sha256": "98cf2229d24a04d0365037a972d05b73d1c52b493959de800554b0aa2a2ffe96",
-          "bytes": 68352,
-          "format": "JPEG",
-          "width": 650,
-          "height": 410,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/01498f0c61234c7cbb7db924.jpg",
-          "sha256": "0147425266f4559bf6b2f7ad1d63c7ad1c7477246c23f013c5b5270a112b5953",
-          "bytes": 117333,
-          "format": "JPEG",
-          "width": 650,
-          "height": 800,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/738682db23cae40f6932b159.jpg",
-          "sha256": "2af7179dbe440770c469cff5f515e9b957599f09c225e594f18289d01270c34d",
-          "bytes": 63565,
-          "format": "JPEG",
-          "width": 657,
-          "height": 550,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/3483e714659b10459040942b.jpg",
-          "sha256": "ad79a6b7946970aced16caa72563a123771c45876c0847975db35b26ab495455",
-          "bytes": 5236,
-          "format": "JPEG",
-          "width": 663,
-          "height": 33,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/fb1a564b17f0dd3c4cdf03eb.gif",
-          "sha256": "51ad79169dafff74bf54b9fb52f5baa457b8c074fc48633bc52ce4c5552f1e75",
-          "bytes": 1841,
-          "format": "GIF",
-          "width": 648,
-          "height": 3,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/b57684329c026bb7e5e22a33.gif",
-          "sha256": "c7aa6b5e5433393e73236b84fe7f0bbebce88fccfd81c0a1450c204900907e11",
-          "bytes": 4154,
-          "format": "GIF",
-          "width": 175,
-          "height": 20,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/77995e1f48b646521823bc1d.jpg",
-          "sha256": "65f4c1d39d220d470a3e0ba727d1509ee7c5b829cf194ffb675881b10ba494e7",
-          "bytes": 85954,
-          "format": "JPEG",
-          "width": 657,
-          "height": 511,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/ac3366b437537b590b2778c8.gif",
-          "sha256": "333e71984a57bdfb2e42be8f03e4f71a949fa154ef692d195a86cc9c7482645f",
-          "bytes": 27647,
-          "format": "GIF",
-          "width": 677,
-          "height": 60,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/75ea13f0c3e6d84ff65443ea.jpg",
-          "sha256": "1ef9142e717d54740cd315b4aaf1ed85e7591430d1a2d5667439160e3f7cdd84",
-          "bytes": 1962,
-          "format": "JPEG",
-          "width": 96,
-          "height": 36,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/ea3b532bb0b061f02c66188f.gif",
-          "sha256": "e226b304b4d5edce4d119aff9ec3d9d0f9121ef254780ead2d8e89490876452a",
-          "bytes": 1119,
-          "format": "GIF",
-          "width": 175,
-          "height": 12,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/235f899363b3ed890095d9ab.gif",
-          "sha256": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
-          "bytes": 43,
-          "format": "GIF",
-          "width": 1,
-          "height": 1,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/0163e00b1172c4ced2407857.gif",
-          "sha256": "3ac7ca763e829a781835916269e6087634f075c03cec918b37b6956ec56d40da",
-          "bytes": 13360,
-          "format": "GIF",
-          "width": 176,
-          "height": 86,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/205ee637c000752bb3f67120.gif",
-          "sha256": "763ee1256f8b952f22ce28e69bf82c93bdbae471b4ef59001642fe8d7dfd51f8",
-          "bytes": 13081,
-          "format": "GIF",
-          "width": 176,
-          "height": 86,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/449c946575c0cafe2dd3f640.gif",
-          "sha256": "c35a2a9616884ed0df291f66f5a71df51cbf4d0cf88fba5398febcecc8b229ae",
-          "bytes": 8533,
-          "format": "GIF",
-          "width": 176,
-          "height": 86,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/39e6809fbc96920e18949876.ico",
-          "sha256": "09b4503eaf6c18c8b174b296cd4f536db9db6a687e6266326f84837e0760380e",
-          "bytes": 4662,
-          "format": "ICO",
-          "width": 32,
-          "height": 32,
-          "framesOrIconSizes": 2
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/982233f268af5ca30f608248.gif",
-          "sha256": "cb96dc30ca36bbef5ef92e4781c00e9765b49c8b9bc614a11f7615088e469ccb",
-          "bytes": 14329,
-          "format": "GIF",
-          "width": 176,
-          "height": 137,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/4b63ef4147c420be6f7b81e4.jpg",
-          "sha256": "622a97e47c43cd38917b5006f972fd8dc1f1b1b2785b9e38604940beb987bdc4",
-          "bytes": 6138,
-          "format": "JPEG",
-          "width": 677,
-          "height": 32,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/f6fc61b232e8ef017831c800.jpg",
-          "sha256": "b87e27a1aafc63531219e12e6b18834b05bb70ec691745aa3e6d11d7928dbc68",
-          "bytes": 6254,
-          "format": "JPEG",
-          "width": 677,
-          "height": 32,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/79d520fab28462725fc3a5da.jpg",
-          "sha256": "f007d2354d49b1ca329d92f9a4cc3d93bb977221d9aa1eb61f36217a06cd4453",
-          "bytes": 5791,
-          "format": "JPEG",
-          "width": 677,
-          "height": 32,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/d2a5c13582c52c11c3b9efd4.jpg",
-          "sha256": "b3edb8a91c740fb4f34559dda13a7424941f2761083274ddf126559467cbae38",
-          "bytes": 43463,
-          "format": "JPEG",
-          "width": 560,
-          "height": 291,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/6209d1d1b84b9046619a74ae.gif",
-          "sha256": "c35a2a9616884ed0df291f66f5a71df51cbf4d0cf88fba5398febcecc8b229ae",
-          "bytes": 8533,
-          "format": "GIF",
-          "width": 176,
-          "height": 86,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/9946f35cbcbc8ee0cdcc61ef.gif",
-          "sha256": "cb96dc30ca36bbef5ef92e4781c00e9765b49c8b9bc614a11f7615088e469ccb",
-          "bytes": 14329,
-          "format": "GIF",
-          "width": 176,
-          "height": 137,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/c185ebb2f6395f998f91a694.gif",
-          "sha256": "6984e90db2cbdad741768a578cd0754a0b551e8d80ac8b72339fd54fb9e00a70",
-          "bytes": 7378,
-          "format": "GIF",
-          "width": 176,
-          "height": 86,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/47946e7d1ace14b93c7b8a0d.gif",
-          "sha256": "875c9db4d47dcbc1c2375610536cd7bba7262d1051f014b8b5be682a916b8dfa",
-          "bytes": 7735,
-          "format": "GIF",
-          "width": 178,
-          "height": 88,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/fe1fb3cdccf7fc11d34e2cfa.jpg",
-          "sha256": "5ec4e276cd6bdff730c8e34d93a26ba1c0038ccd85355a5eabe341d6098a5a5a",
-          "bytes": 10674,
-          "format": "JPEG",
-          "width": 657,
-          "height": 44,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/cf6328667ccf1fef5c9ec087.gif",
-          "sha256": "7d5c98505ea62c6fb545eb74338bfa3ddfb65bd88a95e7dd6b81ee99acb88bf9",
-          "bytes": 6655,
-          "format": "GIF",
-          "width": 200,
-          "height": 40,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/606e0faf36e134a9b08c8bf9.jpg",
-          "sha256": "34ff5b65f5c457fd6db328b52db76b55fa42624d5eba70e16261d6afeb6b5da3",
-          "bytes": 125638,
-          "format": "JPEG",
-          "width": 855,
-          "height": 513,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/87aed6ef84cf56bef6d88b12.jpg",
-          "sha256": "adb29a4fd9ff2e2c3a6970529349086d049145956fe75e788de17307755d5d0c",
-          "bytes": 3737,
-          "format": "JPEG",
-          "width": 49,
-          "height": 49,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/fd1eea80a4005f224c183033.jpg",
-          "sha256": "f8ce39c2f496b0bc36e23813c32c038de21adca6d0f487a39b69b489a281b236",
-          "bytes": 3307,
-          "format": "JPEG",
-          "width": 200,
-          "height": 40,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/pandorasaga.com--3a38b18f/clean/assets/4978fb4381b588265b0e95f9.jpg",
-          "sha256": "efc46b60f76eedb154e0fe57f0f84776d33b5355d754ef99cd36907e5649024d",
-          "bytes": 3886,
-          "format": "JPEG",
-          "width": 220,
-          "height": 36,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/sassimasen.blog43.fc2.com--2210ff04/clean/assets/a51cfc89d918f8cc8295fa55.gif",
-          "sha256": "a3e729e1eef9578c576982ca3965c4911570ea52c1355e388a1626ccca029841",
-          "bytes": 1661,
-          "format": "GIF",
-          "width": 125,
-          "height": 22,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/slmoon.blog21.fc2.com--888704a1/clean/assets/57090218eb3a9316f52ad41c.jpg",
-          "sha256": "2de3a244d00cff7698575e1bc2ea7d12422179c72c2c03383a228675d635dab4",
-          "bytes": 193094,
-          "format": "JPEG",
-          "width": 1024,
-          "height": 768,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/snkkkkk.blog15.fc2.com--33c719a7/clean/assets/bdae553d84e26310296f01d7.css",
-          "sha256": "1f2d15901eaf4d9c3ab78be785a3553f7f46e165796a14a9df9807af1ec744e3",
-          "bytes": 544,
-          "cssReferences": 0,
-          "emptyCssReferences": 0
-        },
-        {
-          "path": "raw_import/tsukivoice.blog66.fc2.com--a3f390db/clean/assets/e41c59d06761be0d4fab2df8.gif",
-          "sha256": "362bb1d8db70e42c016954686a625029dc96b7440c0e25ea4a2751d8973bfb53",
-          "bytes": 134,
-          "format": "GIF",
-          "width": 500,
-          "height": 10,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/tsukivoice.blog66.fc2.com--a3f390db/clean/assets/187ee13d95103189dfa41387.gif",
-          "sha256": "be54b4bf9686affadfdaaecbf6d28463c45d461945dd6fa3e01399d1bea96b3f",
-          "bytes": 399,
-          "format": "GIF",
-          "width": 500,
-          "height": 45,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/tsukivoice.blog66.fc2.com--a3f390db/clean/assets/d244a94c801a6d1bc3ff25dc.png",
-          "sha256": "599cd89dc73617ed2deb33ce9cd107ce234e82dadc89cfcdebdab5a38b2b21b6",
-          "bytes": 693,
-          "format": "PNG",
-          "width": 60,
-          "height": 24,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/tsukivoice.blog66.fc2.com--a3f390db/clean/assets/e8c836f7eb2cc762c408dbae.jpg",
-          "sha256": "cae92750b108f13465838069a4eeac87030adf495347b7913781b396dbb6937c",
-          "bytes": 778,
-          "format": "JPEG",
-          "width": 13,
-          "height": 13,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/wiki.livedoor.jp-bandaidyu--6460cdc5/clean/assets/91931b4b7a719a8b20f72fff.css",
-          "sha256": "569c45797a96fd54d8b5f6f12630fdd902ae36a35d7ca21907c8cbe5edf33c60",
-          "bytes": 3239,
-          "cssReferences": 0,
-          "emptyCssReferences": 0
-        },
-        {
-          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/04f2163269fa25b9bfd819e6.gif",
-          "sha256": "fa677ea5ed89121728d00e84db37f053417f149483de68845b249629d5e73805",
-          "bytes": 108,
-          "format": "GIF",
-          "width": 12,
-          "height": 13,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/4245138aff2bbc036ba3352e.gif",
-          "sha256": "cc3bf976d6a81291fdf74b3ffeb78ae1b30d13e9f10f2fd6a6ba62a6d3ee3eca",
-          "bytes": 6306,
-          "format": "GIF",
-          "width": 180,
-          "height": 54,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/9478de7c61cfda30894447a0.gif",
-          "sha256": "3a2583a56e41997be69071dab66e29cf61f409db763b18b2d38abbf35297422a",
-          "bytes": 272,
-          "format": "GIF",
-          "width": 530,
-          "height": 7,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/cdca4a7aebd3829d1ff217e7.gif",
-          "sha256": "d5a34a59fd281262cf42707a5ea3456f462918108dc63f44911b004b1788e48d",
-          "bytes": 125,
-          "format": "GIF",
-          "width": 202,
-          "height": 6,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/6dc7675de59c0f5ef4acbc9d.gif",
-          "sha256": "c0058ecc5eb2424a60bb42415fc250ea7a25a12fc298d857bc99679e5f280e64",
-          "bytes": 2704,
-          "format": "GIF",
-          "width": 212,
-          "height": 389,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/87b7a3e98409120be35e5a35.gif",
-          "sha256": "f0c2c90cc002a8369d8ac61682c785746ebeb32d76fdf301127c6d7ed26e8fb0",
-          "bytes": 111,
-          "format": "GIF",
-          "width": 786,
-          "height": 2,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/254b6de2c0015c4bcf01346a.gif",
-          "sha256": "f78db0a0fb9dd7501da744c6bfac9d4825599a0c7eaf464703b072ce7cc4189f",
-          "bytes": 2572,
-          "format": "GIF",
-          "width": 178,
-          "height": 60,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/784096ae8f418f272452a2ba.css",
-          "sha256": "109c52230ac79928cd47f50b94cfd378243cf3004a015daa75f709021835bddf",
-          "bytes": 91479,
-          "cssReferences": 0,
-          "emptyCssReferences": 78
-        },
-        {
-          "path": "raw_import/www.4gamer.net-games-042-G004203--1897d4da/clean/assets/087d589502e94057b4434803.jpg",
-          "sha256": "108b6a1e1db8307bef4f6e356e3d63340a944cf398b50a74748e06dc9898df16",
-          "bytes": 18312,
-          "format": "JPEG",
-          "width": 240,
-          "height": 173,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/www.inside-games.jp-article-2007-12-10-25626.html-0c628407/clean/assets/cca503921437778f3ba18f18.gif",
-          "sha256": "f8f9959e4f7ba55f057b974afd57bed9877b705ea03e4d3462954ed21025a3a3",
-          "bytes": 391,
-          "format": "GIF",
-          "width": 16,
-          "height": 16,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/www.onlinegamer.jp-game-1000000347-25909374/clean/assets/fe9cc5c97093f46a1695fa0f.css",
-          "sha256": "680ed68fd197b29900fdd24f833df7e3ef52f40d710114a164a4a917b16d950f",
-          "bytes": 818,
-          "cssReferences": 0,
-          "emptyCssReferences": 0
-        },
-        {
-          "path": "raw_import/zenosan.blog9.fc2.com--3c667835/clean/assets/08974db55e5a940258de8002.png",
-          "sha256": "5b20a3e55eda8ed582681eb9a05069aaaf5da9c12d9b9d6769cfc05ebb539993",
-          "bytes": 429,
-          "format": "PNG",
-          "width": 19,
-          "height": 18,
-          "framesOrIconSizes": 1
-        },
-        {
-          "path": "raw_import/zenosan.blog9.fc2.com--3c667835/clean/assets/1ce1f6a39a3dd1bb1cacd1c5.jpg",
-          "sha256": "34468d70e9908c63e43b84270b0f2c125c2d9218889fbad37cde714a87a1ec37",
-          "bytes": 29244,
-          "format": "JPEG",
-          "width": 167,
-          "height": 170,
-          "framesOrIconSizes": 1
-        }
-      ],
-      "note": "Декодирование исходных изображений, шрифтов и CSS; не подтверждение визуальной идентичности."
-    },
-    "browserAudit": {
-      "version": 1,
-      "status": "offline-browser-preflight-only",
-      "reviewSha256": "44f3636e87ed36ba1c005b4ff820e52bba8d67ba3776ddbada363359848ca87b",
-      "expectedPages": 145,
-      "inventoryAssetFiles": 140,
-      "renderedPages": 0,
-      "chromium": null,
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "pages": [],
-      "note": "Инвентарь и SHA-256 всех 145 HTML проверены. Отрисовка реального приватного архива не подтверждена."
-    },
-    "note": "35 облачных пакетов, 58 проверенных редакторских пакетов. 143 русских редакции, 18234 узла; четыре новые страницы переведены полностью. Все прежние 141 страницы сохранены с прежним текстом.",
-    "reviewedPrunedHtml": 1,
     "reviewedPrunedNodes": 13,
-    "assembledHtml": 145,
-    "sourceRunId": "46569695600"
+    "assembledHtml": 156,
+    "sourceRunId": "46773773007"
   },
   "visualRecovery": {
-    "officialHtmlChecked": 82,
-    "officialHtmlWithRestoredMainCss": 56,
+    "officialHtmlChecked": 86,
+    "officialHtmlWithRestoredMainCss": 59,
     "eligiblePriorityUrls": 62,
     "priorityUrlsThroughCss": 42,
-    "sourceRunId": "46773773007",
-    "note": "Приоритеты пересчитаны по checkpoint 46773773007. Новые изображения и CSS проверены; полная отрисовка не подтверждена."
+    "sourceRunId": "46879065221",
+    "note": "Пересчитаны приоритеты по checkpoint 46879065221; добавлены исходные CSS и изображение, визуальная идентичность не подтверждена."
   },
   "sharedStaticRecovery": {
     "uniqueFiles": 2,
@@ -1923,16 +1983,16 @@
   },
   "reproducibility": {
     "version": 1,
-    "sourcePackages": 37,
-    "editorialBundles": 60,
+    "sourcePackages": 38,
+    "editorialBundles": 62,
     "assemblyRuns": 2,
     "reviewRuns": 2,
-    "assemblySha256": "14a40906e7f0e0df9ed7ff2bc0a03da2a3bfa3c3ec141ebb473f74a30f15c804",
-    "reviewSha256": "f9c0f4b43fa688e2271839c8d17a31d3572b9814f838f8e5b0479244782de43b",
+    "assemblySha256": "7e2ca06c197cc0f1f265bdff1dae3d523ad6db1b2f67b2eb669392bc5662c7da",
+    "reviewSha256": "0ce7b221c2635f693e5d85dd4a1fda9025dd8fec614fef29a79bb2d4386ba5a7",
     "python": "3.13.5",
     "zlib": "1.3.1",
     "beautifulsoup": "4.14.3",
-    "note": "Повторные базовые и расширенные исходники совпали побайтово. Базовые редакции повторно применены из 60 проверенных пакетов; расширенная редакция повторно проверена инкрементально по шести новым пакетам и ранее проверенному обзору."
+    "note": "Повторные базовые и расширенные исходники и обзоры совпали побайтово. 62 редакторских пакета проверены перед двумя независимыми применениями проверенных текстовых узлов."
   },
   "localStaticPilot": {
     "version": 1,
@@ -1940,11 +2000,11 @@
     "sourceArchive": "raw_import-20261130-021043.zip",
     "sourceSha256": "fc21653243927e60bc6388f5d2821482f08b835514ea7fca5f068cba5c5f88d8",
     "supplementSha256": "7cbb5d747953bbc4edf146d997d6a550bd4dd667d896cdcfbada7ade1cf306e4",
-    "baseAssemblySha256": "14a40906e7f0e0df9ed7ff2bc0a03da2a3bfa3c3ec141ebb473f74a30f15c804",
-    "baseReviewSha256": "f9c0f4b43fa688e2271839c8d17a31d3572b9814f838f8e5b0479244782de43b",
-    "assemblySha256": "a14f6b201186897c546c1cf217107492d1ce92477502e1e199cdbc6971885f02",
-    "reviewSha256": "d80b2a5dabc65ab8154ea2bd22c41d45af96550c6c213f1e3ae33ca271c66a20",
-    "cloudSourcePackages": 37,
+    "baseAssemblySha256": "7e2ca06c197cc0f1f265bdff1dae3d523ad6db1b2f67b2eb669392bc5662c7da",
+    "baseReviewSha256": "0ce7b221c2635f693e5d85dd4a1fda9025dd8fec614fef29a79bb2d4386ba5a7",
+    "assemblySha256": "577f4c253b311847a09d02cda802f0c243c796daee1f3943cd52cc8091a606e9",
+    "reviewSha256": "95beda39449b7cb85ce02c64b03907cf6858d4137e5d9d3922bbc2dae6a324fa",
+    "cloudSourcePackages": 38,
     "localSourcePackages": 1,
     "addedImages": 74,
     "addedCss": 8,
@@ -1952,25 +2012,25 @@
     "ineligibleIdentity": 4,
     "rawBytes": 1871589,
     "secondSourceMatches": 82,
-    "html": 156,
-    "translatedHtml": 152,
-    "placeholderBefore": 2538,
-    "placeholderAfter": 2256,
-    "officialPlaceholderBefore": 1030,
-    "officialPlaceholderAfter": 748,
-    "stylesheetBefore": 79,
-    "stylesheetAfter": 185,
-    "emptyCssBefore": 293,
-    "emptyCssAfter": 337,
-    "baseDecodedAssets": 98,
-    "decodedAssets": 175,
+    "html": 160,
+    "translatedHtml": 157,
+    "placeholderBefore": 2621,
+    "placeholderAfter": 2326,
+    "officialPlaceholderBefore": 1113,
+    "officialPlaceholderAfter": 818,
+    "stylesheetBefore": 84,
+    "stylesheetAfter": 195,
+    "emptyCssBefore": 299,
+    "emptyCssAfter": 343,
+    "baseDecodedAssets": 100,
+    "decodedAssets": 177,
     "missingLocalTargets": 0,
-    "browserPreflightPages": 156,
+    "browserPreflightPages": 160,
     "browserRenderedPages": 0,
     "supplementRuns": 2,
     "assemblyRuns": 2,
     "reviewRuns": 2,
-    "note": "Расширенная сборка из 37 облачных пакетов и прежнего локального дополнения. 152 русских HTML, 175 проверенных ресурсов, 2256 заглушок, 337 пустых CSS-ссылок. Повторный базовый обзор и инкрементальное применение шести точных проверенных наложений побайтово совпали. Полная браузерная отрисовка не подтверждена.",
+    "note": "Расширенная сборка из 38 облачных пакетов и прежнего локального дополнения. 157 русских HTML, 177 проверенных ресурсов, 2326 заглушок, 343 пустые CSS-ссылки. Базовые и расширенные исходники и обзоры повторены побайтово. Полная отрисовка не подтверждена.",
     "retainedCommit": "4c23a2e62913b42ae8781b6215464f96f71a4f4c",
     "ciphertextSha256": "d3b20a5e2aec6b95462e741409f93e8679fcaabb607bf577d5bba520d8bc2b5f",
     "ciphertextBytes": 1772726,
