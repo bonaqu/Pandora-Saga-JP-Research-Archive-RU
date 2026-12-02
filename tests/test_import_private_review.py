@@ -31,6 +31,16 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(result,{'fragmentLinks':6,'resolvedFragments':4,'missingFragments':1,'textFragmentDirectives':1,'pagesWithMissingFragments':1})
         self.assertEqual(missing,{one:[{'target':one,'fragment':'missing'}]})
         with self.assertRaises(ValueError):fragment_info(b'<a href="https://example.jp/#x">external</a>',one)
+    def test_legacy_hash_named_anchor(self):
+        from build_private_review import fragment_info,audit_fragments
+        p='raw_import/example/clean/pages/a.html'
+        data=b'<a name="#s301"></a><a href="#s301">yes</a><a name="#ambiguous"></a><a name="#ambiguous"></a><a href="#ambiguous">no</a>'
+        result,missing=audit_fragments({p:fragment_info(data,p)})
+        self.assertEqual(result['resolvedFragments'],1)
+        self.assertEqual(missing[p],[{'target':p,'fragment':'ambiguous'}])
+        record={'requested':'https://pandorasaga.com/mypage/mileage_item_list.action','sha256':'01fd406da3cd37cf43d2e64155e77482dbe01faec53184bc7cdffccc4b1698a4'}
+        self.assertEqual(source_limit(record),'login-required-snapshot')
+        self.assertIsNone(source_limit({**record,'sha256':'different'}))
     def test_pending_workload_and_capture_evidence(self):
         record={'requested':'http://kamome.2ch.net/test/read.cgi/net/1311407571/','sha256':'963fe99be61cb37faa4a09e7e4cb92277ea858879850937a15e7ac13f21a728e'}
         self.assertEqual(source_limit(record),'first-post-only-archive-gate')

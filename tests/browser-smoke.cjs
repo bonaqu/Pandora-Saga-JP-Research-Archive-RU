@@ -132,6 +132,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await page.locator('#private-review-frame').isVisible(),false);
  await page.locator('#private-review-search').fill('');
  await privateFrame.locator('#one').waitFor();
+ await privateFrame.locator('#legacy-hash-link').click();assert(!(await page.locator('#private-review-details').textContent()).includes('Якорь отсутствует'));
  await privateFrame.locator('#missing-anchor').click();
  assert((await page.locator('#private-review-details').textContent()).includes('Якорь отсутствует'));
  await page.locator('#private-review-language').selectOption('jp');
