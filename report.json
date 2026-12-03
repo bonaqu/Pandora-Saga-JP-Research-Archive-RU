@@ -30,38 +30,30 @@
   "navigationPrioritized": 9,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 0,
+  "availabilityChecks": 1,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 3618,
-  "queueAfter": 3651,
+  "queueBefore": 3651,
+  "queueAfter": 3686,
   "statusCounts": {
-    "accepted": 289,
-    "retry": 765,
+    "accepted": 292,
+    "retry": 774,
     "rejected-language": 7,
-    "unresolved": 44,
+    "unresolved": 47,
     "rejected-topic": 17,
-    "pending": 2529
+    "pending": 2549
   },
   "acceptedThisRun": {
-    "html": 6,
-    "image": 1,
+    "html": 2,
     "css": 1
   },
-  "cleanPages": 6,
-  "verifiedScopes": 48,
-  "cdxComplete": 17,
-  "cdxChecked": 134,
+  "cleanPages": 2,
+  "verifiedScopes": 49,
+  "cdxComplete": 19,
+  "cdxChecked": 136,
   "cleanup": [
     {
-      "site": "ameblo.jp-mazka-klein--b4a651e7",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "pandorasaga.blog.jp--a1650c45",
+      "site": "ameblo.jp-pi-ling--d6144677",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -70,76 +62,41 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 5,
-      "files": 6,
+      "pages": 1,
+      "files": 2,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://pandorasaga.com/beginner/beginner1_1.html",
+      "url": "https://ameblo.jp/pi-ling/",
       "format": "html",
-      "capture": "20101127135517",
-      "sha256": "982f41eb1749ee31d8936b791a5239405362b30eca5d24659612f4fafcbbcb49",
-      "bytes": 12514
+      "capture": "20250601175208",
+      "sha256": "9ffc39a59e47647a6713969ff6601ef94d5795c66e252c6e4030800ffc7a55c0",
+      "bytes": 65282
     },
     {
-      "url": "https://pandorasaga.com/beginner/beginner2_1.html",
+      "url": "http://pandorasaga.com/community/screen_shot_list.action?page=4",
       "format": "html",
-      "capture": "20101127131006",
-      "sha256": "fdb024ffb4574bf60a289798df93b32eb5762bc0ed11b30b6c329ccef7bd4f60",
-      "bytes": 9417
+      "capture": "20101127201939",
+      "sha256": "74689ab785a1375689bc255fd7160fe640444cb03f2f489f0c4eedeae72c4e14",
+      "bytes": 13840
     },
     {
-      "url": "https://pandorasaga.com/beginner/beginner1_2.html",
-      "format": "html",
-      "capture": "20101127221242",
-      "sha256": "22e4a8e5bb6b5823c618999e61d4479961a29d29bae9b87add1358605007d060",
-      "bytes": 7494
-    },
-    {
-      "url": "https://pandorasaga.com/gamedata/gamedata1_4.html",
-      "format": "html",
-      "capture": "20101127221322",
-      "sha256": "e0a8f26e41af48bff64d8e44b5aa7033969f9ff9e6a68d8d9f12945c30b519aa",
-      "bytes": 9639
-    },
-    {
-      "url": "http://pandorasaga.com/img/sub/attention.jpg",
-      "format": "image",
-      "capture": "20101127121311",
-      "sha256": "44504bbb61eeb6f1314af860024c048f52a863f36b4ddae5d211177574b60699",
-      "bytes": 1189
-    },
-    {
-      "url": "http://pandorasaga.blog.jp/archives/6860866.html",
-      "format": "html",
-      "capture": "20221127093743",
-      "sha256": "80848fd82be53d2f01f5fa949246bc2dc293a0b786ead00ffc469059a54ebbdf",
-      "bytes": 43127
-    },
-    {
-      "url": "https://stat100.ameba.jp/p_skin/cmn/css/comment.css",
+      "url": "http://pandorasaga.com/img/top.css",
       "format": "css",
-      "capture": "20201031080450",
-      "sha256": "84cb5668779b261cd16e3a5593d9359eb1d5c6060cbfaf273c86c7842c7c452a",
-      "bytes": 1103
-    },
-    {
-      "url": "http://pandorasaga.com/community/community3_3.html",
-      "format": "html",
-      "capture": "20101127223947",
-      "sha256": "7c0d635d73af117edc8aad1833767f9bc791804379c6b56b7bb46dce0f54bd63",
-      "bytes": 8280
+      "capture": "20130507085351",
+      "sha256": "4d9c27543db7f70edfaa54237f20b5772d9ef001b699d40388a088bd426f6d82",
+      "bytes": 10189
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "47039319015",
+  "sealedRun": "47178429680",
   "sealedParts": 1,
-  "sealedBytes": 74735,
+  "sealedBytes": 49900,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "2689da4a8764dc24fd3d314db833f93d5afa766f1b58337603dca211e30230d7"
+  "stateSha256": "6d08d079d73354efff2dce87171d6b3b127bbf311cb0478be3d97b4bbf9d3986"
 }
