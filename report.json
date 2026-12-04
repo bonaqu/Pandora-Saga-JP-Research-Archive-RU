@@ -27,33 +27,48 @@
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 62,
   "fanVisualPrioritized": 49,
-  "navigationPrioritized": 9,
+  "navigationPrioritized": 8,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 1,
+  "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 3651,
-  "queueAfter": 3686,
+  "queueBefore": 3686,
+  "queueAfter": 3886,
   "statusCounts": {
-    "accepted": 292,
-    "retry": 774,
-    "rejected-language": 7,
-    "unresolved": 47,
+    "accepted": 300,
+    "retry": 773,
+    "rejected-language": 9,
+    "unresolved": 52,
     "rejected-topic": 17,
-    "pending": 2549
+    "pending": 2735
   },
   "acceptedThisRun": {
-    "html": 2,
-    "css": 1
+    "html": 6,
+    "image": 1,
+    "font": 1
   },
-  "cleanPages": 2,
-  "verifiedScopes": 49,
+  "cleanPages": 6,
+  "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 136,
+  "cdxChecked": 141,
   "cleanup": [
     {
-      "site": "ameblo.jp-pi-ling--d6144677",
+      "site": "ameblo.jp-psdk--af6418f0",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "carori.blog66.fc2.com--92664dc7",
+      "status": "cleaned",
+      "pages": 2,
+      "files": 3,
+      "generation": "clean"
+    },
+    {
+      "site": "jbbs.livedoor.jp-game-40362--64df639c",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -62,41 +77,76 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 1,
-      "files": 2,
+      "pages": 3,
+      "files": 3,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://ameblo.jp/pi-ling/",
+      "url": "http://carori.blog66.fc2.com/",
       "format": "html",
-      "capture": "20250601175208",
-      "sha256": "9ffc39a59e47647a6713969ff6601ef94d5795c66e252c6e4030800ffc7a55c0",
-      "bytes": 65282
+      "capture": "20091001051700",
+      "sha256": "01b6b3839c49bc8b01abc74a6c3641c3fd210c02cea33da505a8232c02590e53",
+      "bytes": 30973
     },
     {
-      "url": "http://pandorasaga.com/community/screen_shot_list.action?page=4",
+      "url": "http://jbbs.livedoor.jp/game/40362/",
       "format": "html",
-      "capture": "20101127201939",
-      "sha256": "74689ab785a1375689bc255fd7160fe640444cb03f2f489f0c4eedeae72c4e14",
-      "bytes": 13840
+      "capture": "20080921122559",
+      "sha256": "ae2879252d87dee92161a03af7df89aa7ef949319fc3b85f4641ef5f9753d6f7",
+      "bytes": 49386
     },
     {
-      "url": "http://pandorasaga.com/img/top.css",
-      "format": "css",
-      "capture": "20130507085351",
-      "sha256": "4d9c27543db7f70edfaa54237f20b5772d9ef001b699d40388a088bd426f6d82",
-      "bytes": 10189
+      "url": "http://pandorasaga.com/support/support5_4.html",
+      "format": "html",
+      "capture": "20130507134854",
+      "sha256": "4d9dfc7bfbfb4fc683bc657afb5534d879c5f169341b72b7653eb08c8e4af937",
+      "bytes": 11895
+    },
+    {
+      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/20081008063605.gif",
+      "format": "image",
+      "capture": "20251113134726",
+      "sha256": "e747884c5ea0cf23bbdb0da1673d67891b3f1ff57f1403d67c0bffd376dbf5c6",
+      "bytes": 2010
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata8_3.html",
+      "format": "html",
+      "capture": "20101127234155",
+      "sha256": "a36c2596f15238edf9954d80b49bd7d27e90820a75782e497463cfb05d226865",
+      "bytes": 15627
+    },
+    {
+      "url": "http://carori.blog66.fc2.com/blog-category-11.html",
+      "format": "html",
+      "capture": "20251113112540",
+      "sha256": "7cffec6af140082b1a09ba99b6eb0cc98f1c5323e04dcea7f9cc63e28ee990fd",
+      "bytes": 40432
+    },
+    {
+      "url": "https://pandorasaga.com/community/community3_4.html",
+      "format": "html",
+      "capture": "20101128041623",
+      "sha256": "acdc995b7de7d5c91f410b2440c50018b3889f23b4897c76584c28dcbf9959d7",
+      "bytes": 7516
+    },
+    {
+      "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.woff2",
+      "format": "font",
+      "capture": "20201103071958",
+      "sha256": "b977881b36fc2f30bbaccf6690565574ddd1c156e67d14e4544e49e282ad7a05",
+      "bytes": 21808
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "47178429680",
+  "sealedRun": "47277544090",
   "sealedParts": 1,
-  "sealedBytes": 49900,
+  "sealedBytes": 153744,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "6d08d079d73354efff2dce87171d6b3b127bbf311cb0478be3d97b4bbf9d3986"
+  "stateSha256": "29d84ead9fb9216ca6da88ab505adf207a5ba2e456d3e330dece1e7bd0aca93b"
 }
