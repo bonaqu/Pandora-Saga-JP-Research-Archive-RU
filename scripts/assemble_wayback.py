@@ -41,13 +41,23 @@ def member(z, name, limit):
 SHARED_STATIC = {
     'http://blog-imgs-61.fc2.com/t/e/s/test0006/fc2_bottom_bnr_close.png':'image',
     'https://static.fc2.com/css_cn/common/headbar/120710style.css':'css',
+    'http://static.fc2.com/css_cn/common/headbar/120710style.css':'css',
+    'http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png':'image',
+}
+
+# The old broad scope contains this one Wiki home page; later captures use
+# its precise account scope. Keep page paths/IDs stable and connect only the
+# reviewed layout resources. This is not a platform-wide Wiki sharing rule.
+LEGACY_WIKI_STATIC = {
+    'http://image02.wiki.livedoor.jp/css/usr/common.css':'css',
+    'http://static.wiki.livedoor.jp/img/usr_second/common/header_status_all.gif':'image',
 }
 
 def fc2_blog_scope(scope):
     return re.fullmatch(r'[a-zA-Z0-9-]+\.blog[0-9]*\.fc2\.com/',scope) is not None
 
 def shared_static_assets(groups):
-    """Use exact common assets already verified in an FC2 blog capture.
+    """Reuse reviewed FC2 assets and a narrowly bound legacy Wiki layout.
 
     Never resolve HTML, scripts, scheme variants, redirects or ambiguous bytes.
     Paths are relative to the recipient scope's canonical clean directory.
@@ -71,6 +81,28 @@ def shared_static_assets(groups):
             shared[url]=posixpath.relpath((owner/'clean'/rec['clean']).as_posix(),(folder/'clean').as_posix())
             provenance[(scope,url)]={'sourceScope':source,'url':url,'sha256':rec['sha256'],'timestamp':rec['timestamp'],'path':shared[url]}
         if shared:by_folder[folder]=shared
+
+    legacy_scope='wiki.livedoor.jp/'
+    source_scope='wiki.livedoor.jp/bandaidyu/'
+    home='http://wiki.livedoor.jp/bandaidyu/'
+    if legacy_scope in groups and source_scope in groups:
+        folder,records=groups[legacy_scope]
+        owner,source_records=groups[source_scope]
+        pages={u:r for u,r in records.items() if r.get('format')=='html'}
+        page=pages.get(home,{})
+        if (set(pages)=={home} and page.get('actual')==home and
+            page.get('status')=='downloaded' and page.get('clean') and not page.get('parseError')):
+            for url,fmt in LEGACY_WIKI_STATIC.items():
+                rec=source_records.get(url,{})
+                # Require the one reviewed owner, even if a different scope
+                # has identical bytes. Never replace a legacy scope record.
+                owners=[scope for scope,(_,rows) in groups.items() if url in rows]
+                if (url in records or owners!=[source_scope] or rec.get('actual')!=url or
+                    rec.get('format')!=fmt or rec.get('status')!='downloaded' or
+                    not rec.get('clean') or rec.get('parseError')):continue
+                dest=posixpath.relpath((owner/'clean'/rec['clean']).as_posix(),(folder/'clean').as_posix())
+                by_folder.setdefault(folder,{})[url]=dest
+                provenance[(legacy_scope,url)]={'sourceScope':source_scope,'url':url,'sha256':rec['sha256'],'timestamp':rec['timestamp'],'path':dest}
     return by_folder,provenance
 
 def shared_html_pages(groups):

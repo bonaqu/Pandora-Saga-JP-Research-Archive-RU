@@ -16,8 +16,8 @@ class TestAssembly(unittest.TestCase):
         files={}
         for url,raw,fmt,stamp in rows:
             rid=key(url)
-            mime={'html':'text/html','image':'image/gif'}[fmt]
-            clean=('pages/'+rid+'.html') if fmt=='html' else ('assets/'+rid+'.gif')
+            mime={'html':'text/html','image':'image/gif','css':'text/css'}[fmt]
+            clean=('pages/'+rid+'.html') if fmt=='html' else ('assets/'+rid+('.css' if fmt=='css' else '.gif'))
             records[url]={'status':'downloaded','requested':url,'actual':url,'timestamp':stamp,
                           'mime':mime,'charset':'utf-8','format':fmt,'raw':'raw/'+rid+'.bin',
                           'clean':clean,'bytes':len(raw),'sha256':digest(raw)}
@@ -176,6 +176,101 @@ class TestAssembly(unittest.TestCase):
             groups['two.blog12.fc2.com/']=(p/'two',{img:{**rec,'actual':'https://example.jp/redirect.png'}})
             self.assertEqual(shared_static_assets(groups),({},{}))
             groups['two.blog12.fc2.com/']=(p/'two',{img:{**rec,'format':'html'}})
+            self.assertEqual(shared_static_assets(groups),({},{}))
+
+    def test_fc2_header_styles_and_logo_restore_only_exact_allowed_resources(self):
+        import base64,posixpath
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';b=p/'b.zip';out=p/'out.zip'
+            page='http://one.blog.fc2.com/guide.html'
+            css='http://static.fc2.com/css_cn/common/headbar/120710style.css'
+            logo='http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png'
+            ad='http://static.fc2.com/css/blog/entry_adult.css'
+            image=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aL5sAAAAASUVORK5CYII=')
+            style=b'#sh_fc2blogheadbar { height: 24px; }'
+            html=('<html><head><link rel="stylesheet" href="'+css+'"><link rel="stylesheet" href="'+ad+'"></head>'
+                  '<body><div id="sh_fc2blogheadbar"><img src="'+logo+'"><img src="'+logo.replace('http:','https:')+'"></div></body></html>').encode()
+            self.make_archive(a,[(page,html,'html','20140804020000')],scope='one.blog.fc2.com/')
+            self.make_archive(b,[(css,style,'css','20140804021915'),(logo,image,'image','20121127050647'),
+                                 (ad,b'.AdContainer { color: red; }','css','20190605220147')],scope='two.blog12.fc2.com/')
+            before=[digest(v.read_bytes()) for v in (a,b)]
+            report=assemble([a,b],out)
+            self.assertEqual({r['url'] for r in report['sharedStaticReferences']},{css,logo})
+            with ZipFile(out) as z:
+                name=next(n for n in z.namelist() if n.endswith('/clean/pages/'+key(page)+'.html'))
+                doc=BeautifulSoup(z.read(name),'html.parser')
+                def content(path):return z.read(posixpath.normpath(posixpath.join(posixpath.dirname(name),path)))
+                self.assertEqual(content(doc.find_all('link')[0]['href']),style)
+                self.assertFalse(doc.find_all('link')[1].has_attr('href'))
+                self.assertEqual(content(doc.find_all('img')[0]['src']),image)
+                self.assertEqual(doc.find_all('img')[1]['src'],'../assets/missing.svg')
+            self.assertEqual(before,[digest(v.read_bytes()) for v in (a,b)])
+
+    def test_legacy_wiki_scope_restores_its_styles_and_nested_image(self):
+        import posixpath
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';b=p/'b.zip';out=p/'out.zip'
+            page='http://wiki.livedoor.jp/bandaidyu/'
+            css='http://image02.wiki.livedoor.jp/css/usr/common.css'
+            image='http://static.wiki.livedoor.jp/img/usr_second/common/header_status_all.gif'
+            ad='http://image01.wiki.livedoor.jp/css/usr/ads.css'
+            html=('<html><head><link rel="stylesheet" href="'+css+'"><link rel="stylesheet" href="'+ad+'"></head>'
+                  '<body class="layout-3"><div id="main">日本語</div><img src="'+image+'"></body></html>').encode()
+            style=('body.layout-3 #main { background-image: url("'+image+'"); width: 60%; }').encode()
+            self.make_archive(a,[(page,html,'html','20101016061846')],scope='wiki.livedoor.jp/')
+            self.make_archive(b,[(css,style,'css','20101016090543'),(image,b'GIF89a123','image','20101016090618'),
+                                 (ad,b'.ad { color: red; }','css','20101016090515')],scope='wiki.livedoor.jp/bandaidyu/')
+            before=[digest(v.read_bytes()) for v in (a,b)]
+            report=assemble([a,b],out)
+            evidence={r['url']:r for r in report['sharedStaticReferences']}
+            self.assertEqual(set(evidence),{css,image})
+            self.assertEqual(evidence[css]['sourceScope'],'wiki.livedoor.jp/bandaidyu/')
+            self.assertEqual(evidence[css]['scope'],'wiki.livedoor.jp/')
+            self.assertEqual(evidence[css]['sha256'],digest(style))
+            self.assertEqual(evidence[css]['timestamp'],'20101016090543')
+            with ZipFile(out) as z:
+                name=next(n for n in z.namelist() if n.endswith('/clean/pages/'+key(page)+'.html'))
+                doc=BeautifulSoup(z.read(name),'html.parser')
+                css_path=posixpath.normpath(posixpath.join(posixpath.dirname(name),doc.find_all('link')[0]['href']))
+                img_path=posixpath.normpath(posixpath.join(posixpath.dirname(name),doc.img['src']))
+                self.assertIn('url("'+key(image)+'.gif")',z.read(css_path).decode())
+                self.assertEqual(z.read(img_path),b'GIF89a123')
+                self.assertFalse(doc.find_all('link')[1].has_attr('href'))
+                self.assertEqual(doc.body['class'],['layout-3'])
+                self.assertEqual(z.read(name.split('/clean/')[0]+'/raw/'+key(page)+'.bin'),html)
+            self.assertEqual(before,[digest(v.read_bytes()) for v in (a,b)])
+
+    def test_legacy_wiki_reuse_rejects_other_accounts_redirects_and_ambiguous_owners(self):
+        page='http://wiki.livedoor.jp/bandaidyu/'
+        css='http://image02.wiki.livedoor.jp/css/usr/common.css'
+        html={'actual':page,'format':'html','status':'downloaded','clean':'pages/a.html','sha256':'a','timestamp':'20101016061846'}
+        asset={'actual':css,'format':'css','status':'downloaded','clean':'assets/a.css','sha256':'b','timestamp':'20101016090543'}
+        with TemporaryDirectory() as td:
+            p=Path(td)
+            groups={'wiki.livedoor.jp/':(p/'legacy',{page:html}),
+                    'wiki.livedoor.jp/bandaidyu/':(p/'wiki',{css:asset}),
+                    'wiki.livedoor.jp/other/':(p/'other',{})}
+            shared,_=shared_static_assets(groups)
+            self.assertIn(css,shared[p/'legacy'])
+            self.assertNotIn(p/'other',shared)
+            for change in ({'actual':page+'?redirected'},{'status':'failed'},{'parseError':'invalid'},{'format':'image'}):
+                groups['wiki.livedoor.jp/']=(p/'legacy',{page:{**html,**change}})
+                self.assertEqual(shared_static_assets(groups),({},{}))
+            for other in ('http://wiki.livedoor.jp/other/','http://wiki.livedoor.jp/bandaidyu-other/','https://wiki.livedoor.jp/bandaidyu/'):
+                groups['wiki.livedoor.jp/']=(p/'legacy',{other:{**html,'actual':other}})
+                self.assertEqual(shared_static_assets(groups),({},{}))
+            groups['wiki.livedoor.jp/']=(p/'legacy',{page:html,'http://wiki.livedoor.jp/other/':{**html,'actual':'http://wiki.livedoor.jp/other/'}})
+            self.assertEqual(shared_static_assets(groups),({},{}))
+            groups['wiki.livedoor.jp/']=(p/'legacy',{page:html})
+            for change in ({'actual':css+'?redirected'},{'status':'failed'},{'parseError':'invalid'},{'format':'html'}):
+                groups['wiki.livedoor.jp/bandaidyu/']=(p/'wiki',{css:{**asset,**change}})
+                self.assertEqual(shared_static_assets(groups),({},{}))
+            groups['wiki.livedoor.jp/bandaidyu/']=(p/'wiki',{css:asset})
+            for checksum in ('b','conflicting'):
+                groups['wiki.livedoor.jp/other/']=(p/'other',{css:{**asset,'sha256':checksum}})
+                self.assertEqual(shared_static_assets(groups),({},{}))
+            groups['wiki.livedoor.jp/other/']=(p/'other',{})
+            groups['wiki.livedoor.jp/']=(p/'legacy',{page:html,css:{**asset,'status':'failed'}})
             self.assertEqual(shared_static_assets(groups),({},{}))
 
     def test_exact_cross_site_html_links_keep_navigation_and_provenance(self):
