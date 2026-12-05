@@ -64,6 +64,12 @@ def snapshot(directory,ready,editorial,source_runs=()):
             run=str(report.get('sealedRun',''))
             if re.fullmatch(r'\d+',run):cloud['runId']=run
             cloud['lastCleanedHtml']=int(report.get('cleanPages',0))
+        coverage_fields=('fanNavigationCoverageAttempts','fanNavigationCoverageAttemptedScopes')
+        if mode=='sha256' and any(k in report for k in coverage_fields):
+            if not all(type(report.get(k)) is int and 0<=report[k]<=2 for k in coverage_fields) or report[coverage_fields[0]]!=report[coverage_fields[1]]:
+                raise ValueError('invalid fan navigation coverage attempt counts')
+            cloud['lastFanNavigationCoverageAttempts']=report[coverage_fields[0]]
+            cloud['lastFanNavigationCoverageAttemptedScopes']=report[coverage_fields[1]]
     cloud['pendingHtml']=sum(q['status']=='pending' and q['kind']=='page' for q in queue)
     cloud['pendingAssets']=sum(q['status']=='pending' and q['kind']=='asset' for q in queue)
     cloud['pendingAssetLanes']=dict(Counter(visual_asset_lane(q) for q in queue if q['status']=='pending' and q['kind']=='asset'))
@@ -71,6 +77,9 @@ def snapshot(directory,ready,editorial,source_runs=()):
     cloud['navigationPrioritized']=sum(q['kind']=='page' and q['status'] in ('pending','retry') and bool(q.get('navigationReferenceCount')) for q in queue)
     cloud['fanVisualPrioritized']=sum(q['kind']=='asset' and q['status'] in ('pending','retry') and bool(q.get('fanVisualReferenceCount')) for q in queue)
     cloud['fanNavigationPrioritized']=sum(q['kind']=='page' and q['status'] in ('pending','retry') and bool(q.get('fanNavigationReferenceCount')) for q in queue)
+    coverage=[q for q in queue if q['kind']=='page' and q['status'] in ('pending','retry') and q.get('fanNavigationCoverageReferenceCount')==1 and q.get('priority',0)>5]
+    cloud['fanNavigationCoveragePrioritized']=len(coverage)
+    cloud['fanNavigationCoverageScopes']=len({q['scope'] for q in coverage})
     until=state.get('serviceRetryAfter')
     if type(until) in (int,float) and until>0 and state.get('serviceStopCode') in (403,429,503):
         cloud['serviceStopCode']=state['serviceStopCode']
@@ -86,7 +95,8 @@ def build_cloud_progress(root,ready,put,page,esc):
     fan=json.loads((root/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
     data['fanVisualPriorities']={'nonOfficialHtmlChecked':fan['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan['nonOfficialScopesChecked'],'eligibleResources':len(fan['rows']),'cssDependentResources':sum(bool(r['cssDependentPages']) for r in fan['rows'])}
     fan_nav=json.loads((root/'data/fan-navigation-priorities.json').read_text(encoding='utf-8'))
-    data['fanNavigationPriorities']={'nonOfficialHtmlChecked':fan_nav['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan_nav['nonOfficialScopesChecked'],'eligiblePageTargets':len(fan_nav['rows'])}
+    coverage=fan_nav.get('coverageRows',[]) if fan_nav['version']==2 else []
+    data['fanNavigationPriorities']={'nonOfficialHtmlChecked':fan_nav['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan_nav['nonOfficialScopesChecked'],'eligiblePageTargets':len(fan_nav['rows']),'eligibleCoveragePageTargets':len(coverage),'eligibleCoverageScopes':len({r['scope'] for r in coverage})}
     pub=data['publication'];p=data['privatePrepared'];c=data['cloud']
     rows=[('Полные опубликованные игровые статьи',pub['gameArticles']),('Связанные опубликованные исторические статьи',pub['relatedArticles']),('Полностью опубликованные разделы оригинального портала',pub['fullOfficialPortalSections']),('Полностью восстановленные сайты',pub['fullSites']),('Подготовленные HTML вне публичной библиотеки',p['html']),('Обработанные текстовые узлы этих HTML',p['nodes'])]
     body='<p>Технический отчёт, не библиотека готовых переводов. Данные разделены по этапам, а приватные переводы не считаются опубликованными.</p><h2>Публикация и подготовка</h2>'
@@ -171,6 +181,8 @@ def build_cloud_progress(root,ready,put,page,esc):
     body+=table([('Проверено HTML других сайтов',fv['nonOfficialHtmlChecked']),('Проверено областей других сайтов',fv['nonOfficialScopesChecked']),('Приоритетные общие ресурсы других сайтов',fv['eligibleResources']),('Из них через зависимости CSS',fv['cssDependentResources'])])
     fn=data['fanNavigationPriorities']
     body+=table([('Недостающие внутренние страницы других сайтов с несколькими входящими переходами',fn['eligiblePageTargets'])])
+    body+=table([('Связанные кандидаты для сайтов с одним HTML',fn['eligibleCoveragePageTargets']),('Сайты с одним HTML и такими кандидатами',fn['eligibleCoverageScopes'])])
+    body+='<p>Для развития сайтов с одним сохранённым HTML выделяется не более двух существующих кандидатов на сайт. В обычных слотах получения страниц других сайтов допускаются до двух выделенных попыток за запуск, по одной на сайт. Дальше действует обычная очередь. Счётчик входящих страниц остаётся равным одному; сроки повторов и общий бюджет сохраняются.</p>'
     previous=assembly.get('previousReview')
     if previous:
         body+='<p>Предыдущая независимая проверка: '+esc(previous['appliedHtml'])+' из '+esc(previous['assembledHtml'])+' HTML; '+esc(previous['nodes'])+' узлов. Не суммировать проверки разных сборок.</p>'
@@ -186,6 +198,9 @@ def build_cloud_progress(root,ready,put,page,esc):
         lanes=c['pendingAssetLanes']
         body+=table([('Ожидающие стили и шрифты',lanes.get('layout',0)),('Ожидающие изображения',lanes.get('image',0)),('Прочие ожидающие ресурсы',lanes.get('inert-or-unknown',0)),('Полученные CSS',c['acceptedFormats'].get('css',0)),('Полученные шрифты',c['acceptedFormats'].get('font',0)),('Полученные изображения',c['acceptedFormats'].get('image',0))])
         body+=table([('Приоритетные цели навигации официального сайта в очереди',c['navigationPrioritized']),('Приоритетные цели навигации других сайтов в очереди',c['fanNavigationPrioritized']),('Приоритетные общие ресурсы других сайтов в очереди',c['fanVisualPrioritized'])])
+        body+=table([('Кандидаты развития сайтов с одним HTML в очереди',c['fanNavigationCoveragePrioritized']),('Сайты с такими кандидатами в очереди',c['fanNavigationCoverageScopes'])])
+        if 'lastFanNavigationCoverageAttempts' in c:
+            body+=table([('Выделенные попытки для сайтов с одним HTML в последнем связанном запуске',c['lastFanNavigationCoverageAttempts']),('Разные сайты в этих попытках',c['lastFanNavigationCoverageAttemptedScopes'])])
         if c.get('serviceRetryAfter'):
             try:until=datetime.fromtimestamp(c['serviceRetryAfter'],timezone.utc).isoformat()
             except (ValueError,OverflowError,OSError):until=str(c['serviceRetryAfter'])

@@ -1,9 +1,9 @@
 {
-  "version": 1,
-  "sourceRunId": "47567123999",
-  "assemblySha256": "f0b8667ef00ed871882c43f2b2e753cd857c8a22703e4facef5b68bae4dcca77",
-  "method": "Distinct non-official HTML pages with an exact missing internal page URL in the same scope. Existing public pending/retry page targets only, minimum two pages; no cross-account URLs, private targets or new discoveries.",
-  "nonOfficialHtmlChecked": 84,
+  "version": 2,
+  "sourceRunId": "47570949041",
+  "assemblySha256": "0fb253d0a7589af6c79f31436d09994eada25cce28058217a7b85206f588097d",
+  "method": "Distinct non-official HTML pages with an exact missing internal page URL in the same scope. Existing public pending/retry page targets only; rows require at least two source pages. Separate coverageRows retain at most two non-root targets per scope with one captured HTML, preferring different routes before scheme-only alternatives. Coverage reference counts remain one; no cross-account URLs, private targets or new discoveries.",
+  "nonOfficialHtmlChecked": 86,
   "nonOfficialScopesChecked": 49,
   "rows": [
     {
@@ -64,146 +64,176 @@
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/?mode=friends",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-category-0.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-category-1.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201305.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201306.html",
-      "referenceCount": 7
-    },
-    {
-      "scope": "feireng.blog.fc2.com/",
-      "url": "http://feireng.blog.fc2.com/blog-date-201307.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201308.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201309.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201310.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-entry-15.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-entry-17.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-entry-19.html",
-      "referenceCount": 7
+      "referenceCount": 8
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/?mode=friends",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-0.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-1.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-10.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-12.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-2.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-3.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-4.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-5.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-6.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-7.html",
-      "referenceCount": 4
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "http://carori.blog66.fc2.com/blog-category-8.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-category-9.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-date-200907.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-date-200908.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-date-200911.html",
-      "referenceCount": 4
+      "referenceCount": 5
     },
     {
       "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-date-203707.html",
+      "referenceCount": 5
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-200910.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-200912.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-201001.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-201002.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-201003.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-201004.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-201006.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-201009.html",
       "referenceCount": 4
     },
     {
@@ -267,43 +297,8 @@
       "referenceCount": 4
     },
     {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "http://carori.blog66.fc2.com/blog-date-200910.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "http://carori.blog66.fc2.com/blog-date-200912.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "http://carori.blog66.fc2.com/blog-date-201001.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "http://carori.blog66.fc2.com/blog-date-201002.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "http://carori.blog66.fc2.com/blog-date-201003.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "http://carori.blog66.fc2.com/blog-date-201004.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "http://carori.blog66.fc2.com/blog-date-201006.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "http://carori.blog66.fc2.com/blog-date-201009.html",
+      "scope": "feireng.blog.fc2.com/",
+      "url": "http://feireng.blog.fc2.com/blog-entry-12.html",
       "referenceCount": 3
     },
     {
@@ -788,6 +783,16 @@
     },
     {
       "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-202510.html",
+      "referenceCount": 2
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://carori.blog66.fc2.com/blog-date-202512.html",
+      "referenceCount": 2
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
       "url": "http://carori.blog66.fc2.com/blog-entry-36.html",
       "referenceCount": 2
     },
@@ -798,7 +803,12 @@
     },
     {
       "scope": "feireng.blog.fc2.com/",
-      "url": "http://feireng.blog.fc2.com/blog-entry-12.html",
+      "url": "http://feireng.blog.fc2.com/blog-entry-13.html",
+      "referenceCount": 2
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "http://feireng.blog.fc2.com/blog-entry-14.html",
       "referenceCount": 2
     },
     {
@@ -830,6 +840,284 @@
       "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/games/042/G004203/20090416061/",
       "referenceCount": 2
+    }
+  ],
+  "coverageRows": [
+    {
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "url": "http://1st.geocities.jp/hp_peacemaker/profile.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "1st.geocities.jp/hp_peacemaker/",
+      "url": "http://1st.geocities.jp/hp_peacemaker/link.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "ameblo.jp/mazka-klein/",
+      "url": "https://ameblo.jp/mazka-klein/entry-12053902892.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "ameblo.jp/mazka-klein/",
+      "url": "https://ameblo.jp/mazka-klein/imagelist.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "ameblo.jp/ougonnoyoakedan/",
+      "url": "http://ameblo.jp/ougonnoyoakedan/archive1-200905.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "ameblo.jp/ougonnoyoakedan/",
+      "url": "http://ameblo.jp/ougonnoyoakedan/page-2.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "ameblo.jp/pi-ling/",
+      "url": "https://ameblo.jp/pi-ling/page-2.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "ameblo.jp/pi-ling/",
+      "url": "https://ameblo.jp/pi-ling/entrylist.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "bosansai.blog.fc2.com/",
+      "url": "http://bosansai.blog.fc2.com/blog-date-201309.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "bosansai.blog.fc2.com/",
+      "url": "http://bosansai.blog.fc2.com/category1-1.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-date-200907.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "dwarfdwarfdwarfdwarf.blog91.fc2.com/",
+      "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-17.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "eritto.blog25.fc2.com/",
+      "url": "http://eritto.blog25.fc2.com/blog-entry-97.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "eritto.blog25.fc2.com/",
+      "url": "http://eritto.blog25.fc2.com/blog-category-2.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "gahdis.blog8.fc2.com/",
+      "url": "http://gahdis.blog8.fc2.com/blog-category-1.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "gahdis.blog8.fc2.com/",
+      "url": "http://gahdis.blog8.fc2.com/blog-date-200904.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "gccs7051.blog49.fc2.com/",
+      "url": "http://gccs7051.blog49.fc2.com/blog-category-6.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "gccs7051.blog49.fc2.com/",
+      "url": "http://gccs7051.blog49.fc2.com/blog-date-200904.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "highlander.sokushinbutsu.com/",
+      "url": "http://highlander.sokushinbutsu.com/main.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "highlander.sokushinbutsu.com/",
+      "url": "http://highlander.sokushinbutsu.com/bugle_timer.htm",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "iktusn0124.web.fc2.com/",
+      "url": "http://iktusn0124.web.fc2.com/about.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "iktusn0124.web.fc2.com/",
+      "url": "http://iktusn0124.web.fc2.com/link.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "ma2dairake.web.fc2.com/",
+      "url": "http://ma2dairake.web.fc2.com/index1.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "ma2dairake.web.fc2.com/",
+      "url": "http://ma2dairake.web.fc2.com/gehass.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "mmosansaku.blog.fc2.com/",
+      "url": "http://mmosansaku.blog.fc2.com/blog-category-5.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "mmosansaku.blog.fc2.com/",
+      "url": "http://mmosansaku.blog.fc2.com/blog-entry-194.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "panfal.blog49.fc2.com/",
+      "url": "http://panfal.blog49.fc2.com/blog-entry-77.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "panfal.blog49.fc2.com/",
+      "url": "http://panfal.blog49.fc2.com/blog-entry-128.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "pansagakal.blog62.fc2.com/",
+      "url": "http://pansagakal.blog62.fc2.com/blog-entry-18.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "pansagakal.blog62.fc2.com/",
+      "url": "http://pansagakal.blog62.fc2.com/blog-date-200912.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "peacemaker33.blog.fc2.com/",
+      "url": "http://peacemaker33.blog.fc2.com/blog-entry-2.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "peacemaker33.blog.fc2.com/",
+      "url": "http://peacemaker33.blog.fc2.com/blog-category-1.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "perlpink.blog121.fc2.com/",
+      "url": "http://perlpink.blog121.fc2.com/blog-category-1.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "perlpink.blog121.fc2.com/",
+      "url": "http://perlpink.blog121.fc2.com/blog-entry-43.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "poporu24.blog13.fc2.com/",
+      "url": "http://poporu24.blog13.fc2.com/blog-date-201410.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "poporu24.blog13.fc2.com/",
+      "url": "http://poporu24.blog13.fc2.com/blog-category-1.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "rainac.blog136.fc2.com/",
+      "url": "http://rainac.blog136.fc2.com/blog-date-201109.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "rainac.blog136.fc2.com/",
+      "url": "http://rainac.blog136.fc2.com/blog-date-201111.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "slmoon.blog21.fc2.com/",
+      "url": "http://slmoon.blog21.fc2.com/?tag=%E3%83%91%E3%83%B3%E3%83%89%E3%83%A9%E3%82%B5%E3%83%BC%E3%82%AC",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "slmoon.blog21.fc2.com/",
+      "url": "https://slmoon.blog21.fc2.com/blog-category-95.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "snkkkkk.blog15.fc2.com/",
+      "url": "http://snkkkkk.blog15.fc2.com/blog-date-201001.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "snkkkkk.blog15.fc2.com/",
+      "url": "http://snkkkkk.blog15.fc2.com/blog-date-201103.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "www.zoome.jp/",
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga&order=3",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "www.zoome.jp/",
+      "url": "http://www.zoome.jp/combine_tag_combine_list?q_tag=%A5%D1%A5%F3%A5%C9%A5%E9%A5%B5%A1%BC%A5%AC&order=1",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "zenosan.blog9.fc2.com/",
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201403.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
+    },
+    {
+      "scope": "zenosan.blog9.fc2.com/",
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201105.html",
+      "referenceCount": 1,
+      "sourcePageCount": 1
     }
   ]
 }

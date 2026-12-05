@@ -1,10 +1,143 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from cloud_wayback import *
 from bs4 import BeautifulSoup
 class CloudTests(unittest.TestCase):
+    def coverage_fixture(self,directory,fan_prioritized=True):
+        root=Path(directory)
+        args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='all_jp_sources',url=None,retain=False,budget=5,index_pages=1,index_limit=10)
+        state=fresh_state();seed_mode(state,args.mode)
+        for q in state['queue'].values():q['status']='rejected-language'
+        state['index']={q['scope']:{'complete':True} for q in state['queue'].values()}
+        specs=[('normal','normal.example.jp/','page',6),('official','pandorasaga.com/','page',10),
+               ('style.css','normal.example.jp/','asset',8),('first','a.example.jp/','page',100),
+               ('fallback','a.example.jp/','page',100),('first','b.example.jp/','page',200),('first','c.example.jp/','page',300)]
+        urls={}
+        for name,scope,kind,priority in specs:
+            u='https://'+scope+name;self.assertTrue(queue_add(state,u,'20101128',kind,scope,'internal:fixture',priority))
+            urls[(scope,name)]=u
+        state['verifiedScopes']=['normal.example.jp/','pandorasaga.com/']
+        state['index'].update({scope:{'complete':scope!='normal.example.jp/'} for _,scope,_,_ in specs})
+        doc={'version':2,'rows':[{'scope':'normal.example.jp/','url':urls[('normal.example.jp/','normal')],'referenceCount':2}] if fan_prioritized else [],
+             'coverageRows':[{'scope':scope,'url':urls[(scope,name)],'referenceCount':1,'sourcePageCount':1}
+                             for scope,name in [('a.example.jp/','first'),('a.example.jp/','fallback'),('b.example.jp/','first'),('c.example.jp/','first')]]}
+        original_read=Path.read_text
+        def read_text(path,*a,**kw):
+            if path==ROOT/'data/fan-navigation-priorities.json':return json.dumps(doc)
+            return original_read(path,*a,**kw)
+        save(args.state,state)
+        return args,state,urls,patch.object(Path,'read_text',read_text)
+
+    def test_sparse_coverage_cannot_expand_preindex_lanes(self):
+        for kind in ('asset','page','empty'):
+            class Halted:
+                requests=0
+                def __init__(self):self.events=[]
+                def get(self,url):
+                    self.requests+=1;_,u=snapshot_parts(url);self.events.append(('replay',u))
+                    if kind=='page' and self.requests==1:raise TimeoutError('fixture connection timed out')
+                    raise StopImport('HTTP 503; stopped safely')
+                def index(self,params):
+                    self.requests+=1;self.events.append(('CDX',params['url']))
+                    raise StopImport('CDX HTTP 503; stopped safely')
+            with self.subTest(kind=kind),tempfile.TemporaryDirectory() as d:
+                args,state,urls,priorities=self.coverage_fixture(d,fan_prioritized=False)
+                if kind!='empty':
+                    filename='official-visual-priorities.json' if kind=='asset' else 'official-navigation-priorities.json'
+                    document=json.loads((ROOT/'data'/filename).read_text(encoding='utf-8'))
+                    rows=[r for r in document['rows'] if kind=='page' or r.get('priorityReferenceCount',r['referenceCount'])>=5]
+                    selected=[r['url'] for r in rows[:2 if kind=='page' else 1]];scope='pandorasaga.com/'
+                    for index,url in enumerate(selected):
+                        queue_add(state,url,'20101128',kind,scope,'internal:fixture',15)
+                        state['queue'][key(scope+'|'+url)].update(status='pending',priority=6 if index==0 else 15,attempts=0)
+                    if kind=='page':args.budget=10
+                    save(args.state,state)
+                fetch=Halted()
+                with priorities:summary=run(args,fetch)
+                expected=[('CDX','normal.example.jp/')] if kind=='empty' else [('replay',url) for url in selected]
+                self.assertEqual(fetch.events,expected);self.assertEqual(summary['requests'],len(expected))
+                self.assertEqual(summary['priorityReplayBeforeIndex'],0 if kind=='empty' else len(selected))
+                self.assertEqual(summary['fanNavigationCoverageAttempts'],0)
+
+    def test_sparse_coverage_limit_survives_preindex_and_final_phase(self):
+        class Fake:
+            requests=0
+            def __init__(self):self.events=[]
+            def get(self,url):
+                if self.requests>=5:raise StopImport('request budget reached')
+                self.requests+=1;_,u=snapshot_parts(url);self.events.append(u)
+                raise TimeoutError('fixture connection timed out')
+            def index(self,params):
+                if self.requests>=5:raise StopImport('request budget reached')
+                self.requests+=1;self.events.append('CDX:'+params['url']);return [],None
+        with tempfile.TemporaryDirectory() as d:
+            args,state,urls,priorities=self.coverage_fixture(d)
+            before=set(state['queue']);fetch=Fake()
+            with priorities:summary=run(args,fetch)
+            self.assertEqual(fetch.events,[urls[('a.example.jp/','first')],'CDX:normal.example.jp/',
+                                          urls[('pandorasaga.com/','official')],urls[('b.example.jp/','first')],urls[('normal.example.jp/','style.css')]])
+            self.assertEqual(summary['requests'],5)
+            self.assertEqual(summary['priorityReplayBeforeIndex'],1)
+            self.assertEqual(summary['fanNavigationCoverageAttempts'],2)
+            self.assertEqual(summary['fanNavigationCoverageAttemptedScopes'],2)
+            saved=json.loads(args.state.read_text());self.assertEqual(set(saved['queue']),before)
+            for name in ('fallback',):
+                q=next(q for q in saved['queue'].values() if q['url']==urls[('a.example.jp/',name)])
+                self.assertEqual(q['attempts'],0)
+            q=next(q for q in saved['queue'].values() if q['url']==urls[('c.example.jp/','first')])
+            self.assertEqual(q['attempts'],0)
+            for scope in ('a.example.jp/','b.example.jp/'):
+                q=next(q for q in saved['queue'].values() if q['url']==urls[(scope,'first')])
+                self.assertEqual(q['attempts'],1);self.assertEqual(q['stamp'],'20101128')
+                self.assertEqual(q['status'],'retry');self.assertGreater(q['retryAfter'],0)
+                self.assertEqual(q['fanNavigationCoverageReferenceCount'],1)
+                self.assertNotIn('fanNavigationReferenceCount',q)
+            self.assertFalse(args.package.exists())
+
+    def test_sparse_coverage_preserves_service_stop_cooldown_and_budget(self):
+        for stop_at in ('replay','availability','budget'):
+            class Halted:
+                requests=0
+                def get(self,url):
+                    if stop_at=='budget':raise StopImport('request budget reached')
+                    self.requests+=1;raise StopImport('HTTP 503; stopped safely')
+                def availability(self,url,stamp):
+                    self.requests+=1;raise StopImport('Availability HTTP 503; stopped safely')
+                def index(self,params):
+                    self.requests+=1;raise AssertionError('CDX after stop')
+            class NoNetwork:
+                requests=0
+                def get(self,url):
+                    self.requests+=1;raise AssertionError('replay during service cooldown')
+                def index(self,params):
+                    self.requests+=1;raise AssertionError('CDX during service cooldown')
+                def availability(self,url,stamp):
+                    self.requests+=1;raise AssertionError('lookup during service cooldown')
+            with self.subTest(stop_at=stop_at),tempfile.TemporaryDirectory() as d:
+                args,state,urls,priorities=self.coverage_fixture(d)
+                if stop_at=='availability':
+                    q=next(q for q in state['queue'].values() if q['url']==urls[('a.example.jp/','first')])
+                    q.update(status='retry',attempts=1,reason='HTTP 404',retryAfter=0)
+                    save(args.state,state)
+                with priorities:
+                    result=run(args,Halted())
+                    self.assertEqual(result['requests'],0 if stop_at=='budget' else 1)
+                    self.assertEqual(result['fanNavigationCoverageAttempts'],int(stop_at=='replay'))
+                    self.assertEqual(result['fanNavigationCoverageAttemptedScopes'],int(stop_at=='replay'))
+                    saved=json.loads(args.state.read_text())
+                    for ident,q in state['queue'].items():
+                        self.assertEqual(saved['queue'][ident]['attempts'],q['attempts'])
+                        self.assertEqual(saved['queue'][ident]['stamp'],q['stamp'])
+                    if stop_at!='budget':
+                        self.assertTrue(result['serviceCooldownActive'])
+                        again=run(args,NoNetwork())
+                        self.assertEqual(again['requests'],0);self.assertEqual(again['fanNavigationCoverageAttempts'],0)
+                        self.assertEqual(again['serviceRetryAfter'],result['serviceRetryAfter'])
+                    self.assertFalse(args.package.exists())
+
     def test_reviewed_registration_raster_seed_identity_and_modes(self):
         urls={'http://pandorasaga.com/img/index/regist.gif','https://pandorasaga.com/img/index/regist.gif'}
         provenance='reviewed-static:registration-image'

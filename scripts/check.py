@@ -348,10 +348,15 @@ if 'browserAudit' in review:
     if browser['status']=='offline-browser-blocked':assert browser['reason']=='ERR_BLOCKED_BY_ADMINISTRATOR'
     assert browser['note']
 def check_viewer_audit(audit,archive_sha,pages):
-    assert set(audit)=={'version','status','reviewSha256','viewerScriptSha256','chromium','viewport','renderedPages','totals','limitations'}
+    required={'version','status','reviewSha256','viewerScriptSha256','chromium','viewport','renderedPages','totals','limitations'}
+    catalog_fields={'catalogSha256','catalogPages'}
+    assert set(audit) in (required,required|catalog_fields)
     assert audit['version']==1 and audit['status']=='offline-private-reader-render-only'
     assert audit['reviewSha256']==archive_sha and audit['renderedPages']==pages
     assert audit['viewerScriptSha256']==hashlib.sha256((root/'private-review.js').read_bytes()).hexdigest()
+    if 'catalogSha256' in audit:
+        assert audit['catalogSha256']==hashlib.sha256((root/'archive-catalog.json').read_bytes()).hexdigest()
+        assert type(audit['catalogPages']) is int and audit['catalogPages']==pages
     assert audit['chromium'] and audit['limitations']
     assert set(audit['viewport'])=={'width','height'} and all(type(n) is int and n>0 for n in audit['viewport'].values())
     totals=audit['totals']
@@ -519,7 +524,7 @@ assert 0<=fan_priority['nonOfficialScopesChecked']<=assembly['scopes']
 assert len(fan_priority['rows'])==len({(r['scope'],r['url']) for r in fan_priority['rows']})
 assert all(r['scope']!='pandorasaga.com/' and 2<=r['referenceCount']<=fan_priority['nonOfficialHtmlChecked'] and max(r['directPages'],r['cssDependentPages'])<=r['referenceCount']<=r['directPages']+r['cssDependentPages'] for r in fan_priority['rows'])
 fan_nav_priority=json.loads((Path(__file__).resolve().parents[1]/'data/fan-navigation-priorities.json').read_text(encoding='utf-8'))
-assert fan_nav_priority['version']==1 and fan_nav_priority['sourceRunId'] in assembly['sourceRunIds']
+assert fan_nav_priority['version'] in (1,2) and fan_nav_priority['sourceRunId'] in assembly['sourceRunIds']
 assert len(fan_nav_priority['assemblySha256'])==64
 if fan_nav_priority['sourceRunId']==assembly['sourceRunIds'][-1]:
     assert fan_nav_priority['assemblySha256']==assembly['privateArchiveSha256']
@@ -528,6 +533,16 @@ assert 0<=fan_nav_priority['nonOfficialScopesChecked']<=assembly['scopes']
 assert len(fan_nav_priority['rows'])==len({(r['scope'],r['url']) for r in fan_nav_priority['rows']})
 from cloud_wayback import fan_navigation_eligible
 assert all(2<=r['referenceCount']<=fan_nav_priority['nonOfficialHtmlChecked'] and fan_navigation_eligible({**r,'kind':'page','status':'pending'},set()) for r in fan_nav_priority['rows'])
+coverage_rows=fan_nav_priority['coverageRows'] if fan_nav_priority['version']==2 else []
+coverage_identities={(r['scope'],r['url']) for r in coverage_rows}
+assert len(coverage_rows)==len(coverage_identities)
+assert not coverage_identities & {(r['scope'],r['url']) for r in fan_nav_priority['rows']}
+assert all(set(r)=={'scope','url','referenceCount','sourcePageCount'} and type(r['referenceCount']) is int and r['referenceCount']==1 and type(r['sourcePageCount']) is int and r['sourcePageCount']==1 and fan_navigation_eligible({**r,'kind':'page','status':'pending'},set()) for r in coverage_rows)
+coverage_scopes=Counter(r['scope'] for r in coverage_rows)
+assert all(1<=n<=2 for n in coverage_scopes.values())
+assert len(coverage_scopes)<=fan_nav_priority['nonOfficialScopesChecked']
+assert progress['fanNavigationPriorities']['eligibleCoveragePageTargets']==len(coverage_rows)
+assert progress['fanNavigationPriorities']['eligibleCoverageScopes']==len(coverage_scopes)
 assert 'Объединение уже полученных исходников' in (root/'cloud-progress.html').read_text(encoding='utf-8')
 assert 'cloud-progress.html' in (root/'queue.html').read_text(encoding='utf-8')
 if progress['cloud'] is not None:
@@ -553,6 +568,12 @@ if progress['cloud'] is not None:
     assert 0<=cp['navigationPrioritized']<=cp['statusCounts'].get('pending',0)+cp['statusCounts'].get('retry',0)
     assert 0<=cp['fanVisualPrioritized']<=cp['statusCounts'].get('pending',0)+cp['statusCounts'].get('retry',0)
     assert 0<=cp['fanNavigationPrioritized']<=cp['statusCounts'].get('pending',0)+cp['statusCounts'].get('retry',0)
+    assert 0<=cp['fanNavigationCoverageScopes']<=cp['fanNavigationCoveragePrioritized']<=2*cp['fanNavigationCoverageScopes']
+    assert cp['fanNavigationCoveragePrioritized']<=cp['statusCounts'].get('pending',0)+cp['statusCounts'].get('retry',0)
+    if 'lastFanNavigationCoverageAttempts' in cp or 'lastFanNavigationCoverageAttemptedScopes' in cp:
+        assert cp['reportMatchesCheckpoint']
+        assert type(cp['lastFanNavigationCoverageAttempts']) is int and type(cp['lastFanNavigationCoverageAttemptedScopes']) is int
+        assert 0<=cp['lastFanNavigationCoverageAttempts']==cp['lastFanNavigationCoverageAttemptedScopes']<=2
 
 # Verify source facts and exact honor terminology without promoting to a full mirror.
 honor=json.loads((root/'portal-preview/honor-tables.json').read_text(encoding='utf-8'))
