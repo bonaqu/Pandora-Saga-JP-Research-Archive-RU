@@ -1,3 +1,9 @@
+## 2026-12-05 — prioritize missing internal fan-site pages
+
+- Rank exact missing internal page targets from distinct saved pages of the same fan-site scope; r42 identifies 167 targets across 81 non-official HTML.
+- Apply the existing bounded priority model to eligible fan page tasks, without adding URLs, reviving rejected targets, changing root ordering or bypassing retry/service pauses.
+- Bind the aggregate report to the source assembly and expose separate fan-navigation counts in the technical progress page.
+
 ## 2026-12-05 — r42: 190 Russian pages and two recovered original resources
 
 - Translate the complete captured official racial/riding/mastery skill tables and Carori September 2009 archive: 541 nodes, all previous 188 pages retained.
