@@ -232,8 +232,9 @@ class CloudTests(unittest.TestCase):
         import base64
         raw=base64.b64decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7')
         provenance='reviewed-static:registration-image'
-        for body,mime,change in ((raw,'image/gif',lambda u:u+'?action=login'),(raw,'image/gif',lambda u:u.replace('https:','http:') if u.startswith('https:') else u.replace('http:','https:')),
-                                 (b'a{color:red}','text/css',lambda u:u),(b'<svg/>','image/svg+xml',lambda u:u)):
+        for body,mime,change,fmt,scheme_only in ((raw,'image/gif',lambda u:u+'?action=login','image','false'),
+                                 (raw,'image/gif',lambda u:u.replace('https:','http:') if u.startswith('https:') else u.replace('http:','https:'),'image','true'),
+                                 (b'a{color:red}','text/css',lambda u:u,'css','false'),(b'<svg/>','image/svg+xml',lambda u:u,'svg-inert','false')):
             class Fake:
                 requests=0
                 def get(self,url):
@@ -254,6 +255,61 @@ class CloudTests(unittest.TestCase):
                 selected=[q for q in json.loads(args.state.read_text())['queue'].values() if q.get('provenance')==provenance]
                 self.assertEqual(len(selected),2)
                 self.assertTrue(all(q['status']=='retry' and 'reviewed static raster' in q['reason'] for q in selected))
+                expected='reviewed static raster changed URL or payload type; format='+fmt+'; same-static-path-other-scheme='+scheme_only
+                self.assertEqual({q['reason'] for q in selected},{expected})
+
+    def test_reviewed_raster_diagnostic_is_bounded_and_never_contains_actual_url(self):
+        requested='http://pandorasaga.com/img/index/regist.gif'
+        changed='https://outside.example.jp/response?token=private-value'
+        reason=reviewed_static_raster_rejection(requested,changed,'untrusted-format-private-value')
+        self.assertEqual(reason,'reviewed static raster changed URL or payload type; format=other; same-static-path-other-scheme=false')
+        self.assertNotIn(changed,reason);self.assertNotIn('private-value',reason)
+        for changed in (requested,requested.replace('http:','https:')+'?x=1',requested.replace('http:','https:')+'#fragment',
+                        requested.replace('pandorasaga.com','pandorasaga.com:443'),requested.replace('http:','ftp:')):
+            self.assertTrue(reviewed_static_raster_rejection(requested,changed,'image').endswith('=false'))
+
+    def test_reviewed_raster_reason_follows_observed_capture_lifecycle(self):
+        import base64
+        raw=base64.b64decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7')
+        url='http://pandorasaga.com/img/index/regist.gif';provenance='reviewed-static:registration-image'
+        observed='reviewed static raster changed URL or payload type; format=css; same-static-path-other-scheme=false'
+        for mode in ('budget','availability','timeout','success'):
+            class Fake:
+                def __init__(self):self.requests=0;self.calls=[]
+                def get(self,replay_url):
+                    self.calls.append('replay')
+                    if mode=='budget':raise StopImport('request budget reached')
+                    self.requests+=1
+                    if mode=='timeout':raise TimeoutError('fixture connection timed out')
+                    _,actual=snapshot_parts(replay_url)
+                    return raw,'image/gif',None,replay_url,'20101128000000',actual
+                def availability(self,target,stamp):
+                    self.calls.append('availability')
+                    raise StopImport('request budget reached')
+                def index(self,params):
+                    self.requests+=1;self.calls.append('index');raise AssertionError('unexpected CDX request')
+            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as d:
+                root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='official_portal',url=None,retain=False,budget=2,index_pages=1,index_limit=10)
+                state=fresh_state();seed_mode(state,args.mode)
+                for q in state['queue'].values():q.update(status='accepted',retained=True)
+                # Availability is eligible only after a later 404/nonhistorical
+                # failure, which has already replaced any old payload reason.
+                prior_reason='HTTP 404' if mode=='availability' else observed
+                selected=state['queue'][key('pandorasaga.com/|'+url)]
+                selected.update(status='retry',attempts=1,reason=prior_reason)
+                state['verifiedScopes']=['pandorasaga.com/'];state['index']['pandorasaga.com/']={'complete':True};save(args.state,state)
+                fetch=Fake();result=run(args,fetch);saved=json.loads(args.state.read_text())['queue'][key('pandorasaga.com/|'+url)]
+                self.assertEqual(fetch.calls,['availability' if mode=='availability' else 'replay'])
+                if mode in ('budget','availability'):
+                    self.assertEqual(result['requests'],0);self.assertEqual(saved['attempts'],1)
+                    self.assertEqual(saved['reason'],prior_reason);self.assertEqual(saved['status'],'retry')
+                elif mode=='timeout':
+                    self.assertEqual(result['requests'],1);self.assertEqual(saved['reason'],'fixture connection timed out')
+                    self.assertNotIn('format=',saved['reason']);self.assertEqual(saved['networkFailures'],1)
+                else:
+                    self.assertEqual(result['requests'],1);self.assertEqual(result['acceptedThisRun'],{'image':1})
+                    self.assertEqual(saved['status'],'accepted');self.assertNotIn('reason',saved)
+                if mode!='success':self.assertFalse(args.package.exists())
     def test_zoome_tag_boundary_and_discovery(self):
         u='http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga'
         self.assertEqual(safe_scope(u),'www.zoome.jp/')
@@ -556,6 +612,57 @@ class CloudTests(unittest.TestCase):
         for bad in ('https://ecx.images-amazon.com/a.jpg','https://www.4gamer.net/tags/TS/TS001/screenshot.jpg','https://www.4gamer.net/image/button_affiliate_amazon.gif','https://www.4gamer.net/games/042/G009999/screenshot.jpg'):
             with self.assertRaises(ValueError):fan_visual_reference_priorities(state,[{'scope':'fan.example.jp/','url':bad,'referenceCount':2}])
         with self.assertRaises(ValueError):fan_visual_reference_priorities(state,rows+rows)
+    def test_head_icon_effective_weight_keeps_normal_queue_and_retry_state(self):
+        scope='fan.example.jp/';url='https://cdn.example.jp/site-badge.png'
+        q={'url':url,'scope':scope,'status':'retry','kind':'asset','priority':8,'attempts':2,'retryAfter':987,'stamp':'20101128'}
+        state=fresh_state();state['queue']={'target':q.copy(),'done':{**q,'status':'accepted'},
+                                          'other':{**q,'scope':'other.example.jp/'},'page':{**q,'kind':'page'}}
+        row={'scope':scope,'url':url,'referenceCount':12}
+        self.assertEqual(fan_visual_reference_priorities(state,[row]),1)
+        self.assertEqual(capture_order(('target',state['queue']['target']))[0],12)
+        self.assertEqual(fan_visual_reference_priorities(state,[{**row,'priorityReferenceCount':0}]),0)
+        self.assertEqual(state['queue']['target'],q)
+        self.assertEqual(capture_order(('target',state['queue']['target']))[0],16)
+        self.assertFalse(high_value_replay(state['queue']['target']))
+        self.assertFalse(capture_retry_ready(state['queue']['target'],986))
+        self.assertEqual(len(state['queue']),4)
+        for key in ('done','other','page'):self.assertNotIn('fanVisualReferenceCount',state['queue'][key])
+        self.assertEqual(fan_visual_reference_priorities(state,[{**row,'priorityReferenceCount':12}]),1)
+        state['privateTargets']=[url]
+        self.assertEqual(fan_visual_reference_priorities(state,[{**row,'priorityReferenceCount':12}]),0)
+        self.assertEqual(state['queue']['target'],q)
+        for bad in (-1,1,11,13,True,'0'):
+            with self.assertRaises(ValueError):fan_visual_reference_priorities(state,[{**row,'priorityReferenceCount':bad}])
+
+    def test_fan_visual_v2_loader_prioritizes_rendered_resource_without_seeding(self):
+        scope='fan.example.jp/';icon='https://cdn.example.jp/site-badge.png';css='https://cdn.example.jp/layout.css'
+        doc={'version':2,'rows':[{'scope':scope,'url':icon,'referenceCount':12,'priorityReferenceCount':0},
+                                {'scope':scope,'url':css,'referenceCount':2,'priorityReferenceCount':2}]}
+        original_read=Path.read_text
+        def read_text(path,*a,**kw):
+            if path==ROOT/'data/fan-visual-priorities.json':return json.dumps(doc)
+            return original_read(path,*a,**kw)
+        class Fake:
+            requests=0
+            def __init__(self):self.urls=[]
+            def get(self,url):
+                self.requests+=1;self.urls.append(snapshot_parts(url)[1]);raise StopImport('HTTP 503; stopped safely')
+            def index(self,params):
+                self.requests+=1;raise AssertionError('unexpected CDX request')
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='custom',url='https://'+scope,retain=False,budget=10,index_pages=1,index_limit=10)
+            state=fresh_state();seed_mode(state,args.mode,args.url)
+            for q in state['queue'].values():q.update(status='accepted',retained=True)
+            for url in (icon,css):queue_add(state,url,'20101128','asset',scope,'internal:fixture',8)
+            state['verifiedScopes']=[scope];state['index'][scope]={'complete':True};before=set(state['queue']);save(args.state,state)
+            fetch=Fake()
+            with patch.object(Path,'read_text',read_text):result=run(args,fetch)
+            self.assertEqual(fetch.urls,[css]);self.assertEqual(result['requests'],1)
+            self.assertEqual(result['priorityReplayBeforeIndex'],1);self.assertEqual(result['fanVisualPrioritized'],1)
+            saved=json.loads(args.state.read_text());self.assertEqual(set(saved['queue']),before)
+            icon_q=next(q for q in saved['queue'].values() if q['url']==icon)
+            self.assertEqual(icon_q['status'],'pending');self.assertEqual(icon_q['attempts'],0)
+            self.assertNotIn('fanVisualReferenceCount',icon_q)
     def test_navigation_priorities_only_existing_public_pages(self):
         state=fresh_state()
         official='https://pandorasaga.com/index.action'

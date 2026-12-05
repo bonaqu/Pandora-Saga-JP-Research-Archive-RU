@@ -23,6 +23,13 @@ REVIEWED_STATIC_MODES=frozenset({'official_portal','bootstrap','all_jp_sources'}
 def reviewed_static_raster(url,kind,scope,provenance):
     return (url in REVIEWED_STATIC_RASTERS and kind=='asset' and scope=='pandorasaga.com/' and
             provenance==REVIEWED_STATIC_PROVENANCE)
+def reviewed_static_raster_rejection(requested,actual,fmt):
+    """Describe a failed existing guard without retaining a redirect URL/body."""
+    safe_format=fmt if fmt in ('image','css','font','script','svg-inert','html','unexpected-html','unexpected-text','unsupported') else 'other'
+    scheme_only=(requested.startswith('http://') and actual=='https://'+requested[7:] or
+                 requested.startswith('https://') and actual=='http://'+requested[8:])
+    return ('reviewed static raster changed URL or payload type; format='+safe_format+
+            '; same-static-path-other-scheme='+str(scheme_only).lower())
 def known_private(url):
     u=urlsplit(url)
     return (u.hostname in PRIVATE_HOSTS or u.hostname=='ash.jp' and bool(re.match(r'^/~tukuyomi/cgi-bin/gate(?:/|$)',u.path))
@@ -485,16 +492,18 @@ def fan_visual_reference_priorities(state, rows):
     weights={}
     for row in rows:
         sc=row['scope'];url=row['url'];n=row['referenceCount'];identity=(sc,url)
+        effective=row.get('priorityReferenceCount',n)
         q={'scope':sc,'url':url,'kind':'asset','status':'pending'}
         if (not isinstance(sc,str) or '/' not in sc or type(n) is not int or n<2 or
+            type(effective) is not int or effective not in (0,n) or
             identity in weights or not fan_visual_eligible(q,set())):
             raise ValueError('invalid fan visual priority record')
-        weights[identity]=n
+        weights[identity]=effective
     matched=0;private=set(state.get('privateTargets',[]))
     for q in state['queue'].values():
         q.pop('fanVisualReferenceCount',None)
         identity=(q['scope'],q['url'])
-        if identity in weights and fan_visual_eligible(q,private):
+        if weights.get(identity,0)>=2 and fan_visual_eligible(q,private):
             q['fanVisualReferenceCount']=weights[identity];matched+=1
     return matched
 
@@ -802,7 +811,7 @@ def run(args,fetch):
         fmt,ext=classify(raw,mime,actual,q['kind'])
         if not ext:raise ValueError(fmt)
         if reviewed_static_raster(q['url'],q['kind'],q['scope'],q.get('provenance')) and (actual!=q['url'] or fmt!='image'):
-            raise ValueError('reviewed static raster changed URL or payload type')
+            raise ValueError(reviewed_static_raster_rejection(q['url'],actual,fmt))
         if fmt=='html':
             soup,_=parse(raw,charset)
             ok,reason=language(soup)
@@ -887,7 +896,7 @@ def run(args,fetch):
         priority_doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
         if priority_doc.get('version') not in (1,2):raise ValueError('unsupported visual priority version')
         fan_doc=json.loads((ROOT/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
-        if fan_doc.get('version')!=1:raise ValueError('unsupported fan visual priority version')
+        if fan_doc.get('version') not in (1,2):raise ValueError('unsupported fan visual priority version')
         nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
         if nav_doc.get('version')!=1:raise ValueError('unsupported navigation priority version')
         fan_nav_doc=json.loads((ROOT/'data/fan-navigation-priorities.json').read_text(encoding='utf-8'))
