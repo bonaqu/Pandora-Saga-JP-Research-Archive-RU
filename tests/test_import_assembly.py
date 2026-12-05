@@ -16,8 +16,8 @@ class TestAssembly(unittest.TestCase):
         files={}
         for url,raw,fmt,stamp in rows:
             rid=key(url)
-            mime={'html':'text/html','image':'image/gif','css':'text/css'}[fmt]
-            clean=('pages/'+rid+'.html') if fmt=='html' else ('assets/'+rid+('.css' if fmt=='css' else '.gif'))
+            mime={'html':'text/html','image':'image/gif','css':'text/css','font':'font/woff'}[fmt]
+            clean=('pages/'+rid+'.html') if fmt=='html' else ('assets/'+rid+{'css':'.css','image':'.gif','font':'.woff'}[fmt])
             records[url]={'status':'downloaded','requested':url,'actual':url,'timestamp':stamp,
                           'mime':mime,'charset':'utf-8','format':fmt,'raw':'raw/'+rid+'.bin',
                           'clean':clean,'bytes':len(raw),'sha256':digest(raw)}
@@ -272,6 +272,69 @@ class TestAssembly(unittest.TestCase):
             groups['wiki.livedoor.jp/other/']=(p/'other',{})
             groups['wiki.livedoor.jp/']=(p/'legacy',{page:html,css:{**asset,'status':'failed'}})
             self.assertEqual(shared_static_assets(groups),({},{}))
+
+    def test_exact_document_scope_restores_styles_and_nested_font_without_moving_html(self):
+        import posixpath
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';b=p/'b.zip';out=p/'out.zip'
+            page='https://stories.example.jp/works/123/episodes/456'
+            legacy='stories.example.jp/works/123/'
+            exact='stories.example.jp/works/123/episodes/456'
+            css='https://cdn.example.jp/story.css?v=1';font='https://cdn.example.jp/font.woff?v=1'
+            raw=('<html><head><link rel="stylesheet" href="'+css+'"></head><body>Source text</body></html>').encode()
+            style=('@font-face{font-family:story;src:url("'+font+'")}').encode()
+            self.make_archive(a,[(page,raw,'html','20220912221159')],scope=legacy)
+            self.make_archive(b,[(css,style,'css','20220912155438'),(font,b'wOFF1234','font','20220912120558')],scope=exact)
+            hashes=[digest(v.read_bytes()) for v in (a,b)]
+            report=assemble([a,b],out)
+            self.assertEqual(len(report['sharedStaticReferences']),1)
+            evidence=report['sharedStaticReferences'][0]
+            self.assertEqual((evidence['scope'],evidence['sourceScope'],evidence['url']),(legacy,exact,css))
+            self.assertEqual(evidence['sha256'],digest(style))
+            with ZipFile(out) as z:
+                name=next(n for n in z.namelist() if n.endswith('/clean/pages/'+key(page)+'.html'))
+                folder='stories.example.jp-works-123--'+key(legacy)[:8]
+                self.assertEqual(name,'raw_import/'+folder+'/clean/pages/'+key(page)+'.html')
+                doc=BeautifulSoup(z.read(name),'html.parser')
+                css_path=posixpath.normpath(posixpath.join(posixpath.dirname(name),doc.link['href']))
+                self.assertIn('url("'+key(font)+'.woff")',z.read(css_path).decode())
+                self.assertEqual(z.read(posixpath.join(posixpath.dirname(css_path),key(font)+'.woff')),b'wOFF1234')
+                self.assertEqual(z.read(name.split('/clean/')[0]+'/raw/'+key(page)+'.bin'),raw)
+            self.assertEqual(hashes,[digest(v.read_bytes()) for v in (a,b)])
+
+    def test_exact_document_scope_rejects_ambiguous_redirected_and_non_document_scopes(self):
+        from copy import deepcopy
+        page='https://stories.example.jp/works/123/episodes/456'
+        legacy='stories.example.jp/works/123/';exact=page.split('://',1)[1]
+        css='https://cdn.example.jp/story.css?v=1'
+        html={'actual':page,'format':'html','status':'downloaded','clean':'pages/a.html','sha256':'a','timestamp':'20220912221159'}
+        asset={'actual':css,'format':'css','status':'downloaded','clean':'assets/a.css','sha256':'b','timestamp':'20220912155438'}
+        with TemporaryDirectory() as td:
+            p=Path(td)
+            original={legacy:(p/'legacy',{page:html}),exact:(p/'exact',{css:asset})}
+            shared,_=shared_static_assets(original)
+            self.assertIn(css,shared[p/'legacy'])
+            changes=[]
+            for change in ({'actual':page+'?redirected'},{'status':'failed'},{'parseError':'invalid'},{'format':'image'}):
+                g=deepcopy(original);g[legacy]=(p/'legacy',{page:{**html,**change}});changes.append(g)
+            for change in ({'actual':css+'#redirected'},{'status':'failed'},{'parseError':'invalid'},{'format':'html'},{'format':'script'},{'format':'svg-inert'}):
+                g=deepcopy(original);g[exact]=(p/'exact',{css:{**asset,**change}});changes.append(g)
+            for other in (page+'/',page+'?variant=1',page.replace('/works/123/','/works/124/'),page.replace('stories.example.jp','other.example.jp')):
+                g=deepcopy(original);g[legacy]=(p/'legacy',{other:{**html,'actual':other}});changes.append(g)
+            for url in (page,css):
+                for checksum in ('a','b','different'):
+                    g=deepcopy(original);g['other.example.jp/']=(p/'other',{url:{**(html if url==page else asset),'sha256':checksum}});changes.append(g)
+                g=deepcopy(original);g['other.example.jp/']=(p/'other',{'https://other.example.jp/redirect':html if url==page else asset});changes.append(g)
+            for other_scope in ('other.example.jp/works/123/','stories.example.jp/works/12/','stories.example.jp/works/124/'):
+                g=deepcopy(original);g[other_scope]=g.pop(legacy);changes.append(g)
+            for bad_path in ('../../other','%2e%2e/%2e%2e/other'):
+                other='https://stories.example.jp/works/123/'+bad_path
+                g={legacy:(p/'legacy',{other:{**html,'actual':other}}),other.split('://',1)[1]:(p/'exact',{css:asset})};changes.append(g)
+            g=deepcopy(original);g[legacy][1][page+'2']={**html,'actual':page+'2'};changes.append(g)
+            g=deepcopy(original);g[exact][1][page]=html;changes.append(g)
+            g=deepcopy(original);g[legacy][1][css]={**asset,'status':'failed'};changes.append(g)
+            for g in changes:
+                self.assertEqual(shared_static_assets(g),({},{}))
 
     def test_exact_cross_site_html_links_keep_navigation_and_provenance(self):
         import posixpath

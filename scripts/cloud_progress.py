@@ -163,7 +163,9 @@ def build_cloud_progress(root,ready,put,page,esc):
     visual=assembly.get('visualRecovery')
     if visual:
         body+='<h2>Восстановление оригинального оформления</h2>'
-        body+=table([('Проверено HTML официального портала',visual['officialHtmlChecked']),('HTML с подключённым сохранённым main.css',visual['officialHtmlWithRestoredMainCss']),('Приоритетные недостающие ресурсы',visual['eligiblePriorityUrls']),('Из них через зависимости CSS',visual['priorityUrlsThroughCss'])])
+        body+=table([('Проверено HTML официального портала',visual['officialHtmlChecked']),('HTML с подключённым сохранённым main.css',visual['officialHtmlWithRestoredMainCss']),('Недостающие ресурсы с повторяющимися зависимостями',visual['eligiblePriorityUrls']),('Из них через зависимости CSS',visual['priorityUrlsThroughCss'])])
+        if 'extraPriorityUrls' in visual:
+            body+=table([('Получают дополнительный приоритет очереди',visual['extraPriorityUrls']),('Вес уточнён по статическим CSS-селекторам',visual['reducedDependencyWeights'])])
         body+='<p>'+esc(visual['note'])+'</p>'
     fv=data['fanVisualPriorities']
     body+=table([('Проверено HTML других сайтов',fv['nonOfficialHtmlChecked']),('Проверено областей других сайтов',fv['nonOfficialScopesChecked']),('Приоритетные общие ресурсы других сайтов',fv['eligibleResources']),('Из них через зависимости CSS',fv['cssDependentResources'])])

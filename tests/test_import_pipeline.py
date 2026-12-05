@@ -62,6 +62,26 @@ class ImportTests(unittest.TestCase):
         text=clean_css('@import "x.css"; a{background:url(img.gif)}',lambda v,k:'local/'+v)
         self.assertIn('local/x.css',text);self.assertIn('local/img.gif',text)
         with self.assertRaises(ValueError):ArchiveRedirect().redirect_request(Request('https://web.archive.org/web/2010/http://x.org'),None,302,'',{},'https://x.org')
+    def test_css_preserves_bounded_signature_checked_inline_raster(self):
+        import base64
+        from import_common import raster_data_uri
+        png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aL5sAAAAASUVORK5CYII='
+        raw=base64.b64decode(png.split(',',1)[1])
+        self.assertEqual(raster_data_uri(png),('png',raw))
+        self.assertEqual(clean_css('a{background:url("'+png+'")} ',lambda v,k:None),'a{background:url("'+png+'")} ')
+        for value in (png.replace('image/png','image/svg+xml'),png.replace('image/png','text/html'),
+                      png+'#fragment',png.replace(';base64', ';charset=utf-8;base64'),png+'\n',
+                      'data:image/png;base64,'+base64.b64encode(b'<script>bad()</script>').decode(),
+                      'data:image/png;base64,'+base64.b64encode(b'\x89PNG\r\n\x1a\n'+b'a'*1048576).decode(),
+                      'data:image/gif;base64,R0lGODlhYQ=='.replace('YQ==','YR==')):
+            self.assertIsNone(raster_data_uri(value))
+        for prefix in ('@import ', '@import/* comment; {} */', '@import \n/* comment */ '):
+            self.assertEqual(clean_css(prefix+'url("'+png+'");',lambda v,k:None),prefix+'url("");')
+        self.assertEqual(clean_css('@import "'+png+'";',lambda v,k:None),'@import "";')
+        for mime,data in [('gif',b'GIF89aTEST'),('jpeg',b'\xff\xd8\xffTEST'),('webp',b'RIFF1234WEBPTEST')]:
+            value='data:image/'+mime+';base64,'+base64.b64encode(data).decode()
+            self.assertEqual(raster_data_uri(value),(mime,data))
+            self.assertIsNone(raster_data_uri(value.replace('image/'+mime,'image/png')))
     def test_stylesheet_rel_is_case_insensitive_in_discovery_and_cleanup(self):
         raw=b'<html><head><link rel="Stylesheet" href="/theme.css"><link rel="alternate" href="/feed.xml"></head><body>Content</body></html>'
         url='https://example.jp/article';css='https://example.jp/theme.css'

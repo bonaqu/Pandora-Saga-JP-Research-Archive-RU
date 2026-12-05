@@ -78,7 +78,7 @@ class ReviewTests(unittest.TestCase):
         data=b'<img src="../assets/missing.svg" data-archive-missing="true"><img src="../assets/real.png" srcset="../assets/real.png 2x"><link rel="stylesheet" href="../assets/main.css"><div style="background:url(\'\')"></div><a href="../assets/real.png">Full size</a><area href="next.html">'
         refs,stats=visual_refs(data,path)
         self.assertEqual(len(refs),5)
-        self.assertEqual(stats,{'imageElements':2,'placeholderImages':1,'stylesheetLinks':1,'emptyCssReferences':1})
+        self.assertEqual(stats,{'imageElements':2,'placeholderImages':1,'stylesheetLinks':1,'emptyCssReferences':1,'inlineRasterReferences':0})
         self.assertEqual(refs.count('raw_import/example/clean/assets/real.png'),3)
         refs,stats=visual_refs(b'@import "nested.css"; a{background:url("")}', 'raw_import/example/clean/assets/main.css',True)
         self.assertEqual(refs,['raw_import/example/clean/assets/nested.css'])
@@ -86,6 +86,14 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):visual_refs(b'<img src="https://example.jp/a.png">',path)
         with self.assertRaises(ValueError):visual_refs(b'<a href="https://example.jp/a.png">Full size</a>',path)
         with self.assertRaises(ValueError):visual_refs(b'a{background:url(/outside.png)}',path,True)
+        raster=b'data:image/gif;base64,R0lGODlhVEVTVA=='
+        refs,stats=visual_refs(b'a{background:url("'+raster+b'")}',path,True)
+        self.assertEqual(refs,[])
+        self.assertEqual(stats['inlineRasterReferences'],1)
+        self.assertEqual(stats['emptyCssReferences'],0)
+        for bad in (raster.replace(b'image/gif',b'image/svg+xml'),b'data:image/gif;base64,PGh0bWw+'):
+            with self.assertRaises(ValueError):visual_refs(b'a{background:url("'+bad+b'")}',path,True)
+        with self.assertRaises(ValueError):visual_refs(b'<img src="'+raster+b'">',path)
     def test_conflicts_and_capture_binding(self):
         with TemporaryDirectory() as td:
             p=Path(td)/'source.html';p.write_text('<p>日本語</p>',encoding='utf-8')

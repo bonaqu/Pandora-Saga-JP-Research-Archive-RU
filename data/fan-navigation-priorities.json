@@ -1,135 +1,125 @@
 {
   "version": 1,
-  "sourceRunId": "47556847469",
-  "assemblySha256": "b727f17aec88d2060a54132ab12aa05f0bf513bb6213151c646328210abbe9ec",
+  "sourceRunId": "47567123999",
+  "assemblySha256": "f0b8667ef00ed871882c43f2b2e753cd857c8a22703e4facef5b68bae4dcca77",
   "method": "Distinct non-official HTML pages with an exact missing internal page URL in the same scope. Existing public pending/retry page targets only, minimum two pages; no cross-account URLs, private targets or new discoveries.",
-  "nonOfficialHtmlChecked": 81,
+  "nonOfficialHtmlChecked": 84,
   "nonOfficialScopesChecked": 49,
   "rows": [
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/",
-      "referenceCount": 12
+      "referenceCount": 14
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/2014-05.html",
-      "referenceCount": 12
+      "referenceCount": 14
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/2014-06.html",
-      "referenceCount": 12
+      "referenceCount": 14
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/cat_333014.html",
-      "referenceCount": 12
+      "referenceCount": 14
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/14708972.html",
-      "referenceCount": 11
+      "referenceCount": 13
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/15181366.html",
-      "referenceCount": 11
+      "referenceCount": 13
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/18327328.html",
-      "referenceCount": 11
+      "referenceCount": 13
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/2014-10.html",
-      "referenceCount": 11
+      "referenceCount": 13
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/2014-11.html",
-      "referenceCount": 11
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "http://pandorasaga.blog.jp/archives/2014-12.html",
-      "referenceCount": 11
+      "referenceCount": 13
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/2015-04.html",
-      "referenceCount": 11
+      "referenceCount": 13
     },
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/cat_544658.html",
-      "referenceCount": 11
+      "referenceCount": 13
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/?mode=friends",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-category-0.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-category-1.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201305.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201306.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201307.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201308.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201309.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-date-201310.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-entry-15.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-entry-17.html",
-      "referenceCount": 6
-    },
-    {
-      "scope": "feireng.blog.fc2.com/",
-      "url": "http://feireng.blog.fc2.com/blog-entry-18.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "feireng.blog.fc2.com/",
       "url": "http://feireng.blog.fc2.com/blog-entry-19.html",
-      "referenceCount": 6
+      "referenceCount": 7
     },
     {
       "scope": "carori.blog66.fc2.com/",

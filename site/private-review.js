@@ -65,10 +65,26 @@ function localSrcset(base,value,resource){
   }
   return out.join(', ');
 }
+// Some captured stylesheets include tiny raster backgrounds directly. Do not
+// accept arbitrary data URLs, SVG, MIME parameters or noncanonical base64.
+function validRasterDataUri(ref){
+  if(typeof ref!=='string'||ref.length>4*Math.ceil(1048576/3)+32)return '';
+  const m=/^data:image\/(png|jpeg|gif|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(ref);
+  if(!m||m[2].length>4*Math.ceil(1048576/3))return '';
+  let bytes;try{bytes=atob(m[2]);if(bytes.length>1048576||btoa(bytes)!==m[2])return '';}catch{return '';}
+  const magic={png:'\x89PNG\r\n\x1a\n',jpeg:'\xff\xd8\xff'};
+  const valid=magic[m[1]]?bytes.startsWith(magic[m[1]]):m[1]==='gif'?/^GIF8[79]a/.test(bytes):bytes.length>=12&&bytes.startsWith('RIFF')&&bytes.slice(8,12)==='WEBP';
+  return valid?ref:'';
+}
 function rewriteCss(css,base,resource){
   // Network access is also denied by the iframe CSP; unresolved/obfuscated references cannot fetch.
   const local=(ref)=>{const r=resolveLocal(base,ref);return r&&ASSET.test(r.path)?resource(r.path)||'':''};
-  return css.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi,(_,a,b,c)=>`url("${local((a??b??c??'').trim())}")`).replace(/@import\s+(['"])(.*?)\1/gi,(_,q,s)=>`@import url("${local(s)}")`);
+  const context=css.replace(/\/\*[\s\S]*?\*\//g,comment=>' '.repeat(comment.length));
+  return css.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi,(_,a,b,c,offset)=>{
+    const ref=(a??b??c??'').trim(),start=Math.max(context.lastIndexOf(';',offset),context.lastIndexOf('{',offset),context.lastIndexOf('}',offset));
+    const isImport=context.slice(start+1,offset).trim().toLowerCase()==='@import';
+    return `url("${(!isImport&&validRasterDataUri(ref))||local(ref)}")`;
+  }).replace(/@import\s+(['"])(.*?)\1/gi,(_,q,s)=>`@import url("${local(s)}")`);
 }
 // Preserve the historical browser layout mode, not arbitrary source markup.
 function archiveDoctype(raw){
@@ -202,7 +218,7 @@ async function archiveCache(action,value){
   const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('pandora-private-review-v1',1);let blocked=false;r.onupgradeneeded=()=>{r.result.createObjectStore('archives')};r.onsuccess=()=>{if(blocked)r.result.close();else resolve(r.result);};r.onerror=()=>reject(r.error);r.onblocked=()=>{blocked=true;reject(new Error('Локальное хранилище занято'));};});
   try{return await new Promise((resolve,reject)=>{const tx=db.transaction('archives',action==='get'?'readonly':'readwrite'),store=tx.objectStore('archives'),r=action==='get'?store.get('current'):action==='put'?store.put(value,'current'):store.delete('current');tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error||r.error);tx.onabort=()=>reject(tx.error||new Error('Операция отменена'));});}finally{db.close();}
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={readZip,openReview,resolveLocal,rewriteCss,localImage,localSrcset,crc32,sha256,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,siteNavigationTarget,visualState,navigationHistory,officialPageTitle,orderedGroups,safeReaderState,queryTerms,excerpt,findOffsets,archiveDoctype};
+if(typeof module!=='undefined'&&module.exports)module.exports={readZip,openReview,resolveLocal,rewriteCss,validRasterDataUri,localImage,localSrcset,crc32,sha256,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,siteNavigationTarget,visualState,navigationHistory,officialPageTitle,orderedGroups,safeReaderState,queryTerms,excerpt,findOffsets,archiveDoctype};
 if(typeof document==='undefined')return;
 const el=id=>document.getElementById(id);if(!el('private-review-file'))return;
 const file=el('private-review-file'),search=el('private-review-search'),scope=el('private-review-scope'),select=el('private-review-page'),status=el('private-review-status'),details=el('private-review-details'),frame=el('private-review-frame'),controls=el('private-review-controls');
@@ -230,6 +246,7 @@ function openSiteStart(name,resumeVisit=false){if(!review)return false;captureSc
 function setConnectionLabel(label,state){connectionState.textContent=label;connectionState.dataset.state=state;}
 const savedMode=el('reader-save-position'),favorite=el('reader-favorite'),favoritesOnly=el('reader-favorites-only'),resume=el('reader-resume'),copyLink=el('reader-copy-link'),zoom=el('reader-zoom'),linkHints=el('reader-link-hints'),pageInfo=el('reader-page-info'),notice=el('reader-page-notice');
 const readingStyle=el('reader-reading-style'),adaptiveStyle=el('reader-adaptive-style'),layoutStatus=el('reader-layout-status'),layoutRepair=el('reader-layout-repair'),outline=el('reader-outline'),outlineList=el('reader-outline-list'),gallery=el('reader-gallery'),galleryList=el('reader-gallery-list'),galleryCount=el('reader-gallery-count'),galleryOpen=el('reader-gallery-open'),lightbox=el('reader-image-dialog'),lightboxImage=el('reader-image-full'),lightboxCaption=el('reader-image-caption');
+const fitWidth=el('reader-fit-width'),skipContent=el('reader-skip-content'),dismissedBanners=new Set();
 const findPanel=el('reader-find-panel'),findInput=el('reader-find-input'),findPrev=el('reader-find-prev'),findNext=el('reader-find-next'),findCount=el('reader-find-count'),findToggle=el('reader-find-toggle'),findClose=el('reader-find-close'),sortPages=el('reader-sort-pages');
 let findRanges=[],findIndex=-1,findDoc=null;
 function resetFind(){
@@ -252,9 +269,17 @@ function drawFind(scroll=false){
 function scanFind(scroll=false){
  resetFind();const doc=frame.contentDocument,q=findInput.value.trim();if(findPanel.hidden||frame.hidden||!doc?.body||!q)return;
  findDoc=doc;
- const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT,{acceptNode(node){const p=node.parentElement;if(!p||p.closest('style,script,textarea,select,button,[hidden]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+ const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT,{acceptNode(node){
+  const p=node.parentElement;if(!p||p.closest('style,script,textarea,select,button,[hidden],[aria-hidden=true]'))return NodeFilter.FILTER_REJECT;
+  for(let d=p.closest('details:not([open])');d;d=d.parentElement?.closest('details:not([open])'))if(!d.querySelector(':scope > summary')?.contains(p))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT;
+ }});
  let node;while((node=walker.nextNode())&&findRanges.length<500){
-  for(const [a,b] of findOffsets(node.nodeValue,q,500-findRanges.length)){const r=doc.createRange();r.setStart(node,a);r.setEnd(node,b);findRanges.push(r);}
+  const matches=findOffsets(node.nodeValue,q,500-findRanges.length);if(!matches.length)continue;
+  if(doc.defaultView.getComputedStyle(node.parentElement).visibility!=='visible')continue;
+  let transparent=false;for(let p=node.parentElement;p;p=p.parentElement){if(Number(doc.defaultView.getComputedStyle(p).opacity)===0){transparent=true;break;}}
+  if(transparent)continue;
+  for(const [a,b] of matches){const r=doc.createRange();r.setStart(node,a);r.setEnd(node,b);if([...r.getClientRects()].some(box=>box.width>0&&box.height>0))findRanges.push(r);}
  }
  findIndex=findRanges.length?0:-1;drawFind(scroll);
 }
@@ -325,23 +350,49 @@ function updateLayoutStatus(doc){
  const links=[...doc.querySelectorAll('link[rel=stylesheet]')],inline=doc.querySelectorAll('style:not([data-reader-style])').length;
  const styles=links.filter(link=>link.sheet!==null).length+inline;
  const missing=doc.querySelectorAll('img[data-archive-missing=true]').length;
- layoutStatus.textContent=readingStyle.checked?'Читабельный режим · архив не изменён':wide?'Страница шире области просмотра':!styles?'Стили не сохранены':missing||links.some(link=>link.sheet===null)?'Оформление частично сохранено':repaired?'Исправлено обрезание текста: '+repaired:'';
- layoutRepair.hidden=readingStyle.checked||(!wide&&!!styles);
+ const missingCss=Number(root.getAttribute('data-reader-missing-styles'))>0||Number(review.pages.get(current)?.visual?.emptyCssReferences)>0||links.some(link=>link.sheet===null);
+ layoutStatus.textContent=readingStyle.checked?'Читабельный режим · архив не изменён':wide?'Страница шире области просмотра':!styles?'Стили не сохранены':missing||missingCss?'Оформление частично сохранено':repaired?'Исправлено обрезание текста: '+repaired:'';
+ layoutRepair.hidden=readingStyle.checked||(!wide&&!!styles&&!missingCss);
+ fitWidth.hidden=!wide;
 }
 function applyViewOptions(doc){
  if(!doc?.documentElement)return;
+ const root=doc.documentElement,sc=doc.scrollingElement||root,previous=Number(root.style.zoom)||1,position={x:sc.scrollLeft/previous,y:sc.scrollTop/previous};
  if(adaptiveStyle.checked)doc.documentElement.setAttribute('data-reader-adaptive','true');else doc.documentElement.removeAttribute('data-reader-adaptive');
- doc.documentElement.style.zoom=String(Number(zoom.value)/100);
  if(linkHints.checked)doc.documentElement.setAttribute('data-reader-hints','true');else doc.documentElement.removeAttribute('data-reader-hints');
  if(readingStyle.checked)doc.documentElement.setAttribute('data-reader-readable','true');else doc.documentElement.removeAttribute('data-reader-readable');
- repairClippedText(doc);updateLayoutStatus(doc);
+ const fit=zoom.value==='fit';let scale=fit?1:Number(zoom.value)/100;root.style.zoom=String(scale);
+ repairClippedText(doc);
+ if(fit){
+  const width=doc.defaultView.innerWidth;if(width>0)scale=Math.min(1,width/Math.max(width,sc.scrollWidth));
+  root.style.zoom=String(scale);repairClippedText(doc);
+  // Percentage widths and old body margins may add a rounding pixel after zoom.
+  if(width>0&&sc.scrollWidth>width+1){scale*=width/sc.scrollWidth;root.style.zoom=String(scale);}
+ }
+ zoom.querySelector('option[value=fit]').textContent=fit?'По ширине ('+Math.round(scale*100)+'%)':'По ширине';
+ sc.scrollLeft=position.x*scale;sc.scrollTop=position.y*scale;
+ updateLayoutStatus(doc);
+}
+
+// Restore only this known local FC2 action. Captured scripts and forms stay inert.
+function restoreLocalInteractions(doc,page){
+ if(!/(?:^|\.)blog\d*\.fc2\.com\/$/i.test(page.scope))return;
+ const banners=doc.querySelectorAll('#fc2_bottom_bnr'),buttons=doc.querySelectorAll('#fc2_bottom_bnr_close');
+ if(banners.length!==1||buttons.length!==1||!banners[0].contains(buttons[0]))return;
+ const banner=banners[0],button=buttons[0];
+ const hide=()=>{banner.hidden=true;banner.style.setProperty('display','none','important');};
+ if(dismissedBanners.has(page.scope)){hide();return;}
+ button.setAttribute('role','button');button.setAttribute('tabindex','0');button.setAttribute('aria-label','Закрыть нижний баннер');button.setAttribute('title','Закрыть нижний баннер');button.setAttribute('data-reader-banner-close','true');
+ button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();hide();dismissedBanners.add(page.scope);frame.focus({preventScroll:true});scanFind();updateLayoutStatus(doc);});
+ button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();button.click();}});
 }
 
 function scopeName(s){return scopeNames.get(s)||s.replace(/\/$/,'');}
-let outlineTargets=[],galleryItems=[],imageIndex=-1;
+let outlineTargets=[],galleryItems=[],imageIndex=-1,contentTarget=null;
 const imagePrev=el('reader-image-prev'),imageNext=el('reader-image-next'),imageCounter=el('reader-image-counter');
 function resetPageTools(){
- layoutStatus.textContent='';layoutRepair.hidden=true;resetFind();outlineTargets=[];galleryItems=[];outlineList.replaceChildren();outline.hidden=true;outline.open=false;
+ layoutStatus.textContent='';layoutRepair.hidden=true;fitWidth.hidden=true;resetFind();outlineTargets=[];galleryItems=[];outlineList.replaceChildren();outline.hidden=true;outline.open=false;
+ contentTarget=null;skipContent.hidden=true;
  galleryList.replaceChildren();galleryCount.textContent='';galleryOpen.disabled=true;gallery.hidden=true;
  if(lightbox.open)lightbox.close();lightboxImage.removeAttribute('src');lightboxCaption.textContent='';
 }
@@ -363,6 +414,14 @@ function renderGallery(){
 }
 function refreshPageTools(doc){
  resetPageTools();
+ // The old official #content is its login sidebar, not the article. The
+ // verified main_right + breadcrumb pair identifies the real content column.
+ if(review.pages.get(current)?.scope==='pandorasaga.com/'){
+  const main=doc.querySelectorAll('#bodySlot .main_right'),crumbs=doc.querySelectorAll('.page_pankuzu');
+  if(main.length===1&&crumbs.length===1&&main[0].contains(crumbs[0])&&main[0].getClientRects().length&&doc.defaultView.getComputedStyle(main[0]).visibility==='visible'){
+   contentTarget=main[0];skipContent.hidden=false;
+  }
+ }
  const known=new Set(blobs.values()),seen=new Set();
  for(const img of doc.querySelectorAll('img[src],a[data-review-image],area[data-review-image]')){
   if(img.dataset.archiveMissing==='true')continue;
@@ -445,11 +504,11 @@ function safeAttrs(node,base,tag=node.localName.toLowerCase()){
 }
 function rootAttrs(raw,tag,base){const match=raw.match(new RegExp('<'+tag+'(?:\\s[^>]*|)>','i'));if(!match)return '';const t=document.createElement('template');t.innerHTML=match[0].replace(new RegExp('^<'+tag,'i'),'<div')+'</div>';const n=t.content.firstElementChild;if(!n)return '';safeAttrs(n,base,tag);return [...n.attributes].map(a=>' '+a.name+'="'+a.value.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'"').join('');}
 function renderHtml(raw,base){
-  const t=document.createElement('template');t.innerHTML=raw;
+  const t=document.createElement('template');t.innerHTML=raw;let missingStyles=0;
   for(const node of [...t.content.querySelectorAll('*')]){
     const tag=node.localName.toLowerCase();if(!TAGS.has(tag)){node.remove();continue;}
     const href=node.getAttribute('href')||node.getAttribute('xlink:href'),src=node.getAttribute('src'),srcset=node.getAttribute('srcset'),missing=node.getAttribute('data-archive-missing')==='true',rel=(node.getAttribute('rel')||'').toLowerCase();safeAttrs(node,base);
-    if(tag==='link'){const r=resolveLocal(base,href);if(rel!=='stylesheet'||!r||!r.path.endsWith('.css')||!resource(r.path)){node.remove();continue;}node.setAttribute('rel','stylesheet');node.setAttribute('href',resource(r.path));}
+    if(tag==='link'){const r=resolveLocal(base,href);if(rel!=='stylesheet'||!r||!r.path.endsWith('.css')||!resource(r.path)){if(rel==='stylesheet')missingStyles++;node.remove();continue;}node.setAttribute('rel','stylesheet');node.setAttribute('href',resource(r.path));}
     if(tag==='style'){node.textContent=rewriteCss(node.textContent,base,resource);}
     if(tag==='img'){
       const url=localImage(base,src,resource),set=localSrcset(base,srcset,resource);
@@ -471,7 +530,7 @@ function renderHtml(raw,base){
     const images=[...a.querySelectorAll('img')];
     if(a.textContent.trim()||!images.length||images.some(img=>img.getAttribute('data-archive-missing')!=='true'))continue;
     const dest=review.pages.get(a.getAttribute('data-review-path'));
-    const alt=images.map(img=>(img.getAttribute('alt')||'').trim()).filter(Boolean).join(' · ');
+    const alt=[...new Set(images.map(img=>(img.getAttribute('alt')||'').trim().replace(/\s+/g,' ')).filter(Boolean))].join(' · ');
     const target=dest?.displayTitle|| (dest?pageLabel(dest):'');
     const label=(dest&&target?target:alt|| (a.hasAttribute('data-review-image')?'Открыть сохранённое изображение':'')).slice(0,240);
     if(!label)continue;
@@ -481,7 +540,7 @@ function renderHtml(raw,base){
   }
   const head=document.createElement('div');for(const n of [...t.content.querySelectorAll('style,link,title')])head.append(n);
   const div=document.createElement('div');div.append(t.content);
-  return archiveDoctype(raw)+'<html'+rootAttrs(raw,'html',base)+'><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP+'">'+head.innerHTML+'<style data-reader-style>html[data-reader-adaptive] [data-reader-clipped]{height:auto!important;max-height:none!important;overflow-y:visible!important}html[data-reader-adaptive] [data-reader-clipped=x],html[data-reader-adaptive] [data-reader-clipped=both]{white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;overflow-x:visible!important}html[data-reader-adaptive] [data-reader-clipped=both]{overflow:visible!important}.archive-fallback-link{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] img[data-archive-missing=true]{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] .archive-fallback-link{display:inline-block!important;max-width:100%;padding:2px 6px;border:1px solid currentColor;border-radius:3px;font:inherit;line-height:1.35;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}html[data-reader-adaptive] a[data-reader-unavailable] .archive-fallback-link{border-style:dotted;text-decoration:none;cursor:not-allowed}::highlight(archive-find){background:#ffe27a;color:#161616}::highlight(archive-find-current){background:#f7a43c;color:#161616}html[data-reader-hints] [data-reader-unavailable]{text-decoration:underline dotted!important;cursor:not-allowed!important}html[data-reader-hints] img[data-archive-missing=true]{outline:1px dashed #9b6b32!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width][data-reader-unknown-height]{width:48px!important;height:28px!important;object-fit:contain!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width]:not([data-reader-unknown-height]){width:auto!important;max-width:64px!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-height]:not([data-reader-unknown-width]){height:auto!important;max-height:64px!important;object-fit:contain!important}html[data-reader-readable],html[data-reader-readable] body{min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;background:#faf8f3!important;color:#242321!important;font:16px/1.65 system-ui,sans-serif!important}html[data-reader-readable] body{padding:clamp(10px,2vw,18px)!important;margin:0 auto!important;max-width:1100px!important;box-sizing:border-box!important}html[data-reader-readable] a{color:#145c94!important;text-decoration:underline!important}html[data-reader-readable] :is(p,li,td,th,div,span,font,dd,dt,blockquote,section,article,aside,center,pre,code){color:inherit!important;line-height:1.55!important;font-size:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(div,section,article,aside,center,main,header,footer,p,li,dd,dt){min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}html[data-reader-readable] :is(td,th,table){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;height:auto!important}html[data-reader-readable] table{width:100%!important;table-layout:auto!important}html[data-reader-readable] :is(td,th,div,span,p,font,li,dd,dt){background-color:transparent!important;background-image:none!important}html[data-reader-readable] :is(td,th){vertical-align:top!important}html[data-reader-readable] img:not([data-archive-missing=true]){max-width:100%!important;height:auto!important}html[data-reader-readable] pre{white-space:pre-wrap!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6){line-height:1.3!important;color:#29241c!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6) font{font-size:inherit!important}</style></head><body'+rootAttrs(raw,'body',base)+'>'+div.innerHTML+'</body></html>';
+  return archiveDoctype(raw)+'<html'+rootAttrs(raw,'html',base)+' data-reader-missing-styles="'+missingStyles+'"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP+'">'+head.innerHTML+'<style data-reader-style>[data-reader-banner-close]:focus-visible{outline:2px solid white;outline-offset:2px;box-shadow:0 0 0 4px #242424}html[data-reader-adaptive] [data-reader-clipped]{height:auto!important;max-height:none!important;overflow-y:visible!important}html[data-reader-adaptive] [data-reader-clipped=x],html[data-reader-adaptive] [data-reader-clipped=both]{white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;overflow-x:visible!important}html[data-reader-adaptive] [data-reader-clipped=both]{overflow:visible!important}.archive-fallback-link{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] img[data-archive-missing=true]{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] .archive-fallback-link{display:inline-block!important;max-width:100%;padding:2px 6px;border:1px solid currentColor;border-radius:3px;font:inherit;line-height:1.35;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}html[data-reader-adaptive] a[data-reader-unavailable] .archive-fallback-link{border-style:dotted;text-decoration:none;cursor:not-allowed}::highlight(archive-find){background:#ffe27a;color:#161616}::highlight(archive-find-current){background:#f7a43c;color:#161616}html[data-reader-hints] [data-reader-unavailable]{text-decoration:underline dotted!important;cursor:not-allowed!important}html[data-reader-hints] img[data-archive-missing=true]{outline:1px dashed #9b6b32!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width][data-reader-unknown-height]{width:48px!important;height:28px!important;object-fit:contain!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width]:not([data-reader-unknown-height]){width:auto!important;max-width:64px!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-height]:not([data-reader-unknown-width]){height:auto!important;max-height:64px!important;object-fit:contain!important}html[data-reader-readable],html[data-reader-readable] body{min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;background:#faf8f3!important;color:#242321!important;font:16px/1.65 system-ui,sans-serif!important}html[data-reader-readable] body{padding:clamp(10px,2vw,18px)!important;margin:0 auto!important;max-width:1100px!important;box-sizing:border-box!important}html[data-reader-readable] a{color:#145c94!important;text-decoration:underline!important}html[data-reader-readable] :is(p,li,td,th,div,span,font,dd,dt,blockquote,section,article,aside,center,pre,code){color:inherit!important;line-height:1.55!important;font-size:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(div,section,article,aside,center,main,header,footer,p,li,dd,dt){min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}html[data-reader-readable] :is(td,th,table){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;height:auto!important}html[data-reader-readable] table{width:100%!important;table-layout:auto!important}html[data-reader-readable] :is(td,th,div,span,p,font,li,dd,dt){background-color:transparent!important;background-image:none!important}html[data-reader-readable] :is(td,th){vertical-align:top!important}html[data-reader-readable] img:not([data-archive-missing=true]){max-width:100%!important;height:auto!important}html[data-reader-readable] pre{white-space:pre-wrap!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6){line-height:1.3!important;color:#29241c!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6) font{font-size:inherit!important}</style></head><body'+rootAttrs(raw,'body',base)+'>'+div.innerHTML+'</body></html>';
 }
 function scrollFragment(doc,fragment){
   let id=fragment;try{id=decodeURIComponent(fragment)}catch{}
@@ -514,7 +573,7 @@ function captureScroll(){
 let loadedDocument=null;
 function show(path,fragment='',record=true,position=null){
   if(!review?.pages.has(path))return;renderError='';if(record){captureScroll();history.visit(path,fragment);}loadedDocument=null;const p=review.pages.get(path);current=path;siteVisits.set(p.scope,{path,fragment,...(position?{position:{...position}}:{})});select.value=path;syncNav();highlightPage(path);revealActivePage();pageTitle.textContent=p.displayTitle;pageTitle.title=scopeName(p.scope);updateBreadcrumb(p);copyLink.disabled=false;findToggle.disabled=false;emptyView.hidden=true;notice.textContent='';pageInfo.textContent='';resetPageTools();details.textContent=detailText(p);savePosition();bookmark.href=pageBookmark(path);if(!opening)syncPageAddress(path);bookmark.hidden=false;bookmarkStatus.textContent='';
-  const token=++viewGeneration;frame.onload=()=>{if(token!==viewGeneration)return;const doc=frame.contentDocument;if(!doc)return;loadedDocument=doc;applyViewOptions(doc);let resizeTimer;doc.defaultView.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(token===viewGeneration&&doc===frame.contentDocument){repairClippedText(doc);updateLayoutStatus(doc);}},120);});refreshPageTools(doc);updateLayoutStatus(doc);scanFind();doc.addEventListener('keydown',handleFindKey);const available=doc.querySelectorAll('[data-review-path]').length,unavailable=doc.querySelectorAll('[data-reader-unavailable]').length;pageInfo.textContent=available+' локальных переходов · '+unavailable+' без сохранённого перехода';const jump=part=>{details.textContent=detailText(p)+(scrollFragment(doc,part)?'':' · Якорь отсутствует в сохранённой странице');};doc.addEventListener('click',e=>{const dead=e.target.closest?.('[data-reader-unavailable]');if(dead){e.preventDefault();notice.textContent='Эта ссылка не ведёт к сохранённой странице. Попробуйте найти нужный раздел в списке слева.';return;}const image=e.target.closest?.('a[data-review-image],area[data-review-image]');if(image){e.preventDefault();const item=galleryItems.find(item=>item.src===image.getAttribute('data-review-image'));if(item)openImage(item);return;}const a=e.target.closest?.('a[data-review-path],area[data-review-path]');if(!a)return;notice.textContent='';e.preventDefault();const dest=a.getAttribute('data-review-path'),part=a.getAttribute('data-review-fragment');if(dest===current){captureScroll();history.visit(dest,part);syncNav();jump(part);}else navigate(dest,part);});jump(fragment);if(position){const sc=doc.scrollingElement||doc.documentElement;sc.scrollLeft=position.x;sc.scrollTop=position.y;} };
+  const token=++viewGeneration;frame.onload=()=>{if(token!==viewGeneration)return;const doc=frame.contentDocument;if(!doc)return;loadedDocument=doc;restoreLocalInteractions(doc,p);applyViewOptions(doc);let resizeTimer;doc.defaultView.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(token===viewGeneration&&doc===frame.contentDocument){applyViewOptions(doc);}},120);});refreshPageTools(doc);updateLayoutStatus(doc);scanFind();doc.addEventListener('keydown',handleFindKey);const available=doc.querySelectorAll('[data-review-path]').length,unavailable=doc.querySelectorAll('[data-reader-unavailable]').length;pageInfo.textContent=available+' локальных переходов · '+unavailable+' без сохранённого перехода';const jump=part=>{details.textContent=detailText(p)+(scrollFragment(doc,part)?'':' · Якорь отсутствует в сохранённой странице');};doc.addEventListener('click',e=>{const dead=e.target.closest?.('[data-reader-unavailable]');if(dead){e.preventDefault();notice.textContent='Эта ссылка не ведёт к сохранённой странице. Попробуйте найти нужный раздел в списке слева.';return;}const image=e.target.closest?.('a[data-review-image],area[data-review-image]');if(image){e.preventDefault();const item=galleryItems.find(item=>item.src===image.getAttribute('data-review-image'));if(item)openImage(item);return;}const a=e.target.closest?.('a[data-review-path],area[data-review-path]');if(!a)return;notice.textContent='';e.preventDefault();const dest=a.getAttribute('data-review-path'),part=a.getAttribute('data-review-fragment');if(dest===current){captureScroll();history.visit(dest,part);syncNav();jump(part);}else navigate(dest,part);});jump(fragment);if(position){const sc=doc.scrollingElement||doc.documentElement;sc.scrollLeft=position.x;sc.scrollTop=position.y;} };
   try{frame.srcdoc=renderHtml(decoder.decode(review.entries.get(path)),path);frame.hidden=false;}catch(e){renderError=e?.message||'ошибка HTML';frame.onload=null;frame.srcdoc='';frame.hidden=true;details.textContent=detailText(p)+' · Не удалось отобразить эту страницу: '+renderError+'. Выберите другую страницу.';}
 }
 function searchText(p){
@@ -534,7 +593,7 @@ function moveHistory(delta){captureScroll();const entry=history.move(delta);if(e
 function openBookmark(){const hash=location.hash,site=hash.startsWith('#site=');if(!site&&!hash.startsWith('#page=')){bookmarkStatus.textContent='';return false;}if(!/^#(?:page|site)=[a-f0-9]{24}$/.test(hash)){bookmarkStatus.textContent='Некорректная ссылка на архивную страницу.';return false;}if(!review){bookmarkStatus.textContent=cloudKey?'Выбрана страница. Открываю личный архив из GitHub…':site?'Выбран сайт. Подключите личный ключ один раз: нужная русская страница откроется автоматически.':'Выбрана архивная страница. Подключите личный ключ или откройте ZIP в резервном режиме.';return false;}const path=bookmarkTarget(review.pages,hash);if(!path){bookmarkStatus.textContent='Страница из ссылки отсутствует в этом архиве или ссылка неоднозначна. Откройте актуальную сборку.';return false;}if(site)openSiteStart(review.pages.get(path).scope);else{scope.value=review.pages.get(path).scope;resetFilters();navigate(path);}bookmarkStatus.textContent=site?(cloudMode?'Сайт открыт из GitHub и расшифрован на устройстве.':'Сайт открыт из локального архива.'):'Открыта страница из закладки.';return true;}
 function syncStorage(){const busy=opening||storageBusy;save.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;restoreSaved.disabled=busy||!storageAvailable||!hasStored;forget.disabled=busy||!storageAvailable||!hasStored;autoSave.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;save.textContent=hasStored?'Обновить сохранённую копию':'Сохранить на устройстве (для открытия из меню)';}
 function setFocus(on){document.body.classList.toggle('archive-focus',on);focus.setAttribute('aria-pressed',String(on));focus.querySelector('.reader-desktop-label').textContent=on?'Вернуть навигацию':'Только страница';focus.setAttribute('aria-label',on?'Вернуть навигацию':'Только страница');focus.title=focus.getAttribute('aria-label');focus.querySelector('path').setAttribute('d',on?'M2 6h4V2 M10 2v4h4 M6 14v-4H2 M10 14v-4h4':'M6 2H2v4 M10 2h4v4 M2 10v4h4 M14 10v4h-4');sidebarToggle.setAttribute('aria-expanded',String(!on&&sidebarShown));}
-function resetView(){resetPageTools();displayMenu.open=false;metadataMenu.open=false;findPanel.hidden=true;findInput.value='';findToggle.setAttribute('aria-expanded','false');opening=false;reviewHash='';cloudMode=false;renderError='';++cloudEpoch;setFocus(false);updateStatus.textContent='';history.clear();siteVisits.clear();siteSwitch.replaceChildren(new Option('Выберите сайт',''));syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;loadedDocument=null;frame.srcdoc='';frame.hidden=true;controls.hidden=true;setReaderOpen(false);pageList.replaceChildren();details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
+function resetView(){resetPageTools();displayMenu.open=false;metadataMenu.open=false;findPanel.hidden=true;findInput.value='';findToggle.setAttribute('aria-expanded','false');opening=false;reviewHash='';cloudMode=false;renderError='';++cloudEpoch;setFocus(false);updateStatus.textContent='';history.clear();siteVisits.clear();dismissedBanners.clear();siteSwitch.replaceChildren(new Option('Выберите сайт',''));syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;loadedDocument=null;frame.srcdoc='';frame.hidden=true;controls.hidden=true;setReaderOpen(false);pageList.replaceChildren();details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
 async function saveCurrent(){
   if(!reviewBlob)return false;const blob=reviewBlob,name=reviewName,automatic=autoSave.checked;
   await archiveCache('put',{version:1,blob,name,automatic});hasStored=true;
@@ -589,7 +648,9 @@ async function loadCloud(key,remember=false){
     if(!remember){try{cached=await cloud.cacheStore('get');}catch{}}
     if(epoch!==cloudEpoch||token!==generation)return false;
     const result=await cloud.download(key,(done,total,stage)=>{
-      if(epoch!==cloudEpoch)return;
+      // Another part may finish hashing after Promise.all rejected. Its late
+      // progress must not erase the final error or the next retry's status.
+      if(epoch!==cloudEpoch||token!==generation||!cloudBusy)return;
       cloudStatus.textContent=stage==='key'?'Проверяю соответствие ключа сборке…':stage==='cache'?'Проверяю сохранённую зашифрованную копию…':stage==='decrypt'?'Все части получены. Проверяю подлинность и расшифровываю архив…':'Ключ подходит. Загружаю и проверяю части: '+done+' / '+total;
     },remember||!cloudMode?'':reviewHash,cached);
     if(epoch!==cloudEpoch||token!==generation)return false;
@@ -675,6 +736,8 @@ siteSwitch.addEventListener('change',()=>{if(siteSwitch.value)openSiteStart(site
 resume.addEventListener('click',()=>{const path=review&&bookmarkTarget(review.pages,'#page='+prefs.last);if(path)navigate(path);});
 copyLink.addEventListener('click',async()=>{if(!current)return;const url=new URL(location.href);url.hash=pageBookmark(current);try{await navigator.clipboard.writeText(url.href);notice.textContent='Ссылка скопирована.';}catch{notice.textContent='Откройте «Ссылка» и скопируйте адрес из адресной строки.';}});
 zoom.addEventListener('change',()=>applyViewOptions(frame.contentDocument));
+fitWidth.addEventListener('click',()=>{zoom.value='fit';applyViewOptions(frame.contentDocument);});
+skipContent.addEventListener('click',()=>{if(contentTarget?.isConnected){contentTarget.scrollIntoView({block:'start',inline:'nearest'});frame.focus({preventScroll:true});}});
 linkHints.addEventListener('change',()=>applyViewOptions(frame.contentDocument));
 readingStyle.addEventListener('change',()=>applyViewOptions(frame.contentDocument));
 adaptiveStyle.addEventListener('change',()=>applyViewOptions(frame.contentDocument));layoutRepair.addEventListener('click',()=>{readingStyle.checked=true;applyViewOptions(frame.contentDocument);});

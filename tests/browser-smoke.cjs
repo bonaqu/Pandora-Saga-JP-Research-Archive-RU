@@ -271,8 +271,27 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(cloudRequests,6);
  await page.locator('#reader-settings-summary').click();
  active=encryptedFixture(zip(fixture(),{deflate:false}),cloudFixture.pair);corrupt=true;
+ // Hold the valid part's WebCrypto digest until the corrupt part has produced
+ // the terminal error. Aborting fetch cannot cancel an already started digest.
+ const corruptPrefix=[...active.parts[0].subarray(0,16)];corruptPrefix[0]^=1;
+ await page.evaluate(({bad,late})=>{
+  const digest=crypto.subtle.digest;let started;const ready=new Promise(resolve=>{started=resolve;});
+  crypto.subtle.digest=async function(algorithm,data){
+   const bytes=data instanceof ArrayBuffer?new Uint8Array(data):new Uint8Array(data.buffer,data.byteOffset,data.byteLength);
+   const matches=prefix=>prefix.every((byte,i)=>bytes[i]===byte),badPart=matches(bad),latePart=matches(late);
+   const result=await digest.call(this,algorithm,data);
+   if(latePart){await new Promise(resolve=>{window.__releaseLateArchiveDigest=resolve;started();});}
+   else if(badPart)await ready;
+   return result;
+  };
+  window.__restoreArchiveDigest=()=>{crypto.subtle.digest=digest;};
+ },{bad:corruptPrefix,late:[...active.parts[1].subarray(0,16)]});
  await page.locator('#reader-cloud-refresh').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Текущая копия сохранена'));
+ const failedStatus=await page.locator('#reader-cloud-status').textContent();
+ await page.evaluate(async()=>{window.__releaseLateArchiveDigest();await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));window.__restoreArchiveDigest();});
+ assert.equal(await page.locator('#reader-cloud-status').textContent(),failedStatus,'late verified part must not overwrite the terminal download error');
+ assert.equal(await page.locator('#reader-cloud-refresh').isDisabled(),false,'a terminal error must permit another attempt');
  await privateFrame.locator('#one').waitFor();
  corrupt=false;oversize=true;await page.locator('#reader-cloud-refresh').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('part-000.bin: распакованный ответ превышает допустимый размер'));
@@ -332,6 +351,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('HTTP 503'));
  assert.equal(await page.locator('#reader-cloud-refresh').isDisabled(),false,'pending key can retry after network failure');
  await page.locator('#reader-cloud-diagnostics summary').click();
+ await page.waitForFunction(()=>document.getElementById('reader-cloud-diagnostic-text').value.includes('HTTP 503'));
  const diagnostic=await page.locator('#reader-cloud-diagnostic-text').inputValue();assert(diagnostic.includes('WebCrypto: да')&&diagnostic.includes('HTTP 503')&&!diagnostic.includes('BEGIN PRIVATE KEY'));
  offline=false;await page.locator('#reader-cloud-refresh').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('136 / 138 русских HTML'));
@@ -423,6 +443,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.goto(base+'/catalog.html');await page.locator('#q').fill('DeathKnight');assert(await page.locator('#cards article:visible').count()>0);
  await page.goto(base+'/fansites.html');await page.locator('#siteq').fill('Highlander');assert(await page.locator('.site-tile:visible').count()>0);
  await page.goto(base+'/official.html');assert(await page.locator('.retro-layout a').count()>50);
- assert.deepEqual(errors,[]);console.log('Browser smoke: filters, compact navigation, opt-in media, mobile layout and major routes passed');
+ await require('./reader-interactions.cjs')(browser,base);
+ assert.deepEqual(errors,[]);console.log('Browser smoke: filters, compact navigation, historical layout controls, opt-in media, mobile layout and major routes passed');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});

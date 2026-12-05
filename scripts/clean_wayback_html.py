@@ -48,9 +48,17 @@ def rewriter(records,rec,missing,shared=None,reused=None,shared_pages=None,linke
         return None
     return rewrite
 def clean_css(text,rewrite):
+    context=None
     def sub(m):
+        nonlocal context
         v=next(x for x in m.groups() if x is not None).strip()
-        dest=rewrite(v,'asset')
+        if raster_data_uri(v):
+            # Keep original raster backgrounds, never data: stylesheets.
+            # Preserve offsets while ignoring comment delimiters in @import.
+            if context is None:context=re.sub(r'/\*.*?\*/',lambda c:' '*len(c[0]),text,flags=re.S)
+            start=max(context.rfind(c,0,m.start()) for c in ';{}')+1
+            dest=v if context[start:m.start()].strip().lower()!='@import' else ''
+        else:dest=rewrite(v,'asset')
         return 'url("'+(dest or '')+'")'
     text=CSS_URL.sub(sub,text)
     text=CSS_IMPORT.sub(lambda m:m[1]+'"'+(rewrite(m[3],'asset') or '')+'"',text)
