@@ -26,49 +26,34 @@
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 62,
-  "fanVisualPrioritized": 49,
+  "fanVisualPrioritized": 48,
   "navigationPrioritized": 8,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 3686,
-  "queueAfter": 3886,
+  "queueBefore": 3886,
+  "queueAfter": 4021,
   "statusCounts": {
-    "accepted": 300,
-    "retry": 773,
+    "accepted": 305,
+    "retry": 787,
     "rejected-language": 9,
-    "unresolved": 52,
+    "unresolved": 57,
     "rejected-topic": 17,
-    "pending": 2735
+    "pending": 2846
   },
   "acceptedThisRun": {
-    "html": 6,
-    "image": 1,
-    "font": 1
+    "html": 4,
+    "css": 1
   },
-  "cleanPages": 6,
+  "cleanPages": 4,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 141,
+  "cdxChecked": 143,
   "cleanup": [
     {
-      "site": "ameblo.jp-psdk--af6418f0",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
       "site": "carori.blog66.fc2.com--92664dc7",
-      "status": "cleaned",
-      "pages": 2,
-      "files": 3,
-      "generation": "clean"
-    },
-    {
-      "site": "jbbs.livedoor.jp-game-40362--64df639c",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -80,73 +65,59 @@
       "pages": 3,
       "files": 3,
       "generation": "clean"
+    },
+    {
+      "site": "wiki.livedoor.jp-bandaidyu--6460cdc5",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://carori.blog66.fc2.com/",
+      "url": "https://pandorasaga.com/shop/shop2_1.html",
       "format": "html",
-      "capture": "20091001051700",
-      "sha256": "01b6b3839c49bc8b01abc74a6c3641c3fd210c02cea33da505a8232c02590e53",
-      "bytes": 30973
+      "capture": "20101127185955",
+      "sha256": "2eb9e4eb11b30ae7d00eabdc1326c7859c7c9a47fe51b00e61af7e7049be8ebb",
+      "bytes": 10832
     },
     {
-      "url": "http://jbbs.livedoor.jp/game/40362/",
+      "url": "http://carori.blog66.fc2.com/blog-date-201008.html",
       "format": "html",
-      "capture": "20080921122559",
-      "sha256": "ae2879252d87dee92161a03af7df89aa7ef949319fc3b85f4641ef5f9753d6f7",
-      "bytes": 49386
+      "capture": "20251113141550",
+      "sha256": "a6624e5e1dd916af77b6da3a420906d1491080fd6ca15b4ca4918a834b99bd93",
+      "bytes": 39749
     },
     {
-      "url": "http://pandorasaga.com/support/support5_4.html",
+      "url": "https://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=SPECIAL",
       "format": "html",
-      "capture": "20130507134854",
-      "sha256": "4d9dfc7bfbfb4fc683bc657afb5534d879c5f169341b72b7653eb08c8e4af937",
-      "bytes": 11895
+      "capture": "20101127192121",
+      "sha256": "c9f28589e7b0d440a55658238b27ead976dd6906293446b08c790a59db1b72b1",
+      "bytes": 11267
     },
     {
-      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/20081008063605.gif",
-      "format": "image",
-      "capture": "20251113134726",
-      "sha256": "e747884c5ea0cf23bbdb0da1673d67891b3f1ff57f1403d67c0bffd376dbf5c6",
-      "bytes": 2010
+      "url": "http://image02.wiki.livedoor.jp/css/usr/common.css",
+      "format": "css",
+      "capture": "20101016090543",
+      "sha256": "5691804f8fc4754ad453bb38b118bb5c44a028753f9c43af7586e05b5673390e",
+      "bytes": 90389
     },
     {
-      "url": "https://pandorasaga.com/gamedata/gamedata8_3.html",
+      "url": "http://pandorasaga.com/shop/shop_item_list.action?sortType=item_name_asc&page=1",
       "format": "html",
-      "capture": "20101127234155",
-      "sha256": "a36c2596f15238edf9954d80b49bd7d27e90820a75782e497463cfb05d226865",
-      "bytes": 15627
-    },
-    {
-      "url": "http://carori.blog66.fc2.com/blog-category-11.html",
-      "format": "html",
-      "capture": "20251113112540",
-      "sha256": "7cffec6af140082b1a09ba99b6eb0cc98f1c5323e04dcea7f9cc63e28ee990fd",
-      "bytes": 40432
-    },
-    {
-      "url": "https://pandorasaga.com/community/community3_4.html",
-      "format": "html",
-      "capture": "20101128041623",
-      "sha256": "acdc995b7de7d5c91f410b2440c50018b3889f23b4897c76584c28dcbf9959d7",
-      "bytes": 7516
-    },
-    {
-      "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.woff2",
-      "format": "font",
-      "capture": "20201103071958",
-      "sha256": "b977881b36fc2f30bbaccf6690565574ddd1c156e67d14e4544e49e282ad7a05",
-      "bytes": 21808
+      "capture": "20110602160546",
+      "sha256": "7a5fb7632b05362edd57ea6155eaa057a86c056b99ff3e58964f65ae05a00088",
+      "bytes": 15941
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "47277544090",
+  "sealedRun": "47450697615",
   "sealedParts": 1,
-  "sealedBytes": 153744,
+  "sealedBytes": 82295,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "29d84ead9fb9216ca6da88ab505adf207a5ba2e456d3e330dece1e7bd0aca93b"
+  "stateSha256": "64c0b35183b61c1af5c003f46c96b14f8bf0b5f3fa56a6ba3ed458a8b0abda47"
 }
