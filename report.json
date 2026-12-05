@@ -1,5 +1,5 @@
 {
-  "mode": "all_jp_sources",
+  "mode": "bootstrap",
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -26,96 +26,74 @@
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 46,
-  "fanVisualPrioritized": 70,
+  "fanVisualPrioritized": 65,
   "navigationPrioritized": 16,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 1,
+  "availabilityChecks": 2,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4320,
-  "queueAfter": 4480,
+  "queueBefore": 4480,
+  "queueAfter": 4492,
   "statusCounts": {
-    "accepted": 360,
-    "retry": 967,
+    "accepted": 362,
+    "retry": 985,
     "rejected-language": 9,
-    "unresolved": 60,
+    "unresolved": 62,
     "rejected-topic": 17,
-    "pending": 3067
+    "pending": 3057
   },
   "acceptedThisRun": {
     "image": 1,
-    "html": 3,
     "css": 1
   },
-  "cleanPages": 3,
+  "cleanPages": 0,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 161,
+  "cdxChecked": 163,
   "cleanup": [
     {
-      "site": "pandorasaga.com--3a38b18f",
+      "site": "carori.blog66.fc2.com--92664dc7",
       "status": "cleaned",
-      "pages": 2,
-      "files": 3,
+      "pages": 0,
+      "files": 1,
       "generation": "clean"
     },
     {
-      "site": "www.4gamer.net-games-042-G004203--1897d4da",
+      "site": "wiki.livedoor.jp-bandaidyu--6460cdc5",
       "status": "cleaned",
-      "pages": 1,
-      "files": 2,
+      "pages": 0,
+      "files": 1,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/img/index/bg_line.png",
+      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/PANDORASAGA.gif",
       "format": "image",
-      "capture": "20101127214537",
-      "sha256": "c878856c7302977c0a0dfdc513c2aec4b1922e46a059c2b992a679eee9e984d0",
-      "bytes": 218
+      "capture": "20251113122443",
+      "sha256": "d5fd9cb5af2f6a29e7a0e5c8be9b9b17a5f7cbb33de021eaed5f340345a734cf",
+      "bytes": 3794
     },
     {
-      "url": "http://pandorasaga.com/community/fansite_list.action",
-      "format": "html",
-      "capture": "20101128005919",
-      "sha256": "fa7b9e090f153c33694af1f0971279c9be8f65f564fa8faa06a842a096bc11b4",
-      "bytes": 20170
-    },
-    {
-      "url": "http://www.4gamer.net/games/042/G004203/",
-      "format": "html",
-      "capture": "20090428002500",
-      "sha256": "15bf32743acbc6967a3152ec3804969a0ec4ba7c13f51d0ef590d43d2251153f",
-      "bytes": 128493
-    },
-    {
-      "url": "http://www.4gamer.net/css/pc_dc.css",
+      "url": "http://image01.wiki.livedoor.jp/b/u/bandaidyu/site.css?2-3",
       "format": "css",
-      "capture": "20100830142023",
-      "sha256": "90fbce58743ce074d2ee3ed49a17d7db91ac4b72293762585fb03d2af383e278",
-      "bytes": 145111
-    },
-    {
-      "url": "https://pandorasaga.com/community/screen_shot_list.action?page=7",
-      "format": "html",
-      "capture": "20101127195029",
-      "sha256": "19daec485ae9827c4cba7fd02e3851030bdca0b77c03a1ebbcdfec21d37d197a",
-      "bytes": 10925
+      "capture": "20220725063320",
+      "sha256": "a74a448740bb5ac3399f37a5ed12982cd374ceac9dc4ddd557af717d4024de25",
+      "bytes": 27068
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "fanNavigationPrioritized": 166,
+  "fanNavigationPrioritized": 165,
   "fanNavigationCoveragePrioritized": 46,
   "fanNavigationCoverageAttempts": 2,
   "fanNavigationCoverageAttemptedScopes": 2,
-  "sealedRun": "47581559875",
+  "sealedRun": "47584278650",
   "sealedParts": 1,
-  "sealedBytes": 111749,
+  "sealedBytes": 22674,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "d8c7bad31e48aa0fbb3e9457d163a2b3a7650049a1b35f979d2bb3c6c155c4b0"
+  "stateSha256": "8492955c920e39590e80c65cb78c725583ccfc961d8baf3c2470dc6268ebef8a"
 }
