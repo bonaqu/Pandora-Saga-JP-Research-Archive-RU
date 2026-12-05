@@ -1073,10 +1073,10 @@
       "provenance": "registry:326",
       "priority": 10,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796394848.1629279
+      "networkFailures": 3,
+      "retryAfter": 1796849311.97499
     },
     "f33bcd6c1c0ed7465253e629": {
       "url": "https://pandorasaga.com/gamedata/gamedata9_3.html",
@@ -1086,10 +1086,10 @@
       "provenance": "registry:327",
       "priority": 10,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796447039.3792586
+      "networkFailures": 3,
+      "retryAfter": 1796849462.7044709
     },
     "299fe7851156fe0f4401e424": {
       "url": "https://pandorasaga.com/buy_point.action",
@@ -1310,10 +1310,10 @@
       "provenance": "registry:344",
       "priority": 10,
       "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796394783.1703742
+      "attempts": 3,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 3,
+      "retryAfter": 1796849275.9545507
     },
     "5596be30ba869faf821de12f": {
       "url": "http://pandorasaga.com/community/enquete_list.action",
@@ -1452,10 +1452,10 @@
       "provenance": "registry:379",
       "priority": 10,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796394951.5551157
+      "networkFailures": 3,
+      "retryAfter": 1796849423.6064587
     },
     "860a1bef45240939dbf9cc84": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=343",
@@ -1670,11 +1670,16 @@
       "kind": "page",
       "provenance": "registry:392",
       "priority": 10,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796447075.6683424
+      "status": "accepted",
+      "attempts": 3,
+      "actual": "https://pandorasaga.com/top/information_detail.action?id=341",
+      "capture": "20110602180657",
+      "format": "html",
+      "bytes": 10958,
+      "sha256": "066dd8a526c3645af73a21e0a21e0b13cea7392eca8995ce67039adf26fc337d",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "47567123999"
     },
     "11a4d8b9a6088d288641b348": {
       "url": "http://pandorasaga.com/community/screen_shot_list.action?page=1",
@@ -1737,10 +1742,10 @@
       "provenance": "registry:409",
       "priority": 10,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796394746.6740973
+      "networkFailures": 3,
+      "retryAfter": 1796849233.1757374
     },
     "e34e2e0675c235073838213e": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=123",
@@ -1750,10 +1755,10 @@
       "provenance": "registry:410",
       "priority": 10,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796394915.1366658
+      "networkFailures": 3,
+      "retryAfter": 1796849387.2262473
     },
     "bdcb37853975e58cc3ecfe8e": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=121",
@@ -1762,11 +1767,9 @@
       "kind": "page",
       "provenance": "registry:411",
       "priority": 10,
-      "status": "retry",
-      "attempts": 2,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796394708.5032375
+      "status": "unresolved",
+      "attempts": 3,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "f959136aae3e6043ea5d00da": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=120",
@@ -1789,10 +1792,10 @@
       "provenance": "registry:413",
       "priority": 10,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796394876.220513
+      "networkFailures": 3,
+      "retryAfter": 1796849348.427147
     },
     "6b281698da6f3dd3c0b5a80f": {
       "url": "http://pandorasaga.com/top/information_detail.action?id=114",
@@ -6863,11 +6866,11 @@
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796145638.0971255,
+      "networkFailures": 2,
+      "retryAfter": 1796676359.2300234,
       "fanVisualReferenceCount": 10
     },
     "b3253f55c565d2e8b2b63600": {
@@ -7022,9 +7025,13 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796589908.2941546,
+      "fanNavigationReferenceCount": 12
     },
     "de51703233cdff46a07a113e": {
       "url": "http://pandorasaga.blog.jp/archives/18252539.html",
@@ -7097,9 +7104,13 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796589947.112705,
+      "fanNavigationReferenceCount": 11
     },
     "0c698398b31a4459cdb6509b": {
       "url": "http://pandorasaga.blog.jp/archives/26757525.html",
@@ -7223,9 +7234,13 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796589934.9431834,
+      "fanNavigationReferenceCount": 11
     },
     "982f4d5f31423c2e541741df": {
       "url": "http://pandorasaga.blog.jp/archives/14960558.html",
@@ -7245,9 +7260,13 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796589871.8785844,
+      "fanNavigationReferenceCount": 11
     },
     "24885094b944ae5dc212c429": {
       "url": "http://pandorasaga.blog.jp/archives/14280916.html",
@@ -7261,7 +7280,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796140014.3069212
+      "retryAfter": 1796140014.3069212,
+      "fanNavigationReferenceCount": 3
     },
     "f0649c0f73ce0d66c9e77302": {
       "url": "http://pandorasaga.blog.jp/archives/2015-05.html",
@@ -7286,7 +7306,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796308395.2659335
+      "retryAfter": 1796308395.2659335,
+      "fanNavigationReferenceCount": 11
     },
     "6a310c378f76f07d5dd859db": {
       "url": "http://pandorasaga.blog.jp/archives/2014-12.html",
@@ -7295,9 +7316,17 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "actual": "http://pandorasaga.blog.jp/archives/2014-12.html",
+      "capture": "20190213111233",
+      "format": "html",
+      "bytes": 27968,
+      "sha256": "fd17f06dad71c9e8a049e41d0207d5b020858ed245b9c122f44262d65dbcf073",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "47567123999"
     },
     "583e0ce873f416f2a8f70dc5": {
       "url": "http://pandorasaga.blog.jp/archives/2014-11.html",
@@ -7311,7 +7340,8 @@
       "externalAsset": false,
       "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796410591.039742
+      "retryAfter": 1796410591.039742,
+      "fanNavigationReferenceCount": 11
     },
     "b8c29958a28be7a91d953581": {
       "url": "http://pandorasaga.blog.jp/archives/2014-10.html",
@@ -7320,9 +7350,13 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 11,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590008.7705038
     },
     "b6d0352c60fba77a7237376b": {
       "url": "http://pandorasaga.blog.jp/archives/2014-09.html",
@@ -7342,9 +7376,13 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 12,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590045.3772905
     },
     "5c3fd3b3c0fcf41736ba5733": {
       "url": "http://pandorasaga.blog.jp/archives/2014-05.html",
@@ -7358,7 +7396,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796585737.6518383
+      "retryAfter": 1796585737.6518383,
+      "fanNavigationReferenceCount": 12
     },
     "ded923f6951e6b4fd2d21a90": {
       "url": "http://pandorasaga.blog.jp/archives/cat_333014.html",
@@ -7367,9 +7406,13 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 12,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590088.1344633
     },
     "a04486f3eeabf5050dbde1ac": {
       "url": "http://pandorasaga.blog.jp/archives/cat_544658.html",
@@ -7378,9 +7421,13 @@
       "kind": "page",
       "provenance": "internal:11167dcb369de074d2036e30",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796589896.1798503,
+      "fanNavigationReferenceCount": 11
     },
     "41b1635dca7880d1961f3e30": {
       "url": "http://parts.blog.livedoor.jp/img/usr/cmn/logo_blog_premium.png",
@@ -7420,11 +7467,11 @@
       "provenance": "internal:6bbab03118272bbad28ef292",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796139756.7991357
+      "networkFailures": 2,
+      "retryAfter": 1796676575.1148424
     },
     "580656e1dad7e09b629d5023": {
       "url": "http://blog-imgs-46.fc2.com/m/o/m/momokasudou/1x0_ptopmenu.png",
@@ -9274,7 +9321,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "b42c26a06f0d58d4efea12e3": {
       "url": "http://stat.ameba.jp/user_images/20100712/14/psdk/38/93/j/o0684037110635866348.jpg",
@@ -9682,7 +9730,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796585647.7234368
+      "retryAfter": 1796585647.7234368,
+      "fanNavigationReferenceCount": 4
     },
     "bcdb81e462d30077fadc9609": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-79.html",
@@ -9715,7 +9764,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "33035c26db9a1f06c3f860f6": {
       "url": "http://blog-imgs-40.fc2.com/s/a/s/sassimasen/20081215002441.jpg",
@@ -9782,7 +9832,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "0a7ee4140f8b8fb6bb9e9693": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-75.html",
@@ -9796,7 +9847,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124338.810214
+      "retryAfter": 1796124338.810214,
+      "fanNavigationReferenceCount": 3
     },
     "b0413dcbdc2ba0917c614018": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-73.html",
@@ -9807,7 +9859,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "091bda86dc81e3b12e8a245b": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-70.html",
@@ -9821,7 +9874,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124220.0704658
+      "retryAfter": 1796124220.0704658,
+      "fanNavigationReferenceCount": 3
     },
     "7fb091138009b949ecbcf459": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-68.html",
@@ -9832,7 +9886,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "3de794c1c9817ca8cd675fa3": {
       "url": "http://sassimasen.blog43.fc2.com/blog-date-200812.html",
@@ -9846,7 +9901,8 @@
       "externalAsset": false,
       "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796176538.4306638
+      "retryAfter": 1796176538.4306638,
+      "fanNavigationReferenceCount": 3
     },
     "f1a378153478d6545084ff66": {
       "url": "http://sassimasen.blog43.fc2.com/blog-date-200811.html",
@@ -9857,7 +9913,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "c78f7bcb630fb41addbebcee": {
       "url": "http://sassimasen.blog43.fc2.com/blog-date-200810.html",
@@ -9868,7 +9925,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "4ca0f0421bf29537bed47eb6": {
       "url": "http://sassimasen.blog43.fc2.com/blog-date-200809.html",
@@ -9880,7 +9938,8 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "fanNavigationReferenceCount": 4
     },
     "04013468bb8e3e01b90b2993": {
       "url": "http://sassimasen.blog43.fc2.com/blog-date-200808.html",
@@ -9892,7 +9951,8 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "fanNavigationReferenceCount": 4
     },
     "40b3777b0402f34df5edeed2": {
       "url": "http://sassimasen.blog43.fc2.com/blog-date-200807.html",
@@ -9906,7 +9966,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796176627.1528704
+      "retryAfter": 1796176627.1528704,
+      "fanNavigationReferenceCount": 4
     },
     "d4df90b238e310c5b47522e8": {
       "url": "http://sassimasen.blog43.fc2.com/blog-date-200806.html",
@@ -9917,7 +9978,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "69ab872b99076b0c8b36c63e": {
       "url": "http://sassimasen.blog43.fc2.com/blog-category-1.html",
@@ -9928,7 +9990,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "85b3f36136f497f0e021ccff": {
       "url": "http://sassimasen.blog43.fc2.com/blog-category-2.html",
@@ -9939,7 +10002,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "7685de3bdb82c2016e02b78f": {
       "url": "http://sassimasen.blog43.fc2.com/blog-category-3.html",
@@ -10003,7 +10067,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "e21b6238e8df0a5bdac5a0c1": {
       "url": "http://blog-imgs-24.fc2.com/s/a/s/sassimasen/200db887.jpg",
@@ -10029,7 +10094,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "08099f3dbc53d14d2b04f374": {
       "url": "http://sassimasen.blog43.fc2.com/i/image/janre.js",
@@ -10169,11 +10235,11 @@
       "provenance": "internal:0faa4f1501677be70128d7b5",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": true,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796139990.141784
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 2,
+      "retryAfter": 1796676706.9522429
     },
     "261820d96c8d7f3284470678": {
       "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
@@ -11169,7 +11235,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "a270a87d8981f0e4e5242347": {
       "url": "http://www.4gamer.net/games/042/G004203/screenshot_2.jpg",
@@ -11224,7 +11291,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796302470.9452474
+      "retryAfter": 1796302470.9452474,
+      "fanNavigationReferenceCount": 3
     },
     "f59d41786e5c51e6dca492f6": {
       "url": "http://www.4gamer.net/image/button_leftmenu_review.gif",
@@ -11269,7 +11337,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "6f66490c6f01c6e46e747175": {
       "url": "http://www.4gamer.net/games/042/G004203/index_special.html",
@@ -11280,7 +11349,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "c2fd7a8b3a799bac85adf856": {
       "url": "http://www.4gamer.net/games/042/G004203/index_review.html",
@@ -11291,7 +11361,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "6ed3862eeaefca2fd75cc9b5": {
       "url": "http://www.4gamer.net/games/042/G004203/index_movie.html",
@@ -11302,7 +11373,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "c5f6218b1701ebd3a63723f5": {
       "url": "http://www.4gamer.net/games/042/G004203/index_screenshot.html",
@@ -11313,7 +11385,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "58da76ec0e3b0a3775a898ce": {
       "url": "http://www.4gamer.net/img/banner_freerealms_cbt.jpg",
@@ -11504,7 +11577,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "d3f321b9d00931a9fe964e93": {
       "url": "http://www.4gamer.net/games/042/G004203/20090409063/",
@@ -11515,7 +11589,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "c7dc456dc73246d00f79a5e4": {
       "url": "http://www.4gamer.net/image/bottom_keyword_news.gif",
@@ -14605,7 +14680,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "6544b42bda02c20e49a5c8b3": {
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/9/d/9d56f48b.png",
@@ -14775,7 +14851,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796139978.0738633
+      "retryAfter": 1796139978.0738633,
+      "fanNavigationReferenceCount": 2
     },
     "1df1eb4b23f5688b906deeaa": {
       "url": "http://pandorasaga.blog.jp/archives/6232696.html",
@@ -14868,9 +14945,13 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590124.081894
     },
     "706aeb38da4ab360d9504165": {
       "url": "http://yads.yahoo.co.jp/js/yads.js",
@@ -14890,9 +14971,13 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590162.890482
     },
     "7c2df495bd59857517a55450": {
       "url": "http://feireng.blog.fc2.com/blog-entry-18.html",
@@ -14901,9 +14986,18 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6,
+      "actual": "http://feireng.blog.fc2.com/blog-entry-18.html",
+      "capture": "20190825141441",
+      "format": "html",
+      "bytes": 21731,
+      "sha256": "21b581f6e6bd05d9665465eaa6b1609f76b2d3cd6fec5080650a44714ceaa306",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "47567123999"
     },
     "0ea0fd7d1ab1a81f9d677be7": {
       "url": "http://feireng.blog.fc2.com/blog-entry-17.html",
@@ -14917,7 +15011,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124848.590987
+      "retryAfter": 1796124848.590987,
+      "fanNavigationReferenceCount": 6
     },
     "0454484421b5e2747bbf08ef": {
       "url": "http://feireng.blog.fc2.com/blog-entry-16.html",
@@ -14945,9 +15040,13 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590380.6134434
     },
     "220d4bf0018f4e64b4d9e5e9": {
       "url": "http://feireng.blog.fc2.com/page-1.html",
@@ -14996,7 +15095,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6
     },
     "093626ab841c97aee2c0b089": {
       "url": "http://feireng.blog.fc2.com/blog-date-201309.html",
@@ -15010,7 +15110,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796124232.2129865
+      "retryAfter": 1796124232.2129865,
+      "fanNavigationReferenceCount": 6
     },
     "c77e3c7153f34d89b2a808eb": {
       "url": "http://feireng.blog.fc2.com/blog-date-201308.html",
@@ -15019,9 +15120,13 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590344.1678302
     },
     "db4c755a03c8677a168dcf8a": {
       "url": "http://feireng.blog.fc2.com/blog-date-201307.html",
@@ -15032,7 +15137,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6
     },
     "8ab66c2304613593b4d9691f": {
       "url": "http://feireng.blog.fc2.com/blog-date-201306.html",
@@ -15041,9 +15147,13 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590294.7312968
     },
     "78c48c56f73f1c6a8f034b64": {
       "url": "http://feireng.blog.fc2.com/blog-date-201305.html",
@@ -15052,9 +15162,13 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590235.7236192
     },
     "6d53340ac10bfe25670e8097": {
       "url": "http://feireng.blog.fc2.com/blog-category-0.html",
@@ -15063,9 +15177,13 @@
       "kind": "page",
       "provenance": "internal:61aa49dc1b55a2917e0364c6",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 6,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590199.330474
     },
     "04a7132b4c011bcb85fabf00": {
       "url": "http://feireng.blog.fc2.com/?mode=friends",
@@ -15079,7 +15197,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796123266.8712623
+      "retryAfter": 1796123266.8712623,
+      "fanNavigationReferenceCount": 6
     },
     "0239448b72910299eadc57cf": {
       "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/228788d72.jpg",
@@ -18414,12 +18533,17 @@
       "kind": "asset",
       "provenance": "internal:0f0b38610d01fff4aa6122f9",
       "priority": 8,
-      "status": "retry",
-      "attempts": 1,
+      "status": "accepted",
+      "attempts": 2,
       "externalAsset": true,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796139716.0729067
+      "actual": "https://static.fc2.com/css_cn/common/headbar/120710style.css",
+      "capture": "20190806131913",
+      "format": "css",
+      "bytes": 5237,
+      "sha256": "4f220e6b3568b84e70c3e510b2fe47e233c4fb4388414c70d06c0cd5ce539d8a",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "47567123999"
     },
     "86bf6eebc5e69bb743a704c9": {
       "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
@@ -18943,11 +19067,11 @@
       "provenance": "internal:e5e12b669a960dfc3f635f33",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796131186.2281485
+      "networkFailures": 2,
+      "retryAfter": 1796676768.4329665
     },
     "588ef9b5241817da03ba6c26": {
       "url": "https://pandorasaga.com/img/community/movie/movie_09a.gif",
@@ -23008,7 +23132,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796176602.9826043
+      "retryAfter": 1796176602.9826043,
+      "fanNavigationReferenceCount": 2
     },
     "81d43fdbdda897e1a1de1867": {
       "url": "http://jbbs.livedoor.jp/bbs/read.cgi/game/40362/1201691144/1",
@@ -23722,11 +23847,11 @@
       "provenance": "internal:3d378f0873f5b096b7d61671",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": true,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796140062.6786752
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 2,
+      "retryAfter": 1796676792.7647421
     },
     "44322f1d38c7b6bbd69ce895": {
       "url": "https://image.onlinegamer.jp/apple-touch-icon-114x114.png",
@@ -25843,11 +25968,11 @@
       "provenance": "css:a030fc04977ec992a4f679f3",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796145461.496188,
+      "networkFailures": 2,
+      "retryAfter": 1796676283.9951782,
       "visualReferenceCount": 108
     },
     "34311128e8282392b473e581": {
@@ -26547,11 +26672,11 @@
       "provenance": "css:414560c3d3583cf911d85be9",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796145565.6310554,
+      "networkFailures": 2,
+      "retryAfter": 1796676320.4214594,
       "visualReferenceCount": 108
     },
     "bfb81d84ff2a767c305c0159": {
@@ -28352,8 +28477,8 @@
       "sha256": "dc3d61b052d3ed6a57f0cf8daa601be508a88a4e9fe31b34dfc4f196ff5cec85",
       "retained": true,
       "period": "historical",
-      "visualReferenceCount": 5,
-      "retainedRun": "47560097464"
+      "retainedRun": "47560097464",
+      "visualReferenceCount": 5
     },
     "6d2851ff99d9d60108bc5aee": {
       "url": "https://pandorasaga.com/img/gamedata/skill_t3.jpg",
@@ -28950,7 +29075,7 @@
       "sha256": "4f220e6b3568b84e70c3e510b2fe47e233c4fb4388414c70d06c0cd5ce539d8a",
       "retained": true,
       "period": "historical",
-      "retainedRun": "46405615561"
+      "retainedRun": "47567123999"
     },
     "bb176d8b5befc36149a24030": {
       "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
@@ -30716,7 +30841,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "32948f4814d8bbc7a7a66fda": {
       "url": "http://feireng.blog.fc2.com/blog-entry-11.html",
@@ -31919,7 +32045,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796308358.8152719
+      "retryAfter": 1796308358.8152719,
+      "fanNavigationReferenceCount": 3
     },
     "0a9336ca22420291ace98484": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-entry-202.html",
@@ -31933,7 +32060,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796168894.4806654
+      "retryAfter": 1796168894.4806654,
+      "fanNavigationReferenceCount": 3
     },
     "2ae4fd7de1ce8d9a4017c6af": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-0.html",
@@ -31947,7 +32075,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796170931.7496886
+      "retryAfter": 1796170931.7496886,
+      "fanNavigationReferenceCount": 3
     },
     "8a4fa123a90ec4f4981b77f9": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-8.html",
@@ -31958,7 +32087,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "c175ee04a325ec5c28f147cb": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-1.html",
@@ -31969,7 +32099,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "e5e4079b60d5d33ae3fb023d": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-2.html",
@@ -31980,7 +32111,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "1e5ae2adf2d58aed81c4096f": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-3.html",
@@ -31994,7 +32126,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796170907.6453145
+      "retryAfter": 1796170907.6453145,
+      "fanNavigationReferenceCount": 3
     },
     "f07d466db707c5a9662ee12d": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-4.html",
@@ -32005,7 +32138,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "c6544f5775bd43ea656bcf32": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-5.html",
@@ -32016,7 +32150,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "6e2435bab7a4a8305d212c93": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-6.html",
@@ -32027,7 +32162,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "7aaab315a86c5ee7b266c364": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-7.html",
@@ -32038,7 +32174,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "c0019604ca4dc845250efdce": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-9.html",
@@ -32049,7 +32186,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "d01eef16f4c2bf65a4c743ed": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-10.html",
@@ -32060,7 +32198,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "80c37c69fa5d0c3aed1c174b": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201211.html",
@@ -32071,7 +32210,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "8b1049451effb90b6f677c31": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201210.html",
@@ -32082,7 +32222,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "ea483800c3b454d31eee4aac": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201207.html",
@@ -32093,7 +32234,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "740922ee604232b3eeadbadb": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201206.html",
@@ -32104,7 +32246,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "9c8b58b33a0424650db150ef": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201204.html",
@@ -32115,7 +32258,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "3f0a6ec4d622185342f50d13": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201201.html",
@@ -32127,7 +32271,8 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "fanNavigationReferenceCount": 3
     },
     "fa2874d8ed81cf9f86f0d2b1": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201112.html",
@@ -32138,7 +32283,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "f88649145b609124fd689d9f": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201111.html",
@@ -32149,7 +32295,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "9ae3ad565357eb0d457c630c": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201110.html",
@@ -32160,7 +32307,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "0ceff58662a9c860bc031c58": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201109.html",
@@ -32174,7 +32322,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796168918.6858063
+      "retryAfter": 1796168918.6858063,
+      "fanNavigationReferenceCount": 3
     },
     "3d321c68eb3ec171addd1b08": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201108.html",
@@ -32188,7 +32337,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796176474.6241083
+      "retryAfter": 1796176474.6241083,
+      "fanNavigationReferenceCount": 3
     },
     "3646588cb77423ed214df5fb": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201107.html",
@@ -32202,7 +32352,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796171622.2792625
+      "retryAfter": 1796171622.2792625,
+      "fanNavigationReferenceCount": 3
     },
     "837dfdfc4314a1e9e06f03b8": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201105.html",
@@ -32213,7 +32364,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "e9e8cedb0778537bc969cb16": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201104.html",
@@ -32224,7 +32376,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "9878d2fc77dcfa26f7843603": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201103.html",
@@ -32235,7 +32388,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "a31b9ea430bd0715424d31f6": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201102.html",
@@ -32246,7 +32400,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "5ac1786ae896c44de0450793": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201012.html",
@@ -32258,7 +32413,8 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "fanNavigationReferenceCount": 3
     },
     "b7412c4b7bf695d0b58633ea": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201011.html",
@@ -32269,7 +32425,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "d988a566025c12f4b0073fad": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201010.html",
@@ -32280,7 +32437,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "680b4d3ffad1870700ccd488": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201009.html",
@@ -32291,7 +32449,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "de52ee6200619c156fcada6f": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201008.html",
@@ -32302,7 +32461,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "60912b92f17eb26f7e00fc40": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201007.html",
@@ -32313,7 +32473,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "7a1ae199b735d700c0c45382": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201006.html",
@@ -32324,7 +32485,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "e27a6ad23ff9839752a60c4f": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201005.html",
@@ -32335,7 +32497,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "1c26807a5233989b1eb7cc1f": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201004.html",
@@ -32349,7 +32512,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796170895.551877
+      "retryAfter": 1796170895.551877,
+      "fanNavigationReferenceCount": 3
     },
     "c5196f476f039eeecd3534bf": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201003.html",
@@ -32360,7 +32524,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "4bac441e37c3b7514b2652ff": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201002.html",
@@ -32374,7 +32539,8 @@
       "externalAsset": false,
       "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796255947.793045
+      "retryAfter": 1796255947.793045,
+      "fanNavigationReferenceCount": 3
     },
     "b0abf1d1d2b06bf84d873d6f": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201001.html",
@@ -32385,7 +32551,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "967d56b7d8a8558e0b0da182": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200912.html",
@@ -32396,7 +32563,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "3455ad410469af6261afafe4": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200911.html",
@@ -32408,7 +32576,8 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "fanNavigationReferenceCount": 3
     },
     "4236c7e4c6efd4c1cc89926f": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200910.html",
@@ -32422,7 +32591,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796181510.4134026
+      "retryAfter": 1796181510.4134026,
+      "fanNavigationReferenceCount": 3
     },
     "7c85286b75ae2c6a6939f231": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200909.html",
@@ -32433,7 +32603,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "0dd74630b11f9058fc157496": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200908.html",
@@ -32447,7 +32618,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796168930.7602534
+      "retryAfter": 1796168930.7602534,
+      "fanNavigationReferenceCount": 3
     },
     "84a5e0a21f3c951a426256e7": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200907.html",
@@ -32458,7 +32630,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "513c8ffcdd0de02041caa3b7": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200906.html",
@@ -32472,7 +32645,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796302431.673601
+      "retryAfter": 1796302431.673601,
+      "fanNavigationReferenceCount": 3
     },
     "e496950ea0677e7a41b03c8f": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200905.html",
@@ -32483,7 +32657,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "aeb2b491ead0a9f3414acbd4": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200904.html",
@@ -32494,7 +32669,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "2d5726f6e8a3e7354bf17188": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200903.html",
@@ -32508,7 +32684,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796170967.9857411
+      "retryAfter": 1796170967.9857411,
+      "fanNavigationReferenceCount": 3
     },
     "ac04c7edd53983ef397f8dba": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200812.html",
@@ -32519,7 +32696,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "e1400534161f0b5ae03680c9": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200811.html",
@@ -32530,7 +32708,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "358e7da59ff0bc7905675c9d": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200810.html",
@@ -32544,7 +32723,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796171610.149431
+      "retryAfter": 1796171610.149431,
+      "fanNavigationReferenceCount": 3
     },
     "aef8f78c59524959b548cc26": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200809.html",
@@ -32555,7 +32735,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "a4db3a2acf66b8a9702942ea": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200808.html",
@@ -32566,7 +32747,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "d0f8c862b849e748abd9c7a2": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200807.html",
@@ -32577,7 +32759,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "ec8b3d2400dae8c8b80ccf6b": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200805.html",
@@ -32588,7 +32771,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "679d4affe6e406a68442d5f5": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200804.html",
@@ -32599,7 +32783,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "cb9cd5d821a7fa3d34b7782d": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200803.html",
@@ -32610,7 +32795,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "dbc7d42a2223261e429dee4e": {
       "url": "http://blog-imgs-30-origin.fc2.com/t/s/u/tsukivoice/8c5cbc23.jpg",
@@ -32788,7 +32974,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796168882.411511
+      "retryAfter": 1796168882.411511,
+      "fanNavigationReferenceCount": 3
     },
     "be5c4bc4dcbda56203d12fab": {
       "url": "http://blog-imgs-46-origin.fc2.com/t/s/u/tsukivoice/20121108224506c77.jpg",
@@ -32926,7 +33113,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "2fc5dabcfff14a3fd533331a": {
       "url": "http://blog-imgs-46-origin.fc2.com/t/s/u/tsukivoice/pnd_20121105_231329.jpg",
@@ -33991,11 +34179,11 @@
       "provenance": "internal:53b66b5607c1ec06cc63a785",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796167618.1071093
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 2,
+      "retryAfter": 1796676421.054691
     },
     "a5a69077260db96e188eb554": {
       "url": "http://www.zoome.jp/css/style_common.css",
@@ -34637,7 +34825,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "2ea98441ca42443e947fa45c": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/00bb3722df040ccd3bd95912271ee908",
@@ -34651,7 +34840,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796171124.3321586
+      "retryAfter": 1796171124.3321586,
+      "fanNavigationReferenceCount": 2
     },
     "3fb4c202922da835c18cd129": {
       "url": "https://blog.goo.ne.jp/toumakdk/c/60459f804a3e726c2add56e8a136f5f8",
@@ -34665,7 +34855,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796176590.9085553
+      "retryAfter": 1796176590.9085553,
+      "fanNavigationReferenceCount": 2
     },
     "6df111f931e3a809814f4b80": {
       "url": "https://i.xgoo.jp/img/icon/x_logo.png",
@@ -34755,7 +34946,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "75c576a83f4c179f484c4ab8": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/a66689bad5881ea6a9470c4961ee6c97",
@@ -34877,7 +35069,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796171076.0590541
+      "retryAfter": 1796171076.0590541,
+      "fanNavigationReferenceCount": 2
     },
     "8253b536d3695e213b01ff8a": {
       "url": "https://blog.goo.ne.jp/toumakdk/follower",
@@ -34888,7 +35081,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "09ad3ca9549e8801d17e62ed": {
       "url": "https://blog.goo.ne.jp/toumakdk/2",
@@ -34931,7 +35125,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796300439.855461
+      "retryAfter": 1796300439.855461,
+      "fanNavigationReferenceCount": 2
     },
     "3bb1bc91694cc1dbf57113e3": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/fa8afba99bc9373357137500f4a4902b",
@@ -34945,7 +35140,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796176372.618494
+      "retryAfter": 1796176372.618494,
+      "fanNavigationReferenceCount": 2
     },
     "5ce62fd1e20629e62aeb69a1": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/f5b0dba8a76467670a1e10ebe1964283",
@@ -34959,7 +35155,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796585900.0458987
+      "retryAfter": 1796585900.0458987,
+      "fanNavigationReferenceCount": 2
     },
     "221302fdd7a3e1545958225a": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/a41700ce91a86eb39f5fe7b22ef11715",
@@ -34973,7 +35170,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796171088.1045434
+      "retryAfter": 1796171088.1045434,
+      "fanNavigationReferenceCount": 2
     },
     "ff004ccc0b50e78094ca7ff0": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/74a8b3e411e69732567f75dadc1f2428",
@@ -34984,7 +35182,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "5049e2de911ff410aec167d7": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/ab6cb403d4418b578739d7741197f198",
@@ -34998,7 +35197,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796302341.7595131
+      "retryAfter": 1796302341.7595131,
+      "fanNavigationReferenceCount": 2
     },
     "bebf286546e946771429cefd": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/b34e9067101e9b8d56cf482707871738",
@@ -35009,7 +35209,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "0c5ec64bbc8e7f4eb7096290": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/eebb65490f00c1664598b5ae350d04bb",
@@ -35023,7 +35224,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796171051.9555218
+      "retryAfter": 1796171051.9555218,
+      "fanNavigationReferenceCount": 2
     },
     "93b03f926f108e1ae2ab78a0": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/c9f60332ec835137929feae721b4bedb",
@@ -35034,7 +35236,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "5cabc2de760653563f546543": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/ecdf2d4eddad6f30275e74738667d4d5",
@@ -35048,7 +35251,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796585827.395264
+      "retryAfter": 1796585827.395264,
+      "fanNavigationReferenceCount": 2
     },
     "688b9bfe9c8810ec77687308": {
       "url": "https://blog.goo.ne.jp/toumakdk/c/ccb6f3a6d9a8d6b498d34c7a803c4ff3",
@@ -35059,7 +35263,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "f3bb5dce54c308f5c480cc2e": {
       "url": "https://blog.goo.ne.jp/toumakdk/c/78f16874d4fd8e8581c2f5349e2bb996",
@@ -35070,7 +35275,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "3404cd773fba47ba4e7ec9d5": {
       "url": "https://blog.goo.ne.jp/toumakdk/c/3b2603e3d334f66af6dfadd2bfcc1f97",
@@ -35084,7 +35290,8 @@
       "externalAsset": false,
       "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796171532.524267
+      "retryAfter": 1796171532.524267,
+      "fanNavigationReferenceCount": 2
     },
     "5fc51a3985e5e466b7eaa8e3": {
       "url": "https://blogimg.goo.ne.jp/img_emoji/star.gif",
@@ -35149,7 +35356,8 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "reason": "unexpected-text"
+      "reason": "unexpected-text",
+      "fanNavigationReferenceCount": 2
     },
     "6d5ee065dc0a56748c3293c4": {
       "url": "https://blogimg.goo.ne.jp/img/static/blog/btn_rss.gif",
@@ -45094,9 +45302,13 @@
       "provenance": "internal:37a03e9555c57a8ce4907ca8",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796590250.5192573
     },
     "f7689f2615d7f0b30f4438e9": {
       "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/icons.jpg",
@@ -45151,7 +45363,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "588373a1f71d4feeef9f2b62": {
       "url": "http://carori.blog66.fc2.com/blog-date-200909.html",
@@ -45184,7 +45397,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796578491.0923383
+      "retryAfter": 1796578491.0923383,
+      "fanNavigationReferenceCount": 4
     },
     "ade49cfc70928dc83af3e0a9": {
       "url": "http://carori.blog66.fc2.com/blog-date-200907.html",
@@ -45195,7 +45409,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "d62347e16981c53f17031270": {
       "url": "http://carori.blog66.fc2.com/blog-category-0.html",
@@ -45206,7 +45421,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "4088e979d7e07de207351050": {
       "url": "http://carori.blog66.fc2.com/blog-category-1.html",
@@ -45220,7 +45436,8 @@
       "externalAsset": false,
       "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796578558.9647129
+      "retryAfter": 1796578558.9647129,
+      "fanNavigationReferenceCount": 4
     },
     "6770e13da8a9a13616afb0c5": {
       "url": "http://carori.blog66.fc2.com/blog-category-2.html",
@@ -45231,7 +45448,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "472c5398122f311c1f77b4a8": {
       "url": "http://carori.blog66.fc2.com/blog-category-3.html",
@@ -45245,7 +45463,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796578668.156655
+      "retryAfter": 1796578668.156655,
+      "fanNavigationReferenceCount": 4
     },
     "9295973cb05cad23a33ef0ea": {
       "url": "http://carori.blog66.fc2.com/blog-category-8.html",
@@ -45256,7 +45475,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "519a1036b02ca5f25e97afb0": {
       "url": "http://carori.blog66.fc2.com/blog-category-4.html",
@@ -45270,7 +45490,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796583780.2294874
+      "retryAfter": 1796583780.2294874,
+      "fanNavigationReferenceCount": 4
     },
     "1e7940c7d9c9d6da93a67b4d": {
       "url": "http://carori.blog66.fc2.com/blog-category-5.html",
@@ -45284,7 +45505,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796567068.3309054
+      "retryAfter": 1796567068.3309054,
+      "fanNavigationReferenceCount": 4
     },
     "58321342a0d6d547e159f48a": {
       "url": "http://carori.blog66.fc2.com/blog-category-6.html",
@@ -45298,7 +45520,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796583909.4022744
+      "retryAfter": 1796583909.4022744,
+      "fanNavigationReferenceCount": 4
     },
     "31d42fe9d8a3790c55a846d0": {
       "url": "http://carori.blog66.fc2.com/blog-category-7.html",
@@ -45312,7 +45535,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796578384.4986346
+      "retryAfter": 1796578384.4986346,
+      "fanNavigationReferenceCount": 4
     },
     "74e2a7a3920cf58bad7d18bb": {
       "url": "http://carori.blog66.fc2.com/blog-category-9.html",
@@ -45323,7 +45547,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "9a092461bd58a448858700b5": {
       "url": "http://carori.blog66.fc2.com/blog-category-10.html",
@@ -45334,7 +45559,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "02eccd2462eb85c3c323798e": {
       "url": "http://carori.blog66.fc2.com/blog-category-11.html",
@@ -45364,7 +45590,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "0f48396de8c0d1e3e4d3eb6b": {
       "url": "http://carori.blog66.fc2.com/blog-date-200911.html",
@@ -45378,7 +45605,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796515343.4511921
+      "retryAfter": 1796515343.4511921,
+      "fanNavigationReferenceCount": 4
     },
     "04364e3e6613130fce58c6fe": {
       "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/20081008063605.gif",
@@ -45438,7 +45666,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 4
     },
     "d1c8969b51e8f97d6b0203f4": {
       "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/971488eb.jpg",
@@ -45515,7 +45744,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2
     },
     "c1c127110cdc76d7f70ea495": {
       "url": "http://blog-imgs-1.fc2.com/image/clap/number/white/1.gif",
@@ -45585,7 +45815,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796515218.9277027
+      "retryAfter": 1796515218.9277027,
+      "fanNavigationReferenceCount": 2
     },
     "c87bab8d2547f9d2b838c1db": {
       "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/pnd_20090920_094020.jpg",
@@ -47051,11 +47282,11 @@
       "provenance": "internal:6ef06c5df96a4f905d1bdf5b",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796450433.1135497
+      "networkFailures": 2,
+      "retryAfter": 1796676719.1265461
     },
     "fe9cc874d2f4d4ca1797f5e9": {
       "url": "https://pandorasaga.com/img/gamedata/guide_img_06.jpg",
@@ -47301,7 +47532,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "062919f4e2a79d62d5a8b8c5": {
       "url": "http://carori.blog66.fc2.com/blog-date-201008.html",
@@ -47331,7 +47563,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "3dfe8b166b5588f76265d6d3": {
       "url": "http://carori.blog66.fc2.com/blog-date-201004.html",
@@ -47345,7 +47578,8 @@
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796578454.657532
+      "retryAfter": 1796578454.657532,
+      "fanNavigationReferenceCount": 3
     },
     "e6ecf94bfacbc05fa9fcf628": {
       "url": "http://carori.blog66.fc2.com/blog-date-201003.html",
@@ -47356,7 +47590,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "9e4259b848cfeb8deb0f0430": {
       "url": "http://carori.blog66.fc2.com/blog-date-201002.html",
@@ -47367,7 +47602,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "87287cd76229824d3b152297": {
       "url": "http://carori.blog66.fc2.com/blog-date-201001.html",
@@ -47378,7 +47614,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "70e64cbc0bccd3eb72746cff": {
       "url": "http://carori.blog66.fc2.com/blog-date-200912.html",
@@ -47389,7 +47626,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "8b8ec2be319f5ec4bbcc06f6": {
       "url": "http://carori.blog66.fc2.com/blog-date-200910.html",
@@ -47400,7 +47638,8 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 3
     },
     "9371bf546e0a4eb85c4b54a5": {
       "url": "http://carori.blog66.fc2.com/blog-date-202510.html",
@@ -49210,9 +49449,12 @@
       "kind": "asset",
       "provenance": "internal:b1cf8908deba2705611fe683",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590136.3099911
     },
     "29772c6b13a9ea887e178b96": {
       "url": "http://pandorasaga.com/img/screen_shot_img/10.jpg",
@@ -49909,9 +50151,12 @@
       "kind": "asset",
       "provenance": "internal:06338a18b36e6abf90610a17",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590356.3170302
     },
     "b0bc0cc135ed8d304b29c359": {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s416.gif",
@@ -50252,9 +50497,12 @@
       "kind": "asset",
       "provenance": "internal:935f00309c7238fbe2abb881",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590279.836068
     },
     "53fceb67c6e92eadf599f0d2": {
       "url": "http://pandorasaga.com/shop/shop_item_detail.action?shopItemId=160",
@@ -50509,9 +50757,12 @@
       "kind": "asset",
       "provenance": "css:ccef7c6ee2b202bac6d023a0",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590211.4945266
     },
     "1b49542ba366b9bfa4e74be7": {
       "url": "https://pandorasaga.com/img/gamedata/skill_img/s501.gif",
@@ -51234,9 +51485,12 @@
       "kind": "asset",
       "provenance": "internal:444efeca130d00aeba1637e2",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796590057.5344198
     },
     "a2ba6bbdbcc9736d23dd1c5b": {
       "url": "http://pandorasaga.com/shop/shop_item_detail.action?shopItemId=81",
@@ -52128,6 +52382,50 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": true
+    },
+    "7386ce21d44264c0315ae324": {
+      "url": "https://static.fc2cn.com/share/fc2footermenu/blank.gif",
+      "stamp": "20190806131913",
+      "scope": "poporu24.blog13.fc2.com/",
+      "kind": "asset",
+      "provenance": "css:39188086572f435166277793",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "182e8a4df8e81f292afac02a": {
+      "url": "http://feireng.blog.fc2.com/img/nonet_20130901020132dd8.jpg/",
+      "stamp": "20190825141441",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:a628ab7b7985ab5675d0a7a4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
+    },
+    "eaf138f8c1a474eb8c739cb1": {
+      "url": "http://blog-imgs-60.fc2.com/f/e/i/feireng/nonet_20130901020132dd8.jpg",
+      "stamp": "20190825141441",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "asset",
+      "provenance": "internal:a628ab7b7985ab5675d0a7a4",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "d64f93bcc9325987efc98d26": {
+      "url": "http://feireng.blog.fc2.com/?no=18",
+      "stamp": "20190825141441",
+      "scope": "feireng.blog.fc2.com/",
+      "kind": "page",
+      "provenance": "internal:a628ab7b7985ab5675d0a7a4",
+      "priority": 15,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": false
     }
   },
   "index": {
@@ -52984,6 +53282,18 @@
       "consecutiveFailures": 1,
       "error": "<urlopen error timed out>",
       "retryAfter": 1796585623.574963
+    },
+    "ameblo.jp/walkure/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796589971.4386094
+    },
+    "angelica.nablog.net/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796589983.4982789
     }
   },
   "verifiedScopes": [
