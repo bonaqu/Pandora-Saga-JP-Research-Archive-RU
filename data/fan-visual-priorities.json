@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceRunId": "47530005497",
-  "assemblySha256": "f58922e9200b7feba5f8777103635fd88de19e6cbe611b9b6e5e77f490af819e",
+  "sourceRunId": "47548200380",
+  "assemblySha256": "2db11a84651697d7451bdb6f85264e13a70952e4860ec0ca03da91da8fb0df69",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
   "nonOfficialHtmlChecked": 80,
   "nonOfficialScopesChecked": 49,
@@ -442,13 +442,6 @@
     },
     {
       "scope": "pandorasaga.blog.jp/",
-      "url": "http://pandorasaga.blog.jp/site.css?_=20200409120944",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
       "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
       "referenceCount": 2,
       "directPages": 2,
@@ -485,13 +478,6 @@
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.ttf?1he83s",
-      "referenceCount": 2,
-      "directPages": 0,
-      "cssDependentPages": 2
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.woff?1he83s",
       "referenceCount": 2,
       "directPages": 0,
       "cssDependentPages": 2

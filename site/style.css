@@ -173,6 +173,14 @@ body.archive-focus .reader-heading{padding:5px 12px}
 .reader-open:has(.reader-settings:not([open])) .reader-view #private-review-frame{flex:1 1 0;height:auto;min-height:0}
 .reader-open:has(.reader-settings:not([open])) .reader-heading{flex:0 1 auto;max-height:40%;overflow:auto}
 .reader-toolbar{position:relative;flex:0 0 auto;overflow:visible;background:#202936;border-radius:10px 10px 0 0}
+.reader-site-strip{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;padding:5px 10px;border-bottom:1px solid #354354;background:#1b2430}
+.reader-site-strip>label{font-size:.8rem;color:var(--muted);flex:0 0 auto}
+.reader-site-strip>select{flex:1 1 0;min-width:0;max-width:100%;padding:5px 7px;font:inherit;font-size:.84rem;text-overflow:ellipsis}
+.reader-site-strip>.reader-quiet{flex:0 0 auto;font-size:.78rem;white-space:nowrap;padding:5px}
+.reader-section-label{font-size:.76rem;color:var(--muted)}
+.reader-section-label:empty{display:none}
+body.archive-focus .reader-heading>:not(.reader-find-panel):not(#reader-page-notice){display:none}
+body.archive-focus .reader-heading:has(.reader-find-panel[hidden]):has(#reader-page-notice:empty){display:none}
 .reader-toolbar .load-media,.reader-display-menu>summary{min-height:34px}
 .reader-display-menu{position:relative}
 .reader-display-menu>summary{display:flex;align-items:center;gap:5px;list-style:none;border:1px solid #53677d;border-radius:6px;padding:5px 10px;color:var(--fg);font-size:.82rem;background:#25354a}
@@ -202,6 +210,9 @@ body.archive-focus .reader-heading{padding:5px 10px}
  .reader-open:has(.reader-settings:not([open])) .reader-sidebar-top{max-height:70%}
  .reader-open:has(.reader-settings:not([open])) .reader-heading{max-height:35%}
  .reader-toolbar{padding:6px;gap:5px}
+ .reader-site-strip{padding:4px 6px;gap:4px}
+ .reader-site-strip>label{display:none}
+ .reader-site-strip>.reader-quiet{font-size:.72rem;padding:4px}
  .reader-nav-buttons,.reader-actions{gap:4px}
  .reader-toolbar .load-media{padding:5px 8px}
  .reader-connection-state{font-size:.7rem}

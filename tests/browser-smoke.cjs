@@ -54,7 +54,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('.reader-manual summary').click();
  let unexpected=0;await page.route('https://untrusted.invalid/**',async route=>{unexpected++;await route.abort()});
  await page.locator('#private-review-file').setInputFiles({name:'synthetic-review.zip',mimeType:'application/zip',buffer:zip(fixture())});
- await page.locator('#private-review-controls').waitFor({state:'visible'});
+ await page.locator('#reader-workspace').waitFor({state:'visible'});assert.equal(await page.locator('#reader-page-list').isVisible(),false);assert.equal(await page.locator('#reader-sidebar-toggle').getAttribute('aria-expanded'),'false');await page.locator('#reader-sidebar-toggle').click();await page.locator('#private-review-controls').waitFor({state:'visible'});
  const privateFrame=page.frameLocator('#private-review-frame');
  await privateFrame.locator('#one').waitFor();
  assert((await page.locator('#private-review-version').textContent()).includes('Другая версия ZIP'));
@@ -163,16 +163,16 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await page.locator('#private-review-page').inputValue(),p2);
  assert((await page.locator('#private-review-version').textContent()).includes('updated-review.zip'));
  await page.locator('#private-review-prev').click();await privateFrame.locator('#one').waitFor();
- await page.reload();await page.locator('#private-review-controls').waitFor({state:'visible'});await privateFrame.locator('#one').waitFor();
+ await page.reload();await privateFrame.locator('#one').waitFor();assert.equal(await page.locator('#reader-page-list').isVisible(),false);await page.locator('#reader-sidebar-toggle').click();await page.locator('#private-review-controls').waitFor({state:'visible'});
  assert.equal(await page.locator('#private-review-page option').count(),2);
  assert((await page.locator('#private-review-version').textContent()).includes('updated-review.zip'));assert(await page.locator('#private-review-auto-save').isChecked());
  await page.goto(base+'/private-review.html#site='+ '1'.repeat(24));await privateFrame.locator('#one').waitFor();
  await page.waitForFunction(()=>document.getElementById('private-review-language').value==='');
  assert.equal(await page.locator('#private-review-scope').inputValue(),'example.jp/');
- assert.equal(await page.locator('#reader-site-home').textContent(),'example.jp');await page.locator('#reader-site-home').click();await privateFrame.locator('#one').waitFor();await page.locator('#reader-all-sites').click();assert.equal(await page.locator('#private-review-scope').inputValue(),'');await page.locator('#private-review-scope').selectOption('example.jp/');await privateFrame.locator('#one').waitFor();
+ assert.equal(await page.locator('#reader-site-switch').inputValue(),'example.jp/');assert((await page.locator('#reader-site-home').getAttribute('title')).includes('example.jp'));await page.locator('#reader-site-home').click();await privateFrame.locator('#one').waitFor();await page.locator('#reader-all-sites').click();assert.equal(await page.locator('#private-review-scope').inputValue(),'');assert(await page.locator('#reader-page-list').isVisible());await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);assert.equal(await page.locator('#reader-all-sites').isDisabled(),false);await page.locator('#reader-all-sites').click();assert.equal(await page.locator('#private-review-focus').getAttribute('aria-pressed'),'false');assert(await page.locator('#reader-page-list').isVisible());await page.locator('#reader-site-switch').selectOption('example.jp/');await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page option').count(),2);
- await page.goto(base+'/private-review.html#site='+ '2'.repeat(24));await privateFrame.locator('#target').waitFor();
- await page.goto(base+'/private-review.html?all=1');await privateFrame.locator('#one').waitFor();
+ await page.goto(base+'/private-review.html#site='+ '2'.repeat(24));await privateFrame.locator('#one').waitFor();
+ await page.goto(base+'/private-review.html?all=1');await privateFrame.locator('#one').waitFor();await page.locator('#reader-sidebar-toggle').click();
  await page.locator('#reader-filters').evaluate(e=>e.open=true);
  await page.locator('#private-review-language').selectOption('');
  await page.locator('#private-review-next').click();await privateFrame.locator('#target').waitFor();
@@ -184,11 +184,49 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.goto(base+'/private-review.html#page='+ '3'.repeat(24));
  await page.waitForFunction(()=>document.getElementById('private-review-bookmark-status').textContent.includes('отсутствует'));
  await page.goto(base+'/private-review.html');await privateFrame.locator('#one').waitFor();
- await page.locator('#private-review-close').click();assert.equal(await page.locator('#private-review-controls').isVisible(),false);
+ await page.locator('#private-review-close').click();assert.equal(await page.locator('#reader-workspace').isVisible(),false);
  await page.locator('#private-review-restore').click();await privateFrame.locator('#one').waitFor();
  await page.locator('#private-review-forget').click();await page.waitForFunction(()=>document.getElementById('private-review-storage-status').textContent.includes('удалена'));
  await page.reload();await page.waitForFunction(()=>document.getElementById('private-review-storage-status').textContent.includes('нет'));
- assert.equal(await page.locator('#private-review-controls').isVisible(),false);
+ assert.equal(await page.locator('#reader-workspace').isVisible(),false);
+ assert.equal(unexpected,0);
+ // Switching stays available above the original page, restores per-site context,
+ // and resolves old site-entry links to the site's captured root.
+ const otherPrefix='raw_import/other--cafe1234/clean/',otherRoot=otherPrefix+'pages/'+'6'.repeat(24)+'.html',otherDeep=otherPrefix+'pages/'+'7'.repeat(24)+'.html',fullImage=p1.replace(/pages\/[^/]+$/,'assets/'+'8'.repeat(24)+'.gif');
+ const navHtml=[
+  [p1,'<html><body bgcolor="#eee0bf"><h1 id="nav-a">Альфа — начало</h1><a id="nav-a-article" href="'+'2'.repeat(24)+'.html">Статья</a></body></html>','https://example.jp/','example.jp/',25],
+  [p2,'<html><body><h1 id="nav-a-deep">Статья Альфы</h1><a id="nav-b-link" href="../../../other--cafe1234/clean/pages/'+'6'.repeat(24)+'.html">Другой архивный сайт</a><a id="nav-full-image" href="../assets/'+'8'.repeat(24)+'.gif#preview">Открыть иллюстрацию</a><a id="nav-external-image" href="https://untrusted.invalid/image.gif">Недоступное изображение</a><div style="height:1800px">Длинная сохранённая статья</div></body></html>','https://example.jp/entry.html','example.jp/',0],
+  [otherRoot,'<html><body><h1 id="nav-b">Бета — начало</h1><a href="'+'7'.repeat(24)+'.html">Дневник</a></body></html>','http://other.jp/blog/','other.jp/blog/',20],
+  [otherDeep,'<html><body><h1 id="nav-b-deep">Дневник Беты</h1></body></html>','https://other.jp/blog/month-201001.html','other.jp/blog/',0]
+ ];
+ const navManifest={version:1,status:'private-review-only',pages:navHtml.map(([path,html,url,scope,placeholderImages],i)=>({path,url,scope,title:['Альфа — начало','Статья Альфы','Бета — начало','Дневник Беты'][i],status:'translated',visual:{placeholderImages,emptyCssReferences:0},outputSha256:require('node:crypto').createHash('sha256').update(html).digest('hex')}))};
+ const navZip=zip([['review-manifest.json',JSON.stringify(navManifest)],...navHtml.map(([path,html])=>[path,html]),[fullImage,Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7','base64')]]);
+ await page.goto(base+'/private-review.html#site='+'7'.repeat(24));await page.locator('.reader-manual summary').click();
+ await page.locator('#private-review-file').setInputFiles({name:'navigation-fixture.zip',mimeType:'application/zip',buffer:navZip});await privateFrame.locator('#nav-b').waitFor();
+ assert.equal(await page.locator('#reader-site-switch option').count(),3);assert.equal(await page.locator('#reader-site-switch').inputValue(),'other.jp/blog/');
+ assert.equal(new URL(page.url()).hash,'#page='+'6'.repeat(24));
+ await page.locator('#reader-site-switch').selectOption('example.jp/');await privateFrame.locator('#nav-a').waitFor();
+ assert.equal(await privateFrame.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(238, 224, 191)');
+ await privateFrame.locator('#nav-a-article').click();await privateFrame.locator('#nav-a-deep').waitFor();assert.equal(new URL(page.url()).hash,'#page='+'2'.repeat(24));
+ await privateFrame.locator('#nav-full-image').click();await page.locator('#reader-image-dialog').waitFor({state:'visible'});assert((await page.locator('#reader-image-full').getAttribute('src')).startsWith('blob:'));assert((await page.locator('#reader-image-caption').textContent()).includes('Открыть иллюстрацию'));await page.locator('#reader-image-close').click();
+ assert.equal(await privateFrame.locator('#nav-external-image').getAttribute('data-reader-unavailable'),'true');
+ await privateFrame.locator('body').evaluate(e=>{e.ownerDocument.scrollingElement.scrollTop=420;});
+ await page.locator('#reader-site-switch').selectOption('other.jp/blog/');await privateFrame.locator('#nav-b').waitFor();
+ await page.locator('#reader-site-switch').selectOption('example.jp/');await privateFrame.locator('#nav-a-deep').waitFor();
+ await page.waitForFunction(()=>document.getElementById('private-review-frame').contentDocument.scrollingElement.scrollTop===420);
+ await privateFrame.locator('#nav-b-link').click();await privateFrame.locator('#nav-b').waitFor();assert.equal(await page.locator('#reader-site-switch').inputValue(),'other.jp/blog/');
+ await page.locator('#private-review-back').click();await privateFrame.locator('#nav-a-deep').waitFor();assert.equal(await page.locator('#reader-site-switch').inputValue(),'example.jp/');
+ await page.locator('#reader-site-home').click();await privateFrame.locator('#nav-a').waitFor();await privateFrame.locator('#nav-a-article').click();await privateFrame.locator('#nav-a-deep').waitFor();
+ await page.locator('#private-review-save').click();await page.waitForFunction(()=>!document.getElementById('private-review-forget').disabled);await page.reload();await privateFrame.locator('#nav-a-deep').waitFor();assert.equal(await page.locator('#private-review-scope').inputValue(),'example.jp/');
+ await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);assert(await page.locator('#reader-site-switch').isVisible());
+ assert.equal(await page.locator('.reader-heading').isVisible(),false,'focus mode hides empty page metadata');
+ await privateFrame.locator('#nav-external-image').click();
+ assert((await page.locator('#reader-page-notice').textContent()).includes('не ведёт к сохранённой странице'));
+ assert(await page.locator('#reader-page-notice').isVisible(),'missing-link feedback stays visible in focus mode');
+ assert.equal(await page.locator('#reader-current-title').isVisible(),false,'showing a notice does not reopen page metadata');
+ await page.locator('#reader-site-switch').selectOption('other.jp/blog/');await privateFrame.locator('#nav-b').waitFor();assert.equal(await page.locator('#private-review-focus').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('.reader-heading').isVisible(),false,'switching pages clears the focus-mode notice');
+ await page.locator('#private-review-focus').click();await page.locator('#private-review-forget').click();await page.waitForFunction(()=>document.getElementById('private-review-storage-status').textContent.includes('удалена'));await page.locator('#private-review-close').click();
  assert.equal(unexpected,0);
  // Actual WebCrypto decryption + local key persistence in the real reader.
  const {encryptedFixture}=require('./reader-cloud-fixture.cjs');
@@ -245,9 +283,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#reader-settings-summary').click();await page.locator('#reader-cloud-forget').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Ключ удалён'));
  assert.equal(await page.evaluate(async()=>!!await PandoraReaderCloud.cacheStore('get')),false);
- assert.equal(await page.locator('#private-review-controls').isVisible(),false);
+ assert.equal(await page.locator('#reader-workspace').isVisible(),false);
  await page.reload();await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Подключите личный ключ'));
- assert.equal(await page.locator('#private-review-controls').isVisible(),false);
+ assert.equal(await page.locator('#reader-workspace').isVisible(),false);
  assert.equal(unexpected,0);
  // A production-sized synthetic archive exercises 22 HTTP parts and 138 HTML entries.
  // Do not put the owner's key or actual private HTML in CI.
@@ -288,7 +326,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(cloudRequests,1,'wrong key must fetch only the manifest');
  await page.evaluate(()=>window.__releaseLegacyRestore());
  await page.waitForFunction(()=>!document.getElementById('private-review-restore').disabled);
- assert.equal(await page.locator('#private-review-controls').isVisible(),false,'stale restore must not replace explicit key selection');
+ assert.equal(await page.locator('#reader-workspace').isVisible(),false,'stale restore must not replace explicit key selection');
  offline=true;
  await page.locator('#reader-cloud-key').setInputFiles({name:'reader.pem',mimeType:'application/x-pem-file',buffer:Buffer.from(active.pem)});
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('HTTP 503'));
@@ -299,7 +337,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('136 / 138 русских HTML'));
  await privateFrame.locator('#one').waitFor();
  assert.equal(cloudRequests,25,'wrong-key manifest, failed manifest, then retry with manifest plus 22 verified parts');
- await page.locator('#private-review-scope').selectOption('');
+ await page.locator('#reader-all-sites').click();assert(await page.locator('#reader-page-list').isVisible());
  await page.locator('#reader-filters').evaluate(e=>e.open=true);
  await page.locator('#private-review-language').selectOption('');
  assert.equal(await page.locator('#private-review-page option').count(),138);
@@ -326,12 +364,12 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const screenshotDir=process.env.READER_VISUAL_DIR;
  const bounds=await page.locator('#private-review-frame').boundingBox();assert(bounds.y+bounds.height<=768+2,'reading frame must fit viewport');assert(bounds.height>350);
  if(screenshotDir){await fs.mkdir(screenshotDir,{recursive:true});await page.screenshot({path:path.join(screenshotDir,'reader-desktop-fixture.png')});}
- await page.locator('#reader-sidebar-toggle').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);await page.locator('#reader-sidebar-toggle').click();
- await page.setViewportSize({width:390,height:844});await page.locator('#reader-page-list').waitFor({state:'hidden',timeout:5000});assert.equal(await page.locator('#reader-sidebar-toggle').getAttribute('aria-expanded'),'false');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));assert.equal(await page.locator('#reader-page-list').isVisible(),false);
+ await page.locator('#reader-sidebar-toggle').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);
+ await page.setViewportSize({width:390,height:844});await page.locator('#reader-page-list').waitFor({state:'hidden',timeout:5000});assert.equal(await page.locator('#reader-sidebar-toggle').getAttribute('aria-expanded'),'false');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));assert.equal(await page.locator('#reader-page-list').isVisible(),false);assert(await page.locator('#reader-site-switch').isVisible());
  const mobileBounds=await page.locator('#private-review-frame').boundingBox();assert(mobileBounds.y+mobileBounds.height<=846);assert(mobileBounds.height>500,'mobile reading area should occupy most of the viewport');
  if(screenshotDir)await page.screenshot({path:path.join(screenshotDir,'reader-mobile-fixture.png')});
  await page.locator('#reader-sidebar-toggle').click();assert(await page.locator('#reader-page-list').isVisible());await page.locator('#reader-page-list button').filter({hasText:'Fixture 138'}).click();await privateFrame.getByText('Fixture 138',{exact:true}).waitFor();assert.equal(await page.locator('#reader-page-list').isVisible(),false);
- await page.setViewportSize({width:1366,height:768});
+ await page.setViewportSize({width:1366,height:768});assert.equal(await page.locator('#reader-page-list').isVisible(),false,'resizing to desktop must preserve the closed sidebar');
  await page.locator('#reader-settings-summary').click();await page.locator('#reader-cloud-forget').click();
  await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Ключ удалён'));
  assert.equal(await page.evaluate(()=>localStorage.getItem('pandora-reader-preferences-v1')),null);

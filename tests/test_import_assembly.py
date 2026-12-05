@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from bs4 import BeautifulSoup
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from assemble_wayback import assemble,shared_static_assets,SHARED_STATIC
+from assemble_wayback import assemble,shared_static_assets,shared_html_pages,SHARED_STATIC
 from import_common import key,digest,canonical_zip
 from clean_wayback_html import rewriter,relative
 
@@ -177,6 +177,69 @@ class TestAssembly(unittest.TestCase):
             self.assertEqual(shared_static_assets(groups),({},{}))
             groups['two.blog12.fc2.com/']=(p/'two',{img:{**rec,'format':'html'}})
             self.assertEqual(shared_static_assets(groups),({},{}))
+
+    def test_exact_cross_site_html_links_keep_navigation_and_provenance(self):
+        import posixpath
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';b=p/'b.zip';out=p/'out.zip'
+            source='https://clan.example.jp/links.html';target='https://official.example.jp/guide.html'
+            raw=('<html><body><a href="'+target+'#war">Guide</a><map name="menu"><area href="'+target+'#war" alt="Guide"></map>'
+                 '<img src="'+target+'"><a href="http://official.example.jp/guide.html">Other scheme</a></body></html>').encode()
+            dest=b'<html><body><h1 id="war">War</h1></body></html>'
+            self.make_archive(a,[(source,raw,'html','20100101000000')],scope='clan.example.jp/')
+            self.make_archive(b,[(target,dest,'html','20100101000001')],scope='official.example.jp/')
+            before=[digest(x.read_bytes()) for x in (a,b)]
+            report=assemble([a,b],out)
+            self.assertEqual(len(report['sharedPageReferences']),1)
+            evidence=report['sharedPageReferences'][0]
+            self.assertEqual(evidence['scope'],'clan.example.jp/')
+            self.assertEqual(evidence['sourceScope'],'official.example.jp/')
+            self.assertEqual(evidence['referencedBy'],source)
+            self.assertEqual(evidence['url'],target)
+            self.assertEqual(evidence['sha256'],digest(dest))
+            self.assertEqual(evidence['timestamp'],'20100101000001')
+            with ZipFile(out) as z:
+                name=next(n for n in z.namelist() if n.endswith('/clean/pages/'+key(source)+'.html'))
+                target_name=next(n for n in z.namelist() if n.endswith('/clean/pages/'+key(target)+'.html'))
+                doc=BeautifulSoup(z.read(name),'html.parser')
+                href=doc.a['href'];self.assertEqual(href,doc.area['href'])
+                self.assertEqual(href.rsplit('#',1)[1],'war')
+                self.assertEqual(posixpath.normpath(posixpath.join(posixpath.dirname(name),href.split('#')[0])),target_name)
+                self.assertFalse(doc.find_all('a')[1].has_attr('href'))
+                self.assertEqual(doc.img['src'],'../assets/missing.svg')
+            self.assertEqual(before,[digest(x.read_bytes()) for x in (a,b)])
+
+    def test_shared_html_rejects_ambiguous_redirect_failed_and_owned_targets(self):
+        target='https://official.example.jp/guide.html'
+        rec={'actual':target,'format':'html','status':'downloaded','clean':'pages/a.html','sha256':'a','timestamp':'20100101000000'}
+        with TemporaryDirectory() as td:
+            p=Path(td)
+            groups={'clan.example.jp/':(p/'clan',{}),'official.example.jp/':(p/'official',{target:rec})}
+            shared,_=shared_html_pages(groups)
+            self.assertIn(target,shared[p/'clan'])
+            self.assertNotIn(p/'official',shared)
+            # Even identical bytes do not select one of two different owners.
+            groups['mirror.example.jp/']=(p/'mirror',{target:dict(rec)})
+            self.assertEqual(shared_html_pages(groups),({},{}))
+            groups.pop('mirror.example.jp/')
+            for change in ({'actual':target+'?redirected'}, {'status':'failed'}, {'parseError':'invalid'}, {'format':'image'}):
+                groups['official.example.jp/']=(p/'official',{target:{**rec,**change}})
+                self.assertEqual(shared_html_pages(groups),({},{}))
+            groups['official.example.jp/']=(p/'official',{target:rec})
+            groups['clan.example.jp/']=(p/'clan',{target:{**rec,'status':'failed'}})
+            self.assertEqual(shared_html_pages(groups),({},{}))
+
+    def test_saved_image_links_are_local_but_other_assets_stay_inert(self):
+        source={'actual':'https://example.jp/gallery.html','clean':'pages/gallery.html'}
+        records={
+            'https://example.jp/full.jpg':{'status':'downloaded','format':'image','clean':'assets/full.jpg'},
+            'https://example.jp/script.js':{'status':'downloaded','format':'script','clean':'assets/script.js'},
+            'https://example.jp/theme.css':{'status':'downloaded','format':'css','clean':'assets/theme.css'},
+        }
+        rewrite=rewriter(records,source,set())
+        self.assertEqual(rewrite('full.jpg','link'),'../assets/full.jpg')
+        self.assertIsNone(rewrite('script.js','link'))
+        self.assertIsNone(rewrite('theme.css','link'))
     def test_redirect_alias_is_unambiguous(self):
         old='https://example.jp/old'
         new='https://example.jp/new'

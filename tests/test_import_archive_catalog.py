@@ -1,7 +1,7 @@
-import sys,unittest
+import hashlib,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from archive_catalog import validate_catalog,build_catalog,official_route,title_index
+from archive_catalog import validate_catalog,build_catalog,official_route,title_index,reader_site_groups
 from html import escape
 class CatalogTest(unittest.TestCase):
     def fixture(self):
@@ -44,3 +44,44 @@ class CatalogTest(unittest.TestCase):
         out={};sources=[{'url':r['officialRoute'],'ru':'A'},{'url':r['officialRoute'].replace('https:','http:'),'ru':'B'}]
         build_catalog(d,a,out.__setitem__,lambda t,b:b,escape,sources)
         self.assertIn('Русский &lt;текст&gt;',out['archive-catalog.html'])
+
+    def site_row(self,url,scope,placeholders=0,limited=False,status='translated'):
+        return {'id':hashlib.sha256(url.encode()).hexdigest()[:24],
+                'title':'Страница','scope':scope,'capture':'20100101000000',
+                'status':status,'limited':limited,'placeholders':placeholders}
+
+    def chosen_entry(self,rows):
+        return reader_site_groups({'pages':rows})[0][1][0]
+
+    def test_site_home_precedes_better_illustrated_deep_page(self):
+        scope='example.blog.jp/account/'
+        article=self.site_row('http://example.blog.jp/account/archives/2010.html',scope)
+        root=self.site_row('https://example.blog.jp/account',scope,placeholders=30)
+        query=self.site_row('https://example.blog.jp/account/?page=2',scope)
+        other_account=self.site_row('https://example.blog.jp/account-other/',scope)
+        chosen=self.chosen_entry([article,query,other_account,root])
+        self.assertEqual(chosen['id'],root['id'])
+        self.assertEqual(set(chosen),{'id','scope','name','count','translated','limited','entry'})
+
+    def test_index_home_and_unavailable_home_fallback(self):
+        scope='clan.example.jp/members/'
+        article=self.site_row('http://clan.example.jp/members/rules.html',scope)
+        index=self.site_row('https://clan.example.jp/members/index.html',scope,placeholders=10)
+        root=self.site_row('http://clan.example.jp/members/',scope,placeholders=20)
+        self.assertEqual(self.chosen_entry([article,index])['id'],index['id'])
+        self.assertEqual(self.chosen_entry([article,index,root])['id'],root['id'])
+        root['limited']=True
+        self.assertEqual(self.chosen_entry([article,root])['id'],article['id'])
+        root['limited']=False;root['status']='no-compatible-edition'
+        self.assertEqual(self.chosen_entry([article,root])['id'],article['id'])
+        self.assertEqual(self.chosen_entry([article])['id'],article['id'])
+
+    def test_official_entry_keeps_working_sitemap_preference(self):
+        scope='pandorasaga.com/'
+        root=self.site_row('http://pandorasaga.com/',scope)
+        guide=self.site_row('http://pandorasaga.com/beginner/beginner1_1.html',scope)
+        sitemap=self.site_row('http://pandorasaga.com/support/support6_1.html',scope,placeholders=10)
+        for row,url in ((root,'http://pandorasaga.com/'),(guide,'http://pandorasaga.com/beginner/beginner1_1.html'),(sitemap,'http://pandorasaga.com/support/support6_1.html')):
+            row['officialRoute']=url
+        self.assertEqual(self.chosen_entry([root,guide,sitemap])['id'],sitemap['id'])
+        self.assertEqual(self.chosen_entry([root,guide])['id'],guide['id'])

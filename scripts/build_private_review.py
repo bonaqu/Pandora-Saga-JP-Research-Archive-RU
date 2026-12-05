@@ -29,6 +29,7 @@ FOLDER = re.compile(r'editorial/batch-(\d+)(?:-[a-z0-9-]+)?')
 SCOPE = re.compile(r'raw_import/[a-zA-Z0-9._-]+/manifest\.json')
 ASSET = re.compile(r'assets/(?:missing\.svg|[0-9a-f]{24}\.[a-zA-Z0-9]+)')
 PAGE = re.compile(r'pages/[0-9a-f]{24}\.html')
+IMAGE_LINK_SUFFIXES = ('.jpg','.jpeg','.png','.gif','.webp','.ico')
 def sha(b):return hashlib.sha256(b).hexdigest()
 
 def verified_packets(export, source_dir, cert, secret, stage):
@@ -148,7 +149,12 @@ def visual_refs(data,path,is_css=False):
             if t.name=='link' and 'stylesheet' in (t.get('rel') or []) and t.get('href'):
                 stats['stylesheetLinks']+=1
             for attr in ('src','poster','background','href'):
-                if attr in t.attrs and not (attr=='href' and t.name=='a'):add(t[attr])
+                if attr not in t.attrs:continue
+                # HTML navigation is audited separately. Full-size image
+                # links are retained resources, including text-only wallpaper
+                # links that do not contain an <img> thumbnail.
+                if attr=='href' and t.name in ('a','area') and not urlsplit(t[attr]).path.lower().endswith(IMAGE_LINK_SUFFIXES):continue
+                add(t[attr])
             for item in (t.get('srcset') or '').split(','):
                 fields=item.split()
                 if fields:add(fields[0])
@@ -167,11 +173,12 @@ def fragment_info(data,path):
     from collections import Counter
     anchors.update(name[1:] for name,count in Counter(named).items() if count==1 and name.startswith('#') and len(name)>1)
     links=[]
-    for tag in doc.select('a[href]'):
+    for tag in doc.select('a[href],area[href]'):
         ref=urlsplit(tag['href'])
         if not ref.fragment:continue
         if ref.scheme or ref.netloc or ref.path.startswith('/'):
             raise ValueError('Unexpected external fragment navigation')
+        if ref.path.lower().endswith(IMAGE_LINK_SUFFIXES):continue
         target=posixpath.normpath(posixpath.join(posixpath.dirname(path),ref.path)) if ref.path else path
         links.append((target,unquote(ref.fragment)))
     return anchors,links
@@ -346,11 +353,12 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                         row['scope']=m.get('scope') or urlsplit(row['url']).netloc
                         doc=BeautifulSoup(data,'html.parser')
                         row['title']=doc.title.get_text(' ',strip=True) if doc.title else ''
-                        for a in BeautifulSoup(data,'html.parser').select('a[href]'):
+                        for a in BeautifulSoup(data,'html.parser').select('a[href],area[href]'):
                             ref=urlsplit(a['href'])
                             if not ref.path:continue
                             if ref.scheme or ref.netloc or ref.path.startswith('/'):
                                 raise ValueError('Unexpected external or absolute review navigation')
+                            if ref.path.lower().endswith(IMAGE_LINK_SUFFIXES):continue
                             links.append(posixpath.normpath(posixpath.join(posixpath.dirname(row['path']),ref.path)))
                     else:
                         asset_paths.add(prefix+p)

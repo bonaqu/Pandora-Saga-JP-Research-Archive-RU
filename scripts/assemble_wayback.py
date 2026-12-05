@@ -73,6 +73,32 @@ def shared_static_assets(groups):
         if shared:by_folder[folder]=shared
     return by_folder,provenance
 
+def shared_html_pages(groups):
+    """Link exact pages already selected in other scopes of this assembly.
+
+    This does not fetch another URL or copy its content into a different site.
+    A target must be a single non-redirected HTML record; ambiguous selected
+    targets and records already owned by the referring scope remain untouched.
+    """
+    candidates=defaultdict(list)
+    for scope,(folder,records) in groups.items():
+        for url,rec in records.items():
+            if (rec.get('actual')==url and rec.get('format')=='html' and
+                rec.get('status')=='downloaded' and rec.get('clean') and
+                not rec.get('parseError')):
+                candidates[url].append((scope,folder,rec))
+    by_folder={};provenance={}
+    for scope,(folder,records) in groups.items():
+        shared={}
+        for url,rows in candidates.items():
+            if url in records or len(rows)!=1:continue
+            source,owner,rec=rows[0]
+            if source==scope:continue
+            shared[url]=posixpath.relpath((owner/'clean'/rec['clean']).as_posix(),(folder/'clean').as_posix())
+            provenance[(scope,url)]={'sourceScope':source,'url':url,'sha256':rec['sha256'],'timestamp':rec['timestamp'],'path':shared[url]}
+        if shared:by_folder[folder]=shared
+    return by_folder,provenance
+
 def assemble(inputs, output):
     inputs = [p.resolve() for p in inputs]
     if not inputs or len(set(inputs)) != len(inputs) or output.exists():
@@ -156,7 +182,8 @@ def assemble(inputs, output):
             (folder/'manifest.json').write_text(json.dumps({'version':1,'scope':scope,'records':records},ensure_ascii=False,indent=2),encoding='utf-8')
         archive = Path(td)/'assembled.zip'
         shared,shared_provenance=shared_static_assets(groups)
-        results = recover(root,archive,shared_by_folder=shared)
+        pages,page_provenance=shared_html_pages(groups)
+        results = recover(root,archive,shared_by_folder=shared,shared_pages_by_folder=pages)
         if any(r['status']!='cleaned' for r in results):
             raise ValueError('Combined cleanup failed; originals unchanged')
         report['formats'] = dict(Counter(r['format'] for _,records in groups.values() for r in records.values()))
@@ -164,12 +191,15 @@ def assemble(inputs, output):
         report['cleanedHtml'] = sum(r['pages'] for r in results)
         report['linkComparison'] = []
         report['sharedStaticReferences']=[]
+        report['sharedPageReferences']=[]
         with ZipFile(archive) as z:
             for scope,(folder,records) in groups.items():
                 manifest = json.loads(member(z,'raw_import/'+folder.name+'/clean/clean-manifest.json',MAX_RECORD))
                 for row in manifest['files']:
                     for url in row.get('sharedStaticLinks',[]):
                         report['sharedStaticReferences'].append({'scope':scope,'referencedBy':row['url'],**shared_provenance[(scope,url)]})
+                    for url in row.get('sharedPageLinks',[]):
+                        report['sharedPageReferences'].append({'scope':scope,'referencedBy':row['url'],**page_provenance[(scope,url)]})
                     identity=(scope,row['url'])
                     if identity in baseline:
                         report['linkComparison'].append({'scope':scope,'url':row['url'],'before':baseline[identity],'after':len(set(row['unresolvedLinks']))})

@@ -101,8 +101,8 @@ def links(soup,base):
             if not isinstance(v,str) or v.startswith('#'):continue
             u=original(v,base)
             if excluded(u):continue
-            if t.name=='a' and attr=='href':yield u,'asset' if Path(urlsplit(u).path).suffix.lower() in ASSET_SUFFIXES else 'page'
-            elif t.name=='link' and attr=='href' and not set(t.get('rel') or []) & {'stylesheet','icon','shortcut','apple-touch-icon'}:continue
+            if t.name in ('a','area') and attr=='href':yield u,'asset' if Path(urlsplit(u).path).suffix.lower() in ASSET_SUFFIXES else 'page'
+            elif t.name=='link' and attr=='href' and not {x.lower() for x in (t.get('rel') or [])} & {'stylesheet','icon','shortcut','apple-touch-icon'}:continue
             elif t.name=='script' and ARCHIVE_SCRIPT.search(v):continue
             else:yield u,'asset'
         if t.has_attr('style'):
