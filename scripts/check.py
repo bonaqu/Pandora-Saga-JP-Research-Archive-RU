@@ -515,7 +515,7 @@ if nav_priority['sourceRunId']==assembly['sourceRunIds'][-1]:
 assert len(nav_priority['rows'])==len({r['url'] for r in nav_priority['rows']})
 assert all(5<=r['referenceCount']<=nav_priority['officialHtmlChecked'] for r in nav_priority['rows'])
 fan_priority=json.loads((Path(__file__).resolve().parents[1]/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
-assert fan_priority['version']==1 and fan_priority['sourceRunId'] in assembly['sourceRunIds']
+assert fan_priority['version'] in (1,2) and fan_priority['sourceRunId'] in assembly['sourceRunIds']
 assert len(fan_priority['assemblySha256'])==64
 if fan_priority['sourceRunId']==assembly['sourceRunIds'][-1]:
     assert fan_priority['assemblySha256']==assembly['privateArchiveSha256']
@@ -523,6 +523,12 @@ if fan_priority['sourceRunId']==assembly['sourceRunIds'][-1]:
 assert 0<=fan_priority['nonOfficialScopesChecked']<=assembly['scopes']
 assert len(fan_priority['rows'])==len({(r['scope'],r['url']) for r in fan_priority['rows']})
 assert all(r['scope']!='pandorasaga.com/' and 2<=r['referenceCount']<=fan_priority['nonOfficialHtmlChecked'] and max(r['directPages'],r['cssDependentPages'])<=r['referenceCount']<=r['directPages']+r['cssDependentPages'] for r in fan_priority['rows'])
+if fan_priority['version']==2:
+    assert all(type(r['priorityReferenceCount']) is int and r['priorityReferenceCount'] in (0,r['referenceCount']) and (r['priorityReferenceCount'] or r['cssDependentPages']==0) for r in fan_priority['rows'])
+fan_effective=sum(r.get('priorityReferenceCount',r['referenceCount'])>=2 for r in fan_priority['rows'])
+assert progress['fanVisualPriorities']['eligibleResources']==len(fan_priority['rows'])
+assert progress['fanVisualPriorities']['priorityResources']==fan_effective
+assert progress['fanVisualPriorities']['headIconOnlyResources']==len(fan_priority['rows'])-fan_effective
 fan_nav_priority=json.loads((Path(__file__).resolve().parents[1]/'data/fan-navigation-priorities.json').read_text(encoding='utf-8'))
 assert fan_nav_priority['version'] in (1,2) and fan_nav_priority['sourceRunId'] in assembly['sourceRunIds']
 assert len(fan_nav_priority['assemblySha256'])==64

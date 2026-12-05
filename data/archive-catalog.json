@@ -1,7 +1,7 @@
 {
   "version": 2,
   "status": "local-archive-catalog-only",
-  "reviewSha256": "d8f2b9a683b2336f2e49503e6d8e9624acde16cf82afe48d1577b8004f97c4e9",
+  "reviewSha256": "4a51115d4f7058b701c4e01a188b36c3e3fcb7c983f2a751739e019faddf7a0f",
   "pages": [
     {
       "id": "0c7c2937f38b3ae11a9652c1",
@@ -181,6 +181,16 @@
       "status": "translated",
       "limited": false,
       "placeholders": 8,
+      "officialRoute": ""
+    },
+    {
+      "id": "b304c7e5d56ecc808a570f8d",
+      "title": "Сон, пробудившийся от сна — осады",
+      "scope": "carori.blog66.fc2.com/",
+      "capture": "20251124070634",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 9,
       "officialRoute": ""
     },
     {
@@ -1782,6 +1792,26 @@
       "limited": false,
       "placeholders": 5,
       "officialRoute": "https://pandorasaga.com/support/support1_8.html"
+    },
+    {
+      "id": "400a08e364b4c4de7077a700",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101127212248",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 2,
+      "officialRoute": "http://pandorasaga.com/support/support2_1.html"
+    },
+    {
+      "id": "2de01e930d45aba21a478b7f",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101127205818",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 23,
+      "officialRoute": "http://pandorasaga.com/beginner/beg_guide04.html"
     },
     {
       "id": "2f13f8aaa4ff81fe7407a4bf",

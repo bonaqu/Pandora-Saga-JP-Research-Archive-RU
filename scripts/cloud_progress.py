@@ -93,7 +93,7 @@ def build_cloud_progress(root,ready,put,page,esc):
     data=snapshot(os.environ.get('WAYBACK_STATUS_DIR'),ready,editorial,assembly['sourceRunIds'])
     data['offlineAssembly']=assembly
     fan=json.loads((root/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
-    data['fanVisualPriorities']={'nonOfficialHtmlChecked':fan['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan['nonOfficialScopesChecked'],'eligibleResources':len(fan['rows']),'cssDependentResources':sum(bool(r['cssDependentPages']) for r in fan['rows'])}
+    data['fanVisualPriorities']={'nonOfficialHtmlChecked':fan['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan['nonOfficialScopesChecked'],'eligibleResources':len(fan['rows']),'cssDependentResources':sum(bool(r['cssDependentPages']) for r in fan['rows']),'priorityResources':sum(r.get('priorityReferenceCount',r['referenceCount'])>=2 for r in fan['rows']),'headIconOnlyResources':sum(r.get('priorityReferenceCount',r['referenceCount'])==0 for r in fan['rows'])}
     fan_nav=json.loads((root/'data/fan-navigation-priorities.json').read_text(encoding='utf-8'))
     coverage=fan_nav.get('coverageRows',[]) if fan_nav['version']==2 else []
     data['fanNavigationPriorities']={'nonOfficialHtmlChecked':fan_nav['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan_nav['nonOfficialScopesChecked'],'eligiblePageTargets':len(fan_nav['rows']),'eligibleCoveragePageTargets':len(coverage),'eligibleCoverageScopes':len({r['scope'] for r in coverage})}
@@ -178,7 +178,8 @@ def build_cloud_progress(root,ready,put,page,esc):
             body+=table([('Получают дополнительный приоритет очереди',visual['extraPriorityUrls']),('Вес уточнён по статическим CSS-селекторам',visual['reducedDependencyWeights'])])
         body+='<p>'+esc(visual['note'])+'</p>'
     fv=data['fanVisualPriorities']
-    body+=table([('Проверено HTML других сайтов',fv['nonOfficialHtmlChecked']),('Проверено областей других сайтов',fv['nonOfficialScopesChecked']),('Приоритетные общие ресурсы других сайтов',fv['eligibleResources']),('Из них через зависимости CSS',fv['cssDependentResources'])])
+    body+=table([('Проверено HTML других сайтов',fv['nonOfficialHtmlChecked']),('Проверено областей других сайтов',fv['nonOfficialScopesChecked']),('Недостающие общие ресурсы других сайтов',fv['eligibleResources']),('Из них через зависимости CSS',fv['cssDependentResources']),('Получают дополнительный приоритет очереди',fv['priorityResources']),('Только иконки вкладок, без дополнительного приоритета',fv['headIconOnlyResources'])])
+    body+='<p>Исходные счётчики зависимостей сохранены. Дополнительный приоритет не назначается только доказанным иконкам вкладок из исходного head, которые просмотрщик не отображает. Такие ресурсы остаются в обычной очереди; другие употребления и неопределённые случаи сохраняют прежний вес.</p>'
     fn=data['fanNavigationPriorities']
     body+=table([('Недостающие внутренние страницы других сайтов с несколькими входящими переходами',fn['eligiblePageTargets'])])
     body+=table([('Связанные кандидаты для сайтов с одним HTML',fn['eligibleCoveragePageTargets']),('Сайты с одним HTML и такими кандидатами',fn['eligibleCoverageScopes'])])
