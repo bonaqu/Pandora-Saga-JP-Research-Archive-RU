@@ -218,7 +218,14 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#private-review-back').click();await privateFrame.locator('#nav-a-deep').waitFor();assert.equal(await page.locator('#reader-site-switch').inputValue(),'example.jp/');
  await page.locator('#reader-site-home').click();await privateFrame.locator('#nav-a').waitFor();await privateFrame.locator('#nav-a-article').click();await privateFrame.locator('#nav-a-deep').waitFor();
  await page.locator('#private-review-save').click();await page.waitForFunction(()=>!document.getElementById('private-review-forget').disabled);await page.reload();await privateFrame.locator('#nav-a-deep').waitFor();assert.equal(await page.locator('#private-review-scope').inputValue(),'example.jp/');
- await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);assert(await page.locator('#reader-site-switch').isVisible());await page.locator('#reader-site-switch').selectOption('other.jp/blog/');await privateFrame.locator('#nav-b').waitFor();assert.equal(await page.locator('#private-review-focus').getAttribute('aria-pressed'),'true');
+ await page.locator('#private-review-focus').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);assert(await page.locator('#reader-site-switch').isVisible());
+ assert.equal(await page.locator('.reader-heading').isVisible(),false,'focus mode hides empty page metadata');
+ await privateFrame.locator('#nav-external-image').click();
+ assert((await page.locator('#reader-page-notice').textContent()).includes('не ведёт к сохранённой странице'));
+ assert(await page.locator('#reader-page-notice').isVisible(),'missing-link feedback stays visible in focus mode');
+ assert.equal(await page.locator('#reader-current-title').isVisible(),false,'showing a notice does not reopen page metadata');
+ await page.locator('#reader-site-switch').selectOption('other.jp/blog/');await privateFrame.locator('#nav-b').waitFor();assert.equal(await page.locator('#private-review-focus').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('.reader-heading').isVisible(),false,'switching pages clears the focus-mode notice');
  await page.locator('#private-review-focus').click();await page.locator('#private-review-forget').click();await page.waitForFunction(()=>document.getElementById('private-review-storage-status').textContent.includes('удалена'));await page.locator('#private-review-close').click();
  assert.equal(unexpected,0);
  // Actual WebCrypto decryption + local key persistence in the real reader.

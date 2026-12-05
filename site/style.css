@@ -179,8 +179,8 @@ body.archive-focus .reader-heading{padding:5px 12px}
 .reader-site-strip>.reader-quiet{flex:0 0 auto;font-size:.78rem;white-space:nowrap;padding:5px}
 .reader-section-label{font-size:.76rem;color:var(--muted)}
 .reader-section-label:empty{display:none}
-body.archive-focus .reader-heading>:not(.reader-find-panel){display:none}
-body.archive-focus .reader-heading:has(.reader-find-panel[hidden]){display:none}
+body.archive-focus .reader-heading>:not(.reader-find-panel):not(#reader-page-notice){display:none}
+body.archive-focus .reader-heading:has(.reader-find-panel[hidden]):has(#reader-page-notice:empty){display:none}
 .reader-toolbar .load-media,.reader-display-menu>summary{min-height:34px}
 .reader-display-menu{position:relative}
 .reader-display-menu>summary{display:flex;align-items:center;gap:5px;list-style:none;border:1px solid #53677d;border-radius:6px;padding:5px 10px;color:var(--fg);font-size:.82rem;background:#25354a}
