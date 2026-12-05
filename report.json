@@ -25,36 +25,37 @@
     "resetIndexes": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 60,
-  "fanVisualPrioritized": 66,
+  "visualPrioritized": 62,
+  "fanVisualPrioritized": 67,
   "navigationPrioritized": 13,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4170,
-  "queueAfter": 4257,
+  "queueBefore": 4257,
+  "queueAfter": 4279,
   "statusCounts": {
-    "accepted": 332,
-    "retry": 883,
+    "accepted": 341,
+    "retry": 896,
     "rejected-language": 9,
-    "unresolved": 57,
+    "unresolved": 58,
     "rejected-topic": 17,
-    "pending": 2959
+    "pending": 2958
   },
   "acceptedThisRun": {
-    "image": 3,
-    "css": 3,
-    "html": 4
+    "image": 4,
+    "font": 1,
+    "html": 3,
+    "css": 1
   },
-  "cleanPages": 4,
+  "cleanPages": 3,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 151,
+  "cdxChecked": 153,
   "cleanup": [
     {
-      "site": "blog.goo.ne.jp-toumakdk--c44078e5",
+      "site": "bosansai.blog.fc2.com--26e806fe",
       "status": "cleaned",
       "pages": 0,
       "files": 1,
@@ -68,20 +69,6 @@
       "generation": "clean"
     },
     {
-      "site": "feireng.blog.fc2.com--63531915",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "game.watch.impress.co.jp-docs-updateinfo-online-316732.html-35f3ce03",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
       "site": "kakuyomu.jp-works-16817139556104175824-episodes-16817139558796277957-a1d83e03",
       "status": "cleaned",
       "pages": 0,
@@ -89,92 +76,92 @@
       "generation": "clean"
     },
     {
+      "site": "pandorasaga.blog.jp--a1650c45",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 2,
+      "generation": "clean"
+    },
+    {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 4,
-      "files": 5,
+      "pages": 2,
+      "files": 4,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/img/sub/ber_shop02.jpg",
+      "url": "http://parts.blog.livedoor.jp/img/usr/default_2012/common/icons.png",
       "format": "image",
-      "capture": "20101127190046",
-      "sha256": "7624eee457f0f58812b56432d180558e8737f0be7082620a73596d3c793e1b6b",
-      "bytes": 6385
+      "capture": "20140822010426",
+      "sha256": "e14fe12ebf3decd6ea5f5a88599d1ea4b0d7efc893674317aff9a5e1c575ea66",
+      "bytes": 1215
     },
     {
-      "url": "https://blog-imgs-27.fc2.com/c/a/r/carori/icons.jpg",
+      "url": "https://pandorasaga.com/img/sub/ber_gamedata02.jpg",
       "format": "image",
-      "capture": "20251123234009",
-      "sha256": "0556cd4b3c150542d2972913ae0f59108032fd5e6e36853a31e62599029c7dde",
-      "bytes": 3217
+      "capture": "20101127223305",
+      "sha256": "dc3d61b052d3ed6a57f0cf8daa601be508a88a4e9fe31b34dfc4f196ff5cec85",
+      "bytes": 5460
     },
     {
-      "url": "http://static.fc2cn.com/share/fc2footermenu/blank.gif",
+      "url": "http://blog-imgs-1.fc2.com/emoji/2007-08-23/152312.gif",
       "format": "image",
-      "capture": "20140804004312",
-      "sha256": "b1442e85b03bdcaf66dc58c7abb98745dd2687d86350be9a298a1d9382ac849b",
-      "bytes": 43
+      "capture": "20110511235441",
+      "sha256": "c0c304047a31c6e6fcbb1af19503a0deacd516a7aaa36b063a2c6e66c168e946",
+      "bytes": 166
     },
     {
-      "url": "http://blog.goo.ne.jp/tpl_master/css/414ccd027e4ded9844174a4f6b008ea7.css",
+      "url": "https://cdn-static.kakuyomu.jp/font/dcsymbols-regular.woff?6tnyRgzhZFkJ",
+      "format": "font",
+      "capture": "20220912120558",
+      "sha256": "87b876e3d40c44013a29c6fc8d233f5e27313544eb7672d971b40d7967537cfc",
+      "bytes": 1256
+    },
+    {
+      "url": "http://pandorasaga.blog.jp/archives/16823101.html",
+      "format": "html",
+      "capture": "20190218212006",
+      "sha256": "c8c81e89603231bfce0d27020dffc8465f166823fff020f00c0bc1da560dab4c",
+      "bytes": 30844
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata8_4.html",
+      "format": "html",
+      "capture": "20101128004117",
+      "sha256": "c54be00884436548fc0472baf0a3b7923e1a477ae80f904ab03d869293ce5afa",
+      "bytes": 10666
+    },
+    {
+      "url": "https://pandorasaga.com/img/gamedata/skill_img/s518.gif",
+      "format": "image",
+      "capture": "20101128011608",
+      "sha256": "85d66f8c57922af1abc930997339122baca8d2a6cf06221e517faf1b82743397",
+      "bytes": 3440
+    },
+    {
+      "url": "https://pandorasaga.com/shop/shop1_3.html",
+      "format": "html",
+      "capture": "20101127221435",
+      "sha256": "7edb1eb6d73de32ffb1538d1751b0906904921d159f7a37074203190962d7a6c",
+      "bytes": 11030
+    },
+    {
+      "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
       "format": "css",
-      "capture": "20110606214926",
-      "sha256": "efb1e179c976ec77e9fc7434eec7e1d9165cda24e8b9e43fc774f98d79625ad6",
-      "bytes": 12038
-    },
-    {
-      "url": "https://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=SUPPLY",
-      "format": "html",
-      "capture": "20101127192231",
-      "sha256": "4d508733cf4bca598b9bfe56226f94e9474240c94e443882a0a79f1db09cee57",
-      "bytes": 14768
-    },
-    {
-      "url": "http://pandorasaga.com/shop/shop_item_detail.action?shopItemId=138",
-      "format": "html",
-      "capture": "20110602160839",
-      "sha256": "1327fe7ca5df2ce866b189e819159a3b95fd320269fe654f03a4fda567364b36",
-      "bytes": 11477
-    },
-    {
-      "url": "http://pandorasaga.com/shop/shop_item_detail.action?shopItemId=25",
-      "format": "html",
-      "capture": "20110602160858",
-      "sha256": "f4e2e9b72bad726706328ee96bf3b549cc2007f225035e0d45721f16f2cd25b6",
-      "bytes": 12557
-    },
-    {
-      "url": "http://game.watch.impress.co.jp/css/gmw/p02/article.css?v=20170713",
-      "format": "css",
-      "capture": "20170807111921",
-      "sha256": "f950ddceaf7eb5a1fea7464adf01e555e944892a52f0758195b2bf3369b69d99",
-      "bytes": 108269
-    },
-    {
-      "url": "http://pandorasaga.com/shop/shop_item_detail.action?shopItemId=81",
-      "format": "html",
-      "capture": "20100106134347",
-      "sha256": "44e3bf0523f9343ba02610786966a37bf8f02e1e315371e0c1731210a280acf0",
-      "bytes": 10669
-    },
-    {
-      "url": "https://cdn-static.kakuyomu.jp/css/kakuyomu.css?19Nv1pi1DGIN",
-      "format": "css",
-      "capture": "20220912155438",
-      "sha256": "ff8c69800b805dd2a0c22979dc35021033076d1372627e86acaab049d1134ba1",
-      "bytes": 1785466
+      "capture": "20140804033338",
+      "sha256": "18986fde68b0215d6202ca7992446337ddf7e0a16aa0a6056cf932dc169bead1",
+      "bytes": 5240
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "47557944045",
+  "sealedRun": "47560097464",
   "sealedParts": 1,
-  "sealedBytes": 498774,
+  "sealedBytes": 74630,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "5504f533bec65d2e57a8ae0d7de0eac463ef41aacef10872e0b6880ac2cda338"
+  "stateSha256": "4a9addbaf6660641133e6951b8e0beceda0bd80fd443416e59f53b9f0f6498fb"
 }
