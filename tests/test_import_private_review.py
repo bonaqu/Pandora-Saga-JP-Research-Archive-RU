@@ -25,10 +25,10 @@ class ReviewTests(unittest.TestCase):
     def test_fragment_audit_preserves_missing_targets(self):
         from build_private_review import fragment_info,audit_fragments
         one='raw_import/example/clean/pages/a.html';two='raw_import/example/clean/pages/b.html'
-        data=b'<div id="local"></div><a href="#local">yes</a><a href="b.html#old">old</a><a href="#missing">missing</a><a href="#TOP">top</a><a href="#:~:text=foo">text directive</a><a href="b.html#%E3%81%82">unicode</a>'
+        data=b'<div id="local"></div><a href="#local">yes</a><a href="b.html#old">old</a><a href="#missing">missing</a><a href="#TOP">top</a><a href="#:~:text=foo">text directive</a><a href="b.html#%E3%81%82">unicode</a><area href="b.html#old"><a href="../assets/full.jpg#preview">Image</a>'
         info={one:fragment_info(data,one),two:fragment_info('<a name="old"></a><p id="あ"></p>'.encode(),two)}
         result,missing=audit_fragments(info)
-        self.assertEqual(result,{'fragmentLinks':6,'resolvedFragments':4,'missingFragments':1,'textFragmentDirectives':1,'pagesWithMissingFragments':1})
+        self.assertEqual(result,{'fragmentLinks':7,'resolvedFragments':5,'missingFragments':1,'textFragmentDirectives':1,'pagesWithMissingFragments':1})
         self.assertEqual(missing,{one:[{'target':one,'fragment':'missing'}]})
         with self.assertRaises(ValueError):fragment_info(b'<a href="https://example.jp/#x">external</a>',one)
     def test_legacy_hash_named_anchor(self):
@@ -75,15 +75,16 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse(index.select('#pending li'))
     def test_visual_refs(self):
         path='raw_import/example/clean/pages/a.html'
-        data=b'<img src="../assets/missing.svg" data-archive-missing="true"><img src="../assets/real.png" srcset="../assets/real.png 2x"><link rel="stylesheet" href="../assets/main.css"><div style="background:url(\'\')"></div>'
+        data=b'<img src="../assets/missing.svg" data-archive-missing="true"><img src="../assets/real.png" srcset="../assets/real.png 2x"><link rel="stylesheet" href="../assets/main.css"><div style="background:url(\'\')"></div><a href="../assets/real.png">Full size</a><area href="next.html">'
         refs,stats=visual_refs(data,path)
-        self.assertEqual(len(refs),4)
+        self.assertEqual(len(refs),5)
         self.assertEqual(stats,{'imageElements':2,'placeholderImages':1,'stylesheetLinks':1,'emptyCssReferences':1})
-        self.assertEqual(refs.count('raw_import/example/clean/assets/real.png'),2)
+        self.assertEqual(refs.count('raw_import/example/clean/assets/real.png'),3)
         refs,stats=visual_refs(b'@import "nested.css"; a{background:url("")}', 'raw_import/example/clean/assets/main.css',True)
         self.assertEqual(refs,['raw_import/example/clean/assets/nested.css'])
         self.assertEqual(stats['emptyCssReferences'],1)
         with self.assertRaises(ValueError):visual_refs(b'<img src="https://example.jp/a.png">',path)
+        with self.assertRaises(ValueError):visual_refs(b'<a href="https://example.jp/a.png">Full size</a>',path)
         with self.assertRaises(ValueError):visual_refs(b'a{background:url(/outside.png)}',path,True)
     def test_conflicts_and_capture_binding(self):
         with TemporaryDirectory() as td:
@@ -102,7 +103,7 @@ class ReviewTests(unittest.TestCase):
             root=Path(td);source=root/'123.zip';source.write_bytes(b'original package')
             a='a'*24;b='b'*24;image='c'*24
             prefix='raw_import/example/clean/'
-            data={f'pages/{a}.html':f'<html><body><p>日本語</p><a href="{b}.html">次</a><img src="../assets/{image}.gif"></body></html>'.encode(),
+            data={f'pages/{a}.html':f'<html><body><p>日本語</p><a href="{b}.html">次</a><img src="../assets/{image}.gif"><a href="../assets/{image}.gif">Full size</a><area href="{b}.html"></body></html>'.encode(),
                   f'pages/{b}.html':b'<html><body>Unedited</body></html>',
                   f'assets/{image}.gif':b'GIF89aTEST'}
             rows=[{'url':'https://example.jp/'+p,'path':p,'sha256':sha(v)} for p,v in data.items()]
@@ -125,8 +126,8 @@ class ReviewTests(unittest.TestCase):
             with patch('build_private_review.verified_packets',return_value=(packets,[])):
                 report=build(*args,out)
                 self.assertEqual([x['status'] for x in report['pages']],['translated','no-compatible-edition'])
-                self.assertEqual(report['navigation'],{'localHtmlLinks':1,'missingLocalHtmlTargets':0,'conflictingEditions':0,'fragmentLinks':0,'resolvedFragments':0,'missingFragments':0,'textFragmentDirectives':0,'pagesWithMissingFragments':0})
-                self.assertEqual(report['visual']['localAssetReferences'],1)
+                self.assertEqual(report['navigation'],{'localHtmlLinks':2,'missingLocalHtmlTargets':0,'conflictingEditions':0,'fragmentLinks':0,'resolvedFragments':0,'missingFragments':0,'textFragmentDirectives':0,'pagesWithMissingFragments':0})
+                self.assertEqual(report['visual']['localAssetReferences'],2)
                 self.assertEqual(report['visual']['missingLocalAssetTargets'],0)
                 self.assertEqual(report['visual']['imageElements'],1)
                 self.assertEqual(report['visual']['placeholderImages'],0)

@@ -1,5 +1,5 @@
 """Public navigation metadata for a locally opened review ZIP, never a mirror."""
-import json,re
+import hashlib,json,re
 from collections import Counter,defaultdict
 from urllib.parse import urlsplit
 
@@ -139,12 +139,36 @@ def archive_group(scope):
     if any(x in host for x in ('blog','ameblo','geocities','fc2.com','sokushinbutsu','ash.jp','kakuyomu')):return 2
     return 5
 
+def site_entry_ids(scope):
+    """Recognize captured home pages without publishing private post URLs.
+
+    Archive page IDs are SHA-256(requested URL)[:24]. A candidate has no effect
+    unless its exact ID exists in this catalog; no URL is fetched or invented.
+    Keep HTTP and HTTPS as separate candidate identities, not redirect aliases.
+    """
+    try:
+        parsed=urlsplit('https://'+scope)
+        if (not parsed.hostname or parsed.username or parsed.password or
+            parsed.port is not None or parsed.query or parsed.fragment or
+            parsed.netloc!=parsed.hostname):
+            return {}
+    except ValueError:
+        return {}
+    root=scope.rstrip('/')
+    candidates={root:0,root+'/':0}
+    if not re.search(r'\.[A-Za-z0-9]+$',parsed.path.rstrip('/')):
+        for index in ('index.html','index.htm','index.php','index.action'):
+            candidates[root+'/'+index]=1
+    return {hashlib.sha256((scheme+'://'+address).encode()).hexdigest()[:24]:rank
+            for address,rank in candidates.items() for scheme in ('http','https')}
+
 def reader_site_groups(catalog):
     scopes=defaultdict(list)
     for row in catalog['pages']:
         scopes[row['scope']].append(row)
     groups=defaultdict(list)
     for scope,rows in sorted(scopes.items()):
+        homes=site_entry_ids(scope)
         # The captured official root is a splash page with no recovered layout or working entry link.
         # Prefer the original site map, which has working local links, then other content pages.
         def entry_rank(x):
@@ -153,7 +177,7 @@ def reader_site_groups(catalog):
             if scope=='pandorasaga.com/':
                 preference=0 if path=='/support/support6_1.html' else 2 if path=='/' else 1
             else:
-                preference=0
+                preference=homes.get(x['id'],2)
             return (x['status']!='translated',x['limited'],preference,x['placeholders'],-int(x['capture']),x['id'])
         first=min(rows,key=entry_rank)
         label=SITE_NAMES.get(scope,scope.rstrip('/'))

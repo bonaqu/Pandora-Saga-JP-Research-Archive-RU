@@ -4,13 +4,13 @@ from pathlib import Path
 from dom_translation import packet
 from clean_wayback_html import clean_site
 ROOT=Path(__file__).resolve().parents[1]
-def recover(output,archive,shared_by_folder=None):
+def recover(output,archive,shared_by_folder=None,shared_pages_by_folder=None):
     folders=sorted(x.parent for x in output.glob('*/manifest.json'))
     if not folders:raise SystemExit('No cached import manifests found')
     reports=[];selected={};page_count=0
     for folder in folders:
         try:
-            clean=clean_site(folder,(shared_by_folder or {}).get(folder))
+            clean=clean_site(folder,(shared_by_folder or {}).get(folder),(shared_pages_by_folder or {}).get(folder))
             manifest=json.loads((clean/'clean-manifest.json').read_text(encoding='utf-8'))
             files=[x['path'] for x in manifest['files']]
             packets={}

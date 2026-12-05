@@ -11,7 +11,7 @@ def relative(src,dest):
     # Anchor both virtual ZIP paths, independent of the process working directory.
     root='/archive/scope/clean/'
     return posixpath.relpath(root+dest,root+posixpath.dirname(src))
-def rewriter(records,rec,missing,shared=None,reused=None):
+def rewriter(records,rec,missing,shared=None,reused=None,shared_pages=None,linked_pages=None):
     aliases=dict(records)
     redirects={}
     for v in records.values():
@@ -27,10 +27,17 @@ def rewriter(records,rec,missing,shared=None,reused=None):
         base=rec['actual'];u=original(value,base)
         dest=aliases.get(u,{})
         if dest.get('status')=='downloaded' and dest.get('clean') and not dest.get('parseError'):
-            if kind=='link' and dest['format']!='html':return None
+            if kind=='link' and dest['format'] not in ('html','image'):return None
             if kind!='link' and dest['format']=='html':return None
             tail=urlsplit(value).fragment
             return relative(rec['clean'],dest['clean'])+('#'+tail if tail else '')
+        # A link may visit an exact, uniquely selected page already present in
+        # this offline assembly. Do not treat it as an asset, follow redirects,
+        # or replace a record owned by the current scope.
+        if kind=='link' and u not in aliases and shared_pages and u in shared_pages:
+            if linked_pages is not None:linked_pages.add(u)
+            tail=urlsplit(value).fragment
+            return relative(rec['clean'],shared_pages[u])+('#'+tail if tail else '')
         # Only exact shared static URL, never another scope's HTML or redirect.
         if kind!='link' and u not in aliases and shared and u in shared:
             dest=shared[u]
@@ -49,9 +56,9 @@ def clean_css(text,rewrite):
     text=CSS_IMPORT.sub(lambda m:m[1]+'"'+(rewrite(m[3],'asset') or '')+'"',text)
     text=re.sub(r'@charset\s+["\'][^"\']+["\']\s*;', '',text,flags=re.I)
     return text
-def clean_html(raw,rec,records,missing,shared=None,reused=None):
+def clean_html(raw,rec,records,missing,shared=None,reused=None,shared_pages=None,linked_pages=None):
     soup,enc=parse(raw,rec.get('charset'))
-    rewrite=rewriter(records,rec,missing,shared,reused)
+    rewrite=rewriter(records,rec,missing,shared,reused,shared_pages,linked_pages)
     # BeautifulSoup's html.parser may interpret a legacy XHTML Content-Type
     # declaration as a non-void meta element. Preserve its children rather
     # than deleting the rest of the head along with the declaration.
@@ -78,11 +85,13 @@ def clean_html(raw,rec,records,missing,shared=None,reused=None):
         if t.attrs is None or t.parent is None:continue
         for k in list(t.attrs):
             if k.startswith('on') or k in ('action','formaction','ping','target','srcdoc','integrity','nonce','autofocus'):del t[k]
-        if t.name=='link' and not set(t.get('rel') or []) & {'stylesheet','icon','shortcut','apple-touch-icon'}:
-            t.decompose();continue
+        if t.name=='link':
+            t['rel']=[value.lower() for value in (t.get('rel') or [])]
+            if not set(t['rel']) & {'stylesheet','icon','shortcut','apple-touch-icon'}:
+                t.decompose();continue
         for k in ('href','src','poster','background'):
             if not t.has_attr(k):continue
-            kind='link' if t.name=='a' and k=='href' else 'asset'
+            kind='link' if t.name in ('a','area') and k=='href' else 'asset'
             dest=rewrite(t[k],kind)
             if dest:t[k]=dest
             elif t.name=='img' and k=='src':t[k]=relative(rec['clean'],'assets/missing.svg');t['data-archive-missing']='true'
@@ -115,7 +124,7 @@ def clean_html(raw,rec,records,missing,shared=None,reused=None):
     footer=soup.new_tag('footer');footer['data-archive-credit']='true';footer.string='Первоисточник: '+rec['actual']+' · архивная дата: '+rec['timestamp']+' · локальный исходник, не перевод.'
     soup.body.append(footer)
     return str(soup),enc
-def clean_site(folder,shared=None):
+def clean_site(folder,shared=None,shared_pages=None):
     m=json.loads((folder/'manifest.json').read_text(encoding='utf-8'));records=m['records']
     out=folder/'clean'
     # Never remove the previous clean directory before a replacement is ready.
@@ -128,13 +137,13 @@ def clean_site(folder,shared=None):
         if rec.get('status')!='downloaded' or not rec.get('clean') or rec.get('parseError'):continue
         raw=safe_file(folder,rec['raw']).read_bytes()
         if digest(raw)!=rec['sha256']:raise ValueError('raw hash mismatch: '+url)
-        dest=safe_file(tmp,rec['clean']);dest.parent.mkdir(parents=True,exist_ok=True);missing=set();reused=set()
+        dest=safe_file(tmp,rec['clean']);dest.parent.mkdir(parents=True,exist_ok=True);missing=set();reused=set();linked_pages=set()
         if rec['format']=='html':
-            text,enc=clean_html(raw,rec,records,missing,shared,reused);dest.write_text(text,encoding='utf-8')
+            text,enc=clean_html(raw,rec,records,missing,shared,reused,shared_pages,linked_pages);dest.write_text(text,encoding='utf-8')
         elif rec['format']=='css':
             text,enc=decode(raw,rec.get('charset'));dest.write_text(clean_css(text,rewriter(records,rec,missing,shared,reused)),encoding='utf-8')
         else:dest.write_bytes(raw)
-        results.append({'url':url,'path':rec['clean'],'sha256':digest(dest.read_bytes()),'unresolvedLinks':sorted(missing),'sharedStaticLinks':sorted(reused)})
+        results.append({'url':url,'path':rec['clean'],'sha256':digest(dest.read_bytes()),'unresolvedLinks':sorted(missing),'sharedStaticLinks':sorted(reused),'sharedPageLinks':sorted(linked_pages)})
     (tmp/'clean-manifest.json').write_text(json.dumps({'version':1,'status':'cleaned-not-translated','files':results},ensure_ascii=False,indent=2),encoding='utf-8')
     # Keep translation packets independent of directory swaps. If an old
     # clean directory is locked, use the completed staging directory directly.

@@ -62,6 +62,22 @@ class ImportTests(unittest.TestCase):
         text=clean_css('@import "x.css"; a{background:url(img.gif)}',lambda v,k:'local/'+v)
         self.assertIn('local/x.css',text);self.assertIn('local/img.gif',text)
         with self.assertRaises(ValueError):ArchiveRedirect().redirect_request(Request('https://web.archive.org/web/2010/http://x.org'),None,302,'',{},'https://x.org')
+    def test_stylesheet_rel_is_case_insensitive_in_discovery_and_cleanup(self):
+        raw=b'<html><head><link rel="Stylesheet" href="/theme.css"><link rel="alternate" href="/feed.xml"></head><body>Content</body></html>'
+        url='https://example.jp/article';css='https://example.jp/theme.css'
+        soup=BeautifulSoup(raw,'html.parser')
+        self.assertEqual(list(links(soup,url)),[(css,'asset')])
+        rec={'actual':url,'timestamp':'20100101000000','clean':'pages/article.html'}
+        records={css:{'status':'downloaded','format':'css','clean':'assets/theme.css'}}
+        cleaned,_=clean_html(raw,rec,records,set())
+        result=BeautifulSoup(cleaned,'html.parser')
+        self.assertEqual(result.link['rel'],['stylesheet'])
+        self.assertEqual(result.link['href'],'../assets/theme.css')
+        self.assertEqual(len(result.find_all('link')),1)
+    def test_image_map_discovers_pages_and_images_with_the_correct_kind(self):
+        doc=BeautifulSoup('<map><area href="/guide.html#chapter"><area href="/full.jpg"><area href="javascript:bad()"></map>','html.parser')
+        self.assertEqual(list(links(doc,'https://example.jp/')),
+                         [('https://example.jp/guide.html','page'),('https://example.jp/full.jpg','asset')])
     def test_bounded_crawl_and_resume(self):
         class Fake:
             requests=0
