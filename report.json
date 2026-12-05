@@ -1,5 +1,5 @@
 {
-  "mode": "all_jp_sources",
+  "mode": "bootstrap",
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -25,57 +25,50 @@
     "resetIndexes": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 62,
-  "fanVisualPrioritized": 47,
-  "navigationPrioritized": 8,
+  "visualPrioritized": 57,
+  "fanVisualPrioritized": 71,
+  "navigationPrioritized": 9,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 0,
+  "availabilityChecks": 1,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4021,
-  "queueAfter": 4022,
+  "queueBefore": 4022,
+  "queueAfter": 4140,
   "statusCounts": {
-    "accepted": 309,
-    "retry": 811,
+    "accepted": 318,
+    "retry": 831,
     "rejected-language": 9,
     "unresolved": 57,
     "rejected-topic": 17,
-    "pending": 2819
+    "pending": 2908
   },
   "acceptedThisRun": {
-    "css": 1,
-    "image": 2,
+    "html": 6,
+    "css": 2,
     "font": 1
   },
-  "cleanPages": 0,
+  "cleanPages": 6,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 145,
+  "cdxChecked": 147,
   "cleanup": [
     {
-      "site": "ameblo.jp-mazka-klein--b4a651e7",
+      "site": "pandorasaga.blog.jp--a1650c45",
       "status": "cleaned",
       "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "feireng.blog.fc2.com--63531915",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
+      "files": 2,
       "generation": "clean"
     },
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 0,
-      "files": 1,
+      "pages": 6,
+      "files": 6,
       "generation": "clean"
     },
     {
-      "site": "wiki.livedoor.jp-bandaidyu--6460cdc5",
+      "site": "zenosan.blog9.fc2.com--3c667835",
       "status": "cleaned",
       "pages": 0,
       "files": 1,
@@ -84,41 +77,76 @@
   ],
   "captures": [
     {
-      "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
+      "url": "http://pandorasaga.com/community/screen_shot_list.action?page=5",
+      "format": "html",
+      "capture": "20101127201317",
+      "sha256": "f1e1ebb67df71234d976edb4c17ee939bee7f2197e0fb23f2d11c1a050c4c8a2",
+      "bytes": 13663
+    },
+    {
+      "url": "http://pandorasaga.com/community/screen_shot_list.action?page=3",
+      "format": "html",
+      "capture": "20101127195936",
+      "sha256": "86f1f4c7126c745171742028d0cb42cd9f7601813431f61c47d53bd73ffa930e",
+      "bytes": 13922
+    },
+    {
+      "url": "http://pandorasaga.blog.jp/site.css?_=20200409120944",
       "format": "css",
-      "capture": "20140804021915",
-      "sha256": "18986fde68b0215d6202ca7992446337ddf7e0a16aa0a6056cf932dc169bead1",
-      "bytes": 5240
+      "capture": "20221127091546",
+      "sha256": "d3227d7af4c4cfe9fe9b7624f1ea55d7f259409a2b60fb80f1a51d6941ce0474",
+      "bytes": 10347
     },
     {
-      "url": "http://pandorasaga.com/img/index/index_info_main.gif",
-      "format": "image",
-      "capture": "20101127213414",
-      "sha256": "f731a5728b48a77b6454fe1eb78f454e7b41c91d15f23e1d43efa98a82be6611",
-      "bytes": 203
+      "url": "https://pandorasaga.com/gamedata/gamedata3_5.html",
+      "format": "html",
+      "capture": "20101127232334",
+      "sha256": "092f90b80bd15f8cd8d8c7d8a5e0ab2b3b54b8f14e66c0cc69d77f9ebad310d4",
+      "bytes": 65196
     },
     {
-      "url": "https://c.stat100.ameba.jp/ameblo/symbols/v3.20.1/fonts/ameba-symbols.woff2",
+      "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.woff?1he83s",
       "format": "font",
-      "capture": "20201031091542",
-      "sha256": "b977881b36fc2f30bbaccf6690565574ddd1c156e67d14e4544e49e282ad7a05",
-      "bytes": 21808
+      "capture": "20221204215624",
+      "sha256": "76564e94eb191d6bd75bf6b9c5c68c35b4fe1aa9cb34ccc3d20b8354f9b0f811",
+      "bytes": 2088
     },
     {
-      "url": "http://static.wiki.livedoor.jp/img/usr_second/common/header_status_all.gif",
-      "format": "image",
-      "capture": "20101016090618",
-      "sha256": "e7cf0b01f7a00bbb2a0393e7e1386c2dd98d2b17e54b5622c646723d25a87b89",
-      "bytes": 183
+      "url": "https://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=EQUIPMENT",
+      "format": "html",
+      "capture": "20101127191712",
+      "sha256": "5fc14de0d9a96bb34ba191651a817c086a8ca6c8ef05b7c08c9cb9f8891875ec",
+      "bytes": 15631
+    },
+    {
+      "url": "http://pandorasaga.com/shop/shop_item_detail.action?shopItemId=629",
+      "format": "html",
+      "capture": "20110602160708",
+      "sha256": "8a401a87f67ac5a6d4cd0d2ee427cc5d4bb693d80fb470075ed6ae1a0a39083d",
+      "bytes": 11957
+    },
+    {
+      "url": "http://pandorasaga.com/shop/shop_item_detail.action?shopItemId=159",
+      "format": "html",
+      "capture": "20110602160724",
+      "sha256": "03475e8de1dc9354117ccc9ac880b87f8cfb04298cdf38029c6aef254d53ba97",
+      "bytes": 12129
+    },
+    {
+      "url": "http://blog-imgs-51.fc2.com/z/e/n/zenosan/css/30e2c.css",
+      "format": "css",
+      "capture": "20140901092654",
+      "sha256": "d51891fd63d754b3e8289d16532bc202f8715b9284a1f9831182950dec9f16e8",
+      "bytes": 5075
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "sealedRun": "47530005497",
+  "sealedRun": "47548200380",
   "sealedParts": 1,
-  "sealedBytes": 55864,
+  "sealedBytes": 86247,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "5bb5c9dfb590891332272e3eb7863731c5af8fa3ab0e3bdfa6e08815e81bda92"
+  "stateSha256": "b22525af51d76f640be8e876265fe3502e40f09e08f58575bc03b4ba52821082"
 }
