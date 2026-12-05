@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "sourceRunId": "46879065221",
-  "assemblySha256": "7e2ca06c197cc0f1f265bdff1dae3d523ad6db1b2f67b2eb669392bc5662c7da",
+  "sourceRunId": "47530005497",
+  "assemblySha256": "f58922e9200b7feba5f8777103635fd88de19e6cbe611b9b6e5e77f490af819e",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
-  "nonOfficialHtmlChecked": 74,
-  "nonOfficialScopesChecked": 47,
+  "nonOfficialHtmlChecked": 80,
+  "nonOfficialScopesChecked": 49,
   "rows": [
     {
       "scope": "pandorasaga.blog.jp/",
@@ -57,24 +57,52 @@
     },
     {
       "scope": "pandorasaga.blog.jp/",
-      "url": "https://parts.blog.livedoor.jp/css/template_6thgen.css",
-      "referenceCount": 6,
+      "url": "http://parts.blog.livedoor.jp/css/template_6thgen.css",
+      "referenceCount": 4,
       "directPages": 0,
-      "cssDependentPages": 6
+      "cssDependentPages": 4
     },
     {
       "scope": "pandorasaga.blog.jp/",
-      "url": "http://pandorasaga.blog.jp/site.css?_=20140425152133",
+      "url": "http://parts.blog.livedoor.jp/img/loctouch/loc_line.gif",
       "referenceCount": 4,
-      "directPages": 4,
-      "cssDependentPages": 0
+      "directPages": 0,
+      "cssDependentPages": 4
     },
     {
       "scope": "pandorasaga.blog.jp/",
-      "url": "http://parts.blog.livedoor.jp/css/template.css?v=20130404",
+      "url": "http://parts.blog.livedoor.jp/img/plugin/cms_link/icon_write.gif",
       "referenceCount": 4,
-      "directPages": 4,
-      "cssDependentPages": 0
+      "directPages": 0,
+      "cssDependentPages": 4
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://parts.blog.livedoor.jp/img/usr/default_2008/common/common_theme.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://parts.blog.livedoor.jp/img/usr/default_2008/common/tag.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://parts.blog.livedoor.jp/img/usr/default_2012/common/bg_side.png",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://parts.blog.livedoor.jp/img/usr/default_2012/common/to_pagetop.png",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4
     },
     {
       "scope": "sassimasen.blog43.fc2.com/",
@@ -105,15 +133,22 @@
       "cssDependentPages": 0
     },
     {
-      "scope": "feireng.blog.fc2.com/",
-      "url": "http://static.fc2.com/css/blog/entry_adult.css",
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/20081021213933.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/PANDORASAGA.gif",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
     },
     {
       "scope": "feireng.blog.fc2.com/",
-      "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
+      "url": "http://static.fc2.com/css/blog/entry_adult.css",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
@@ -124,6 +159,13 @@
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
+    },
+    {
+      "scope": "feireng.blog.fc2.com/",
+      "url": "http://static.fc2cn.com/share/fc2footermenu/blank.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3
     },
     {
       "scope": "feireng.blog.fc2.com/",
@@ -252,13 +294,6 @@
       "cssDependentPages": 0
     },
     {
-      "scope": "ameblo.jp/psdk/",
-      "url": "https://stat100.ameba.jp/p_skin/ur_std_pf_default/css/skin.css",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
       "scope": "blog.goo.ne.jp/toumakdk/",
       "url": "https://adcdn.goo.ne.jp/images/0common/blog_ad.min.css",
       "referenceCount": 2,
@@ -329,6 +364,55 @@
       "cssDependentPages": 0
     },
     {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://blog-imgs-1.fc2.com/emoji/2007-04-29/93080.gif",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://blog-imgs-1.fc2.com/emoji/2007-06-24/122879.gif",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://blog-imgs-47.fc2.com/c/a/r/carori/css/66d39.css",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "https://blog-imgs-27.fc2.com/c/a/r/carori/971488eb.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "https://blog-imgs-27.fc2.com/c/a/r/carori/icons.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "https://static.fc2.com/css_cn/common/headbar/120710style.css?20211004a1",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/0/3/03522bc6-s.jpg",
       "referenceCount": 2,
@@ -352,6 +436,69 @@
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/f/0/f06ebd9d.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://pandorasaga.blog.jp/site.css?_=20200409120944",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/favicon.ico",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/3/3/33a480f5.jpg",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://parts.blog.livedoor.jp/css/comment2/heart.css?v=20180704",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://parts.blog.livedoor.jp/css/template.css?v=2022022218",
+      "referenceCount": 2,
+      "directPages": 2,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.ttf?1he83s",
+      "referenceCount": 2,
+      "directPages": 0,
+      "cssDependentPages": 2
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.woff?1he83s",
+      "referenceCount": 2,
+      "directPages": 0,
+      "cssDependentPages": 2
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://parts.blog.livedoor.jp/img/usr/cmn/logo_blog_premium.png",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0

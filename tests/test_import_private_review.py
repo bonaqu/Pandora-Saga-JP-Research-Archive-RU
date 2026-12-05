@@ -41,6 +41,10 @@ class ReviewTests(unittest.TestCase):
         record={'requested':'https://pandorasaga.com/mypage/mileage_item_list.action','sha256':'01fd406da3cd37cf43d2e64155e77482dbe01faec53184bc7cdffccc4b1698a4'}
         self.assertEqual(source_limit(record),'login-required-snapshot')
         self.assertIsNone(source_limit({**record,'sha256':'different'}))
+        item_box={**record,'requested':'https://pandorasaga.com/mypage/itembox_list.action'}
+        self.assertEqual(source_limit(item_box),'login-required-snapshot')
+        self.assertIsNone(source_limit({**item_box,'sha256':'different'}))
+        self.assertIsNone(source_limit({**record,'requested':'https://pandorasaga.com/another-page.html'}))
     def test_pending_workload_and_capture_evidence(self):
         record={'requested':'http://kamome.2ch.net/test/read.cgi/net/1311407571/','sha256':'963fe99be61cb37faa4a09e7e4cb92277ea858879850937a15e7ac13f21a728e'}
         self.assertEqual(source_limit(record),'first-post-only-archive-gate')

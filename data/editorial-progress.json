@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-05",
   "status": "private-preparation-metadata-only",
-  "note": "Счётчики по проверенным отчётам V2–V7 и последующим облачным редакциям. Наличие переведённых текстовых узлов не подтверждает полную сохранность графики или право публичной публикации. Не складывать с публичным счётчиком без дедупликации. Новая пачка включает два адреса одного побайтово одинакового руководства; счётчик HTML учитывает редакции адресов, не уникальные тексты.",
+  "note": "Подготовленные русские DOM-редакции; облачные пакеты сверены с манифестом r39. Публичный файл содержит только счётчики и ссылки на метаданные пакетов.",
   "groups": [
     {
       "label": "Официальный портал (включая варианты снимков)",
@@ -399,6 +399,60 @@
       "html": 4,
       "nodes": 851,
       "report": "raw-wayback-dump/editorial/batch-46879065221-official-four/manifest.json"
+    },
+    {
+      "label": "Облачная редактура r39: пакет 46340213516",
+      "report": "raw-wayback-dump/editorial/batch-46340213516-complete-r39/manifest.json",
+      "html": 1,
+      "nodes": 826
+    },
+    {
+      "label": "Облачная редактура r39: пакет 46403008043",
+      "report": "raw-wayback-dump/editorial/batch-46403008043-complete-r39/manifest.json",
+      "html": 1,
+      "nodes": 3115
+    },
+    {
+      "label": "Облачная редактура r39: пакет 46719836609",
+      "report": "raw-wayback-dump/editorial/batch-46719836609-complete-r39/manifest.json",
+      "html": 1,
+      "nodes": 423
+    },
+    {
+      "label": "Облачная редактура r39: пакет 46884503628",
+      "report": "raw-wayback-dump/editorial/batch-46884503628-complete-r39/manifest.json",
+      "html": 2,
+      "nodes": 810
+    },
+    {
+      "label": "Облачная редактура r39: пакет 46902927553",
+      "report": "raw-wayback-dump/editorial/batch-46902927553-complete-r39/manifest.json",
+      "html": 2,
+      "nodes": 71
+    },
+    {
+      "label": "Облачная редактура r39: пакет 47039319015",
+      "report": "raw-wayback-dump/editorial/batch-47039319015-complete-r39/manifest.json",
+      "html": 6,
+      "nodes": 340
+    },
+    {
+      "label": "Облачная редактура r39: пакет 47178429680",
+      "report": "raw-wayback-dump/editorial/batch-47178429680-complete-r39/manifest.json",
+      "html": 2,
+      "nodes": 111
+    },
+    {
+      "label": "Облачная редактура r39: пакет 47277544090",
+      "report": "raw-wayback-dump/editorial/batch-47277544090-complete-r39/manifest.json",
+      "html": 6,
+      "nodes": 727
+    },
+    {
+      "label": "Облачная редактура r39: пакет 47450697615",
+      "report": "raw-wayback-dump/editorial/batch-47450697615-complete-r39/manifest.json",
+      "html": 4,
+      "nodes": 306
     }
   ]
 }
