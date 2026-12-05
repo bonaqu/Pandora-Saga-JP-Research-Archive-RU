@@ -2,7 +2,7 @@
   "version": 1,
   "asOf": "2026-12-05",
   "status": "private-preparation-metadata-only",
-  "note": "Подготовленные русские DOM-редакции; облачные пакеты сверены с манифестом r42. Публичный файл содержит только счётчики и ссылки на метаданные пакетов.",
+  "note": "Подготовленные русские DOM-редакции; облачные пакеты сверены с манифестом r43. Публичный файл содержит только счётчики и ссылки на метаданные пакетов.",
   "groups": [
     {
       "label": "Официальный портал (включая варианты снимков)",
@@ -465,6 +465,24 @@
       "report": "raw-wayback-dump/editorial/batch-47556847469-complete-r42/manifest.json",
       "html": 2,
       "nodes": 541
+    },
+    {
+      "label": "Облачная редактура r43: пакет 47557944045",
+      "report": "raw-wayback-dump/editorial/batch-47557944045-complete-r43/manifest.json",
+      "html": 4,
+      "nodes": 200
+    },
+    {
+      "label": "Облачная редактура r43: пакет 47560097464",
+      "report": "raw-wayback-dump/editorial/batch-47560097464-complete-r43/manifest.json",
+      "html": 3,
+      "nodes": 221
+    },
+    {
+      "label": "Облачная редактура r43: пакет 47567123999",
+      "report": "raw-wayback-dump/editorial/batch-47567123999-complete-r43/manifest.json",
+      "html": 3,
+      "nodes": 326
     }
   ]
 }

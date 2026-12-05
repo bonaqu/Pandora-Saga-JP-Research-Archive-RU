@@ -5,6 +5,122 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from cloud_wayback import *
 from bs4 import BeautifulSoup
 class CloudTests(unittest.TestCase):
+    def test_reviewed_registration_raster_seed_identity_and_modes(self):
+        urls={'http://pandorasaga.com/img/index/regist.gif','https://pandorasaga.com/img/index/regist.gif'}
+        provenance='reviewed-static:registration-image'
+        for mode in ('official_portal','bootstrap','all_jp_sources'):
+            state=fresh_state();seed_mode(state,mode)
+            selected=[q for q in state['queue'].values() if q.get('provenance')==provenance]
+            self.assertEqual({q['url'] for q in selected},urls)
+            for q in selected:
+                self.assertEqual((q['kind'],q['scope'],q['stamp'],q['priority']),('asset','pandorasaga.com/','20101128',8))
+                self.assertFalse(q['externalAsset'])
+                q.update(status='retry',attempts=4,stamp='20140804000000',retryAfter=9999999999,reason='HTTP 404')
+            before=json.dumps(selected,sort_keys=True)
+            seed_mode(state,mode)
+            self.assertEqual(json.dumps([q for q in state['queue'].values() if q.get('provenance')==provenance],sort_keys=True),before)
+        for mode in ('notice_6729','fan_sites_55','guilds_and_blogs','forums_and_bbs','discover_new_jp_sites','custom'):
+            state=fresh_state();seed_mode(state,mode,'https://test.jp/' if mode=='custom' else None)
+            self.assertFalse(any(q.get('provenance')==provenance for q in state['queue'].values()))
+
+    def test_reviewed_registration_raster_does_not_open_other_urls_or_roles(self):
+        url='https://pandorasaga.com/img/index/regist.gif';provenance='reviewed-static:registration-image'
+        self.assertTrue(excluded(url));self.assertTrue(skip(url))
+        self.assertTrue(queue_add(fresh_state(),url,kind='asset',scope_hint='pandorasaga.com/',provenance=provenance))
+        for kind,scope,source in [('page','pandorasaga.com/',provenance),('asset','other.example.jp/',provenance),
+                                  ('asset',None,provenance),('asset','pandorasaga.com/','internal:fixture'),
+                                  ('asset','pandorasaga.com/','reviewed-static:registration-image-extra')]:
+            self.assertFalse(queue_add(fresh_state(),url,kind=kind,scope_hint=scope,provenance=source))
+        for bad in (url+'?action=login',url+'?x=1',url+'#fragment',url.replace('.gif','.png'),
+                    url.replace('/img/index/','/mypage/'),url.replace('pandorasaga.com','news.pandorasaga.com'),
+                    url.replace('pandorasaga.com','other.example.jp'),url.replace('pandorasaga.com','pandorasaga.com:443'),
+                    'https://pandorasaga.com/login','https://pandorasaga.com/getloginimage'):
+            self.assertFalse(queue_add(fresh_state(),bad,kind='asset',scope_hint='pandorasaga.com/',provenance=provenance),bad)
+        state=fresh_state();state['privateTargets']=[url]
+        self.assertFalse(queue_add(state,url,kind='asset',scope_hint='pandorasaga.com/',provenance=provenance))
+
+    def test_reviewed_registration_raster_availability_is_exact_only(self):
+        stamp='20101128000000';url='https://pandorasaga.com/img/index/regist.gif'
+        def payload(target):return {'archived_snapshots':{'closest':{'available':True,'status':'200','timestamp':stamp,'url':'https://web.archive.org/web/'+stamp+'/'+target}}}
+        self.assertEqual(availability_capture(payload(url),url),stamp)
+        for target in (url+'?action=login',url.replace('https:','http:'),url.replace('pandorasaga.com','other.example.jp'),url.replace('.gif','.png')):
+            self.assertIsNone(availability_capture(payload(target),url))
+        for bad in ('https://pandorasaga.com/login','https://other.example.jp/img/index/regist.gif'):
+            self.assertIsNone(availability_capture(payload(bad),bad))
+
+    def test_reviewed_registration_raster_runs_in_existing_budget_and_cooldown(self):
+        import base64
+        urls={'http://pandorasaga.com/img/index/regist.gif','https://pandorasaga.com/img/index/regist.gif'}
+        provenance='reviewed-static:registration-image'
+        raw=base64.b64decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7')
+        class Fake:
+            requests=0
+            def get(self,url):
+                if self.requests>=2:raise StopImport('request budget reached')
+                self.requests+=1;stamp,u=snapshot_parts(url)
+                if u not in urls:raise AssertionError('unexpected URL')
+                return raw,'image/gif',None,url,'20101128000000',u
+            def index(self,params):self.requests+=1;raise AssertionError('unexpected CDX request')
+        class NoNetwork:
+            requests=0
+            def get(self,url):self.requests+=1;raise AssertionError('unexpected request')
+            def index(self,params):self.requests+=1;raise AssertionError('unexpected CDX request')
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='official_portal',url=None,retain=False,budget=2,index_pages=1,index_limit=10)
+            state=fresh_state();seed_mode(state,args.mode)
+            for q in state['queue'].values():
+                if q.get('provenance')!=provenance:q.update(status='accepted',retained=True)
+            state['verifiedScopes']=['pandorasaga.com/'];state['index']['pandorasaga.com/']={'complete':True}
+            self.assertEqual({q['url'] for q in state['queue'].values() if q['status']=='pending'},urls)
+            for q in state['queue'].values():
+                if q.get('provenance')!=provenance:q['status']='rejected-language'
+            state['verifiedScopes']=[];save(args.state,state)
+            unverified=run(args,NoNetwork());self.assertEqual(unverified['requests'],0);self.assertEqual(unverified['verifiedScopes'],0)
+            for q in state['queue'].values():
+                if q.get('provenance')!=provenance:q['status']='accepted'
+            state['verifiedScopes']=['pandorasaga.com/']
+            record_service_stop(state,StopImport('HTTP 503; stopped safely'),time.time());save(args.state,state)
+            paused=run(args,NoNetwork());self.assertEqual(paused['requests'],0);self.assertTrue(paused['serviceCooldownActive'])
+            state=json.loads(args.state.read_text());state['serviceRetryAfter']=0;save(args.state,state)
+            fetch=Fake();result=run(args,fetch)
+            self.assertEqual(result['requests'],2);self.assertEqual(result['acceptedThisRun'],{'image':2})
+            self.assertEqual({r['url'] for r in result['captures']},urls)
+            resumed=run(args,NoNetwork());self.assertEqual(resumed['requests'],0)
+            # A later custom official-page run does not inherit this exception.
+            state=json.loads(args.state.read_text())
+            args.mode='custom';args.url='http://pandorasaga.com/'
+            queue_add(state,args.url,provenance='custom')
+            for q in state['queue'].values():
+                q.update(status='pending' if q.get('provenance')==provenance else 'accepted',retained=True)
+            save(args.state,state)
+            custom=run(args,NoNetwork());self.assertEqual(custom['requests'],0)
+
+    def test_reviewed_registration_raster_rejects_redirects_and_nonimage_payloads(self):
+        import base64
+        raw=base64.b64decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7')
+        provenance='reviewed-static:registration-image'
+        for body,mime,change in ((raw,'image/gif',lambda u:u+'?action=login'),(raw,'image/gif',lambda u:u.replace('https:','http:') if u.startswith('https:') else u.replace('http:','https:')),
+                                 (b'a{color:red}','text/css',lambda u:u),(b'<svg/>','image/svg+xml',lambda u:u)):
+            class Fake:
+                requests=0
+                def get(self,url):
+                    if self.requests>=2:raise StopImport('request budget reached')
+                    self.requests+=1;_,u=snapshot_parts(url)
+                    return body,mime,None,url,'20101128000000',change(u)
+                def index(self,params):self.requests+=1;raise AssertionError('unexpected CDX request')
+            with tempfile.TemporaryDirectory() as d:
+                root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='official_portal',url=None,retain=False,budget=2,index_pages=1,index_limit=10)
+                state=fresh_state();seed_mode(state,args.mode)
+                for q in state['queue'].values():
+                    if q.get('provenance')!=provenance:q.update(status='accepted',retained=True)
+                state['verifiedScopes']=['pandorasaga.com/'];state['index']['pandorasaga.com/']={'complete':True};save(args.state,state)
+                result=run(args,Fake())
+                self.assertEqual(result['requests'],2)
+                self.assertEqual(result['acceptedThisRun'],{})
+                self.assertFalse(args.package.exists())
+                selected=[q for q in json.loads(args.state.read_text())['queue'].values() if q.get('provenance')==provenance]
+                self.assertEqual(len(selected),2)
+                self.assertTrue(all(q['status']=='retry' and 'reviewed static raster' in q['reason'] for q in selected))
     def test_zoome_tag_boundary_and_discovery(self):
         u='http://www.zoome.jp/combine_tag_combine_list?q_tag=pandorasaga'
         self.assertEqual(safe_scope(u),'www.zoome.jp/')
@@ -260,9 +376,10 @@ class CloudTests(unittest.TestCase):
             return {'url':url,'scope':scope,'status':status,'attempts':attempts,'kind':'asset','priority':8}
         state['queue']={'b':q(official,'pandorasaga.com/'),'a':q(other,'pandorasaga.com/'),'foreign':q(official,'example.jp/'),'done':q(official,'pandorasaga.com/','accepted')}
         rows=[{'url':official,'referenceCount':29},{'url':'https://pandorasaga.com/img/absent.css','referenceCount':20}]
-        self.assertEqual(visual_reference_priorities(state,rows),2)
+        self.assertEqual(visual_reference_priorities(state,rows),1)
         self.assertEqual(set(state['queue']),{'a','b','foreign','done'})
         self.assertEqual(state['queue']['done']['status'],'accepted')
+        self.assertNotIn('visualReferenceCount',state['queue']['done'])
         self.assertNotIn('visualReferenceCount',state['queue']['foreign'])
         self.assertEqual(choose_capture(list(state['queue'].items())[:2],0)[0],'b')
         state['queue']['b']['attempts']=1
@@ -270,6 +387,22 @@ class CloudTests(unittest.TestCase):
         self.assertEqual(visual_reference_priorities(state,[]),0)
         self.assertNotIn('visualReferenceCount',state['queue']['b'])
         with self.assertRaises(ValueError):visual_reference_priorities(state,[{'url':'https://example.jp/img/main.css','referenceCount':29}])
+    def test_visual_selector_weight_keeps_nonmatches_in_normal_queue(self):
+        state=fresh_state();u='https://pandorasaga.com/img/race.jpg'
+        q={'url':u,'scope':'pandorasaga.com/','kind':'asset','status':'retry','attempts':2,'retryAfter':987,'priority':12}
+        state['queue']={'target':q.copy()}
+        for n in (0,1,4):
+            self.assertEqual(visual_reference_priorities(state,[{'url':u,'referenceCount':108,'priorityReferenceCount':n}]),0)
+            self.assertEqual(state['queue']['target'],q)
+            self.assertFalse(high_value_replay(state['queue']['target']))
+        self.assertEqual(visual_reference_priorities(state,[{'url':u,'referenceCount':108,'priorityReferenceCount':5}]),1)
+        self.assertEqual(state['queue']['target']['visualReferenceCount'],5)
+        self.assertEqual(capture_order(('target',state['queue']['target']))[0],19)
+        state['privateTargets']=[u]
+        self.assertEqual(visual_reference_priorities(state,[{'url':u,'referenceCount':108,'priorityReferenceCount':100}]),0)
+        self.assertEqual(state['queue']['target'],q)
+        for bad in (-1,109,True,'5'):
+            with self.assertRaises(ValueError):visual_reference_priorities(state,[{'url':u,'referenceCount':108,'priorityReferenceCount':bad}])
     def test_fan_visual_priority_exact_scope_and_retry(self):
         state=fresh_state()
         u='https://static.example.jp/style.css'
@@ -484,7 +617,7 @@ class CloudTests(unittest.TestCase):
             self.assertEqual(second['statusCounts'],first['statusCounts'])
             self.assertTrue(second['serviceCooldownActive'])
             self.assertFalse(args.package.exists())
-    def test_priority_replay_before_index_respects_stop_and_budget(self):
+    def test_priority_v2_replay_before_index_respects_stop_and_budget(self):
         self.assertEqual(priority_replay_limit(45,12),9)
         self.assertEqual(priority_replay_limit(5,4),0)
         self.assertEqual(priority_replay_limit(150,0),9)
@@ -504,6 +637,7 @@ class CloudTests(unittest.TestCase):
             for q in state['queue'].values():q.update(status='accepted',retained=True)
             state['verifiedScopes']=['pandorasaga.com/']
             doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
+            self.assertEqual(doc['version'],2)
             u=doc['rows'][0]['url']
             self.assertTrue(queue_add(state,u,'20101128','asset','pandorasaga.com/','internal:fixture',8))
             save(args.state,state)
@@ -511,6 +645,8 @@ class CloudTests(unittest.TestCase):
             self.assertEqual(fetch.seen,[u]);self.assertEqual(summary['requests'],1)
             self.assertEqual(summary['priorityReplayBeforeIndex'],1)
             self.assertTrue(summary['serviceCooldownActive'])
+            saved=json.loads(args.state.read_text(encoding='utf-8'))
+            self.assertEqual(next(q['visualReferenceCount'] for q in saved['queue'].values() if q['url']==u),doc['rows'][0]['priorityReferenceCount'])
             second=run(args,fetch)
             self.assertEqual(fetch.seen,[u]);self.assertEqual(second['priorityReplayBeforeIndex'],0)
     def test_cloud_end_to_end_and_resume(self):

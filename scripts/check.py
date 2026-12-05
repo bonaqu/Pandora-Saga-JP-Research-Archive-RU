@@ -347,6 +347,19 @@ if 'browserAudit' in review:
     if browser['status']=='offline-browser-preflight-only':assert browser['renderedPages']==0
     if browser['status']=='offline-browser-blocked':assert browser['reason']=='ERR_BLOCKED_BY_ADMINISTRATOR'
     assert browser['note']
+def check_viewer_audit(audit,archive_sha,pages):
+    assert set(audit)=={'version','status','reviewSha256','viewerScriptSha256','chromium','viewport','renderedPages','totals','limitations'}
+    assert audit['version']==1 and audit['status']=='offline-private-reader-render-only'
+    assert audit['reviewSha256']==archive_sha and audit['renderedPages']==pages
+    assert audit['viewerScriptSha256']==hashlib.sha256((root/'private-review.js').read_bytes()).hexdigest()
+    assert audit['chromium'] and audit['limitations']
+    assert set(audit['viewport'])=={'width','height'} and all(type(n) is int and n>0 for n in audit['viewport'].values())
+    totals=audit['totals']
+    assert set(totals)=={'externalRequests','missingLocalRequests','pageErrors','failedImages','failedRetainedStylesheets','pagesWithHorizontalOverflow','officialContentJumpPages','fc2BannerClosePages'}
+    assert all(type(n) is int and n>=0 for n in totals.values())
+    assert all(totals[k]==0 for k in ('externalRequests','missingLocalRequests','pageErrors','failedImages','failedRetainedStylesheets'))
+    assert all(totals[k]<=pages for k in ('pagesWithHorizontalOverflow','officialContentJumpPages','fc2BannerClosePages'))
+if 'viewerAudit' in review:check_viewer_audit(review['viewerAudit'],review['navigation']['archiveSha256'],assembly['formats']['html'])
 if 'workload' in review:
     w=review['workload']
     assert w['sourceNodes']==review['nodes']+w['untranslatedNodes']
@@ -397,7 +410,16 @@ if 'localStaticPilot' in assembly:
     assert pilot['placeholderBefore']-pilot['placeholderAfter']==pilot['officialPlaceholderBefore']-pilot['officialPlaceholderAfter']
     assert pilot['stylesheetAfter']>=pilot['stylesheetBefore'] and pilot['missingLocalTargets']==0
     assert pilot['supplementRuns']>=2 and pilot['assemblyRuns']>=2 and pilot['reviewRuns']>=2
-    assert pilot['browserPreflightPages']==pilot['html'] and pilot['browserRenderedPages']==0
+    assert pilot['browserPreflightPages']==pilot['html']
+    assert type(pilot['browserRenderedPages']) is int and 0<=pilot['browserRenderedPages']<=pilot['html']
+    if pilot['browserRenderedPages']:
+        browser=pilot['browserAudit']
+        assert browser['version']==1 and browser['status']=='offline-browser-render-only'
+        assert browser['reviewSha256']==pilot['reviewSha256']
+        assert browser['expectedPages']==browser['renderedPages']==pilot['browserRenderedPages']==pilot['html']
+        assert browser['inventoryAssetFiles']>=pilot['decodedAssets'] and browser['chromium']
+        assert browser['note']
+    if 'viewerAudit' in pilot:check_viewer_audit(pilot['viewerAudit'],pilot['reviewSha256'],pilot['html'])
     if pilot['baseReviewSha256']==review['navigation']['archiveSha256']:
         assert pilot['baseAssemblySha256']==assembly['privateArchiveSha256']
         assert pilot['cloudSourcePackages']==len(assembly['sourceRunIds'])
@@ -473,6 +495,12 @@ assert priority['officialHtmlChecked']==visual['officialHtmlChecked']
 assert len(priority['rows'])==visual['eligiblePriorityUrls']==len({r['url'] for r in priority['rows']})
 assert sum(r['cssDependentPages']>0 for r in priority['rows'])==visual['priorityUrlsThroughCss']
 assert all(5<=r['referenceCount']<=visual['officialHtmlChecked'] and max(r['directPages'],r['cssDependentPages'])<=r['referenceCount']<=r['directPages']+r['cssDependentPages'] for r in priority['rows'])
+assert priority['version'] in (1,2)
+if priority['version']==2:
+    assert all(0<=r['selectorMatchedPages']<=r['cssDependentPages'] and 0<=r['cssUncertainPages']<=r['cssDependentPages'] and
+               max(r['directPages'],r['selectorMatchedPages'],r['cssUncertainPages'])<=r['priorityReferenceCount']<=min(r['referenceCount'],r['directPages']+r['selectorMatchedPages']+r['cssUncertainPages']) for r in priority['rows'])
+    assert visual['extraPriorityUrls']==sum(r['priorityReferenceCount']>=5 for r in priority['rows'])
+    assert visual['reducedDependencyWeights']==sum(r['priorityReferenceCount']<r['referenceCount'] for r in priority['rows'])
 nav_priority=json.loads((Path(__file__).resolve().parents[1]/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
 assert nav_priority['version']==1 and nav_priority['sourceRunId'] in assembly['sourceRunIds']
 assert len(nav_priority['assemblySha256'])==64

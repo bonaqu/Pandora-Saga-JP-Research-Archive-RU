@@ -1,7 +1,8 @@
 """Assemble previously authenticated private Wayback source ZIPs offline.
 
 The order of arguments is explicit snapshot preference. No original ZIP is
-changed; only same-scope records are joined, and alternate captures are listed.
+changed; same-scope records are joined, and alternate captures are listed.
+Bounded links can reuse exact, unambiguous resources already in the assembly.
 The generated package is private review material, never a Pages input.
 """
 import argparse
@@ -13,6 +14,7 @@ import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit, unquote
 from zipfile import ZipFile, ZIP_DEFLATED
 from import_common import classify, digest, key, original, excluded_source, excluded_source_host, parse, canonical_zip
 from cloud_wayback import known_private, unrelated_game_asset, relevant, MIXED_BLOG_SCOPES, ZOOME_HOSTS
@@ -57,7 +59,7 @@ def fc2_blog_scope(scope):
     return re.fullmatch(r'[a-zA-Z0-9-]+\.blog[0-9]*\.fc2\.com/',scope) is not None
 
 def shared_static_assets(groups):
-    """Reuse reviewed FC2 assets and a narrowly bound legacy Wiki layout.
+    """Reuse reviewed platform assets and unambiguous exact-document assets.
 
     Never resolve HTML, scripts, scheme variants, redirects or ambiguous bytes.
     Paths are relative to the recipient scope's canonical clean directory.
@@ -103,6 +105,44 @@ def shared_static_assets(groups):
                 dest=posixpath.relpath((owner/'clean'/rec['clean']).as_posix(),(folder/'clean').as_posix())
                 by_folder.setdefault(folder,{})[url]=dest
                 provenance[(legacy_scope,url)]={'sourceScope':source_scope,'url':url,'sha256':rec['sha256'],'timestamp':rec['timestamp'],'path':dest}
+
+    # Older captures can put one document in a directory scope, while later
+    # captures put its resources in that exact document's scope. Link those
+    # records without moving the HTML or changing its stable path/ID. Account
+    # and directory scopes remain subject to the reviewed rules above.
+    owners=defaultdict(list);actual_owners=defaultdict(list)
+    for scope,(_,records) in groups.items():
+        for url,rec in records.items():
+            owners[url].append(scope)
+            if rec.get('actual'):actual_owners[rec['actual']].append((scope,url))
+    for scope,(folder,records) in groups.items():
+        pages={u:r for u,r in records.items() if r.get('format')=='html'}
+        if len(pages)!=1 or not scope.endswith('/'):continue
+        page_url,page=next(iter(pages.items()))
+        page_parts=urlsplit(page_url);directory=urlsplit('https://'+scope)
+        page_path=unquote(page_parts.path);directory_path=unquote(directory.path)
+        source_scope=page_parts.netloc+page_parts.path
+        if (page_parts.scheme not in ('http','https') or page_parts.query or page_parts.fragment or
+            page_parts.path.endswith('/') or directory.query or directory.fragment or
+            page_parts.hostname!=directory.hostname or not page_parts.path.startswith(directory.path) or
+            page_path!=posixpath.normpath(page_path) or
+            posixpath.normpath(directory_path)!=(directory_path.rstrip('/') or '/') or
+            not page_path.startswith(directory_path) or
+            source_scope not in groups or source_scope==scope or owners[page_url]!=[scope] or
+            actual_owners[page_url]!=[(scope,page_url)] or
+            page.get('actual')!=page_url or page.get('status')!='downloaded' or
+            not page.get('clean') or page.get('parseError')):continue
+        owner,source_records=groups[source_scope]
+        if any(r.get('format')=='html' for r in source_records.values()):continue
+        for url,rec in source_records.items():
+            # assemble() already verified raw SHA/size and actual payload type.
+            # A second owner is ambiguous even when its bytes happen to match.
+            if (url in records or owners[url]!=[source_scope] or actual_owners[url]!=[(source_scope,url)] or rec.get('actual')!=url or
+                rec.get('format') not in ('css','image','font') or rec.get('status')!='downloaded' or
+                not rec.get('clean') or rec.get('parseError')):continue
+            dest=posixpath.relpath((owner/'clean'/rec['clean']).as_posix(),(folder/'clean').as_posix())
+            by_folder.setdefault(folder,{})[url]=dest
+            provenance[(scope,url)]={'sourceScope':source_scope,'url':url,'sha256':rec['sha256'],'timestamp':rec['timestamp'],'path':dest,'binding':'exact-document-scope'}
     return by_folder,provenance
 
 def shared_html_pages(groups):

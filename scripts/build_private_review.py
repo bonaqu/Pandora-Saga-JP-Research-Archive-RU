@@ -22,7 +22,7 @@ from assemble_wayback import member, file_hash, MAX_RECORD, MAX_TOTAL
 from dom_translation import packet, apply, rebase_packet
 from restore_editorial import restore
 from seal_wayback import PIN, fingerprint
-from import_common import key, css_refs, canonical_zip
+from import_common import key, css_refs, canonical_zip, raster_data_uri
 
 ID = re.compile(r'[0-9a-f]{24}')
 FOLDER = re.compile(r'editorial/batch-(\d+)(?:-[a-z0-9-]+)?')
@@ -128,10 +128,13 @@ def choose(packets, source, raw_hash, double_cr=False):
 
 def visual_refs(data,path,is_css=False):
     """Report retained resource references, not browser rendering fidelity."""
-    refs=[];stats={'imageElements':0,'placeholderImages':0,'stylesheetLinks':0,'emptyCssReferences':0}
+    refs=[];stats={'imageElements':0,'placeholderImages':0,'stylesheetLinks':0,'emptyCssReferences':0,'inlineRasterReferences':0}
     def add(value,css=False):
         if not value:
             if css:stats['emptyCssReferences']+=1
+            return
+        if css and raster_data_uri(value):
+            stats['inlineRasterReferences']+=1
             return
         ref=urlsplit(value)
         if ref.scheme or ref.netloc or ref.path.startswith('/'):
@@ -316,7 +319,7 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                 for n in z.namelist():
                     if re.search(r'/translation-packets/[0-9a-f]{24}\.json$',n):
                         packets[Path(n).stem].append((json.loads(member(z,n,MAX_RECORD)),None,'legacy'))
-        rows=[];total=0;links=[];asset_refs=[];asset_paths=set();css_empty=0;fragment_data={}
+        rows=[];total=0;links=[];asset_refs=[];asset_paths=set();css_empty=0;css_inline=0;fragment_data={}
         with ZipFile(assembly) as z,ZipFile(stage/'review.zip','w',ZIP_DEFLATED) as out:
             ar=json.loads(member(z,'raw_import/assembly-report.json',MAX_RECORD))
             for inp in ar['inputs']:
@@ -363,7 +366,7 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                     else:
                         asset_paths.add(prefix+p)
                         if p.endswith('.css'):
-                            refs,visual=visual_refs(data,prefix+p,True);asset_refs.extend(refs);css_empty+=visual['emptyCssReferences']
+                            refs,visual=visual_refs(data,prefix+p,True);asset_refs.extend(refs);css_empty+=visual['emptyCssReferences'];css_inline+=visual['inlineRasterReferences']
                     total+=len(data)
                     if total>MAX_TOTAL:raise ValueError('Review size limit')
                     out.writestr(prefix+p,data)
@@ -376,8 +379,8 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
             if missing:raise ValueError('Local review HTML targets missing: '+str(missing))
             missing_assets=sum(x not in asset_paths for x in asset_refs)
             if missing_assets:raise ValueError('Local review asset targets missing: '+str(missing_assets))
-            visuals={k:sum(r['visual'][k] for r in rows) for k in ('imageElements','placeholderImages','stylesheetLinks','emptyCssReferences')}
-            visuals.update(localAssetReferences=len(asset_refs),missingLocalAssetTargets=missing_assets,pagesWithPlaceholders=sum(r['visual']['placeholderImages']>0 for r in rows),emptyCssReferences=visuals['emptyCssReferences']+css_empty)
+            visuals={k:sum(r['visual'][k] for r in rows) for k in ('imageElements','placeholderImages','stylesheetLinks','emptyCssReferences','inlineRasterReferences')}
+            visuals.update(localAssetReferences=len(asset_refs),missingLocalAssetTargets=missing_assets,pagesWithPlaceholders=sum(r['visual']['placeholderImages']>0 for r in rows),emptyCssReferences=visuals['emptyCssReferences']+css_empty,inlineRasterReferences=visuals['inlineRasterReferences']+css_inline)
             report={'version':1,'visual':visuals,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
             fragments,missing_fragments=audit_fragments(fragment_data)
             report['navigation'].update(fragments)

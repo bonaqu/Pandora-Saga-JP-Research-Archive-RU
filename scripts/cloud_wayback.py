@@ -14,6 +14,15 @@ KANA=re.compile(r'[\u3041-\u3096\u30a1-\u30fa]')
 LINKS=re.compile(r'相互リンク|リンク集|友達|フレンド|クラン|ギルド|掲示板|リンク|バナー|\bリンク\b|\blinks?\b|\bbbs\b',re.I)
 PRIVATE_LINK=re.compile(r'メンバー(?:専用)?掲示板|メンバー専用|メンバーのみ|ギルド(?:専用|メンバー専用)掲示板|クラン(?:専用|メンバー専用)掲示板|会員専用|パスワード(?:制|保護)|members?[- ]only',re.I)
 PRIVATE_HOSTS={'iktusn0124.bbs.fc2.com'}
+# These two literal raster URLs occur in retained official HTML. Their names
+# accidentally match the generic action filter; no capture is asserted here.
+REVIEWED_STATIC_RASTERS=frozenset({'http://pandorasaga.com/img/index/regist.gif',
+                                 'https://pandorasaga.com/img/index/regist.gif'})
+REVIEWED_STATIC_PROVENANCE='reviewed-static:registration-image'
+REVIEWED_STATIC_MODES=frozenset({'official_portal','bootstrap','all_jp_sources'})
+def reviewed_static_raster(url,kind,scope,provenance):
+    return (url in REVIEWED_STATIC_RASTERS and kind=='asset' and scope=='pandorasaga.com/' and
+            provenance==REVIEWED_STATIC_PROVENANCE)
 def known_private(url):
     u=urlsplit(url)
     return (u.hostname in PRIVATE_HOSTS or u.hostname=='ash.jp' and bool(re.match(r'^/~tukuyomi/cgi-bin/gate(?:/|$)',u.path))
@@ -305,7 +314,8 @@ def availability_capture(payload,requested):
     if not stamp or not url or stamp!=closest.get('timestamp') or not '2007'<=stamp[:4]<=LAST_YEAR:return None
     a,b=urlsplit(requested),urlsplit(url)
     # A scheme upgrade is allowed, but never silently substitute a different page.
-    if (a.hostname,a.path.rstrip('/'),a.query)!=(b.hostname,b.path.rstrip('/'),b.query) or skip(url):return None
+    reviewed=requested in REVIEWED_STATIC_RASTERS and url==requested
+    if (a.hostname,a.path.rstrip('/'),a.query)!=(b.hostname,b.path.rstrip('/'),b.query) or (skip(url) and not reviewed):return None
     return stamp
 
 class NoAvailabilityRedirect(urllib.request.HTTPRedirectHandler):
@@ -354,7 +364,10 @@ class CloudFetcher(Fetcher):
             raise
 def queue_add(state,url,stamp='20101128',kind='page',scope_hint=None,provenance='registry',priority=20):
     ts,u=snapshot_parts(url)
-    if not u or skip(u) or u in state.get('privateTargets',[]) or unrelated_game_asset(u):return False
+    # Match the literal input too: do not normalize ports/fragments or a replay
+    # URL into an exception to the action filter.
+    reviewed=reviewed_static_raster(url,kind,scope_hint,provenance)
+    if not u or (skip(u) and not reviewed) or u in state.get('privateTargets',[]) or known_private(u) or unrelated_game_asset(u):return False
     sc=scope_hint or safe_scope(u)
     if not sc or excluded_source_host(sc.split('/',1)[0]):return False
     external=not within(u,sc,kind)
@@ -441,15 +454,17 @@ def visual_reference_priorities(state, rows):
     """Update existing official visual entries only; never add or revive URLs."""
     weights={}
     for row in rows:
-        u=row['url'];n=row['referenceCount']
+        u=row['url'];n=row['referenceCount'];effective=row.get('priorityReferenceCount',n)
         if (urlsplit(u).hostname!='pandorasaga.com' or original(u)!=u or
-            visual_asset_lane({'url':u}) not in ('layout','image') or type(n) is not int or n<1 or u in weights):
+            visual_asset_lane({'url':u}) not in ('layout','image') or type(n) is not int or n<1 or
+            type(effective) is not int or not 0<=effective<=n or u in weights):
             raise ValueError('invalid visual priority record')
-        weights[u]=n
-    matched=0
+        weights[u]=effective
+    matched=0;private=set(state.get('privateTargets',[]))
     for q in state['queue'].values():
         q.pop('visualReferenceCount',None)
-        if q['kind']=='asset' and q['scope']=='pandorasaga.com/' and q['url'] in weights:
+        if (q['kind']=='asset' and q['scope']=='pandorasaga.com/' and
+            q['status'] in ('pending','retry') and q['url'] not in private and weights.get(q['url'],0)>=5):
             q['visualReferenceCount']=weights[q['url']]
             matched+=1
     return matched
@@ -612,6 +627,10 @@ def seed_mode(state,mode,custom=None):
         for rid,row in rows.items():
             h=urlsplit(row['url']).hostname or ''
             if h=='pandorasaga.com' or h.endswith('.pandorasaga.com'):add(rid,10)
+        # Ordinary asset targets: existing entries/retries, verified-JP scope,
+        # capture limits, service cooldown and request budget remain in force.
+        for url in sorted(REVIEWED_STATIC_RASTERS):
+            queue_add(state,url,'20101128','asset','pandorasaga.com/',REVIEWED_STATIC_PROVENANCE,8)
     if mode in ('fan_sites_55','all_jp_sources'):
         for x in fans:add(x['id'],5)
     for rid,row in rows.items():
@@ -721,7 +740,8 @@ def run(args,fetch):
     if args.mode=='notice_6729':selected_urls={q['url'] for q in selection['queue'].values()}
     else:selected_urls=None
     def eligible(q):
-        if skip(q['url']) or q['url'] in state.get('privateTargets',[]) or excluded_source_host(q['scope'].split('/',1)[0]):return False
+        reviewed=args.mode in REVIEWED_STATIC_MODES and reviewed_static_raster(q['url'],q['kind'],q['scope'],q.get('provenance'))
+        if (skip(q['url']) and not reviewed) or q['url'] in state.get('privateTargets',[]) or known_private(q['url']) or excluded_source_host(q['scope'].split('/',1)[0]):return False
         if args.mode in ('all_jp_sources','bootstrap','discover_new_jp_sites'):return True
         if selected_urls is not None:return q['url'] in selected_urls or q['kind']=='asset' and q['scope'] in selected_scopes
         return q['scope'] in selected_scopes
@@ -743,6 +763,8 @@ def run(args,fetch):
         elif not within(actual,q['scope'],q['kind']):raise ValueError('redirect outside intended site')
         fmt,ext=classify(raw,mime,actual,q['kind'])
         if not ext:raise ValueError(fmt)
+        if reviewed_static_raster(q['url'],q['kind'],q['scope'],q.get('provenance')) and (actual!=q['url'] or fmt!='image'):
+            raise ValueError('reviewed static raster changed URL or payload type')
         if fmt=='html':
             soup,_=parse(raw,charset)
             ok,reason=language(soup)
@@ -816,7 +838,7 @@ def run(args,fetch):
         return processed
     def apply_priorities():
         priority_doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
-        if priority_doc.get('version')!=1:raise ValueError('unsupported visual priority version')
+        if priority_doc.get('version') not in (1,2):raise ValueError('unsupported visual priority version')
         fan_doc=json.loads((ROOT/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
         if fan_doc.get('version')!=1:raise ValueError('unsupported fan visual priority version')
         nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))

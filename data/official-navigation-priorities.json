@@ -1,33 +1,41 @@
 {
   "version": 1,
-  "sourceRunId": "47556847469",
-  "assemblySha256": "b727f17aec88d2060a54132ab12aa05f0bf513bb6213151c646328210abbe9ec",
+  "sourceRunId": "47567123999",
+  "assemblySha256": "f0b8667ef00ed871882c43f2b2e753cd857c8a22703e4facef5b68bae4dcca77",
   "method": "Distinct official HTML pages with an exact unresolved official page URL. Eligible pending/retry page targets only, minimum five pages; excludes private targets.",
-  "officialHtmlChecked": 109,
+  "officialHtmlChecked": 116,
   "rows": [
     {
       "url": "https://pandorasaga.com/index.action",
-      "referenceCount": 72
+      "referenceCount": 76
     },
     {
       "url": "http://pandorasaga.com/index.action",
-      "referenceCount": 36
+      "referenceCount": 39
     },
     {
       "url": "http://pandorasaga.com/support/support5_2.html",
-      "referenceCount": 36
+      "referenceCount": 39
     },
     {
       "url": "http://pandorasaga.com/support/support6_1.html",
-      "referenceCount": 36
+      "referenceCount": 39
     },
     {
       "url": "http://pandorasaga.com/beginner/beg_guide01.html",
-      "referenceCount": 35
+      "referenceCount": 38
     },
     {
       "url": "http://pandorasaga.com/community/community3_3a_001.html",
       "referenceCount": 12
+    },
+    {
+      "url": "http://pandorasaga.com/buy_point.action",
+      "referenceCount": 8
+    },
+    {
+      "url": "http://pandorasaga.com/shop/shop2_1.html",
+      "referenceCount": 8
     },
     {
       "url": "https://pandorasaga.com/beginner/beginner5_2.html",
@@ -46,15 +54,11 @@
       "referenceCount": 6
     },
     {
-      "url": "http://pandorasaga.com/buy_point.action",
+      "url": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=UPGMAKE",
       "referenceCount": 5
     },
     {
-      "url": "http://pandorasaga.com/shop/shop2_1.html",
-      "referenceCount": 5
-    },
-    {
-      "url": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=SUPPLY",
+      "url": "https://pandorasaga.com/gamedata/gamedata8_6.html",
       "referenceCount": 5
     }
   ]

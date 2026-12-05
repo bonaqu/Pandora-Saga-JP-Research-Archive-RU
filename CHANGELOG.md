@@ -1,3 +1,14 @@
+## r43 — 200 Russian pages, recovered resources and verified historical browsing
+
+- Combine three authenticated source batches into 200 complete Russian HTML editions and 29,046 translated nodes. Preserve all 190 previous pages, 28,299 prior nodes and all previous selected captures.
+- Add 13 original asset records (10 new distinct payload hashes), bringing the extended review to 166 images, 35 CSS and seven fonts. Restore 17 image elements on old pages and stylesheet bindings for Goo, GAME Watch and Kakuyomu; preserve six original inline PNG references without counting them as captures.
+- Add fit-to-width, verified official-content jumps, local FC2 banner dismissal and a visible readable-mode shortcut for missing styles. Exclude hidden text from in-page find and keep terminal download errors visible after late parallel progress, with successful retry coverage.
+- Render every page in both final 200-page ZIPs through isolated Chromium and the actual reader. Bind safe aggregate reports to ZIP and viewer hashes; retain missing-resource counts and distinguish rendering from historical visual fidelity.
+- Verify 2,128 local HTML links, 65 cross-site links and no missing local HTML targets. Repeat both assemblies and reviews byte-for-byte; verify the new 31-part encrypted release with the existing key.
+- Refine official visual priority with conservative class/id selector evidence, unknown fallbacks for structural/dynamic/quirks syntax, and unchanged queue/rate limits. Update all four priority registries from the final source checkpoint.
+- Queue two exact official registration-button GIF URLs previously rejected by the action-name filter. Keep ordinary page/action filters, precise scope/provenance checks, image-only capture validation and existing request limits; these are future targets, not restored images in r43.
+- Retain three new authenticated editorial bundles at raw commit `967e71b175c51fcc718254a85bd50cdea7c04bc0`; verify all 76 bundles against the actual remote Git export.
+
 ## 2026-12-05 — prioritize missing internal fan-site pages
 
 - Rank exact missing internal page targets from distinct saved pages of the same fan-site scope; r42 identifies 167 targets across 81 non-official HTML.

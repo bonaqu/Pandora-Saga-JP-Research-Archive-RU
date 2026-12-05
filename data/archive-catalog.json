@@ -1,7 +1,7 @@
 {
   "version": 2,
   "status": "local-archive-catalog-only",
-  "reviewSha256": "9385e9f680f367770d86281b94bb19e85303b98e3ba19e5e633eb9bd883f2015",
+  "reviewSha256": "baa21a1c73f2429efedd0ae37dced4eec6f561f41a050ec99d1e341adf8196da",
   "pages": [
     {
       "id": "0c7c2937f38b3ae11a9652c1",
@@ -140,7 +140,7 @@
       "capture": "20091001051700",
       "status": "translated",
       "limited": false,
-      "placeholders": 22,
+      "placeholders": 21,
       "officialRoute": ""
     },
     {
@@ -150,7 +150,7 @@
       "capture": "20251113112540",
       "status": "translated",
       "limited": false,
-      "placeholders": 8,
+      "placeholders": 7,
       "officialRoute": ""
     },
     {
@@ -160,7 +160,7 @@
       "capture": "20251113141550",
       "status": "translated",
       "limited": false,
-      "placeholders": 5,
+      "placeholders": 4,
       "officialRoute": ""
     },
     {
@@ -170,7 +170,7 @@
       "capture": "20251124053117",
       "status": "translated",
       "limited": false,
-      "placeholders": 7,
+      "placeholders": 5,
       "officialRoute": ""
     },
     {
@@ -258,6 +258,16 @@
       "title": "Записки Фэйрена — Учитель сказал",
       "scope": "feireng.blog.fc2.com/",
       "capture": "20190721050812",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 5,
+      "officialRoute": ""
+    },
+    {
+      "id": "a628ab7b7985ab5675d0a7a4",
+      "title": "Записки Фэйрена — Синдром восьмиклассника взорвался",
+      "scope": "feireng.blog.fc2.com/",
+      "capture": "20190825141441",
       "status": "translated",
       "limited": false,
       "placeholders": 5,
@@ -541,6 +551,26 @@
       "status": "translated",
       "limited": false,
       "placeholders": 19,
+      "officialRoute": ""
+    },
+    {
+      "id": "38ec1c45d8459ae75f560b25",
+      "title": "Похоже, будто спит, правда? : Неофициальный блог Pandora Saga",
+      "scope": "pandorasaga.blog.jp/",
+      "capture": "20190218212006",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 18,
+      "officialRoute": ""
+    },
+    {
+      "id": "f1dbefa9aa579c55f1fb108a",
+      "title": "Декабрь 2014 : Неофициальный блог Pandora Saga",
+      "scope": "pandorasaga.blog.jp/",
+      "capture": "20190213111233",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 1,
       "officialRoute": ""
     },
     {
@@ -1070,7 +1100,7 @@
       "capture": "20101127224024",
       "status": "translated",
       "limited": false,
-      "placeholders": 5,
+      "placeholders": 4,
       "officialRoute": "https://pandorasaga.com/gamedata/gamedata3_1.html"
     },
     {
@@ -1400,7 +1430,7 @@
       "capture": "20101128002309",
       "status": "translated",
       "limited": false,
-      "placeholders": 49,
+      "placeholders": 48,
       "officialRoute": "https://pandorasaga.com/gamedata/gamedata3_4.html"
     },
     {
@@ -1420,7 +1450,7 @@
       "capture": "20101127221908",
       "status": "translated",
       "limited": false,
-      "placeholders": 55,
+      "placeholders": 54,
       "officialRoute": "https://pandorasaga.com/gamedata/gamedata3_3.html"
     },
     {
@@ -1540,7 +1570,7 @@
       "capture": "20101127185955",
       "status": "translated",
       "limited": false,
-      "placeholders": 7,
+      "placeholders": 6,
       "officialRoute": "https://pandorasaga.com/shop/shop2_1.html"
     },
     {
@@ -1550,7 +1580,7 @@
       "capture": "20101127192121",
       "status": "translated",
       "limited": false,
-      "placeholders": 8,
+      "placeholders": 7,
       "officialRoute": ""
     },
     {
@@ -1560,7 +1590,7 @@
       "capture": "20110602160546",
       "status": "translated",
       "limited": false,
-      "placeholders": 18,
+      "placeholders": 17,
       "officialRoute": ""
     },
     {
@@ -1590,7 +1620,7 @@
       "capture": "20101127232334",
       "status": "translated",
       "limited": false,
-      "placeholders": 57,
+      "placeholders": 56,
       "officialRoute": "https://pandorasaga.com/gamedata/gamedata3_5.html"
     },
     {
@@ -1600,7 +1630,7 @@
       "capture": "20101127191712",
       "status": "translated",
       "limited": false,
-      "placeholders": 31,
+      "placeholders": 30,
       "officialRoute": ""
     },
     {
@@ -1610,7 +1640,7 @@
       "capture": "20110602160708",
       "status": "translated",
       "limited": false,
-      "placeholders": 3,
+      "placeholders": 2,
       "officialRoute": ""
     },
     {
@@ -1620,7 +1650,7 @@
       "capture": "20110602160724",
       "status": "translated",
       "limited": false,
-      "placeholders": 3,
+      "placeholders": 2,
       "officialRoute": ""
     },
     {
@@ -1630,8 +1660,78 @@
       "capture": "20101128010931",
       "status": "translated",
       "limited": false,
-      "placeholders": 29,
+      "placeholders": 27,
       "officialRoute": "https://pandorasaga.com/gamedata/gamedata3_6.html"
+    },
+    {
+      "id": "444efeca130d00aeba1637e2",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101127192231",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 22,
+      "officialRoute": ""
+    },
+    {
+      "id": "bf33c3c6e3432ee23ffe50c6",
+      "title": "Официальный сайт популярной онлайн-игры Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20110602160839",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 2,
+      "officialRoute": ""
+    },
+    {
+      "id": "02f5cf680c867fdc69da007f",
+      "title": "Официальный сайт популярной онлайн-игры Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20110602160858",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 2,
+      "officialRoute": ""
+    },
+    {
+      "id": "4c1886b514c2ff72c5377462",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20100106134347",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 2,
+      "officialRoute": ""
+    },
+    {
+      "id": "6d4c7b36eafc74ac712c1d51",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101128004117",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 4,
+      "officialRoute": "https://pandorasaga.com/gamedata/gamedata8_4.html"
+    },
+    {
+      "id": "d5bbb1c9ca15e401476db7cd",
+      "title": "Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20101127221435",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 5,
+      "officialRoute": "https://pandorasaga.com/shop/shop1_3.html"
+    },
+    {
+      "id": "417514d62cc1f7e49f9ff173",
+      "title": "Официальный сайт популярной онлайн-игры Pandora Saga",
+      "scope": "pandorasaga.com/",
+      "capture": "20110602180657",
+      "status": "translated",
+      "limited": false,
+      "placeholders": 3,
+      "officialRoute": "https://pandorasaga.com/top/information_detail.action?id=341"
     },
     {
       "id": "2f13f8aaa4ff81fe7407a4bf",

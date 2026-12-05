@@ -1,5 +1,5 @@
 """Shared URL, encoding and path handling for private local archive imports."""
-import hashlib, re
+import base64, binascii, hashlib, re
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, urljoin, urldefrag, quote
 from bs4 import BeautifulSoup, UnicodeDammit
@@ -20,6 +20,27 @@ ARCHIVE_SCRIPT = re.compile(r'(?:wombat|bundle-playback|analytics|athena|ruffle|
 BLOCK = re.compile(r'(?:^|[/_.?&=-])(?:login|logout|register|regist|payment|purchase|delete|passwd|password|serial_input|update|inquiry|contact|captcha|download)(?:$|[/_.?&=-])', re.I)
 IMAGE_SUFFIXES = {'.png','.jpg','.jpeg','.gif','.ico','.webp','.avif'}
 ASSET_SUFFIXES = IMAGE_SUFFIXES | {'.css','.js','.woff','.woff2','.ttf','.svg'}
+MAX_INLINE_RASTER = 1024 * 1024
+RASTER_DATA = re.compile(r'data:image/(png|jpeg|gif|webp);base64,([A-Za-z0-9+/]+={0,2})')
+def raster_data_uri(value):
+    """Return the type and bytes of a bounded, canonical raster data URI.
+
+    Signatures and declared types must agree. This is not a full image decode;
+    the private asset audit decodes retained inline images with Pillow too.
+    SVG, HTML, other MIME parameters and noncanonical base64 are not accepted.
+    """
+    if not isinstance(value,str) or len(value)>40+4*((MAX_INLINE_RASTER+2)//3):return None
+    match=RASTER_DATA.fullmatch(value)
+    if not match or len(match[2])>4*((MAX_INLINE_RASTER+2)//3):return None
+    try:raw=base64.b64decode(match[2],validate=True)
+    except (ValueError,binascii.Error):return None
+    if len(raw)>MAX_INLINE_RASTER or base64.b64encode(raw).decode('ascii')!=match[2]:return None
+    fmt=match[1]
+    signatures={'png':raw.startswith(b'\x89PNG\r\n\x1a\n'),
+                'jpeg':raw.startswith(b'\xff\xd8\xff'),
+                'gif':raw.startswith((b'GIF87a',b'GIF89a')),
+                'webp':len(raw)>=12 and raw.startswith(b'RIFF') and raw[8:12]==b'WEBP'}
+    return (fmt,raw) if signatures[fmt] else None
 def web_url(url):
     try:
         u=urlsplit(url)

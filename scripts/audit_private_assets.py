@@ -10,8 +10,10 @@ import re
 from pathlib import Path
 from zipfile import ZipFile
 from collections import Counter
+from bs4 import BeautifulSoup
 from assemble_wayback import file_hash, member, MAX_RECORD, MAX_TOTAL
 from build_private_review import ASSET, SCOPE, sha, visual_refs
+from import_common import css_refs, raster_data_uri
 
 IMAGE_TYPES={'.jpg':'JPEG','.png':'PNG','.gif':'GIF','.webp':'WEBP','.ico':'ICO'}
 MAX_PIXELS=100_000_000
@@ -54,8 +56,25 @@ def decode_font(raw,suffix):
         if glyphs<1:raise ValueError('Font has no glyphs')
         return {'format':font.flavor,'glyphs':glyphs,'tables':len(font.keys())}
 
+def decode_inline_rasters(data,is_css=False):
+    """Decode original raster data URIs without treating them as new captures."""
+    if is_css:texts=[data.decode('utf-8')]
+    else:
+        doc=BeautifulSoup(data,'html.parser')
+        texts=[t.get('style') or '' for t in doc.find_all(style=True)]
+        texts.extend(t.get_text() for t in doc.find_all('style'))
+    rows=[]
+    for text in texts:
+        for ref in css_refs(text):
+            if not ref.lower().startswith('data:'):continue
+            image=raster_data_uri(ref)
+            if image is None:raise ValueError('Unsafe inline raster reference')
+            fmt,raw=image
+            rows.append({'sha256':sha(raw),'bytes':len(raw),**decode_image(raw,'.jpg' if fmt=='jpeg' else '.'+fmt)})
+    return rows
+
 def audit(assembly,review):
-    counts=Counter();assets=[];total=0
+    counts=Counter();assets=[];total=0;inline=[]
     with ZipFile(assembly) as src,ZipFile(review) as z:
         infos=z.infolist();names={i.filename for i in infos}
         if len(infos)!=len(names) or sum(i.file_size for i in infos)>MAX_TOTAL+MAX_RECORD:raise ValueError('Unsafe review inventory')
@@ -65,7 +84,9 @@ def audit(assembly,review):
         for row in report['pages']:
             path=row['path']
             if not re.fullmatch(r'raw_import/[a-zA-Z0-9._-]+/clean/pages/[0-9a-f]{24}\.html',path) or path in expected:raise ValueError('Invalid review page inventory')
-            if sha(member(z,path,MAX_RECORD))!=row['outputSha256']:raise ValueError('Review HTML hash mismatch')
+            data=member(z,path,MAX_RECORD)
+            if sha(data)!=row['outputSha256']:raise ValueError('Review HTML hash mismatch')
+            inline.extend({'path':path,**r} for r in decode_inline_rasters(data))
             expected.add(path)
         source_pages=set()
         for n in sorted(src.namelist()):
@@ -92,6 +113,7 @@ def audit(assembly,review):
                 elif suffix=='.css':
                     refs,stats=visual_refs(data,path,True)
                     if any(r not in names for r in refs):raise ValueError('Missing CSS asset target')
+                    inline.extend({'path':path,**r} for r in decode_inline_rasters(data,True))
                     entry.update(cssReferences=len(refs),emptyCssReferences=stats['emptyCssReferences']);counts['css']+=1
                 else:raise ValueError('Unsupported review asset format')
                 assets.append(entry)
@@ -102,7 +124,7 @@ def audit(assembly,review):
         if names!=expected:raise ValueError('Unexpected review ZIP entries')
         if total>MAX_TOTAL:raise ValueError('Asset byte limit')
     import PIL,fontTools
-    return {'version':1,'status':'offline-asset-decode-only','assemblySha256':file_hash(assembly),'reviewSha256':file_hash(review),'pillow':PIL.__version__,'fontTools':fontTools.__version__,'pages':len(report['pages']),'assets':len(assets),'images':counts['images'],'onePixelImages':counts['onePixelImages'],'fonts':counts['fonts'],'css':counts['css'],'placeholderFiles':counts['placeholderFiles'],'bytesChecked':total,'files':assets}
+    return {'version':1,'status':'offline-asset-decode-only','assemblySha256':file_hash(assembly),'reviewSha256':file_hash(review),'pillow':PIL.__version__,'fontTools':fontTools.__version__,'pages':len(report['pages']),'assets':len(assets),'images':counts['images'],'onePixelImages':counts['onePixelImages'],'fonts':counts['fonts'],'css':counts['css'],'placeholderFiles':counts['placeholderFiles'],'inlineRasterReferences':len(inline),'inlineRasterImages':len({r['sha256'] for r in inline}),'inlineRasters':inline,'bytesChecked':total,'files':assets}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
