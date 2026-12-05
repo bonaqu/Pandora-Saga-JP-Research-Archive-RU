@@ -25,41 +25,32 @@
     "resetIndexes": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 43,
+  "visualPrioritized": 47,
   "fanVisualPrioritized": 70,
-  "navigationPrioritized": 14,
+  "navigationPrioritized": 16,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 0,
+  "availabilityChecks": 1,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4285,
-  "queueAfter": 4298,
+  "queueBefore": 4298,
+  "queueAfter": 4320,
   "statusCounts": {
-    "accepted": 352,
-    "retry": 931,
+    "accepted": 355,
+    "retry": 950,
     "rejected-language": 9,
     "unresolved": 59,
     "rejected-topic": 17,
     "pending": 2930
   },
   "acceptedThisRun": {
-    "html": 5,
-    "css": 1,
-    "image": 1
+    "html": 3
   },
-  "cleanPages": 5,
+  "cleanPages": 3,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 157,
+  "cdxChecked": 159,
   "cleanup": [
-    {
-      "site": "blog.goo.ne.jp-toumakdk--c44078e5",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 1,
-      "generation": "clean"
-    },
     {
       "site": "carori.blog66.fc2.com--92664dc7",
       "status": "cleaned",
@@ -68,79 +59,47 @@
       "generation": "clean"
     },
     {
-      "site": "feireng.blog.fc2.com--63531915",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 3,
-      "files": 4,
+      "pages": 2,
+      "files": 2,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://feireng.blog.fc2.com/blog-date-201307.html",
+      "url": "http://pandorasaga.com/support/support2_1.html",
       "format": "html",
-      "capture": "20190825142912",
-      "sha256": "b79d180cd98aada668c6fe702612082aca410c65e43549166fe74d8b0db175b7",
-      "bytes": 21343
+      "capture": "20101127212248",
+      "sha256": "dc2c96843ef1b04c9b109dd20eead98855fdecde6c70fc76000bd3552dd0cfb8",
+      "bytes": 13371
     },
     {
-      "url": "http://pandorasaga.com/support/support1_7.html",
+      "url": "http://pandorasaga.com/beginner/beg_guide04.html",
       "format": "html",
-      "capture": "20101128043654",
-      "sha256": "224805964a25c1ceee0a9fbb074ab1cad16dd9c6416499a0e243946701b6ccb9",
-      "bytes": 15932
+      "capture": "20101127205818",
+      "sha256": "aa94bb7a0deb098dc4f1546a46bcfdc7d7efbf2274674da9c5c95c481898a560",
+      "bytes": 19292
     },
     {
-      "url": "http://carori.blog66.fc2.com/blog-category-8.html",
+      "url": "http://carori.blog66.fc2.com/blog-category-12.html",
       "format": "html",
-      "capture": "20251113113226",
-      "sha256": "44f21ae9bca6bbd6a68226289422e4a6d299f47769f3a439b045d95de9deaade",
-      "bytes": 45910
-    },
-    {
-      "url": "http://blog.goo.ne.jp/css/user_template/left_2c.css",
-      "format": "css",
-      "capture": "20110609011509",
-      "sha256": "a3beb6ac9a828d5e81ce57842f43c3820b5ecd1489a47158a764c6bcf1fda98b",
-      "bytes": 342
-    },
-    {
-      "url": "https://pandorasaga.com/support/support1_6.html",
-      "format": "html",
-      "capture": "20101128042929",
-      "sha256": "04d25b3819c30290e68e865def42558b60267bd0d6264a11c81bb96da693a91b",
-      "bytes": 9397
-    },
-    {
-      "url": "http://pandorasaga.com/img/screen_shot_img/20.jpg",
-      "format": "image",
-      "capture": "20101127201722",
-      "sha256": "05d3f5af9335dbcd9a2c75fb177bf9d1de02e3783dea5306fc39d01800fb7ada",
-      "bytes": 86053
-    },
-    {
-      "url": "https://pandorasaga.com/support/support1_8.html",
-      "format": "html",
-      "capture": "20101128043129",
-      "sha256": "6ab0f25b858a0fd7775e6dcc2e5d65c6ad1b1faf5284796acd40ac38966a8413",
-      "bytes": 10609
+      "capture": "20251124070634",
+      "sha256": "8e9e4a756f84eddcc41e427fc8fd52e24e4167e312d4d295defa23a3f76fb93e",
+      "bytes": 49801
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "fanNavigationPrioritized": 164,
-  "sealedRun": "47570949041",
+  "fanNavigationPrioritized": 167,
+  "fanNavigationCoveragePrioritized": 46,
+  "fanNavigationCoverageAttempts": 2,
+  "fanNavigationCoverageAttemptedScopes": 2,
+  "sealedRun": "47574986151",
   "sealedParts": 1,
-  "sealedBytes": 244539,
+  "sealedBytes": 56938,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "f5559c8ca35873808b230b471292bb5582860a5129af395bb95eab54a1ab09bb"
+  "stateSha256": "d1c00af68dfb4edddf62703e9bd33340ad41f55822a9d20a91a3cdc56e1f755d"
 }
