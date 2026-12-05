@@ -11,6 +11,7 @@ on:
       - 'data/official-visual-priorities.json'
       - 'data/fan-visual-priorities.json'
       - 'data/official-navigation-priorities.json'
+      - 'data/fan-navigation-priorities.json'
       - 'data/mmofan-topic-audit.json'
       - 'data/slmoon-topic-audit.json'
       - 'scripts/seal_wayback.py'

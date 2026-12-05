@@ -500,10 +500,36 @@ def navigation_reference_priorities(state, rows):
             matched+=1
     return matched
 
+def fan_navigation_eligible(q,private):
+    """Only exact public page targets inside their existing non-official scope."""
+    sc=q['scope'];url=q['url']
+    return (isinstance(sc,str) and '/' in sc and sc!='pandorasaga.com/' and
+            q['kind']=='page' and q['status'] in ('pending','retry') and
+            original(url)==url and url not in private and not skip(url) and
+            not unrelated_game_asset(url) and within(url,sc,'page'))
+
+def fan_navigation_reference_priorities(state, rows):
+    """Give existing fan navigation targets a bounded boost, preserving retries."""
+    weights={}
+    for row in rows:
+        sc=row['scope'];url=row['url'];n=row['referenceCount'];identity=(sc,url)
+        q={'scope':sc,'url':url,'kind':'page','status':'pending'}
+        if (type(n) is not int or n<2 or identity in weights or
+                not fan_navigation_eligible(q,set())):
+            raise ValueError('invalid fan navigation priority record')
+        weights[identity]=n
+    matched=0;private=set(state.get('privateTargets',[]))
+    for q in state['queue'].values():
+        q.pop('fanNavigationReferenceCount',None)
+        identity=(q['scope'],q['url'])
+        if identity in weights and fan_navigation_eligible(q,private):
+            q['fanNavigationReferenceCount']=weights[identity];matched+=1
+    return matched
+
 def capture_order(item,page_bonus=True):
     ident,q=item
     # A bounded four-point bonus is no stronger than one prior failed attempt.
-    bonus=min(4,max(q.get('visualReferenceCount',0)//5,q.get('fanVisualReferenceCount',0)//2)) if q['kind']=='asset' else min(4,q.get('navigationReferenceCount',0)//5) if page_bonus else 0
+    bonus=min(4,max(q.get('visualReferenceCount',0)//5,q.get('fanVisualReferenceCount',0)//2)) if q['kind']=='asset' else min(4,max(q.get('navigationReferenceCount',0)//5,q.get('fanNavigationReferenceCount',0)//2)) if page_bonus else 0
     return (q['priority']+min(q['attempts'],3)*4-bonus,q['attempts'],ident)
 
 def priority_replay_limit(budget,used):
@@ -511,7 +537,7 @@ def priority_replay_limit(budget,used):
     return max(0,min(9,budget//5,budget-used-1))
 
 def high_value_replay(q):
-    return any(q.get(k,0)>0 for k in ('visualReferenceCount','fanVisualReferenceCount','navigationReferenceCount'))
+    return any(q.get(k,0)>0 for k in ('visualReferenceCount','fanVisualReferenceCount','navigationReferenceCount','fanNavigationReferenceCount'))
 
 def choose_capture(pending,processed,roots=False):
     """Two page slots per asset slot; alternate official/fan pages and styles/images."""
@@ -795,9 +821,12 @@ def run(args,fetch):
         if fan_doc.get('version')!=1:raise ValueError('unsupported fan visual priority version')
         nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
         if nav_doc.get('version')!=1:raise ValueError('unsupported navigation priority version')
+        fan_nav_doc=json.loads((ROOT/'data/fan-navigation-priorities.json').read_text(encoding='utf-8'))
+        if fan_nav_doc.get('version')!=1:raise ValueError('unsupported fan navigation priority version')
         return (visual_reference_priorities(state,priority_doc['rows']),
                 fan_visual_reference_priorities(state,fan_doc['rows']),
-                navigation_reference_priorities(state,nav_doc['rows']))
+                navigation_reference_priorities(state,nav_doc['rows']),
+                fan_navigation_reference_priorities(state,fan_nav_doc['rows']))
     apply_priorities()
     checkpoint()
     fetch_pending(min(12,max(1,args.budget//3)),roots=True)
@@ -852,7 +881,7 @@ def run(args,fetch):
                 print('CDX error',sc,str(e)[:150],flush=True)
             checkpoint()
         state['lastIndexResult']={'attempted':index_count,'succeeded':index_succeeded}
-    visual_prioritized,fan_visual_prioritized,navigation_prioritized=apply_priorities()
+    visual_prioritized,fan_visual_prioritized,navigation_prioritized,fan_navigation_prioritized=apply_priorities()
     if not stop:fetch_pending(args.budget)
     checkpoint()
     cleanup=[]
@@ -860,6 +889,7 @@ def run(args,fetch):
     summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'zoomeTopicAudit':zoome_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'fanVisualPrioritized':fan_visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'priorityReplayBeforeIndex':preindex_attempts,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     if state.get('serviceRetryAfter'):
         summary.update(serviceRetryAfter=state['serviceRetryAfter'],serviceStopCode=state.get('serviceStopCode'),serviceCooldownActive=bool(active_service_cooldown(state,time.time())))
+    summary['fanNavigationPrioritized']=fan_navigation_prioritized
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():
