@@ -1,3 +1,10 @@
+## 2026-12-05 — r40/r41 archive browsing and recovered layout bindings
+
+- Publish 188 Russian pages across 50 archive groups with a persistent site switcher, per-site reading position, verified home pages, exact cross-site links and local full-size images.
+- Keep unavailable-link feedback visible in focus mode.
+- Reconnect stored FC2 header resources and the exact Bandaidyu Wiki layout stylesheet. Ten pages gain stylesheet links and nine missing-image elements use saved images; all 188 texts and original resource bytes are retained.
+- Validate reproducible private builds and the authenticated reader release; retain explicit missing-resource counts and separate synthetic browser verification from historical visual fidelity.
+
 ## PR #50 — topic-specific news discovery and historical dates
 
 - Isolate Pandora Saga article links and weekly report blocks; reject unrelated 4Gamer game resources in active queue; preserve raw archive captures.

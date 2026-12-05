@@ -1,7 +1,7 @@
 {
   "version": 1,
   "sourceRunId": "47548200380",
-  "assemblySha256": "2db11a84651697d7451bdb6f85264e13a70952e4860ec0ca03da91da8fb0df69",
+  "assemblySha256": "ee8be4f9d985895065b4881097165a456359c78eb96d063dc572fdd6f94a58c8",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
   "nonOfficialHtmlChecked": 80,
   "nonOfficialScopesChecked": 49,
@@ -155,13 +155,6 @@
     },
     {
       "scope": "feireng.blog.fc2.com/",
-      "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "feireng.blog.fc2.com/",
       "url": "http://static.fc2cn.com/share/fc2footermenu/blank.gif",
       "referenceCount": 3,
       "directPages": 0,
@@ -233,13 +226,6 @@
     {
       "scope": "tsukivoice.blog66.fc2.com/",
       "url": "http://control.blog.fc2.com/image/w-white.gif",
-      "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "tsukivoice.blog66.fc2.com/",
-      "url": "http://static.fc2.com/css_cn/common/headbar/120710style.css",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
