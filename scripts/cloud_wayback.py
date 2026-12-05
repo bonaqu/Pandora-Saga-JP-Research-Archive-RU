@@ -541,6 +541,30 @@ def fan_navigation_reference_priorities(state, rows):
             q['fanNavigationReferenceCount']=weights[identity];matched+=1
     return matched
 
+def fan_navigation_coverage_priorities(state,rows):
+    """Mark existing non-root single-page-site candidates without a score boost."""
+    ranks={};scope_counts=Counter()
+    for row in rows:
+        if set(row)!={'scope','url','referenceCount','sourcePageCount'}:
+            raise ValueError('invalid fan navigation coverage record')
+        sc=row['scope'];url=row['url'];identity=(sc,url)
+        q={'scope':sc,'url':url,'kind':'page','status':'pending'}
+        if (type(row['referenceCount']) is not int or row['referenceCount']!=1 or
+                type(row['sourcePageCount']) is not int or row['sourcePageCount']!=1 or
+                identity in ranks or scope_counts[sc]>=2 or
+                not fan_navigation_eligible(q,set())):
+            raise ValueError('invalid fan navigation coverage record')
+        ranks[identity]=scope_counts[sc];scope_counts[sc]+=1
+    matched=0;private=set(state.get('privateTargets',[]))
+    for q in state['queue'].values():
+        q.pop('fanNavigationCoverageReferenceCount',None)
+        q.pop('fanNavigationCoverageRank',None)
+        identity=(q['scope'],q['url'])
+        if identity in ranks and fan_navigation_eligible(q,private) and q['priority']>5:
+            q['fanNavigationCoverageReferenceCount']=1
+            q['fanNavigationCoverageRank']=ranks[identity];matched+=1
+    return matched
+
 def capture_order(item,page_bonus=True):
     ident,q=item
     # A bounded four-point bonus is no stronger than one prior failed attempt.
@@ -574,6 +598,19 @@ def choose_capture(pending,processed,roots=False):
             secondary=[(i,q) for i,q in pending if visual_asset_lane(q) in ('layout','image')]
             pending=primary or secondary or pending
     return min(pending,key=lambda item:capture_order(item,page_bonus=not roots))
+
+def choose_fan_navigation_coverage(pending,chosen,attempted_scopes,roots=False):
+    """Use at most two existing fan HTML slots, once per scope per run."""
+    if roots or len(attempted_scopes)>=2 or chosen[1]['kind']!='page' or chosen[1]['scope']=='pandorasaga.com/':
+        return chosen,False
+    candidates=[(i,q) for i,q in pending if q.get('fanNavigationCoverageReferenceCount')==1
+                and q['scope'] not in attempted_scopes and q['priority']>5
+                and fan_navigation_eligible(q,set())]
+    if not candidates:return chosen,False
+    # Rank preserves the report's order within each pair, including scheme-only
+    # alternatives. Neither this marker nor its rank changes capture_order.
+    return min(candidates,key=lambda item:(item[1]['fanNavigationCoverageRank'],
+                                          capture_order(item,page_bonus=False))),True
 
 def pin_confirmed_capture(q,stamp):
     """Preserve verified dates even when the existing registry date matches."""
@@ -748,6 +785,7 @@ def run(args,fetch):
     args.output.mkdir(parents=True,exist_ok=True)
     stop=active_service_cooldown(state,time.time())
     run_seen=set();availability_checks=0;availability_hits=0
+    coverage_attempted_scopes=set()
     def checkpoint():
         state['verifiedScopes']=sorted(verified);save(args.state,state)
     def capture(q):
@@ -802,10 +840,14 @@ def run(args,fetch):
         nonlocal stop,availability_checks,availability_hits
         processed=0
         while processed<limit and not stop:
-            pending=[(i,q) for i,q in state['queue'].items() if i not in run_seen and capture_retry_ready(q,time.time()) and eligible(q) and (not roots or q['priority']<=5) and (not priority_only or high_value_replay(q)) and (q['kind']=='page' or q['scope'] in verified)]
+            ready=[(i,q) for i,q in state['queue'].items() if i not in run_seen and capture_retry_ready(q,time.time()) and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
+            pending=[(i,q) for i,q in ready if not priority_only or high_value_replay(q)]
             if not pending:break
             # Give retries a bounded share without starving new discoveries.
             ident,q=choose_capture(pending,processed,roots)
+            # Keep the original high-value pool for lane selection: adding a
+            # coverage-only page here could displace an asset or official slot.
+            (ident,q),coverage=choose_fan_navigation_coverage(ready,(ident,q),coverage_attempted_scopes,roots)
             run_seen.add(ident);processed+=1
             prior_attempts=q['attempts']
             try:
@@ -826,7 +868,12 @@ def run(args,fetch):
                         else:q['availabilityHint']=None
                     except StopImport:raise
                     except Exception as e:q['availabilityError']=str(e)[:160]
-                capture(q)
+                replay_requests=fetch.requests
+                try:capture(q)
+                finally:
+                    # A budget check can stop before sending a replay. Count only
+                    # real replay attempts, including a service-wide HTTP stop.
+                    if coverage and fetch.requests>replay_requests:coverage_attempted_scopes.add(q['scope'])
             except StopImport as e:
                 stop=str(e)
                 record_service_stop(state,e,time.time())
@@ -844,11 +891,12 @@ def run(args,fetch):
         nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
         if nav_doc.get('version')!=1:raise ValueError('unsupported navigation priority version')
         fan_nav_doc=json.loads((ROOT/'data/fan-navigation-priorities.json').read_text(encoding='utf-8'))
-        if fan_nav_doc.get('version')!=1:raise ValueError('unsupported fan navigation priority version')
+        if fan_nav_doc.get('version') not in (1,2):raise ValueError('unsupported fan navigation priority version')
         return (visual_reference_priorities(state,priority_doc['rows']),
                 fan_visual_reference_priorities(state,fan_doc['rows']),
                 navigation_reference_priorities(state,nav_doc['rows']),
-                fan_navigation_reference_priorities(state,fan_nav_doc['rows']))
+                fan_navigation_reference_priorities(state,fan_nav_doc['rows']),
+                fan_navigation_coverage_priorities(state,fan_nav_doc['coverageRows'] if fan_nav_doc['version']==2 else []))
     apply_priorities()
     checkpoint()
     fetch_pending(min(12,max(1,args.budget//3)),roots=True)
@@ -903,7 +951,7 @@ def run(args,fetch):
                 print('CDX error',sc,str(e)[:150],flush=True)
             checkpoint()
         state['lastIndexResult']={'attempted':index_count,'succeeded':index_succeeded}
-    visual_prioritized,fan_visual_prioritized,navigation_prioritized,fan_navigation_prioritized=apply_priorities()
+    visual_prioritized,fan_visual_prioritized,navigation_prioritized,fan_navigation_prioritized,fan_navigation_coverage_prioritized=apply_priorities()
     if not stop:fetch_pending(args.budget)
     checkpoint()
     cleanup=[]
@@ -912,6 +960,11 @@ def run(args,fetch):
     if state.get('serviceRetryAfter'):
         summary.update(serviceRetryAfter=state['serviceRetryAfter'],serviceStopCode=state.get('serviceStopCode'),serviceCooldownActive=bool(active_service_cooldown(state,time.time())))
     summary['fanNavigationPrioritized']=fan_navigation_prioritized
+    summary['fanNavigationCoveragePrioritized']=fan_navigation_coverage_prioritized
+    # These count reserved coverage selections. Normal queue order is unchanged
+    # and can independently select a marked URL after the reserved quota is used.
+    summary['fanNavigationCoverageAttempts']=len(coverage_attempted_scopes)
+    summary['fanNavigationCoverageAttemptedScopes']=len(coverage_attempted_scopes)
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():
