@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "sourceRunId": "47548200380",
-  "assemblySha256": "ee8be4f9d985895065b4881097165a456359c78eb96d063dc572fdd6f94a58c8",
+  "sourceRunId": "47556847469",
+  "assemblySha256": "b727f17aec88d2060a54132ab12aa05f0bf513bb6213151c646328210abbe9ec",
   "method": "Distinct official HTML pages with an exact unresolved official page URL. Eligible pending/retry page targets only, minimum five pages; excludes private targets.",
-  "officialHtmlChecked": 108,
+  "officialHtmlChecked": 109,
   "rows": [
     {
       "url": "https://pandorasaga.com/index.action",
-      "referenceCount": 71
+      "referenceCount": 72
     },
     {
       "url": "http://pandorasaga.com/index.action",
@@ -38,11 +38,11 @@
       "referenceCount": 7
     },
     {
-      "url": "http://pandorasaga.com/community/screen_shot_list.action?page=1",
-      "referenceCount": 6
+      "url": "https://pandorasaga.com/gamedata/gamedata3_2.html",
+      "referenceCount": 7
     },
     {
-      "url": "https://pandorasaga.com/gamedata/gamedata3_2.html",
+      "url": "http://pandorasaga.com/community/screen_shot_list.action?page=1",
       "referenceCount": 6
     },
     {
@@ -55,10 +55,6 @@
     },
     {
       "url": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=SUPPLY",
-      "referenceCount": 5
-    },
-    {
-      "url": "https://pandorasaga.com/gamedata/gamedata3_6.html",
       "referenceCount": 5
     }
   ]

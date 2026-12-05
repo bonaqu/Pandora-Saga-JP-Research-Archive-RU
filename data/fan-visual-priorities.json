@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "sourceRunId": "47548200380",
-  "assemblySha256": "ee8be4f9d985895065b4881097165a456359c78eb96d063dc572fdd6f94a58c8",
+  "sourceRunId": "47556847469",
+  "assemblySha256": "b727f17aec88d2060a54132ab12aa05f0bf513bb6213151c646328210abbe9ec",
   "method": "Distinct non-official HTML pages per exact scope and eligible missing visual URL, directly or through restored local CSS dependencies. Union per page; cycles visited once. Existing pending/retry queue only, minimum two pages.",
-  "nonOfficialHtmlChecked": 80,
+  "nonOfficialHtmlChecked": 81,
   "nonOfficialScopesChecked": 49,
   "rows": [
     {
@@ -56,11 +56,18 @@
       "cssDependentPages": 6
     },
     {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "http://parts.blog.livedoor.jp/css/template_6thgen.css",
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/20081021213933.gif",
       "referenceCount": 4,
-      "directPages": 0,
-      "cssDependentPages": 4
+      "directPages": 4,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/PANDORASAGA.gif",
+      "referenceCount": 4,
+      "directPages": 4,
+      "cssDependentPages": 0
     },
     {
       "scope": "pandorasaga.blog.jp/",
@@ -93,6 +100,13 @@
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://parts.blog.livedoor.jp/img/usr/default_2012/common/bg_side.png",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "http://parts.blog.livedoor.jp/img/usr/default_2012/common/icons.png",
       "referenceCount": 4,
       "directPages": 0,
       "cssDependentPages": 4
@@ -134,14 +148,35 @@
     },
     {
       "scope": "carori.blog66.fc2.com/",
-      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/20081021213933.gif",
+      "url": "http://blog-imgs-47.fc2.com/c/a/r/carori/css/66d39.css",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
     },
     {
       "scope": "carori.blog66.fc2.com/",
-      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/PANDORASAGA.gif",
+      "url": "https://blog-imgs-27.fc2.com/c/a/r/carori/971488eb.jpg",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "https://blog-imgs-27.fc2.com/c/a/r/carori/icons.jpg",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "https://static.fc2.com/css_cn/common/headbar/120710style.css?20211004a1",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0
+    },
+    {
+      "scope": "carori.blog66.fc2.com/",
+      "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0
@@ -365,35 +400,14 @@
     },
     {
       "scope": "carori.blog66.fc2.com/",
-      "url": "http://blog-imgs-47.fc2.com/c/a/r/carori/css/66d39.css",
+      "url": "http://blog-imgs-1.fc2.com/emoji/2007-07-02/126459.gif",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0
     },
     {
       "scope": "carori.blog66.fc2.com/",
-      "url": "https://blog-imgs-27.fc2.com/c/a/r/carori/971488eb.jpg",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "https://blog-imgs-27.fc2.com/c/a/r/carori/icons.jpg",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "https://static.fc2.com/css_cn/common/headbar/120710style.css?20211004a1",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0
-    },
-    {
-      "scope": "carori.blog66.fc2.com/",
-      "url": "https://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
+      "url": "http://blog-imgs-1.fc2.com/emoji/2007-08-23/152312.gif",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0

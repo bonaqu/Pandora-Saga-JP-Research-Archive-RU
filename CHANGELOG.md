@@ -1,3 +1,10 @@
+## 2026-12-05 — r42: 190 Russian pages and two recovered original resources
+
+- Translate the complete captured official racial/riding/mastery skill tables and Carori September 2009 archive: 541 nodes, all previous 188 pages retained.
+- Restore a saved developer-blog CSS import for four existing pages and nine missing navigation-image elements on eight existing pages.
+- Publish synchronized catalog, verified recovery metadata and authenticated reader release with the existing key: 190 Russian HTML, 28,299 nodes, 195 original resources and 1,952 valid local HTML links.
+- Retain the encrypted two-page editorial packet at raw commit `63577fc20a82d108c0ae1bfcb295b74da62bee58`; verify actual remote recovery bytes.
+
 ## 2026-12-05 — r40/r41 archive browsing and recovered layout bindings
 
 - Publish 188 Russian pages across 50 archive groups with a persistent site switcher, per-site reading position, verified home pages, exact cross-site links and local full-size images.
