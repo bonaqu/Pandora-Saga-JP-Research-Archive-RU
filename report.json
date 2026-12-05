@@ -1,5 +1,5 @@
 {
-  "mode": "bootstrap",
+  "mode": "all_jp_sources",
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -25,7 +25,7 @@
     "resetIndexes": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 47,
+  "visualPrioritized": 46,
   "fanVisualPrioritized": 70,
   "navigationPrioritized": 16,
   "requests": 45,
@@ -33,73 +33,89 @@
   "availabilityChecks": 1,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4298,
-  "queueAfter": 4320,
+  "queueBefore": 4320,
+  "queueAfter": 4480,
   "statusCounts": {
-    "accepted": 355,
-    "retry": 950,
+    "accepted": 360,
+    "retry": 967,
     "rejected-language": 9,
-    "unresolved": 59,
+    "unresolved": 60,
     "rejected-topic": 17,
-    "pending": 2930
+    "pending": 3067
   },
   "acceptedThisRun": {
-    "html": 3
+    "image": 1,
+    "html": 3,
+    "css": 1
   },
   "cleanPages": 3,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 159,
+  "cdxChecked": 161,
   "cleanup": [
-    {
-      "site": "carori.blog66.fc2.com--92664dc7",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
       "pages": 2,
+      "files": 3,
+      "generation": "clean"
+    },
+    {
+      "site": "www.4gamer.net-games-042-G004203--1897d4da",
+      "status": "cleaned",
+      "pages": 1,
       "files": 2,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/support/support2_1.html",
-      "format": "html",
-      "capture": "20101127212248",
-      "sha256": "dc2c96843ef1b04c9b109dd20eead98855fdecde6c70fc76000bd3552dd0cfb8",
-      "bytes": 13371
+      "url": "http://pandorasaga.com/img/index/bg_line.png",
+      "format": "image",
+      "capture": "20101127214537",
+      "sha256": "c878856c7302977c0a0dfdc513c2aec4b1922e46a059c2b992a679eee9e984d0",
+      "bytes": 218
     },
     {
-      "url": "http://pandorasaga.com/beginner/beg_guide04.html",
+      "url": "http://pandorasaga.com/community/fansite_list.action",
       "format": "html",
-      "capture": "20101127205818",
-      "sha256": "aa94bb7a0deb098dc4f1546a46bcfdc7d7efbf2274674da9c5c95c481898a560",
-      "bytes": 19292
+      "capture": "20101128005919",
+      "sha256": "fa7b9e090f153c33694af1f0971279c9be8f65f564fa8faa06a842a096bc11b4",
+      "bytes": 20170
     },
     {
-      "url": "http://carori.blog66.fc2.com/blog-category-12.html",
+      "url": "http://www.4gamer.net/games/042/G004203/",
       "format": "html",
-      "capture": "20251124070634",
-      "sha256": "8e9e4a756f84eddcc41e427fc8fd52e24e4167e312d4d295defa23a3f76fb93e",
-      "bytes": 49801
+      "capture": "20090428002500",
+      "sha256": "15bf32743acbc6967a3152ec3804969a0ec4ba7c13f51d0ef590d43d2251153f",
+      "bytes": 128493
+    },
+    {
+      "url": "http://www.4gamer.net/css/pc_dc.css",
+      "format": "css",
+      "capture": "20100830142023",
+      "sha256": "90fbce58743ce074d2ee3ed49a17d7db91ac4b72293762585fb03d2af383e278",
+      "bytes": 145111
+    },
+    {
+      "url": "https://pandorasaga.com/community/screen_shot_list.action?page=7",
+      "format": "html",
+      "capture": "20101127195029",
+      "sha256": "19daec485ae9827c4cba7fd02e3851030bdca0b77c03a1ebbcdfec21d37d197a",
+      "bytes": 10925
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "fanNavigationPrioritized": 167,
+  "fanNavigationPrioritized": 166,
   "fanNavigationCoveragePrioritized": 46,
   "fanNavigationCoverageAttempts": 2,
   "fanNavigationCoverageAttemptedScopes": 2,
-  "sealedRun": "47574986151",
+  "sealedRun": "47581559875",
   "sealedParts": 1,
-  "sealedBytes": 56938,
+  "sealedBytes": 111749,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "d1c00af68dfb4edddf62703e9bd33340ad41f55822a9d20a91a3cdc56e1f755d"
+  "stateSha256": "d8c7bad31e48aa0fbb3e9457d163a2b3a7650049a1b35f979d2bb3c6c155c4b0"
 }
