@@ -205,7 +205,10 @@ def source_limit(record):
     if (record.get('requested')=='http://tsukivoice.blog66.fc2.com/blog-entry-204.html' and
         record.get('sha256')=='5be5ec98e164819fec2db669b40849e976c69faaff60fce8c656c45879a6b6b3'):
         return 'administrator-only-comment'
-    if (record.get('requested')=='https://pandorasaga.com/mypage/mileage_item_list.action' and
+    if (record.get('requested') in {
+        'https://pandorasaga.com/mypage/mileage_item_list.action',
+        'https://pandorasaga.com/mypage/itembox_list.action',
+        } and
         record.get('sha256')=='01fd406da3cd37cf43d2e64155e77482dbe01faec53184bc7cdffccc4b1698a4'):
         return 'login-required-snapshot'
     return None

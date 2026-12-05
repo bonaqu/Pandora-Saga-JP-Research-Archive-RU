@@ -257,18 +257,40 @@ function repairClippedText(doc){
  if(!doc?.body)return 0;
  for(const n of doc.querySelectorAll('[data-reader-clipped]'))n.removeAttribute('data-reader-clipped');
  if(!adaptiveStyle.checked||readingStyle.checked)return 0;
- const candidates=doc.querySelectorAll('div,p,span,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,h7,section,article,blockquote,pre');
- let count=0;
- for(const n of candidates){
-  if(count>=500)break;
+ const candidates=doc.querySelectorAll('div,p,span,a,ul,ol,dl,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,h7,section,article,blockquote,pre');
+ let count=0,budget=20000;
+ // Expand inner boxes first so their parents are measured at the repaired size.
+ for(const n of [...candidates].reverse()){
+  if(count>=500||budget<=0)break;
   if(n.closest('[hidden], [aria-hidden=true]')||!n.clientHeight||!n.clientWidth)continue;
-  const hasText=[...n.childNodes].some(c=>c.nodeType===3&&c.nodeValue.trim().length>0);
-  if(!hasText)continue;
   const s=doc.defaultView.getComputedStyle(n);
   if(s.display==='none'||s.visibility!=='visible')continue;
   const clippedY=/^(hidden|clip)$/.test(s.overflowY)&&n.scrollHeight>n.clientHeight+3;
   const clippedX=/^(hidden|clip)$/.test(s.overflowX)&&n.scrollWidth>n.clientWidth+3;
-  if(clippedY||clippedX){n.setAttribute('data-reader-clipped',clippedY&&clippedX?'both':clippedY?'y':'x');count++;}
+  if(!clippedY&&!clippedX)continue;
+  // scrollHeight alone also includes decorative images. Measure text in normal
+  // flow, including nested paragraphs/tables, without revealing sprite labels.
+  const box=n.getBoundingClientRect(),sx=box.width/n.offsetWidth||1,sy=box.height/n.offsetHeight||1;
+  const left=box.left+n.clientLeft*sx,top=box.top+n.clientTop*sy,right=left+n.clientWidth*sx,bottom=top+n.clientHeight*sy;
+  const walker=doc.createTreeWalker(n,NodeFilter.SHOW_TEXT),range=doc.createRange();let text,x=false,y=false;
+  while((text=walker.nextNode())&&budget-->0){
+   if(!text.nodeValue.trim())continue;
+   let visible=true;
+   for(let p=text.parentElement;p;p=p.parentElement){
+    const ps=doc.defaultView.getComputedStyle(p);
+    if(p.closest('[hidden], [aria-hidden=true]')||ps.display==='none'||ps.visibility!=='visible'||Number(ps.opacity)===0||['absolute','fixed'].includes(ps.position)||parseFloat(ps.textIndent)<0||ps.transform&&ps.transform!=='none'||ps.clip&&ps.clip!=='auto'||ps.clipPath&&ps.clipPath!=='none'){visible=false;break;}
+    if(p===n)break;
+   }
+   if(!visible)continue;
+   range.selectNodeContents(text);
+   for(const r of range.getClientRects()){
+    if(!r.width||!r.height)continue;
+    if(clippedY&&r.right>left&&r.left<right&&r.bottom>bottom+3)y=true;
+    if(clippedX&&r.bottom>top&&r.top<bottom&&r.right>right+3)x=true;
+   }
+   if((!clippedX||x)&&(!clippedY||y))break;
+  }
+  if(x||y){n.setAttribute('data-reader-clipped',x&&y?'both':y?'y':'x');count++;}
  }
  return count;
 }
@@ -436,7 +458,7 @@ function renderHtml(raw,base){
   }
   const head=document.createElement('div');for(const n of [...t.content.querySelectorAll('style,link,title')])head.append(n);
   const div=document.createElement('div');div.append(t.content);
-  return archiveDoctype(raw)+'<html'+rootAttrs(raw,'html',base)+'><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP+'">'+head.innerHTML+'<style data-reader-style>html[data-reader-adaptive] [data-reader-clipped=y],html[data-reader-adaptive] [data-reader-clipped=both]{height:auto!important;max-height:none!important;overflow-y:visible!important}html[data-reader-adaptive] [data-reader-clipped=x],html[data-reader-adaptive] [data-reader-clipped=both]{white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;overflow-x:visible!important}html[data-reader-adaptive] [data-reader-clipped=both]{overflow:visible!important}.archive-fallback-link{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] img[data-archive-missing=true]{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] .archive-fallback-link{display:inline-block!important;max-width:100%;padding:2px 6px;border:1px solid currentColor;border-radius:3px;font:inherit;line-height:1.35;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}html[data-reader-adaptive] a[data-reader-unavailable] .archive-fallback-link{border-style:dotted;text-decoration:none;cursor:not-allowed}::highlight(archive-find){background:#ffe27a;color:#161616}::highlight(archive-find-current){background:#f7a43c;color:#161616}html[data-reader-hints] [data-reader-unavailable]{text-decoration:underline dotted!important;cursor:not-allowed!important}html[data-reader-hints] img[data-archive-missing=true]{outline:1px dashed #9b6b32!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width][data-reader-unknown-height]{width:48px!important;height:28px!important;object-fit:contain!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width]:not([data-reader-unknown-height]){width:auto!important;max-width:64px!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-height]:not([data-reader-unknown-width]){height:auto!important;max-height:64px!important;object-fit:contain!important}html[data-reader-readable],html[data-reader-readable] body{min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;background:#faf8f3!important;color:#242321!important;font:16px/1.65 system-ui,sans-serif!important}html[data-reader-readable] body{padding:clamp(10px,2vw,18px)!important;margin:0 auto!important;max-width:1100px!important;box-sizing:border-box!important}html[data-reader-readable] a{color:#145c94!important;text-decoration:underline!important}html[data-reader-readable] :is(p,li,td,th,div,span,font,dd,dt,blockquote,section,article,aside,center,pre,code){color:inherit!important;line-height:1.55!important;font-size:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(div,section,article,aside,center,main,header,footer,p,li,dd,dt){min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}html[data-reader-readable] :is(td,th,table){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;height:auto!important}html[data-reader-readable] table{width:100%!important;table-layout:auto!important}html[data-reader-readable] :is(td,th,div,span,p,font,li,dd,dt){background-color:transparent!important;background-image:none!important}html[data-reader-readable] :is(td,th){vertical-align:top!important}html[data-reader-readable] img:not([data-archive-missing=true]){max-width:100%!important;height:auto!important}html[data-reader-readable] pre{white-space:pre-wrap!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6){line-height:1.3!important;color:#29241c!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6) font{font-size:inherit!important}</style></head><body'+rootAttrs(raw,'body',base)+'>'+div.innerHTML+'</body></html>';
+  return archiveDoctype(raw)+'<html'+rootAttrs(raw,'html',base)+'><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP+'">'+head.innerHTML+'<style data-reader-style>html[data-reader-adaptive] [data-reader-clipped]{height:auto!important;max-height:none!important;overflow-y:visible!important}html[data-reader-adaptive] [data-reader-clipped=x],html[data-reader-adaptive] [data-reader-clipped=both]{white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;overflow-x:visible!important}html[data-reader-adaptive] [data-reader-clipped=both]{overflow:visible!important}.archive-fallback-link{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] img[data-archive-missing=true]{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] .archive-fallback-link{display:inline-block!important;max-width:100%;padding:2px 6px;border:1px solid currentColor;border-radius:3px;font:inherit;line-height:1.35;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}html[data-reader-adaptive] a[data-reader-unavailable] .archive-fallback-link{border-style:dotted;text-decoration:none;cursor:not-allowed}::highlight(archive-find){background:#ffe27a;color:#161616}::highlight(archive-find-current){background:#f7a43c;color:#161616}html[data-reader-hints] [data-reader-unavailable]{text-decoration:underline dotted!important;cursor:not-allowed!important}html[data-reader-hints] img[data-archive-missing=true]{outline:1px dashed #9b6b32!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width][data-reader-unknown-height]{width:48px!important;height:28px!important;object-fit:contain!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width]:not([data-reader-unknown-height]){width:auto!important;max-width:64px!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-height]:not([data-reader-unknown-width]){height:auto!important;max-height:64px!important;object-fit:contain!important}html[data-reader-readable],html[data-reader-readable] body{min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;background:#faf8f3!important;color:#242321!important;font:16px/1.65 system-ui,sans-serif!important}html[data-reader-readable] body{padding:clamp(10px,2vw,18px)!important;margin:0 auto!important;max-width:1100px!important;box-sizing:border-box!important}html[data-reader-readable] a{color:#145c94!important;text-decoration:underline!important}html[data-reader-readable] :is(p,li,td,th,div,span,font,dd,dt,blockquote,section,article,aside,center,pre,code){color:inherit!important;line-height:1.55!important;font-size:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(div,section,article,aside,center,main,header,footer,p,li,dd,dt){min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}html[data-reader-readable] :is(td,th,table){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;height:auto!important}html[data-reader-readable] table{width:100%!important;table-layout:auto!important}html[data-reader-readable] :is(td,th,div,span,p,font,li,dd,dt){background-color:transparent!important;background-image:none!important}html[data-reader-readable] :is(td,th){vertical-align:top!important}html[data-reader-readable] img:not([data-archive-missing=true]){max-width:100%!important;height:auto!important}html[data-reader-readable] pre{white-space:pre-wrap!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6){line-height:1.3!important;color:#29241c!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6) font{font-size:inherit!important}</style></head><body'+rootAttrs(raw,'body',base)+'>'+div.innerHTML+'</body></html>';
 }
 function scrollFragment(doc,fragment){
   let id=fragment;try{id=decodeURIComponent(fragment)}catch{}

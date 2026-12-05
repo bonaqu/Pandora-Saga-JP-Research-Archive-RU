@@ -1,45 +1,33 @@
 {
   "version": 1,
-  "sourceRunId": "46879065221",
-  "assemblySha256": "7e2ca06c197cc0f1f265bdff1dae3d523ad6db1b2f67b2eb669392bc5662c7da",
+  "sourceRunId": "47530005497",
+  "assemblySha256": "f58922e9200b7feba5f8777103635fd88de19e6cbe611b9b6e5e77f490af819e",
   "method": "Distinct official HTML pages with an exact unresolved official page URL. Eligible pending/retry page targets only, minimum five pages; excludes private targets.",
-  "officialHtmlChecked": 86,
+  "officialHtmlChecked": 102,
   "rows": [
     {
-      "url": "https://pandorasaga.com/beginner/beginner1_1.html",
-      "referenceCount": 59
-    },
-    {
-      "url": "https://pandorasaga.com/beginner/beginner2_1.html",
-      "referenceCount": 59
-    },
-    {
       "url": "https://pandorasaga.com/index.action",
-      "referenceCount": 59
+      "referenceCount": 70
     },
     {
       "url": "http://pandorasaga.com/index.action",
-      "referenceCount": 26
+      "referenceCount": 31
     },
     {
       "url": "http://pandorasaga.com/support/support5_2.html",
-      "referenceCount": 26
-    },
-    {
-      "url": "http://pandorasaga.com/support/support5_4.html",
-      "referenceCount": 26
+      "referenceCount": 31
     },
     {
       "url": "http://pandorasaga.com/support/support6_1.html",
-      "referenceCount": 26
+      "referenceCount": 31
     },
     {
       "url": "http://pandorasaga.com/beginner/beg_guide01.html",
-      "referenceCount": 25
+      "referenceCount": 30
     },
     {
       "url": "http://pandorasaga.com/community/community3_3a_001.html",
-      "referenceCount": 9
+      "referenceCount": 10
     },
     {
       "url": "https://pandorasaga.com/beginner/beginner5_2.html",
@@ -50,8 +38,20 @@
       "referenceCount": 7
     },
     {
-      "url": "https://pandorasaga.com/gamedata/gamedata1_4.html",
-      "referenceCount": 6
+      "url": "http://pandorasaga.com/community/screen_shot_list.action?page=3",
+      "referenceCount": 5
+    },
+    {
+      "url": "http://pandorasaga.com/community/screen_shot_list.action?page=5",
+      "referenceCount": 5
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata3_2.html",
+      "referenceCount": 5
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata3_5.html",
+      "referenceCount": 5
     }
   ]
 }

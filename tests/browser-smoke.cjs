@@ -80,6 +80,8 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.notEqual(await privateFrame.locator('#old-hr').getAttribute('noshade'),null);
  assert.notEqual(await privateFrame.locator('#clip-text').getAttribute('data-reader-clipped'),null);
  assert(await privateFrame.locator('#clip-text').evaluate(e=>e.clientHeight>=e.scrollHeight-3));
+ for(const id of ['clip-nested','clip-nowrap','clip-inner','clip-outer']){assert.notEqual(await privateFrame.locator('#'+id).getAttribute('data-reader-clipped'),null);assert(await privateFrame.locator('#'+id).evaluate(e=>e.clientHeight>=e.scrollHeight-3));}
+ for(const id of ['clip-decoration','clip-sprite'])assert.equal(await privateFrame.locator('#'+id).getAttribute('data-reader-clipped'),null);
  assert.equal(await privateFrame.locator('#missing-img').evaluate(e=>e.getBoundingClientRect().width),48);
  assert((await privateFrame.locator('#missing-img').getAttribute('title')).includes('Утраченная иллюстрация'));
  assert(await privateFrame.locator('#image-navigation .archive-fallback-link').isVisible());
@@ -91,7 +93,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await privateFrame.locator('html').getAttribute('data-reader-readable'),'true');
  assert.equal(await privateFrame.locator('#wide-legacy').evaluate(e=>getComputedStyle(e).overflow),'visible');
  assert(await privateFrame.locator('#wide-legacy').evaluate(e=>e.getBoundingClientRect().width<=e.ownerDocument.documentElement.clientWidth));
- await page.locator('#reader-display-menu summary').click();await page.locator('#reader-reading-style').uncheck();await page.locator('#reader-adaptive-style').uncheck();assert.equal(await privateFrame.locator('html').getAttribute('data-reader-adaptive'),null);assert.equal(await privateFrame.locator('#image-navigation .archive-fallback-link').isVisible(),false);assert.equal(await privateFrame.locator('#clip-text').getAttribute('data-reader-clipped'),null);await page.locator('#reader-adaptive-style').check();await page.locator('#reader-display-menu summary').click();
+ await page.locator('#reader-display-menu summary').click();await page.locator('#reader-reading-style').uncheck();await page.locator('#reader-adaptive-style').uncheck();assert.equal(await privateFrame.locator('html').getAttribute('data-reader-adaptive'),null);assert.equal(await privateFrame.locator('#image-navigation .archive-fallback-link').isVisible(),false);assert.equal(await privateFrame.locator('#clip-text').getAttribute('data-reader-clipped'),null);for(const id of ['clip-nested','clip-nowrap']){assert.equal(await privateFrame.locator('#'+id).getAttribute('data-reader-clipped'),null);assert.equal(await privateFrame.locator('#'+id).evaluate(e=>e.clientHeight),20);}await page.locator('#reader-adaptive-style').check();await page.locator('#reader-display-menu summary').click();
  await privateFrame.locator('#image').evaluate(e=>e.decode());
  assert.equal(await privateFrame.locator('#image').evaluate(e=>e.naturalWidth),1);
  assert.equal(await privateFrame.locator('#external').getAttribute('href'),null);
