@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "storage": "authenticated-encrypted-editorial-packets",
+  "format": "ordered-ru-nodes-v1",
+  "sourceRun": "47570949041",
+  "zipSha256": "3a7d152430f450879450b971af27f6a611762eff2003062ded33fcb3049bd6e4",
+  "pages": [
+    {
+      "id": "09bef687e6d1536e2484a7fe",
+      "sourceRun": "47570949041",
+      "cleanSha256": "bfdb433a3d948b2c4abc8d0878f874ca3562cd4607e50d8f0d361ce6ba136cdf",
+      "rawSha256": "44f21ae9bca6bbd6a68226289422e4a6d299f47769f3a439b045d95de9deaade",
+      "nodes": 170,
+      "retainedJapaneseNameNodes": 31,
+      "translatedSha256": "bd074695301c9907803796597556084b1db9b5486e98b4221c72bb81ba925c1e",
+      "publication": "private-editorial-prepared",
+      "structureVerified": true
+    },
+    {
+      "id": "5a0d722303578bf8f50de3e2",
+      "sourceRun": "47570949041",
+      "cleanSha256": "4217e09c90db273b2093e9f19c1a14938a9f2e4a99c68a68642b98673abdc5cc",
+      "rawSha256": "04d25b3819c30290e68e865def42558b60267bd0d6264a11c81bb96da693a91b",
+      "nodes": 42,
+      "retainedJapaneseNameNodes": 0,
+      "translatedSha256": "e79005860743df8d82b4a2bb7b03720f07ff26e98af59f91e73bb3b83d1a4b73",
+      "publication": "private-editorial-prepared",
+      "structureVerified": true
+    },
+    {
+      "id": "9a306737fdf83667c7cddf75",
+      "sourceRun": "47570949041",
+      "cleanSha256": "2f7bdb814f932eb8328172be4ae66a4cb846c7008f2fa656a28fd38ca546be64",
+      "rawSha256": "6ab0f25b858a0fd7775e6dcc2e5d65c6ad1b1faf5284796acd40ac38966a8413",
+      "nodes": 52,
+      "retainedJapaneseNameNodes": 0,
+      "translatedSha256": "292828e61199c7ec8636d68e5714496cbefdfccbc92ac18e09bd2a19e1a4bc1e",
+      "publication": "private-editorial-prepared",
+      "structureVerified": true
+    },
+    {
+      "id": "b1b215e17e783fd52f20fb13",
+      "sourceRun": "47570949041",
+      "cleanSha256": "9a17b6d86073716bc2deab29dcb5ba9b5eb8e47ac402bceef2cbe21f6a9b9355",
+      "rawSha256": "224805964a25c1ceee0a9fbb074ab1cad16dd9c6416499a0e243946701b6ccb9",
+      "nodes": 89,
+      "retainedJapaneseNameNodes": 3,
+      "translatedSha256": "5bf6b21a0bf90545a5bd9e572671b337fb99bb753b5321d6ef670bc7e13c0ab4",
+      "publication": "private-editorial-prepared",
+      "structureVerified": true
+    },
+    {
+      "id": "b2871c1cc182f301431d61ce",
+      "sourceRun": "47570949041",
+      "cleanSha256": "05dac38e9e12ef09f23a77a3f182e943304b04670ca2b9b77df21e9618e44ee1",
+      "rawSha256": "b79d180cd98aada668c6fe702612082aca410c65e43549166fe74d8b0db175b7",
+      "nodes": 133,
+      "retainedJapaneseNameNodes": 5,
+      "translatedSha256": "2a3c08b9e34b47733c5a17ca5a7345cf521073b084c8cbb384ff5fe6dfe65bc4",
+      "publication": "private-editorial-prepared",
+      "structureVerified": true
+    }
+  ],
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "publicFullTranslationsAdded": 0,
+  "ciphertextBytes": 11975,
+  "ciphertextSha256": "2f8c8a9d164903b1956b7e76d6040f7f8f1dc7ff81374efa6aeb65858ff1cfe7"
+}
