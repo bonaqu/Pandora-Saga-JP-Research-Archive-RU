@@ -1,0 +1,32 @@
+name: Publish approved R48 ciphertext commits
+
+on:
+  push:
+    branches:
+      - work/r48-approved-upload
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pandora-r48-approved-ciphertext-publication
+  cancel-in-progress: false
+
+jobs:
+  publish-fixed-commits:
+    if: github.repository == 'bonaqu/Pandora-Saga-JP-Research-Archive-RU' && github.event_name == 'push' && github.ref == 'refs/heads/work/r48-approved-upload'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the approved upload commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, verified from the official repository
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: true
+          submodules: false
+          lfs: false
+      - name: Verify the exact bundle and publish only its fixed raw and candidate refs
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: python3 release_upload/r48/publish_verified.py
