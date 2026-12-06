@@ -1,5 +1,5 @@
 {
-  "mode": "bootstrap",
+  "mode": "all_jp_sources",
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -26,7 +26,7 @@
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 17,
-  "fanVisualPrioritized": 156,
+  "fanVisualPrioritized": 155,
   "navigationPrioritized": 2,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
@@ -34,51 +34,94 @@
   "availabilityHits": 0,
   "stop": "request budget reached",
   "queueBefore": 4602,
-  "queueAfter": 4602,
+  "queueAfter": 4644,
   "statusCounts": {
-    "accepted": 372,
-    "retry": 1047,
+    "accepted": 377,
+    "retry": 1072,
     "rejected-language": 9,
     "unresolved": 67,
     "rejected-topic": 17,
-    "pending": 3090
+    "pending": 3102
   },
   "acceptedThisRun": {
-    "image": 1
+    "image": 2,
+    "html": 3
   },
-  "cleanPages": 0,
+  "cleanPages": 3,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 169,
+  "cdxChecked": 171,
   "cleanup": [
+    {
+      "site": "feireng.blog.fc2.com--63531915",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 1,
+      "generation": "clean"
+    },
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 0,
+      "pages": 1,
       "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "www.4gamer.net-games-042-G004203--1897d4da",
+      "status": "cleaned",
+      "pages": 1,
+      "files": 3,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/img/sub/ber_out06.jpg",
+      "url": "http://www.4gamer.net/image/bg_subglobal_pc.gif",
       "format": "image",
-      "capture": "20130512202325",
-      "sha256": "8528b739ec4d2ad5f09fa2cfc25f996e745e565f1cbf78a9e0416dc80fd9c2e3",
-      "bytes": 5767
+      "capture": "20100830141927",
+      "sha256": "8618dc283131bdd7475a99d18f74db59d2e7269c9b56498e7e3f8e88c50a67f8",
+      "bytes": 168
+    },
+    {
+      "url": "http://feireng.blog.fc2.com/?mode=friends",
+      "format": "html",
+      "capture": "20190825135311",
+      "sha256": "1d1f3ede5c4ff6df7ba56d6cc0a66a91c8bb8d53a1762b3c2f88ae35a51f450b",
+      "bytes": 3707
+    },
+    {
+      "url": "http://www.4gamer.net/games/042/G004203/20090218061/",
+      "format": "html",
+      "capture": "20090427073950",
+      "sha256": "1f7526f31a3626c2499411ef9f4b349aa5e99571e2dc6932fa0a7c8189875ef5",
+      "bytes": 106485
+    },
+    {
+      "url": "http://www.4gamer.net/image/link_icon_10px_red.gif",
+      "format": "image",
+      "capture": "20100830061417",
+      "sha256": "77126faf803ea0b46f271738172db18610e2c64202c6a0984430c3e390b589ae",
+      "bytes": 103
+    },
+    {
+      "url": "http://pandorasaga.com/shop/shop_item_list.action?sortType=price_asc&page=1",
+      "format": "html",
+      "capture": "20110602160528",
+      "sha256": "7bb002378b9f125681ba034e0d415de978ed17de92d529b3f8860328ae3a3a23",
+      "bytes": 15929
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "fanNavigationPrioritized": 166,
+  "fanNavigationPrioritized": 165,
   "fanNavigationCoveragePrioritized": 46,
   "fanNavigationCoverageAttempts": 2,
   "fanNavigationCoverageAttemptedScopes": 2,
-  "sealedRun": "47654961536",
+  "sealedRun": "47660639592",
   "sealedParts": 1,
-  "sealedBytes": 13688,
+  "sealedBytes": 76745,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "ef01dc7faa27f01e9760578a4acc2afe18f57cd63d5b403c5372198251e3ac40"
+  "stateSha256": "c74150ae8a461c3d574700205f906eef9e439a6fff71d01a3dfc21239a187606"
 }
