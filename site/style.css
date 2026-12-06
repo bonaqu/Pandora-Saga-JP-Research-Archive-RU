@@ -177,6 +177,12 @@ body.archive-focus .reader-heading{padding:5px 12px}
 .reader-site-strip>label{font-size:.8rem;color:var(--muted);flex:0 0 auto}
 .reader-site-strip>select{flex:1 1 0;min-width:0;max-width:100%;padding:5px 7px;font:inherit;font-size:.84rem;text-overflow:ellipsis}
 .reader-site-strip>.reader-quiet{flex:0 0 auto;font-size:.78rem;white-space:nowrap;padding:5px}
+.reader-site-origin{display:flex;align-items:baseline;gap:.45em;flex:0 0 auto;min-width:0;margin:0;padding:4px 10px 6px;border-bottom:1px solid #354354;background:#1b2430;color:var(--muted);font-size:.76rem;line-height:1.35}
+.reader-site-origin[hidden]{display:none}
+.reader-site-origin>span{flex:0 0 auto}
+.reader-site-origin>bdi{min-width:0;color:var(--fg);overflow-wrap:anywhere;user-select:all}
+.reader-source-page{overflow-wrap:anywhere;white-space:normal}
+.reader-source-page>bdi{user-select:all}
 .reader-section-label{font-size:.76rem;color:var(--muted)}
 .reader-section-label:empty{display:none}
 body.archive-focus .reader-heading>:not(.reader-find-panel):not(#reader-page-notice){display:none}

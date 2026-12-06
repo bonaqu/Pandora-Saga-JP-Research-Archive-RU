@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "sourceRunId": "47584278650",
-  "assemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
+  "sourceRunId": "47589234455",
+  "assemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
   "method": "Raw distinct non-official HTML dependencies per exact scope and URL, directly or through restored local CSS; union per page, cycles visited once. Existing pending/retry queue only, minimum two pages. priorityReferenceCount preserves the raw count unless every recorded raw consumer in the scope proves an exclusively head-icon URL removed by the reader; any other use, CSS dependency or uncertainty keeps the full weight. No resource is removed from the normal queue.",
-  "nonOfficialHtmlChecked": 88,
+  "nonOfficialHtmlChecked": 89,
   "nonOfficialScopesChecked": 49,
   "rows": [
     {
@@ -232,10 +232,386 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bar_ex_title_news.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bar_leftmenu_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bar_leftmenu_pc_1st.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bar_rightmenu_review.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bar_rightmenu_topics.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_4gamer.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_4gamer_dark.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_V2_contents.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_V2_global_domiru_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_V2_global_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_V2_global_select_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_V2_global_select_pc_r.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_V2_global_submenu.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_V2_header.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_ex_inside.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_favorite_ex_black2.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_footer_index.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_global_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_globalsub_pc_on.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_header.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_all_inside.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_favorite_title.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_header.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_header_bottom.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_menu_def_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_menu_split_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_metascore.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_mobile.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_pc_bottom.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_pc_top.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/bg_leftmenu_right_arrow.gif",
       "referenceCount": 4,
       "directPages": 4,
       "cssDependentPages": 0,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_score_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_score_point.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_score_title.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_score_user.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_title_bottom_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_pc_500.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_pickup_utility_left.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_pickup_utility_right.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_pulldown_bottom.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_rightmenu_top.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_search_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_subglobal_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_top_h1.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_utility_menu.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/border_dotted_leftmenu.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
       "priorityReferenceCount": 4
     },
     {
@@ -256,10 +632,114 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/global_tab_com_gp.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/global_tab_pc_1.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/global_tab_pc_2.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/global_tab_pc_3.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/global_tab_pc_4.gif?081024",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/global_tab_pc_5.gif?090109",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/global_tab_pc_6.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/h5_icatch_pc.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/icatch_blue_gray_11.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/icatch_red_white_8.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/icon_search_blue.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/line_dotted_154.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/line_dotted_180.gif",
       "referenceCount": 4,
       "directPages": 4,
       "cssDependentPages": 0,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/line_dotted_550.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
       "priorityReferenceCount": 4
     },
     {
@@ -269,6 +749,94 @@
       "directPages": 3,
       "cssDependentPages": 1,
       "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/link_icon_10px_red.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/link_icon_12px_red.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/link_icon_7px_red.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/main_back.gif",
+      "referenceCount": 4,
+      "directPages": 0,
+      "cssDependentPages": 4,
+      "priorityReferenceCount": 4
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/favicon.ico",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 0
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/3/3/33a480f5.jpg",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://parts.blog.livedoor.jp/css/comment2/heart.css?v=20180704",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://parts.blog.livedoor.jp/css/template.css?v=2022022218",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.ttf?1he83s",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "pandorasaga.blog.jp/",
+      "url": "https://parts.blog.livedoor.jp/img/usr/cmn/logo_blog_premium.png",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
     },
     {
       "scope": "sassimasen.blog43.fc2.com/",
@@ -328,10 +896,90 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/css/pc_news.css",
+      "url": "http://www.4gamer.net/image/bar_4g_newscontents.gif",
       "referenceCount": 3,
-      "directPages": 3,
-      "cssDependentPages": 0,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bar_finding_pc.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bar_keyword_news.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_author.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_manual_title_anchor.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_preview_pc_catch.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_review_pc_catch.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_search_score_point.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_streaming_bottom1.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/bg_subcontents_pc.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/icatch_white_red_11.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
       "priorityReferenceCount": 3
     },
     {
@@ -348,6 +996,30 @@
       "referenceCount": 3,
       "directPages": 3,
       "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/image/line_dotted_265.gif",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/img/redstone_background_jack.jpg",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/img/redstone_header_jack.jpg",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
       "priorityReferenceCount": 3
     },
     {
@@ -497,62 +1169,6 @@
     {
       "scope": "pandorasaga.blog.jp/",
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/f/0/f06ebd9d.jpg",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/04592c96.ico",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 0
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/0/4/favicon.ico",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 0
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/3/3/33a480f5.jpg",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://parts.blog.livedoor.jp/css/comment2/heart.css?v=20180704",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://parts.blog.livedoor.jp/css/template.css?v=2022022218",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://parts.blog.livedoor.jp/fonts/comment2/icon.ttf?1he83s",
-      "referenceCount": 2,
-      "directPages": 0,
-      "cssDependentPages": 2,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "pandorasaga.blog.jp/",
-      "url": "https://parts.blog.livedoor.jp/img/usr/cmn/logo_blog_premium.png",
       "referenceCount": 2,
       "directPages": 2,
       "cssDependentPages": 0,

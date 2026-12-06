@@ -11,6 +11,22 @@ from dom_translation import packet
 from assemble_wayback import file_hash
 
 class ReviewTests(unittest.TestCase):
+    def test_direct_assembly_input_is_bound_to_zip_hash(self):
+        from build_private_review import verify_assembly_input
+        with TemporaryDirectory() as td:
+            root=Path(td);data=b'complete source package';digest=sha(data)
+            p=root/('local-'+digest+'.zip');p.write_bytes(data)
+            verify_assembly_input(root,{'file':p.name,'sha256':digest})
+            wrong=root/('local-'+'a'*64+'.zip');wrong.write_bytes(data)
+            with self.assertRaisesRegex(ValueError,'identity mismatch'):
+                verify_assembly_input(root,{'file':wrong.name,'sha256':digest})
+            p.write_bytes(data+b' changed')
+            with self.assertRaisesRegex(ValueError,'package mismatch'):
+                verify_assembly_input(root,{'file':p.name,'sha256':digest})
+            for name in ('local-source.zip','../'+p.name,'local-'+digest.upper()+'.zip'):
+                with self.assertRaisesRegex(ValueError,'Unrecognized'):
+                    verify_assembly_input(root,{'file':name,'sha256':digest})
+
     def test_review_index_scope_and_status(self):
         def row(scope,title,status,images,missing):
             return {'scope':scope,'title':title,'status':status,'url':'https://example.jp/?x=1&y=2','path':'raw_import/example/clean/pages/a.html','visual':{'imageElements':images,'placeholderImages':missing}}

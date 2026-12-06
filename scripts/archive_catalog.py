@@ -19,14 +19,14 @@ def official_route(url,scope='pandorasaga.com/',limited=False):
         if not re.fullmatch(r'id=[0-9]{1,10}',u.query):return ''
     elif p in ('/community/fansite_list.action','/community/screen_shot_list.action'):
         if u.query and not re.fullmatch(r'page=[0-9]{1,10}',u.query):return ''
-    elif u.query or not (p in ('/','/buy_point.action') or re.fullmatch(r'/(?:beginner|gamedata|community|support|shop|mypage)/[A-Za-z0-9_]+\.html',p)):
+    elif u.query or not (p in ('/','/index.action','/buy_point.action') or re.fullmatch(r'/(?:beginner|gamedata|community|support|shop|mypage)/[A-Za-z0-9_]+\.html',p)):
         return ''
     return url
 
 def section_of(route):
     if not route:return 'other'
     path=urlsplit(route).path
-    if path=='/':return 'home'
+    if path in ('/','/index.action'):return 'home'
     if path=='/buy_point.action':return 'shop'
     return path.split('/')[1]
 
@@ -169,19 +169,19 @@ def reader_site_groups(catalog):
     groups=defaultdict(list)
     for scope,rows in sorted(scopes.items()):
         homes=site_entry_ids(scope)
-        # The captured official root is a splash page with no recovered layout or working entry link.
-        # Prefer the original site map, which has working local links, then other content pages.
+        # A retained /index.action is the real portal home. The bare root is a
+        # splash page; the original site map remains the fallback entry.
         def entry_rank(x):
             route=x.get('officialRoute','')
             path=urlsplit(route).path
             if scope=='pandorasaga.com/':
-                preference=0 if path=='/support/support6_1.html' else 2 if path=='/' else 1
+                preference=0 if path=='/index.action' else 1 if path=='/support/support6_1.html' else 3 if path=='/' else 2
             else:
                 preference=homes.get(x['id'],2)
             return (x['status']!='translated',x['limited'],preference,x['placeholders'],-int(x['capture']),x['id'])
         first=min(rows,key=entry_rank)
         label=SITE_NAMES.get(scope,scope.rstrip('/'))
         group=len(ARCHIVE_GROUPS)-1 if first['limited'] else archive_group(scope)
-        entry='карта сайта' if scope=='pandorasaga.com/' and urlsplit(first.get('officialRoute','')).path=='/support/support6_1.html' else ''
+        entry=({'/index.action':'главная страница','/support/support6_1.html':'карта сайта'}.get(urlsplit(first.get('officialRoute','')).path,'') if scope=='pandorasaga.com/' else '')
         groups[group].append({'id':first['id'],'scope':scope,'name':label,'count':len(rows),'translated':sum(x['status']=='translated' for x in rows),'limited':first['limited'],'entry':entry})
     return [(label,groups[i]) for i,label in enumerate(ARCHIVE_GROUPS) if groups[i]]

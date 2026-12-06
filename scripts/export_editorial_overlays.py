@@ -11,7 +11,8 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_STORED
 
 PIN = '9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5'
-PATH = re.compile(r'editorial/(batch-(\d+)(?:-[a-z0-9-]+)?)/(manifest\.json|editorial-packets\.cms)')
+SOURCE_ID = r'(?:\d{1,20}|local-[0-9a-f]{64})'
+PATH = re.compile(r'editorial/(batch-(' + SOURCE_ID + r')(?:-[a-z0-9-]+)?)/(manifest\.json|editorial-packets\.cms)')
 SHA = re.compile(r'[0-9a-f]{64}')
 OID = bytes.fromhex('060b2a864886f70d0109100117')
 MAX_MANIFEST = 1024*1024
@@ -22,11 +23,18 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 def validate(manifest, cipher, run):
-    if (manifest.get('version') != 1 or manifest.get('sourceRun') != run or
+    if (not isinstance(run,str) or not re.fullmatch(SOURCE_ID,run) or
+        manifest.get('version') != 1 or manifest.get('sourceRun') != run or
         manifest.get('storage') != 'authenticated-encrypted-editorial-packets' or
         manifest.get('recipientSha256') != PIN or
         manifest.get('publicFullTranslationsAdded') != 0):
         raise ValueError('Unexpected editorial manifest')
+    # A directly recovered package is bound to its content hash, never assigned
+    # a fabricated GitHub Actions run. Numeric historical run IDs stay valid.
+    if run.startswith('local-') and (
+            manifest.get('sourceType') != 'direct-archive-recovery' or
+            manifest.get('sourceSha256') != run.removeprefix('local-')):
+        raise ValueError('Direct editorial source binding mismatch')
     if not SHA.fullmatch(manifest.get('zipSha256','')):
         raise ValueError('Invalid plaintext archive hash')
     if manifest.get('ciphertextBytes') != len(cipher) or manifest.get('ciphertextSha256') != digest(cipher):

@@ -14,6 +14,7 @@ from bs4 import BeautifulSoup
 from assemble_wayback import file_hash, member, MAX_RECORD, MAX_TOTAL
 from build_private_review import ASSET, SCOPE, sha, visual_refs
 from import_common import css_refs, raster_data_uri
+from static_official_header import validate_derived_asset
 
 IMAGE_TYPES={'.jpg':'JPEG','.png':'PNG','.gif':'GIF','.webp':'WEBP','.ico':'ICO'}
 MAX_PIXELS=100_000_000
@@ -74,7 +75,7 @@ def decode_inline_rasters(data,is_css=False):
     return rows
 
 def audit(assembly,review):
-    counts=Counter();assets=[];total=0;inline=[]
+    counts=Counter();assets=[];total=0;inline=[];derived=[];derived_total=0
     with ZipFile(assembly) as src,ZipFile(review) as z:
         infos=z.infolist();names={i.filename for i in infos}
         if len(infos)!=len(names) or sum(i.file_size for i in infos)>MAX_TOTAL+MAX_RECORD:raise ValueError('Unsafe review inventory')
@@ -121,10 +122,18 @@ def audit(assembly,review):
             if path in expected or member(z,path,MAX_RECORD)!=member(src,path,MAX_RECORD):raise ValueError('Placeholder changed')
             expected.add(path);counts['placeholderFiles']+=1
         if source_pages!={row['path'] for row in report['pages']}:raise ValueError('Source and review page inventories differ')
+        for row in report.get('derivedAssets',[]):
+            path=row.get('path','');data=member(z,path,MAX_RECORD)
+            if path in expected or path in src.namelist():raise ValueError('Derived asset collides with original inventory')
+            validate_derived_asset(row,data)
+            entry={**row,**decode_image(data,'.png')};derived.append(entry)
+            expected.add(path);derived_total+=len(data)
         if names!=expected:raise ValueError('Unexpected review ZIP entries')
-        if total>MAX_TOTAL:raise ValueError('Asset byte limit')
+        if total+derived_total>MAX_TOTAL:raise ValueError('Asset byte limit')
     import PIL,fontTools
-    return {'version':1,'status':'offline-asset-decode-only','assemblySha256':file_hash(assembly),'reviewSha256':file_hash(review),'pillow':PIL.__version__,'fontTools':fontTools.__version__,'pages':len(report['pages']),'assets':len(assets),'images':counts['images'],'onePixelImages':counts['onePixelImages'],'fonts':counts['fonts'],'css':counts['css'],'placeholderFiles':counts['placeholderFiles'],'inlineRasterReferences':len(inline),'inlineRasterImages':len({r['sha256'] for r in inline}),'inlineRasters':inline,'bytesChecked':total,'files':assets}
+    result={'version':1,'status':'offline-asset-decode-only','assemblySha256':file_hash(assembly),'reviewSha256':file_hash(review),'pillow':PIL.__version__,'fontTools':fontTools.__version__,'pages':len(report['pages']),'assets':len(assets),'images':counts['images'],'onePixelImages':counts['onePixelImages'],'fonts':counts['fonts'],'css':counts['css'],'placeholderFiles':counts['placeholderFiles'],'inlineRasterReferences':len(inline),'inlineRasterImages':len({r['sha256'] for r in inline}),'inlineRasters':inline,'bytesChecked':total,'files':assets}
+    if 'derivedAssets' in report:result.update(derivedAssets=len(derived),derivedImages=len(derived),derivedBytesChecked=derived_total,derivedFiles=derived)
+    return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

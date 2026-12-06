@@ -30,8 +30,8 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const archiveMenu=page.locator('#site-chooser');await archiveMenu.locator('summary').click();
  const menuSearch=page.locator('#site-chooser-search');await menuSearch.fill('market2');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),1);await menuSearch.fill('нет-такого-архива-xyz');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),0);await menuSearch.fill('');
  const officialEntry=archiveMenu.locator('a').filter({hasText:'Официальный сайт Pandora Saga'});assert.equal(await officialEntry.count(),1);
- const menuCatalog=JSON.parse(await fs.readFile(path.join(root,'archive-catalog.json'),'utf8'));const officialHomes=menuCatalog.pages.filter(x=>x.scope==='pandorasaga.com/'&&x.status==='translated'&&!x.limited&&/^https?:\/\/pandorasaga\.com\/support\/support6_1\.html$/.test(x.officialRoute));
- const officialHref=await officialEntry.getAttribute('href');assert(officialHomes.some(x=>'private-review.html#site='+x.id===officialHref));assert((await officialEntry.textContent()).includes('вход: карта сайта'));
+ const menuCatalog=JSON.parse(await fs.readFile(path.join(root,'archive-catalog.json'),'utf8'));const portalHomes=menuCatalog.pages.filter(x=>x.scope==='pandorasaga.com/'&&x.status==='translated'&&!x.limited&&/^https?:\/\/pandorasaga\.com\/index\.action$/.test(x.officialRoute));const officialHomes=portalHomes.length?portalHomes:menuCatalog.pages.filter(x=>x.scope==='pandorasaga.com/'&&x.status==='translated'&&!x.limited&&/^https?:\/\/pandorasaga\.com\/support\/support6_1\.html$/.test(x.officialRoute));
+ const officialHref=await officialEntry.getAttribute('href');assert(officialHomes.some(x=>'private-review.html#site='+x.id===officialHref));assert((await officialEntry.textContent()).includes('вход: '+(portalHomes.length?'главная страница':'карта сайта')));
  await officialEntry.click();await page.waitForURL('**/private-review.html#site=*');await page.waitForFunction(label=>document.getElementById('private-review-bookmark-status')?.textContent.includes(label),"Подключите личный ключ один раз");
  await page.goto(base+'/index.html');
  await page.locator('main a[href="archive-catalog.html"]').click();
@@ -386,7 +386,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  if(screenshotDir){await fs.mkdir(screenshotDir,{recursive:true});await page.screenshot({path:path.join(screenshotDir,'reader-desktop-fixture.png')});}
  await page.locator('#reader-sidebar-toggle').click();assert.equal(await page.locator('#reader-page-list').isVisible(),false);
  await page.setViewportSize({width:390,height:844});await page.locator('#reader-page-list').waitFor({state:'hidden',timeout:5000});assert.equal(await page.locator('#reader-sidebar-toggle').getAttribute('aria-expanded'),'false');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));assert.equal(await page.locator('#reader-page-list').isVisible(),false);assert(await page.locator('#reader-site-switch').isVisible());
- const mobileBounds=await page.locator('#private-review-frame').boundingBox();assert(mobileBounds.y+mobileBounds.height<=846);assert(mobileBounds.height>500,'mobile reading area should occupy most of the viewport');
+ // The persistent source address takes one extra row; retain a majority of the
+ // viewport for reading instead of the earlier fixed 500px budget.
+ const mobileBounds=await page.locator('#private-review-frame').boundingBox();assert(mobileBounds.y+mobileBounds.height<=846);assert(mobileBounds.height>=page.viewportSize().height*.55,'mobile reading area should occupy at least 55% of the viewport');assert(await page.locator('#reader-site-origin').isVisible(),'the source address must stay visible on mobile');
  if(screenshotDir)await page.screenshot({path:path.join(screenshotDir,'reader-mobile-fixture.png')});
  await page.locator('#reader-sidebar-toggle').click();assert(await page.locator('#reader-page-list').isVisible());await page.locator('#reader-page-list button').filter({hasText:'Fixture 138'}).click();await privateFrame.getByText('Fixture 138',{exact:true}).waitFor();assert.equal(await page.locator('#reader-page-list').isVisible(),false);
  await page.setViewportSize({width:1366,height:768});assert.equal(await page.locator('#reader-page-list').isVisible(),false,'resizing to desktop must preserve the closed sidebar');
@@ -444,6 +446,11 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.goto(base+'/fansites.html');await page.locator('#siteq').fill('Highlander');assert(await page.locator('.site-tile:visible').count()>0);
  await page.goto(base+'/official.html');assert(await page.locator('.retro-layout a').count()>50);
  await require('./reader-interactions.cjs')(browser,base);
+ await require('./reader-pagination.cjs')(browser,base);
+ await require('./reader-origin-address.cjs')(browser,base);
+ await require('./reader-official-tab-fit.cjs')(browser,base);
+ await require('./reader-official-widget.cjs')(browser,base);
+ await require('./reader-image-input.cjs')(browser,base);
  assert.deepEqual(errors,[]);console.log('Browser smoke: filters, compact navigation, historical layout controls, opt-in media, mobile layout and major routes passed');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -104,6 +104,8 @@ def build_cloud_progress(root,ready,put,page,esc):
     body+=table(rows)+'<p>Подготовленные файлы: отчёт по состоянию на '+esc(p['asOf'])+'. Возможны разные архивные снимки одной страницы и утраченные изображения.</p>'
     body+='<h2>Объединение уже полученных исходников</h2>'
     body+=table([('Проверенные облачные пакеты',len(assembly['sourceRunIds'])),('Собранные HTML',assembly['formats']['html']),('Области в приватной сборке',assembly['scopes']),('Страницы с восстановленными ссылками',assembly['improvedHtml']),('Неразрешённые ссылки до / после',str(assembly['unresolvedBefore'])+' / '+str(assembly['unresolvedAfter'])),('Исключённые архивные файлы',assembly['excludedCaptures'])])
+    if assembly.get('directSourcePackages'):
+        body+=table([('Прямые архивные пакеты',assembly['directSourcePackages']),('Всего пакетов в базовой сборке',len(assembly['sourceRunIds'])+assembly['directSourcePackages'])])
     body+='<p>'+esc(assembly['note'])+'</p>'
     topic=assembly.get('topicAudit')
     if topic:
@@ -143,6 +145,8 @@ def build_cloud_progress(root,ready,put,page,esc):
         asset_audit=review.get('assetDecodeAudit')
         if asset_audit:
             body+=table([('Полученные изображения и ICO с проверенным декодированием',asset_audit['images']),('Из них 1×1 пиксель',asset_audit['onePixelImages']),('Декодированные шрифты',asset_audit['fonts']),('Проверенные CSS',asset_audit['css']),('Файлы заглушек',asset_audit['placeholderFiles'])])
+            if asset_audit.get('derivedImages'):
+                body+=table([('Отдельно проверенные производные статические изображения',asset_audit['derivedImages'])])
             body+='<p>'+esc(asset_audit['note'])+'</p>'
         browser_audit=review.get('browserAudit')
         if browser_audit:
@@ -168,14 +172,20 @@ def build_cloud_progress(root,ready,put,page,esc):
         body+='<h2>Дополнительная приватная сборка из локального исходного ZIP</h2>'
         if pilot['baseReviewSha256']!=review['navigation']['archiveSha256']:
             body+='<p>Исторический отдельный эксперимент; базовая редакторская сборка уже изменилась.</p>'
-        body+=table([('Изображения в локальном дополнении',pilot['addedImages']),('CSS в локальном дополнении',pilot['addedCss']),('Совпадающие с облачной сборкой изображения',pilot.get('overlapImages',0)),('Совпадающие с облачной сборкой CSS',pilot.get('overlapCss',0)),('Дополнительные изображения относительно облачной сборки',pilot['addedImages']-pilot.get('overlapImages',0)),('Дополнительные CSS относительно облачной сборки',pilot['addedCss']-pilot.get('overlapCss',0)),('Сохранённые русские редакции',str(pilot['translatedHtml'])+' / '+str(pilot['html'])),('Заглушки изображений (до → после)',str(pilot['placeholderBefore'])+' → '+str(pilot['placeholderAfter'])),('Подключения CSS (до → после)',str(pilot['stylesheetBefore'])+' → '+str(pilot['stylesheetAfter'])),('Пустые ссылки CSS (до → после)',str(pilot['emptyCssBefore'])+' → '+str(pilot['emptyCssAfter'])),('Декодированные ресурсы',pilot['decodedAssets']),('Повторные совпавшие сборки',pilot['reviewRuns'])])
+        body+=table([('Изображения в локальном дополнении',pilot['addedImages']),('CSS в локальном дополнении',pilot['addedCss']),('Совпадающие с базовой сборкой изображения',pilot.get('overlapImages',0)),('Совпадающие с базовой сборкой CSS',pilot.get('overlapCss',0)),('Дополнительные изображения относительно базовой сборки',pilot['addedImages']-pilot.get('overlapImages',0)),('Дополнительные CSS относительно базовой сборки',pilot['addedCss']-pilot.get('overlapCss',0)),('Сохранённые русские редакции',str(pilot['translatedHtml'])+' / '+str(pilot['html'])),('Заглушки изображений (до → после)',str(pilot['placeholderBefore'])+' → '+str(pilot['placeholderAfter'])),('Подключения CSS (до → после)',str(pilot['stylesheetBefore'])+' → '+str(pilot['stylesheetAfter'])),('Пустые ссылки CSS (до → после)',str(pilot['emptyCssBefore'])+' → '+str(pilot['emptyCssAfter'])),('Декодированные ресурсы',pilot['decodedAssets']),('Повторные совпавшие сборки',pilot['reviewRuns'])])
         body+='<p>'+esc(pilot['note'])+'</p>'
+    media=assembly.get('derivedMediaPresentation')
+    if media:
+        body+=table([('Страницы с архивным фоном и явными датами снимков',media['extended']['backgroundPages']),('Отметки об утраченном оформлении карусели',media['extended']['carouselNotices']),('Найденные изображения из этой карусели',media['extended']['retainedCarouselArtwork'])])
+        body+='<p>'+esc(media['note'])+'</p>'
     visual=assembly.get('visualRecovery')
     if visual:
         body+='<h2>Восстановление оригинального оформления</h2>'
-        body+=table([('Проверено HTML официального портала',visual['officialHtmlChecked']),('HTML с подключённым сохранённым main.css',visual['officialHtmlWithRestoredMainCss']),('Недостающие ресурсы с повторяющимися зависимостями',visual['eligiblePriorityUrls']),('Из них через зависимости CSS',visual['priorityUrlsThroughCss'])])
+        body+=table([('Проверено HTML официального портала',visual['officialHtmlChecked']),('HTML с подключённым сохранённым main.css',visual['officialHtmlWithRestoredMainCss']),('Недостающие ресурсы базовой сборки с повторяющимися зависимостями',visual['eligiblePriorityUrls']),('Из них через зависимости CSS',visual['priorityUrlsThroughCss'])])
         if 'extraPriorityUrls' in visual:
             body+=table([('Получают дополнительный приоритет очереди',visual['extraPriorityUrls']),('Вес уточнён по статическим CSS-селекторам',visual['reducedDependencyWeights'])])
+        if 'basePriorityUrlsResolvedByLocalSupplement' in visual:
+            body+=table([('Из них уже восстановлены в расширенной сборке',visual['basePriorityUrlsResolvedByLocalSupplement']),('Остаются отсутствующими в расширенной сборке',visual['extendedMissingPriorityUrls'])])
         body+='<p>'+esc(visual['note'])+'</p>'
     fv=data['fanVisualPriorities']
     body+=table([('Проверено HTML других сайтов',fv['nonOfficialHtmlChecked']),('Проверено областей других сайтов',fv['nonOfficialScopesChecked']),('Недостающие общие ресурсы других сайтов',fv['eligibleResources']),('Из них через зависимости CSS',fv['cssDependentResources']),('Получают дополнительный приоритет очереди',fv['priorityResources']),('Только иконки вкладок, без дополнительного приоритета',fv['headIconOnlyResources'])])

@@ -2,7 +2,7 @@
   "version": 1,
   "asOf": "2026-12-06",
   "status": "private-preparation-metadata-only",
-  "note": "Подготовленные русские DOM-редакции; облачные пакеты сверены с манифестом r46. Публичный файл содержит только счётчики и ссылки на метаданные пакетов.",
+  "note": "Подготовленные русские DOM-редакции; облачные и прямые архивные источники указаны раздельно. Публичный файл содержит счётчики и ссылки на метаданные зашифрованных пакетов.",
   "groups": [
     {
       "label": "Официальный портал (включая варианты снимков)",
@@ -501,6 +501,20 @@
       "report": "raw-wayback-dump/editorial/batch-47581559875-complete-r46/manifest.json",
       "html": 3,
       "nodes": 581
+    },
+    {
+      "label": "Облачная редактура r47: пакет 47589234455",
+      "report": "raw-wayback-dump/editorial/batch-47589234455-complete-r47/manifest.json",
+      "html": 3,
+      "nodes": 243,
+      "sourceType": "github-actions"
+    },
+    {
+      "label": "Прямая архивная редактура r47: официальные главные страницы",
+      "report": "raw-wayback-dump/editorial/batch-local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981-complete-r47/manifest.json",
+      "html": 2,
+      "nodes": 163,
+      "sourceType": "direct-archive-recovery"
     }
   ]
 }

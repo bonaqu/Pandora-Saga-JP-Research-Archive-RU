@@ -62,6 +62,11 @@ jobs:
             scripts/fan_navigation_dependency_report.py
             scripts/navigation_dependency_report.py
             scripts/build_private_review.py
+            scripts/reviewed_editorial_corrections.py
+            scripts/export_editorial_overlays.py
+            scripts/seal_direct_source.py
+            scripts/static_official_header.py
+            scripts/static_official_media.py
             scripts/audit_private_assets.py
             scripts/audit_private_browser.py
             scripts/suggest_editorial_reuse.py

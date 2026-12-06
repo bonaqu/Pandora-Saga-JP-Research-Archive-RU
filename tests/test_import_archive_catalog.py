@@ -1,7 +1,7 @@
 import hashlib,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from archive_catalog import validate_catalog,build_catalog,official_route,title_index,reader_site_groups
+from archive_catalog import validate_catalog,build_catalog,official_route,title_index,reader_site_groups,section_of
 from html import escape
 class CatalogTest(unittest.TestCase):
     def fixture(self):
@@ -85,3 +85,19 @@ class CatalogTest(unittest.TestCase):
             row['officialRoute']=url
         self.assertEqual(self.chosen_entry([root,guide,sitemap])['id'],sitemap['id'])
         self.assertEqual(self.chosen_entry([root,guide])['id'],guide['id'])
+
+    def test_retained_official_home_precedes_sitemap_without_using_splash_or_query(self):
+        scope='pandorasaga.com/'
+        homepage=self.site_row('https://pandorasaga.com/index.action',scope,placeholders=40)
+        homepage['officialRoute']='https://pandorasaga.com/index.action'
+        sitemap=self.site_row('http://pandorasaga.com/support/support6_1.html',scope)
+        sitemap['officialRoute']='http://pandorasaga.com/support/support6_1.html'
+        self.assertEqual(official_route(homepage['officialRoute']),homepage['officialRoute'])
+        self.assertEqual(section_of(homepage['officialRoute']),'home')
+        self.assertEqual(official_route(homepage['officialRoute']+'?token=private'),'')
+        chosen=self.chosen_entry([sitemap,homepage])
+        self.assertEqual(chosen['id'],homepage['id']);self.assertEqual(chosen['entry'],'главная страница')
+        homepage['limited']=True
+        self.assertEqual(self.chosen_entry([sitemap,homepage])['id'],sitemap['id'])
+        homepage['limited']=False;homepage['status']='no-compatible-edition'
+        self.assertEqual(self.chosen_entry([sitemap,homepage])['id'],sitemap['id'])

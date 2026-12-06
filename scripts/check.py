@@ -309,6 +309,43 @@ assembly=progress['offlineAssembly']
 assert assembly['status']=='private-offline-assembly-not-publication'
 assert len(assembly['sourceRunIds'])==len(set(assembly['sourceRunIds']))
 assert all(x.isdigit() for x in assembly['sourceRunIds'])
+# Direct recovery identifiers are content addresses, never Actions run IDs.
+import re
+direct_sources=assembly.get('directSources',[])
+assert isinstance(direct_sources,list)
+assert assembly.get('directSourcePackages',0)==len(direct_sources)
+assert assembly.get('cloudSourcePackages',len(assembly['sourceRunIds']))==len(assembly['sourceRunIds'])
+assert len({r['sourceId'] for r in direct_sources})==len(direct_sources)
+for direct in direct_sources:
+    assert set(direct)=={'sourceId','kind','sha256','bytes','records','formats','rawBytes','samePathSchemeRedirects','uniquePayloads'}
+    assert direct['kind']=='direct-archive-recovery'
+    assert re.fullmatch(r'[0-9a-f]{64}',direct['sha256']) and direct['sourceId']=='local-'+direct['sha256']
+    assert all(type(direct[k]) is int and direct[k]>0 for k in ('bytes','records','rawBytes','uniquePayloads'))
+    assert set(direct['formats'])<=set(('html','image','css','font'))
+    assert all(type(n) is int and n>0 for n in direct['formats'].values())
+    assert sum(direct['formats'].values())==direct['records']
+    assert direct['uniquePayloads']<=direct['records']
+    assert type(direct['samePathSchemeRedirects']) is int and 0<=direct['samePathSchemeRedirects']<=direct['records']
+if direct_sources:
+    retained=assembly['directSourceRetention']
+    assert retained['version']==1 and retained['status']=='verified-ciphertext-and-manifest-retained'
+    assert re.fullmatch(r'[0-9a-f]{40}',retained['commit'])
+    assert retained['directSourcePackages']==len(direct_sources)
+    assert retained['derivedPresentationPackages']==sum(r['kind']=='static-flash-presentation' for r in retained['packages'])
+    assert {r['sourceSha256'] for r in retained['packages'] if r['kind']=='direct-archive-recovery'}=={r['sha256'] for r in direct_sources}
+    assert len({r['sourceSha256'] for r in retained['packages']})==len(retained['packages'])
+    for package in retained['packages']:
+        assert package['kind'] in ('direct-archive-recovery','static-flash-presentation')
+        assert re.fullmatch(r'[0-9a-f]{64}',package['sourceSha256'])
+        assert package['manifest']=='raw-wayback-dump/direct-sources/source-'+package['sourceSha256']+'/manifest.json'
+        assert re.fullmatch(r'[0-9a-f]{64}',package['ciphertextSha256'])
+        assert type(package['ciphertextBytes']) is int and package['ciphertextBytes']>0
+        assert package['encryptedParts']==(package['ciphertextBytes']+262143)//262144
+    assert retained['note']
+for group in groups:
+    if group['report'].startswith('raw-wayback-dump/editorial/batch-local-'):
+        assert group['sourceType']=='direct-archive-recovery'
+        assert any(group['report'].startswith('raw-wayback-dump/editorial/batch-'+r['sourceId']+'-') for r in direct_sources)
 assert assembly['comparedHtml']<=assembly['formats']['html']
 assert assembly['improvedHtml']+assembly['worsenedHtml']<=assembly['comparedHtml']
 review=assembly['privateReview']
@@ -335,6 +372,10 @@ if 'assetDecodeAudit' in review:
     assert asset_audit['placeholderFiles']==assembly['scopes']
     assert 0<=asset_audit['onePixelImages']<=asset_audit['images']
     assert asset_audit['bytesChecked']>0
+    assert asset_audit.get('derivedAssets',0)==asset_audit.get('derivedImages',0)
+    assert type(asset_audit.get('derivedImages',0)) is int and asset_audit.get('derivedImages',0)>=0
+    assert type(asset_audit.get('derivedBytesChecked',0)) is int and asset_audit.get('derivedBytesChecked',0)>=0
+    assert bool(asset_audit.get('derivedImages',0))==bool(asset_audit.get('derivedBytesChecked',0))
 if 'browserAudit' in review:
     browser=review['browserAudit']
     assert browser['version']==1
@@ -342,7 +383,7 @@ if 'browserAudit' in review:
     assert browser['reviewSha256']==review['navigation']['archiveSha256']
     assert browser['expectedPages']==assembly['formats']['html']
     assert type(browser['renderedPages']) is int and 0<=browser['renderedPages']<=browser['expectedPages']
-    assert browser['inventoryAssetFiles']>=review['assetDecodeAudit']['assets']
+    assert browser['inventoryAssetFiles']==review['assetDecodeAudit']['assets']+review['assetDecodeAudit']['placeholderFiles']+review['assetDecodeAudit'].get('derivedImages',0)
     if browser['status']=='offline-browser-render-only':assert browser['renderedPages']==browser['expectedPages']
     if browser['status']=='offline-browser-preflight-only':assert browser['renderedPages']==0
     if browser['status']=='offline-browser-blocked':assert browser['reason']=='ERR_BLOCKED_BY_ADMINISTRATOR'
@@ -391,8 +432,13 @@ if previous and 'navigation' in previous:
     assert previous['appliedHtml']+previous['notAppliedInThisReview']==previous['assembledHtml']
 if 'reproducibility' in assembly:
     rep=assembly['reproducibility']
-    assert rep['version']==1
-    assert rep['sourcePackages']==len(assembly['sourceRunIds'])
+    assert rep['version'] in (1,2)
+    assert rep['sourcePackages']==len(assembly['sourceRunIds'])+len(direct_sources)
+    if rep['version']==2:
+        assert rep['cloudSourcePackages']==len(assembly['sourceRunIds'])
+        assert rep['directSourcePackages']==len(direct_sources)
+        assert rep['localStaticSourcePackages']==1
+        assert rep['extendedSourcePackages']==rep['sourcePackages']+rep['localStaticSourcePackages']
     assert rep['editorialBundles']==review['verifiedEditorialBundles']
     assert rep['assemblyRuns']>=2 and rep['reviewRuns']>=2
     assert rep['assemblySha256']==assembly['privateArchiveSha256']
@@ -422,12 +468,15 @@ if 'localStaticPilot' in assembly:
         assert browser['version']==1 and browser['status']=='offline-browser-render-only'
         assert browser['reviewSha256']==pilot['reviewSha256']
         assert browser['expectedPages']==browser['renderedPages']==pilot['browserRenderedPages']==pilot['html']
-        assert browser['inventoryAssetFiles']>=pilot['decodedAssets'] and browser['chromium']
+        assert browser['inventoryAssetFiles']==pilot['decodedAssets']+assembly['scopes']+pilot.get('derivedImages',0) and browser['chromium']
         assert browser['note']
     if 'viewerAudit' in pilot:check_viewer_audit(pilot['viewerAudit'],pilot['reviewSha256'],pilot['html'])
     if pilot['baseReviewSha256']==review['navigation']['archiveSha256']:
         assert pilot['baseAssemblySha256']==assembly['privateArchiveSha256']
         assert pilot['cloudSourcePackages']==len(assembly['sourceRunIds'])
+        assert pilot.get('directSourcePackages',0)==len(direct_sources)
+        if direct_sources:assert pilot['baseSourcePackages']==len(assembly['sourceRunIds'])+len(direct_sources)
+        assert pilot.get('baseDerivedImages',0)==review['assetDecodeAudit'].get('derivedImages',0)
         assert pilot['translatedHtml']==review['appliedHtml'] and pilot['html']==assembly['formats']['html']
         assert pilot['placeholderBefore']==review['visual']['placeholderImages']
         assert pilot['stylesheetBefore']==review['visual']['stylesheetLinks']
@@ -483,6 +532,40 @@ if 'navigation' in review:
     assert 0<=navigation['missingLocalHtmlTargets']<=navigation['localHtmlLinks']
     assert 0<=navigation['conflictingEditions']<=review['notAppliedInThisReview']
     assert len(navigation['archiveSha256'])==64
+    if 'derivedLocalHtmlLinks' in navigation:
+        assert all(type(navigation[k]) is int and navigation[k]>=0 for k in ('originalLocalHtmlLinks','derivedLocalHtmlLinks'))
+        assert navigation['localHtmlLinks']==navigation['originalLocalHtmlLinks']+navigation['derivedLocalHtmlLinks']
+if 'derivedPresentation' in assembly:
+    derived=assembly['derivedPresentation']
+    assert derived['version']==1 and derived['status']=='static-derived-presentation-only'
+    assert derived['derivedImages']==review['assetDecodeAudit']['derivedImages']==assembly['localStaticPilot']['derivedImages']
+    assert derived['packages']==[r for r in assembly['directSourceRetention']['packages'] if r['kind']=='static-flash-presentation']
+    for mode in ('base','extended'):
+        presentation=derived[mode]
+        assert presentation['kind']=='static-rendered-frame'
+        assert presentation['bundleSha256'] in {r['sourceSha256'] for r in derived['packages']}
+        assert type(presentation['pages']) is int and 0<presentation['pages']<=review['officialHtmlTotal']
+        assert all(type(presentation[k]) is int and presentation[k]>=0 for k in ('addedRussianLabels','unavailableLinks'))
+    assert derived['note']
+if 'derivedMediaPresentation' in assembly:
+    media=assembly['derivedMediaPresentation']
+    assert media['version']==1 and media['status']=='static-archived-media-presentation-only'
+    assert media['sourceBundleSha256'] in {r['sourceSha256'] for r in assembly['directSourceRetention']['packages'] if r['kind']=='static-flash-presentation'}
+    for mode in ('base','extended'):
+        presentation=media[mode]
+        assert presentation['kind']=='static-html-from-archived-data'
+        assert presentation['bundleSha256']==media['sourceBundleSha256']
+        assert all(type(presentation[k]) is int and presentation[k]>=0 for k in ('backgroundPages','carouselNotices','addedRussianLabels','retainedCarouselArtwork'))
+        assert presentation['backgroundPages']<=review['officialHtmlTotal'] and presentation['carouselNotices']<=review['officialHtmlTotal']
+        assert presentation['addedRussianLabels']==presentation['backgroundPages']+presentation['carouselNotices']
+        assert presentation['retainedCarouselArtwork']==0
+        proof=media['byteSurgeryProof'][mode]
+        assert proof['reviewSha256']==(review['navigation']['archiveSha256'] if mode=='base' else assembly['localStaticPilot']['reviewSha256'])
+        assert proof['byteIdenticalReinsertion'] is True
+        assert all(proof[k]==presentation[k] for k in ('backgroundPages','carouselNotices','addedRussianLabels'))
+        assert max(presentation['backgroundPages'],presentation['carouselNotices'])<=proof['verifiedMediaPages']<=presentation['addedRussianLabels']
+    assert all(review['navigation'][k]==0 for k in ('derivedFragmentLinks','derivedFragmentTargets','missingDerivedFragments'))
+    assert media['note']
 assert 0<review['verifiedEditorialBundles']<=review['verifiedEditorialPages']<=review['appliedHtml']
 if 'reviewedPrunedHtml' in review:
     assert type(review['reviewedPrunedHtml']) is int and 0<=review['reviewedPrunedHtml']<=review['appliedHtml']
@@ -498,6 +581,10 @@ assert priority['assemblySha256']==assembly['privateArchiveSha256']
 assert 0<=visual['officialHtmlWithRestoredMainCss']<=visual['officialHtmlChecked']<=assembly['formats']['html']
 assert priority['officialHtmlChecked']==visual['officialHtmlChecked']
 assert len(priority['rows'])==visual['eligiblePriorityUrls']==len({r['url'] for r in priority['rows']})
+if 'basePriorityUrlsResolvedByLocalSupplement' in visual:
+    assert all(type(visual[k]) is int and visual[k]>=0 for k in ('basePriorityUrlsResolvedByLocalSupplement','extendedMissingPriorityUrls'))
+    assert visual['basePriorityUrlsResolvedByLocalSupplement']+visual['extendedMissingPriorityUrls']==visual['eligiblePriorityUrls']
+    assert visual['extendedInventoryAssemblySha256']==assembly['localStaticPilot']['assemblySha256']
 assert sum(r['cssDependentPages']>0 for r in priority['rows'])==visual['priorityUrlsThroughCss']
 assert all(5<=r['referenceCount']<=visual['officialHtmlChecked'] and max(r['directPages'],r['cssDependentPages'])<=r['referenceCount']<=r['directPages']+r['cssDependentPages'] for r in priority['rows'])
 assert priority['version'] in (1,2)
