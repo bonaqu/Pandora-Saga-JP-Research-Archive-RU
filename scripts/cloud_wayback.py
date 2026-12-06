@@ -40,6 +40,112 @@ LAST_YEAR=str(datetime.now(timezone.utc).year)
 MULTITOPIC={'ja.wikipedia.org','www.onlinegamer.jp','onlinegamer.jp','www.ngbm.netgamebm.com','netgamebm.com','www.inside-games.jp','news.livedoor.com','headlock.jp','japan.gamespot.com','ms-onlinegame.com','onlinegamech.com','megalodon.jp','www.gameplanet.jp','www.gameoo.jp','chibicon.net','ash.jp'}
 NO_CRAWL={'youtube.com','www.youtube.com','youtu.be','google.com','www.google.com','google.co.jp','www.google.co.jp','twitter.com','x.com','facebook.com','www.facebook.com','web.archive.org','archive.org','www.archive.org','amazon.co.jp','www.amazon.co.jp'}
 MODES=['notice_6729','official_portal','fan_sites_55','guilds_and_blogs','forums_and_bbs','discover_new_jp_sites','all_jp_sources','custom','bootstrap']
+OFFICIAL_SCOPE='pandorasaga.com/'
+PAUSED_MODES=frozenset({'fan_sites_55','guilds_and_blogs','forums_and_bbs','discover_new_jp_sites'})
+
+def official_url(url):
+    u=urlsplit(url);h=u.hostname or ''
+    return u.scheme in ('http','https') and not u.username and not u.password and (h=='pandorasaga.com' or h.endswith('.pandorasaga.com'))
+
+def official_phase_mode(mode,custom=None):
+    """The owner has paused every other site until official restoration is done."""
+    if mode in PAUSED_MODES:raise ValueError('Other-site restoration is paused: finish the official Pandora Saga site first')
+    if mode=='custom':
+        _,url=snapshot_parts(custom if custom and '://' in custom else 'https://'+(custom or ''))
+        if not url or not official_url(url):raise ValueError('custom is restricted to the official Pandora Saga site during this phase')
+    return 'official_portal' if mode in ('bootstrap','all_jp_sources') else mode
+
+def isolate_official_queue(state):
+    """Keep deferred records/cursors intact, outside migrations and priorities."""
+    deferred={'queue':{i:q for i,q in state['queue'].items() if q.get('scope')!=OFFICIAL_SCOPE},
+              'index':{sc:v for sc,v in state['index'].items() if sc!=OFFICIAL_SCOPE},
+              'verifiedScopes':[sc for sc in state['verifiedScopes'] if sc!=OFFICIAL_SCOPE]}
+    state['queue']={i:q for i,q in state['queue'].items() if q.get('scope')==OFFICIAL_SCOPE}
+    state['index']={sc:v for sc,v in state['index'].items() if sc==OFFICIAL_SCOPE}
+    state['verifiedScopes']=[sc for sc in state['verifiedScopes'] if sc==OFFICIAL_SCOPE]
+    return deferred
+
+def official_checkpoint(state,deferred):
+    assert not (set(state['queue']) & set(deferred['queue']))
+    return {**state,'queue':{**deferred['queue'],**state['queue']},'index':{**deferred['index'],**state['index']},
+            'verifiedScopes':deferred['verifiedScopes']+state['verifiedScopes']}
+
+def official_dependency_allowed(q,parents,seen=None):
+    if q.get('scope')!=OFFICIAL_SCOPE:return False
+    if official_url(q['url']):return True
+    if q.get('kind')!='asset' or not q.get('externalAsset') or Path(urlsplit(q['url']).path).suffix.lower() not in ASSET_SUFFIXES:return False
+    role,_,parent_id=q.get('provenance','').partition(':')
+    if role not in ('internal','css') or not re.fullmatch(r'[a-f0-9]{24}',parent_id):return False
+    seen=set() if seen is None else seen
+    if parent_id in seen:return False
+    candidates=parents.get(parent_id,[])
+    if not candidates:return False
+    wanted='html' if role=='internal' else 'css'
+    for parent in candidates:
+        if (parent.get('status')=='accepted' and parent.get('format')==wanted and
+            re.fullmatch(r'[a-f0-9]{64}',parent.get('sha256','')) and
+            official_dependency_allowed(parent,parents,seen|{parent_id})):
+            return True
+    return False
+
+def official_parents(state):
+    parents={}
+    for q in state['queue'].values():
+        if q.get('scope')==OFFICIAL_SCOPE:parents.setdefault(key(q['url']),[]).append(q)
+    return parents
+
+def queue_official_capture(state,url,stamp,kind='page',provenance='latest-official-capture',priority=0):
+    """Append a newer candidate without overwriting an accepted historical row."""
+    temporary=fresh_state()
+    if not queue_add(temporary,url,stamp,kind,OFFICIAL_SCOPE,provenance,priority):return False
+    canonical,q=next(iter(temporary['queue'].items()))
+    existing=[r for r in state['queue'].values() if r.get('scope')==OFFICIAL_SCOPE and r['url']==q['url'] and r['kind']==kind]
+    if any(r['stamp']==stamp or r['status']=='accepted' and r.get('capture',r['stamp'])>=stamp for r in existing):return False
+    ident=key(OFFICIAL_SCOPE+'|'+q['url']+'|capture:'+stamp) if existing else canonical
+    if existing or provenance=='latest-official-capture':q['captureVariant']=True
+    state['queue'][ident]=q
+    return True
+
+def latest_official_limit(budget,used):
+    # Share the existing budget; always leave at least one request for CDX/replay.
+    return max(0,min(6,budget//4,budget-used-1))
+
+def same_official_resource(left,right):
+    a,b=urlsplit(left),urlsplit(right)
+    return official_url(left) and official_url(right) and (a.hostname,a.path.rstrip('/'),a.query)==(b.hostname,b.path.rstrip('/'),b.query)
+
+def probe_latest_official(state,url,previous,fetch,index_limit,now):
+    """A newest hint can be a parked domain; then enumerate earlier exact captures.
+
+    One request per probe, with a resumable cursor and the same global budget.
+    CDX's exact query is still filtered by original host, path and query.
+    """
+    rejected=[q['stamp'] for q in state['queue'].values() if q['url']==url and
+              q.get('provenance')=='latest-official-capture' and q['status'] in ('rejected-language','rejected-topic')]
+    before=min(rejected) if rejected else None
+    if before and (previous.get('fallbackBefore')!=before or not previous.get('complete')):
+        accepted=[q.get('capture',q['stamp']) for q in state['queue'].values() if q['url']==url and q['status']=='accepted']
+        params={'url':url,'matchType':'exact','from':max(accepted,default='2007'),'to':before,
+                'filter':'statuscode:200','fl':'timestamp,original,mimetype,statuscode',
+                'limit':str(index_limit),'showResumeKey':'true'}
+        cursor=previous.get('cursor') if previous.get('fallbackBefore')==before else None
+        if cursor:params['resumeKey']=cursor
+        rows,next_cursor=fetch.index(params)
+        if next_cursor and next_cursor==cursor:raise ValueError('latest official CDX cursor did not advance')
+        added=0
+        for stamp,actual,mime in sorted(rows,reverse=True):
+            if stamp<before and mime in ('text/html','application/xhtml+xml','warc/revisit') and same_official_resource(url,actual):
+                added+=int(queue_official_capture(state,url,stamp))
+        return ({'checkedAt':now,'retryAfter':now+(86400 if next_cursor else 7*86400),
+                 'status':'earlier-candidates','fallbackBefore':before,'cursor':next_cursor,
+                 'complete':not next_cursor,'rows':len(rows)},added)
+    stamp=fetch.availability(url,LAST_YEAR+'1231235959')
+    result={'checkedAt':now,'retryAfter':now+7*86400,'capture':stamp,'status':'candidate' if stamp else 'no-capture'}
+    # Keep completed enumeration so the same rejected hint does not restart it.
+    if before and previous.get('fallbackBefore')==before:
+        result.update({k:previous[k] for k in ('fallbackBefore','cursor','complete','rows') if k in previous})
+    return result,int(bool(stamp) and queue_official_capture(state,url,stamp))
+
 EXACT_MIXED={'game.watch.impress.co.jp','noskill.blog113.fc2.com','walkure.seesaa.net'}
 def narrowed_scope(url):
     u=urlsplit(url);h=u.hostname or '';path=u.path.rstrip('/')
@@ -578,7 +684,8 @@ def capture_order(item,page_bonus=True):
     ident,q=item
     # A bounded four-point bonus is no stronger than one prior failed attempt.
     bonus=min(4,max(q.get('visualReferenceCount',0)//5,q.get('fanVisualReferenceCount',0)//2)) if q['kind']=='asset' else min(4,max(q.get('navigationReferenceCount',0)//5,q.get('fanNavigationReferenceCount',0)//2)) if page_bonus else 0
-    return (q['priority']+min(q['attempts'],3)*4-bonus,q['attempts'],ident)
+    latest=q.get('provenance')=='latest-official-capture'
+    return (q['priority']+min(q['attempts'],3)*4-bonus-int(latest),q['attempts'],-int(q['stamp']) if latest else 0,ident)
 
 def priority_replay_limit(budget,used):
     """At most one fifth of the run (nine targets), reserve room for CDX."""
@@ -761,8 +868,10 @@ def save(path,obj):
 def replay(q):
     return 'https://web.archive.org/web/'+q['stamp']+'id_/'+quote(q['url'],safe=":/?&=;%+,$!~*'()@[]")
 def run(args,fetch):
+    mode=official_phase_mode(args.mode,args.url)
     state=json.loads(args.state.read_text(encoding='utf-8')) if args.state.exists() else fresh_state()
     assert state['version']==1
+    deferred=isolate_official_queue(state)
     previous=getattr(args,'previous_report',None)
     checkpoint_time=getattr(args,'previous_checkpoint_time',None)
     if previous and previous.is_file():
@@ -771,36 +880,38 @@ def run(args,fetch):
     private_removed=prune_private(state)
     scope_migration=migrate_scopes(state)
     unrelated_removed=prune_unrelated_game_assets(state)
-    mixed_topic_audit=mmofan_topic_audit(state,json.loads((ROOT/'data/mmofan-topic-audit.json').read_text(encoding='utf-8')))
-    slmoon_audit=slmoon_topic_audit(state,json.loads((ROOT/'data/slmoon-topic-audit.json').read_text(encoding='utf-8')))
-    zoome_audit=zoome_topic_audit(state,json.loads((ROOT/'data/zoome-topic-audit.json').read_text(encoding='utf-8')))
-    seed_mode(state,args.mode,args.url)
+    # Do not stamp a fan audit as completed while its queue is deferred.
+    mixed_topic_audit=slmoon_audit=zoome_audit={'paused':True,'reason':'official-site-first'}
+    seed_mode(state,mode,args.url)
     recovered_network=restore_network_retries(state)
     if args.retain:
         for q in state['queue'].values():
-            if q['status']=='accepted' and not q.get('retained'):q.update(status='pending',attempts=0,stamp=q.get('capture',q['stamp']),priority=min(q['priority'],2))
-    initial=len(state['queue']);verified=set(state['verifiedScopes']);reports=[]
+            if q['status']=='accepted' and not q.get('retained'):q.update(status='pending',attempts=0,stamp=q.get('capture',q['stamp']),priority=min(q['priority'],2),retentionRecovery=True)
+    initial=len(state['queue'])+len(deferred['queue']);verified=set(state['verifiedScopes']);reports=[]
     # Persist all modes in one queue but constrain a targeted run to its selected scopes.
-    selection=fresh_state();seed_mode(selection,args.mode,args.url)
+    selection=fresh_state();seed_mode(selection,mode,args.url)
     selected_scopes={q['scope'] for q in selection['queue'].values()}
-    if args.mode=='notice_6729':selected_urls={q['url'] for q in selection['queue'].values()}
+    parents=official_parents(state)
+    if mode=='notice_6729':selected_urls={q['url'] for q in selection['queue'].values()}
     else:selected_urls=None
     def eligible(q):
-        reviewed=args.mode in REVIEWED_STATIC_MODES and reviewed_static_raster(q['url'],q['kind'],q['scope'],q.get('provenance'))
+        reviewed=mode in REVIEWED_STATIC_MODES and reviewed_static_raster(q['url'],q['kind'],q['scope'],q.get('provenance'))
         if (skip(q['url']) and not reviewed) or q['url'] in state.get('privateTargets',[]) or known_private(q['url']) or excluded_source_host(q['scope'].split('/',1)[0]):return False
-        if args.mode in ('all_jp_sources','bootstrap','discover_new_jp_sites'):return True
+        if not official_dependency_allowed(q,parents):return False
         if selected_urls is not None:return q['url'] in selected_urls or q['kind']=='asset' and q['scope'] in selected_scopes
         return q['scope'] in selected_scopes
     args.output.mkdir(parents=True,exist_ok=True)
     stop=active_service_cooldown(state,time.time())
-    run_seen=set();availability_checks=0;availability_hits=0
+    run_seen=set();run_urls=set();availability_checks=0;availability_hits=0
     coverage_attempted_scopes=set()
     def checkpoint():
-        state['verifiedScopes']=sorted(verified);save(args.state,state)
+        state['verifiedScopes']=sorted(verified);save(args.state,official_checkpoint(state,deferred))
     def capture(q):
         nonlocal private_removed
         q['attempts']+=1
         raw,mime,charset,final,stamp,actual=fetch.get(replay(q))
+        if q.get('provenance')=='latest-official-capture' and (stamp!=q['stamp'] or not same_official_resource(q['url'],actual)):
+            raise ValueError('latest official replay changed its exact capture or resource')
         if sum(x['bytes'] for x in reports)+len(raw)>64*1024*1024:raise StopImport('raw byte budget reached')
         if excluded_source(actual):raise ValueError('redirect to excluded domain')
         if unrelated_game_asset(actual):raise ValueError('redirect to unrelated game resource')
@@ -812,28 +923,39 @@ def run(args,fetch):
         if not ext:raise ValueError(fmt)
         if reviewed_static_raster(q['url'],q['kind'],q['scope'],q.get('provenance')) and (actual!=q['url'] or fmt!='image'):
             raise ValueError(reviewed_static_raster_rejection(q['url'],actual,fmt))
+        def reject(status,reason):
+            q.update(status=status,reason=reason)
+            if q.get('provenance')=='latest-official-capture':
+                q.update(rejectedCapture=stamp,rejectedSha256=digest(raw),rejectedBytes=len(raw))
+                check=state.setdefault('officialLatestChecks',{}).setdefault(q['url'],{})
+                check.update(status='rejected-candidate',retryAfter=time.time()+86400)
         if fmt=='html':
             soup,_=parse(raw,charset)
             ok,reason=language(soup)
-            if not ok:q.update(status='rejected-language',reason=reason);return
+            if not ok:reject('rejected-language',reason);return
             if not relevant(soup,actual,q['scope'] in verified):
-                q.update(status='rejected-topic',reason='no game evidence');return
+                reject('rejected-topic','no game evidence');return
+            if (q.get('captureVariant') or stamp[:4]>'2020') and not GAME.search(soup.get_text(' ',strip=True)[:150000]):
+                reject('rejected-topic','newer official candidate lacks game evidence');return
             verified.add(q['scope'])
-            state['privateTargets']=sorted(set(state.get('privateTargets',[]))|set(private_targets(soup,actual)))
+            private=state.setdefault('privateTargets',[])
+            for target in private_targets(soup,actual):
+                if official_url(target) and target not in private:private.append(target)
             private_removed+=prune_private(state)
             view=discovery_view(soup,actual)
             zoome=urlsplit(actual).hostname in ZOOME_HOSTS
             for u,k in (zoome_links(view,actual) if zoome else slmoon_links(view,actual) if q['scope']==SLMOON_SCOPE else links(view,actual)):
-                queue_add(state,u,stamp,k,q['scope'] if not zoome or k=='asset' else None,'internal:'+key(q['url']),15 if k=='page' else 8)
+                if k=='page' and not official_url(u):continue
+                queue_official_capture(state,u,stamp,k,'internal:'+key(q['url']),15 if k=='page' else 8)
             for u in (zoome_candidates(view,actual) if zoome else () if q['scope']==SLMOON_SCOPE else candidates(view,actual)):
-                queue_add(state,u,stamp,provenance='link:'+key(q['url']),priority=25)
+                if official_url(u):queue_add(state,u,stamp,provenance='link:'+key(q['url']),priority=25)
         elif q['scope'] not in verified:
             q.update(status='pending',reason='wait for JP page');return
         elif fmt=='css':
             content,_=decode(raw,charset)
             for ref in css_refs(content):
                 u=original(ref,actual)
-                if u:queue_add(state,u,stamp,'asset',q['scope'],'css:'+key(q['url']),8)
+                if u:queue_official_capture(state,u,stamp,'asset','css:'+key(q['url']),8)
         folder=args.output/(re.sub(r'[^a-zA-Z0-9._-]+','-',q['scope'])[:70]+'-'+key(q['scope'])[:8])
         folder.mkdir(exist_ok=True);(folder/'raw').mkdir(exist_ok=True)
         p=folder/'manifest.json'
@@ -843,13 +965,18 @@ def run(args,fetch):
         m['records'][q['url']]={'status':'downloaded','requested':q['url'],'actual':actual,'timestamp':stamp,'replay':final,'mime':mime,'charset':charset,'format':fmt,'raw':rel,'clean':clean,'bytes':len(raw),'sha256':digest(raw)}
         save_manifest(folder,m)
         q.update(status='accepted',actual=actual,capture=stamp,format=fmt,bytes=len(raw),sha256=digest(raw),retained=False,period='historical' if stamp[:4]<='2020' else 'post-service-capture')
-        for field in ('retryAfter','networkFailures','reason','availabilityError'):q.pop(field,None)
+        for field in ('retryAfter','networkFailures','reason','availabilityError','retentionRecovery'):q.pop(field,None)
         reports.append({'url':q['url'],'format':fmt,'capture':stamp,'sha256':digest(raw),'bytes':len(raw)})
     def fetch_pending(limit,roots=False,priority_only=False):
-        nonlocal stop,availability_checks,availability_hits
+        nonlocal stop,availability_checks,availability_hits,parents
         processed=0
         while processed<limit and not stop:
-            ready=[(i,q) for i,q in state['queue'].items() if i not in run_seen and capture_retry_ready(q,time.time()) and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
+            parents=official_parents(state)
+            accepted_latest={}
+            for record in state['queue'].values():
+                if record['status']=='accepted':accepted_latest[record['url']]=max(accepted_latest.get(record['url'],''),record.get('capture',record['stamp']))
+            ready=[(i,q) for i,q in state['queue'].items() if i not in run_seen and q['url'] not in run_urls and capture_retry_ready(q,time.time()) and eligible(q) and (not roots or q['priority']<=5) and (q['kind']=='page' or q['scope'] in verified)]
+            ready=[(i,q) for i,q in ready if q.get('retentionRecovery') or accepted_latest.get(q['url'],'')<q['stamp']]
             pending=[(i,q) for i,q in ready if not priority_only or high_value_replay(q)]
             if not pending:break
             # Give retries a bounded share without starving new discoveries.
@@ -857,14 +984,14 @@ def run(args,fetch):
             # Keep the original high-value pool for lane selection: adding a
             # coverage-only page here could displace an asset or official slot.
             (ident,q),coverage=choose_fan_navigation_coverage(ready,(ident,q),coverage_attempted_scopes,roots)
-            run_seen.add(ident);processed+=1
+            run_seen.add(ident);run_urls.add(q['url']);processed+=1
             prior_attempts=q['attempts']
             try:
                 # A limited nearest-capture lookup is useful after a failed replay.
                 # It does not replace full CDX enumeration. Never discard an exact
                 # previously verified date or override a service rate-limit stop.
                 reason=q.get('reason','').lower()
-                if (q['status']=='retry' and q.get('provenance')!='user-confirmed-capture'
+                if (q['status']=='retry' and q.get('provenance') not in ('user-confirmed-capture','latest-official-capture')
                     and not q.get('availabilityChecked') and availability_checks<min(6,max(1,args.budget//8))
                     and hasattr(fetch,'availability') and ('404' in reason or 'nonhistorical replay' in reason)):
                     availability_checks+=1
@@ -895,26 +1022,36 @@ def run(args,fetch):
     def apply_priorities():
         priority_doc=json.loads((ROOT/'data/official-visual-priorities.json').read_text(encoding='utf-8'))
         if priority_doc.get('version') not in (1,2):raise ValueError('unsupported visual priority version')
-        fan_doc=json.loads((ROOT/'data/fan-visual-priorities.json').read_text(encoding='utf-8'))
-        if fan_doc.get('version') not in (1,2):raise ValueError('unsupported fan visual priority version')
         nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
         if nav_doc.get('version')!=1:raise ValueError('unsupported navigation priority version')
-        fan_nav_doc=json.loads((ROOT/'data/fan-navigation-priorities.json').read_text(encoding='utf-8'))
-        if fan_nav_doc.get('version') not in (1,2):raise ValueError('unsupported fan navigation priority version')
         return (visual_reference_priorities(state,priority_doc['rows']),
-                fan_visual_reference_priorities(state,fan_doc['rows']),
-                navigation_reference_priorities(state,nav_doc['rows']),
-                fan_navigation_reference_priorities(state,fan_nav_doc['rows']),
-                fan_navigation_coverage_priorities(state,fan_nav_doc['coverageRows'] if fan_nav_doc['version']==2 else []))
+                0,navigation_reference_priorities(state,nav_doc['rows']),0,0)
     apply_priorities()
     checkpoint()
     fetch_pending(min(12,max(1,args.budget//3)),roots=True)
     # This is normal scheduling, never a fallback after a service-wide stop.
     # Preserve the shared request budget, cooldown, verified scopes and mode.
     preindex_attempts=0
-    if not stop and args.mode!='notice_6729':
+    if not stop and mode!='notice_6729':
         preindex_attempts=fetch_pending(priority_replay_limit(args.budget,fetch.requests),priority_only=True)
-    if not stop and args.mode!='notice_6729':
+    latest_checks=latest_candidates=0
+    if not stop and mode!='notice_6729' and hasattr(fetch,'availability'):
+        checks=state.setdefault('officialLatestChecks',{})
+        targets={q['url']:q for q in sorted(state['queue'].values(),key=lambda q:q['priority'],reverse=True)
+                 if q['kind']=='page' and eligible(q) and official_url(q['url']) and checks.get(q['url'],{}).get('retryAfter',0)<=time.time()}
+        ordered=sorted(targets,key=lambda u:(checks.get(u,{}).get('checkedAt',0),urlsplit(u).path not in ('','/','/index.action'),targets[u]['priority'],u))
+        for u in ordered[:latest_official_limit(args.budget,fetch.requests)]:
+            now=time.time()
+            try:
+                latest_checks+=1
+                checks[u],added=probe_latest_official(state,u,checks.get(u,{}),fetch,args.index_limit,now)
+                latest_candidates+=added
+            except StopImport as e:
+                stop=str(e);record_service_stop(state,e,now);break
+            except Exception as e:
+                checks[u]={**checks.get(u,{}),'checkedAt':now,'retryAfter':now+86400,'status':'lookup-error','reason':str(e)[:160]}
+            finally:checkpoint()
+    if not stop and mode!='notice_6729':
         scopes=sorted({q['scope'] for q in state['queue'].values() if q['kind']=='page' and eligible(q)},key=lambda x:(state['index'].get(x,{}).get('attempts',0),min(q['priority'] for q in state['queue'].values() if q['scope']==x),x))
         index_count=0
         # When all recent CDX attempts fail, reserve more requests for replay.
@@ -943,9 +1080,12 @@ def run(args,fetch):
                     if kind=='asset' and not (mime.startswith('image/') or mime in ('text/css','application/javascript','text/javascript') or Path(urlsplit(u).path).suffix.lower() in ASSET_SUFFIXES):continue
                     if within(u,sc,kind):
                         ident=key(sc+'|'+u)
-                        if ident in state['queue'] and state['queue'][ident]['status'] in ('retry','unresolved','pending'):
+                        if ident in state['queue'] and state['queue'][ident]['status']=='accepted':
+                            queue_official_capture(state,u,stamp,kind,'cdx:'+sc,18 if kind=='page' else 9)
+                        elif ident in state['queue'] and state['queue'][ident]['status'] in ('retry','unresolved','pending'):
                             q=state['queue'][ident]
-                            if q['stamp']!=stamp and q.get('provenance')!='user-confirmed-capture':reset_capture_date(q,stamp)
+                            if stamp>q['stamp'] and q.get('provenance')!='user-confirmed-capture':reset_capture_date(q,stamp)
+                            elif stamp>q['stamp']:queue_official_capture(state,u,stamp,kind,'cdx:'+sc,18 if kind=='page' else 9)
                         else:queue_add(state,u,stamp,kind,sc,'cdx:'+sc,18 if kind=='page' else 9)
                 state['index'][sc]={'attempts':old.get('attempts',0)+1,'cursor':cursor,'complete':not cursor,'rows':old.get('rows',0)+len(rows)}
                 index_succeeded+=1
@@ -965,7 +1105,8 @@ def run(args,fetch):
     checkpoint()
     cleanup=[]
     if list(args.output.glob('*/manifest.json')):cleanup=recover(args.output,args.package)
-    summary={'mode':args.mode,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'zoomeTopicAudit':zoome_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'fanVisualPrioritized':fan_visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'priorityReplayBeforeIndex':preindex_attempts,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(state['queue']),'statusCounts':dict(Counter(q['status'] for q in state['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(verified),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'cdxChecked':len(state['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
+    persisted=official_checkpoint(state,deferred)
+    summary={'mode':mode,'requestedMode':args.mode,'activeScopePolicy':'official-site-first','deferredQueueEntries':len(deferred['queue']),'activeQueueEntries':len(state['queue']),'latestOfficialChecks':latest_checks,'latestOfficialCandidates':latest_candidates,'excludedRemoved':removed,'privateRemoved':private_removed,'scopeMigration':scope_migration,'unrelatedGameRemoved':unrelated_removed,'mixedTopicAudit':mixed_topic_audit,'slmoonTopicAudit':slmoon_audit,'zoomeTopicAudit':zoome_audit,'recoveredNetworkRetries':recovered_network,'visualPrioritized':visual_prioritized,'fanVisualPrioritized':fan_visual_prioritized,'navigationPrioritized':navigation_prioritized,'requests':fetch.requests,'priorityReplayBeforeIndex':preindex_attempts,'availabilityChecks':availability_checks,'availabilityHits':availability_hits,'stop':stop,'queueBefore':initial,'queueAfter':len(persisted['queue']),'statusCounts':dict(Counter(q['status'] for q in persisted['queue'].values())),'acceptedThisRun':dict(Counter(x['format'] for x in reports)),'cleanPages':sum(x.get('pages',0) for x in cleanup),'verifiedScopes':len(persisted['verifiedScopes']),'cdxComplete':sum(bool(x.get('complete')) for x in persisted['index'].values()),'cdxChecked':len(persisted['index']),'cleanup':cleanup,'captures':reports,'storage':'private-retention-requested' if args.retain else 'ephemeral-source-metadata-only'}
     if state.get('serviceRetryAfter'):
         summary.update(serviceRetryAfter=state['serviceRetryAfter'],serviceStopCode=state.get('serviceStopCode'),serviceCooldownActive=bool(active_service_cooldown(state,time.time())))
     summary['fanNavigationPrioritized']=fan_navigation_prioritized
@@ -977,7 +1118,7 @@ def run(args,fetch):
     save(args.report,summary);print('CLOUD_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('captures','cleanup')},ensure_ascii=False),flush=True)
     return summary
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--mode',choices=MODES,default='bootstrap');p.add_argument('--url')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--mode',choices=MODES,default='official_portal');p.add_argument('--url')
     for k in ('state','report','output','package'):p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--budget',type=int,default=45);p.add_argument('--index-pages',type=int,default=5);p.add_argument('--index-limit',type=int,default=100)
     p.add_argument('--previous-report',type=Path);p.add_argument('--previous-checkpoint-time',type=float)

@@ -6,25 +6,20 @@ on:
       - '.github/workflows/wayback-pipeline.yml'
       - 'scripts/cloud_wayback.py'
       - 'scripts/checkpoint_report.py'
-      - 'data/cloud-discovery-seeds.json'
       - 'data/confirmed-import-captures.json'
       - 'data/official-visual-priorities.json'
-      - 'data/fan-visual-priorities.json'
       - 'data/official-navigation-priorities.json'
-      - 'data/fan-navigation-priorities.json'
-      - 'data/mmofan-topic-audit.json'
-      - 'data/slmoon-topic-audit.json'
       - 'scripts/seal_wayback.py'
       - 'data/cloud-recipient-cert.pem'
   workflow_dispatch:
     inputs:
       batch:
-        description: JP source batch
+        description: Official-site restoration batch (other sites are paused)
         type: choice
-        options: [notice_6729, official_portal, fan_sites_55, guilds_and_blogs, forums_and_bbs, discover_new_jp_sites, all_jp_sources, custom, bootstrap]
-        default: all_jp_sources
+        options: [official_portal, notice_6729, custom]
+        default: official_portal
       url:
-        description: Domain or URL for custom batch
+        description: Official pandorasaga.com URL for custom batch
         type: string
         required: false
       budget:
@@ -77,9 +72,9 @@ jobs:
           else
             echo 'enabled=false' >> "$GITHUB_OUTPUT"
           fi
-      - name: Crawl Japanese sources and clean retrieved pages
+      - name: Restore official Japanese site and its verified resources
         env:
-          BATCH: ${{ inputs.batch || (github.event_name == 'schedule' && 'all_jp_sources' || 'bootstrap') }}
+          BATCH: ${{ inputs.batch || 'official_portal' }}
           CUSTOM_URL: ${{ inputs.url }}
           BUDGET: ${{ inputs.budget || 45 }}
           PRIVATE_REPO: ${{ github.event.repository.private }}

@@ -52,6 +52,10 @@ def snapshot(directory,ready,editorial,source_runs=()):
     formats=Counter(q.get('format') for q in queue if q['status']=='accepted')
     if set(formats)-FORMATS:raise ValueError('unknown capture format')
     cloud={'queue':len(queue),'statusCounts':dict(statuses),'acceptedFormats':dict(formats),'retained':sum(bool(q.get('retained')) and q['status']=='accepted' for q in queue),'verifiedScopes':len(set(state['verifiedScopes'])),'cdxChecked':len(state['index']),'cdxComplete':sum(bool(x.get('complete')) for x in state['index'].values()),'checkpointCommit':None,'runId':None,'reportMatchesCheckpoint':False,'reportMatchMode':'missing'}
+    cloud['activeScopePolicy']='official-site-first'
+    cloud['officialQueueEntries']=sum(q.get('scope')=='pandorasaga.com/' for q in queue)
+    cloud['deferredQueueEntries']=len(queue)-cloud['officialQueueEntries']
+    cloud['acceptedUniqueUrls']=len({(q.get('scope'),q['url']) for q in queue if q['status']=='accepted'})
     if (directory/'commit.txt').is_file():
         value=(directory/'commit.txt').read_text().strip()
         if re.fullmatch(r'[a-f0-9]{40}',value):cloud['checkpointCommit']=value
@@ -99,7 +103,7 @@ def build_cloud_progress(root,ready,put,page,esc):
     data['fanNavigationPriorities']={'nonOfficialHtmlChecked':fan_nav['nonOfficialHtmlChecked'],'nonOfficialScopesChecked':fan_nav['nonOfficialScopesChecked'],'eligiblePageTargets':len(fan_nav['rows']),'eligibleCoveragePageTargets':len(coverage),'eligibleCoverageScopes':len({r['scope'] for r in coverage})}
     pub=data['publication'];p=data['privatePrepared'];c=data['cloud']
     rows=[('Полные опубликованные игровые статьи',pub['gameArticles']),('Связанные опубликованные исторические статьи',pub['relatedArticles']),('Полностью опубликованные разделы оригинального портала',pub['fullOfficialPortalSections']),('Полностью восстановленные сайты',pub['fullSites']),('Подготовленные HTML вне публичной библиотеки',p['html']),('Обработанные текстовые узлы этих HTML',p['nodes'])]
-    body='<p>Технический отчёт, не библиотека готовых переводов. Данные разделены по этапам, а приватные переводы не считаются опубликованными.</p><h2>Публикация и подготовка</h2>'
+    body='<p>Технический отчёт, не библиотека готовых переводов. Данные разделены по этапам, а приватные переводы не считаются опубликованными.</p><p>Текущий этап — полное восстановление официального сайта на основе его последней подтверждённой рабочей версии. Восстановление и перевод остальных сайтов приостановлены; их материалы и очереди сохранены для следующего этапа.</p><h2>Публикация и подготовка</h2>'
     def table(rows):return '<div class="scroll"><table><thead><tr><th>Показатель</th><th>Количество</th></tr></thead><tbody>'+''.join('<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>' for k,v in rows)+'</tbody></table></div>'
     body+=table(rows)+'<p>Подготовленные файлы: отчёт по состоянию на '+esc(p['asOf'])+'. Возможны разные архивные снимки одной страницы и утраченные изображения.</p>'
     body+='<h2>Объединение уже полученных исходников</h2>'
@@ -188,18 +192,19 @@ def build_cloud_progress(root,ready,put,page,esc):
             body+=table([('Из них уже восстановлены в расширенной сборке',visual['basePriorityUrlsResolvedByLocalSupplement']),('Остаются отсутствующими в расширенной сборке',visual['extendedMissingPriorityUrls'])])
         body+='<p>'+esc(visual['note'])+'</p>'
     fv=data['fanVisualPriorities']
-    body+=table([('Проверено HTML других сайтов',fv['nonOfficialHtmlChecked']),('Проверено областей других сайтов',fv['nonOfficialScopesChecked']),('Недостающие общие ресурсы других сайтов',fv['eligibleResources']),('Из них через зависимости CSS',fv['cssDependentResources']),('Получают дополнительный приоритет очереди',fv['priorityResources']),('Только иконки вкладок, без дополнительного приоритета',fv['headIconOnlyResources'])])
-    body+='<p>Исходные счётчики зависимостей сохранены. Дополнительный приоритет не назначается только доказанным иконкам вкладок из исходного head, которые просмотрщик не отображает. Такие ресурсы остаются в обычной очереди; другие употребления и неопределённые случаи сохраняют прежний вес.</p>'
+    body+=table([('Проверено HTML других сайтов',fv['nonOfficialHtmlChecked']),('Проверено областей других сайтов',fv['nonOfficialScopesChecked']),('Недостающие общие ресурсы других сайтов',fv['eligibleResources']),('Из них через зависимости CSS',fv['cssDependentResources']),('Сохранённые приоритетные ресурсы следующего этапа',fv['priorityResources']),('Только иконки вкладок, без дополнительного приоритета',fv['headIconOnlyResources'])])
+    body+='<p>Счётчики зависимостей и прежние веса других сайтов сохранены. Они не запускают запросы во время официального этапа. Доказанные иконки вкладок из исходного head, которые просмотрщик не отображает, не имеют дополнительного веса.</p>'
     fn=data['fanNavigationPriorities']
     body+=table([('Недостающие внутренние страницы других сайтов с несколькими входящими переходами',fn['eligiblePageTargets'])])
     body+=table([('Связанные кандидаты для сайтов с одним HTML',fn['eligibleCoveragePageTargets']),('Сайты с одним HTML и такими кандидатами',fn['eligibleCoverageScopes'])])
-    body+='<p>Для развития сайтов с одним сохранённым HTML выделяется не более двух существующих кандидатов на сайт. В обычных слотах получения страниц других сайтов допускаются до двух выделенных попыток за запуск, по одной на сайт. Дальше действует обычная очередь. Счётчик входящих страниц остаётся равным одному; сроки повторов и общий бюджет сохраняются.</p>'
+    body+='<p>Кандидаты развития других сайтов сохранены для последующего этапа. До завершения официального сайта их очереди и приоритеты не обрабатываются, запросы на них не выделяются.</p>'
     previous=assembly.get('previousReview')
     if previous:
         body+='<p>Предыдущая независимая проверка: '+esc(previous['appliedHtml'])+' из '+esc(previous['assembledHtml'])+' HTML; '+esc(previous['nodes'])+' узлов. Не суммировать проверки разных сборок.</p>'
     body+='<h2>Облачная очередь</h2>'
     if c:
-        body+=table([('Активные адреса',c['queue']),('Принятые адреса HTML',c['acceptedFormats'].get('html',0)),('Принятые адреса всего',c['statusCounts'].get('accepted',0)),('Принятые адреса с сохранённым пакетом',c['retained']),('Ожидающие HTML',c['pendingHtml']),('Ожидающие ресурсы',c['pendingAssets']),('Повторные попытки',c['statusCounts'].get('retry',0)),('С заданным сроком повтора',c['retryWithScheduledTime']),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
+        body+=table([('Сохранённые записи очереди',c['queue']),('Записи официального этапа',c['officialQueueEntries']),('Отложенные записи других сайтов',c['deferredQueueEntries']),('Принятые снимки HTML',c['acceptedFormats'].get('html',0)),('Принятые снимки всех форматов',c['statusCounts'].get('accepted',0)),('Разные принятые адреса в пределах областей',c['acceptedUniqueUrls']),('Принятые снимки с сохранённым пакетом',c['retained']),('Ожидающие HTML',c['pendingHtml']),('Ожидающие ресурсы',c['pendingAssets']),('Повторные попытки',c['statusCounts'].get('retry',0)),('С заданным сроком повтора',c['retryWithScheduledTime']),('Неразрешённые',c['statusCounts'].get('unresolved',0)),('Отклонены языком/темой',c['statusCounts'].get('rejected-language',0)+c['statusCounts'].get('rejected-topic',0)),('Области сайтов',c['verifiedScopes']),('CDX завершено / проверялось',str(c['cdxComplete'])+' / '+str(c['cdxChecked']))])
+        body+='<p>Общие статусы включают отложенные записи. Несколько снимков одного URL сохраняются отдельно и не считаются разными страницами. Ни получение снимка, ни его сохранение не означает завершённый перевод.</p>'
         inv=c['inventory']
         hashes=inv['distinctRecordedPayloadsByFormat']
         missing=inv['acceptedWithoutValidHashByFormat']
@@ -208,7 +213,7 @@ def build_cloud_progress(root,ready,put,page,esc):
         body+='<p>Хэши взяты из checkpoint: совпадающие байты одного формата не считаются разными полезными нагрузками. Разные хэши не доказывают уникальность страницы. Пачки вне сборки определяются по retainedRun и списку sourceRunIds; это не подтверждает расшифровку, тематическую пригодность или отсутствие совместимой редакции.</p>'
         lanes=c['pendingAssetLanes']
         body+=table([('Ожидающие стили и шрифты',lanes.get('layout',0)),('Ожидающие изображения',lanes.get('image',0)),('Прочие ожидающие ресурсы',lanes.get('inert-or-unknown',0)),('Полученные CSS',c['acceptedFormats'].get('css',0)),('Полученные шрифты',c['acceptedFormats'].get('font',0)),('Полученные изображения',c['acceptedFormats'].get('image',0))])
-        body+=table([('Приоритетные цели навигации официального сайта в очереди',c['navigationPrioritized']),('Приоритетные цели навигации других сайтов в очереди',c['fanNavigationPrioritized']),('Приоритетные общие ресурсы других сайтов в очереди',c['fanVisualPrioritized'])])
+        body+=table([('Приоритетные цели навигации официального сайта в очереди',c['navigationPrioritized']),('Отложенные приоритетные цели навигации других сайтов',c['fanNavigationPrioritized']),('Отложенные приоритетные общие ресурсы других сайтов',c['fanVisualPrioritized'])])
         body+=table([('Кандидаты развития сайтов с одним HTML в очереди',c['fanNavigationCoveragePrioritized']),('Сайты с такими кандидатами в очереди',c['fanNavigationCoverageScopes'])])
         if 'lastFanNavigationCoverageAttempts' in c:
             body+=table([('Выделенные попытки для сайтов с одним HTML в последнем связанном запуске',c['lastFanNavigationCoverageAttempts']),('Разные сайты в этих попытках',c['lastFanNavigationCoverageAttemptedScopes'])])

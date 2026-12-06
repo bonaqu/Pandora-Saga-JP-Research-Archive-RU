@@ -57,12 +57,12 @@ class CloudTests(unittest.TestCase):
                     save(args.state,state)
                 fetch=Halted()
                 with priorities:summary=run(args,fetch)
-                expected=[('CDX','normal.example.jp/')] if kind=='empty' else [('replay',url) for url in selected]
+                expected=[('replay',urls[('pandorasaga.com/','official')])] if kind=='empty' else [('replay',url) for url in selected]
                 self.assertEqual(fetch.events,expected);self.assertEqual(summary['requests'],len(expected))
                 self.assertEqual(summary['priorityReplayBeforeIndex'],0 if kind=='empty' else len(selected))
                 self.assertEqual(summary['fanNavigationCoverageAttempts'],0)
 
-    def test_sparse_coverage_limit_survives_preindex_and_final_phase(self):
+    def test_mixed_coverage_queue_defers_every_nonofficial_record(self):
         class Fake:
             requests=0
             def __init__(self):self.events=[]
@@ -77,24 +77,19 @@ class CloudTests(unittest.TestCase):
             args,state,urls,priorities=self.coverage_fixture(d)
             before=set(state['queue']);fetch=Fake()
             with priorities:summary=run(args,fetch)
-            self.assertEqual(fetch.events,[urls[('a.example.jp/','first')],'CDX:normal.example.jp/',
-                                          urls[('pandorasaga.com/','official')],urls[('b.example.jp/','first')],urls[('normal.example.jp/','style.css')]])
-            self.assertEqual(summary['requests'],5)
-            self.assertEqual(summary['priorityReplayBeforeIndex'],1)
-            self.assertEqual(summary['fanNavigationCoverageAttempts'],2)
-            self.assertEqual(summary['fanNavigationCoverageAttemptedScopes'],2)
+            self.assertEqual(fetch.events,[urls[('pandorasaga.com/','official')]])
+            self.assertEqual(summary['requests'],1)
+            self.assertEqual(summary['priorityReplayBeforeIndex'],0)
+            self.assertEqual(summary['fanNavigationCoverageAttempts'],0)
+            self.assertEqual(summary['fanNavigationCoverageAttemptedScopes'],0)
             saved=json.loads(args.state.read_text());self.assertEqual(set(saved['queue']),before)
-            for name in ('fallback',):
-                q=next(q for q in saved['queue'].values() if q['url']==urls[('a.example.jp/',name)])
-                self.assertEqual(q['attempts'],0)
-            q=next(q for q in saved['queue'].values() if q['url']==urls[('c.example.jp/','first')])
-            self.assertEqual(q['attempts'],0)
-            for scope in ('a.example.jp/','b.example.jp/'):
-                q=next(q for q in saved['queue'].values() if q['url']==urls[(scope,'first')])
-                self.assertEqual(q['attempts'],1);self.assertEqual(q['stamp'],'20101128')
-                self.assertEqual(q['status'],'retry');self.assertGreater(q['retryAfter'],0)
-                self.assertEqual(q['fanNavigationCoverageReferenceCount'],1)
-                self.assertNotIn('fanNavigationReferenceCount',q)
+            for ident,q in state['queue'].items():
+                if q['scope']!='pandorasaga.com/':self.assertEqual(saved['queue'][ident],q)
+            for scope,index in state['index'].items():
+                if scope!='pandorasaga.com/':self.assertEqual(saved['index'][scope],index)
+            q=next(q for q in saved['queue'].values() if q['url']==urls[('pandorasaga.com/','official')])
+            self.assertEqual(q['attempts'],1);self.assertEqual(q['stamp'],'20101128')
+            self.assertEqual(q['status'],'retry');self.assertGreater(q['retryAfter'],0)
             self.assertFalse(args.package.exists())
 
     def test_sparse_coverage_preserves_service_stop_cooldown_and_budget(self):
@@ -118,15 +113,15 @@ class CloudTests(unittest.TestCase):
                     self.requests+=1;raise AssertionError('lookup during service cooldown')
             with self.subTest(stop_at=stop_at),tempfile.TemporaryDirectory() as d:
                 args,state,urls,priorities=self.coverage_fixture(d)
-                if stop_at=='availability':
-                    q=next(q for q in state['queue'].values() if q['url']==urls[('a.example.jp/','first')])
-                    q.update(status='retry',attempts=1,reason='HTTP 404',retryAfter=0)
-                    save(args.state,state)
+                q=next(q for q in state['queue'].values() if q['url']==urls[('pandorasaga.com/','official')])
+                q['priority']=4
+                if stop_at=='availability':q.update(status='retry',attempts=1,reason='HTTP 404',retryAfter=0)
+                save(args.state,state)
                 with priorities:
                     result=run(args,Halted())
                     self.assertEqual(result['requests'],0 if stop_at=='budget' else 1)
-                    self.assertEqual(result['fanNavigationCoverageAttempts'],int(stop_at=='replay'))
-                    self.assertEqual(result['fanNavigationCoverageAttemptedScopes'],int(stop_at=='replay'))
+                    self.assertEqual(result['fanNavigationCoverageAttempts'],0)
+                    self.assertEqual(result['fanNavigationCoverageAttemptedScopes'],0)
                     saved=json.loads(args.state.read_text())
                     for ident,q in state['queue'].items():
                         self.assertEqual(saved['queue'][ident]['attempts'],q['attempts'])
@@ -634,7 +629,7 @@ class CloudTests(unittest.TestCase):
         for bad in (-1,1,11,13,True,'0'):
             with self.assertRaises(ValueError):fan_visual_reference_priorities(state,[{**row,'priorityReferenceCount':bad}])
 
-    def test_fan_visual_v2_loader_prioritizes_rendered_resource_without_seeding(self):
+    def test_fan_visual_priority_cannot_reenable_paused_custom_site(self):
         scope='fan.example.jp/';icon='https://cdn.example.jp/site-badge.png';css='https://cdn.example.jp/layout.css'
         doc={'version':2,'rows':[{'scope':scope,'url':icon,'referenceCount':12,'priorityReferenceCount':0},
                                 {'scope':scope,'url':css,'referenceCount':2,'priorityReferenceCount':2}]}
@@ -656,9 +651,11 @@ class CloudTests(unittest.TestCase):
             for url in (icon,css):queue_add(state,url,'20101128','asset',scope,'internal:fixture',8)
             state['verifiedScopes']=[scope];state['index'][scope]={'complete':True};before=set(state['queue']);save(args.state,state)
             fetch=Fake()
-            with patch.object(Path,'read_text',read_text):result=run(args,fetch)
-            self.assertEqual(fetch.urls,[css]);self.assertEqual(result['requests'],1)
-            self.assertEqual(result['priorityReplayBeforeIndex'],1);self.assertEqual(result['fanVisualPrioritized'],1)
+            before_bytes=args.state.read_bytes()
+            with patch.object(Path,'read_text',read_text),self.assertRaisesRegex(ValueError,'official'):
+                run(args,fetch)
+            self.assertEqual(fetch.urls,[]);self.assertEqual(fetch.requests,0)
+            self.assertEqual(args.state.read_bytes(),before_bytes)
             saved=json.loads(args.state.read_text());self.assertEqual(set(saved['queue']),before)
             icon_q=next(q for q in saved['queue'].values() if q['url']==icon)
             self.assertEqual(icon_q['status'],'pending');self.assertEqual(icon_q['attempts'],0)
@@ -845,7 +842,7 @@ class CloudTests(unittest.TestCase):
             def index(self,params):raise AssertionError('CDX during cooldown')
             def availability(self,url,stamp):raise AssertionError('availability during cooldown')
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='custom',url='https://test.jp/',retain=False,budget=9,index_pages=1,index_limit=10)
+            root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='custom',url='https://pandorasaga.com/',retain=False,budget=9,index_pages=1,index_limit=10)
             first=run(args,Blocked())
             self.assertEqual(first['requests'],1)
             self.assertTrue(first['serviceCooldownActive'])
@@ -900,14 +897,14 @@ class CloudTests(unittest.TestCase):
                 return text.encode(),'text/html','utf-8',url,'20101128000000',u
             def index(self,params):
                 self.requests+=1
-                return [('20101128000000','https://test.jp/en','text/html')],'cursor'
+                return [('20101128000000','https://pandorasaga.com/en','text/html')],'cursor'
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='custom',url='https://test.jp/',retain=False,budget=9,index_pages=1,index_limit=10)
+            root=Path(d);args=SimpleNamespace(state=root/'state.json',report=root/'report.json',output=root/'raw',package=root/'package.zip',mode='custom',url='https://pandorasaga.com/',retain=False,budget=9,index_pages=1,index_limit=10)
             summary=run(args,Fake())
             self.assertEqual(summary['acceptedThisRun']['html'],2)
             self.assertEqual(summary['statusCounts']['rejected-language'],1)
             self.assertEqual(summary['cleanPages'],2)
-            state=json.loads(args.state.read_text());self.assertEqual(state['index']['test.jp/']['cursor'],'cursor')
+            state=json.loads(args.state.read_text());self.assertEqual(state['index']['pandorasaga.com/']['cursor'],'cursor')
             self.assertNotIn('戦争攻略',args.state.read_text())
             self.assertTrue(args.package.is_file())
 if __name__=='__main__':unittest.main()

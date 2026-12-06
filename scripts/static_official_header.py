@@ -270,7 +270,18 @@ def validate_derived_asset(record, data):
         raise ValueError('Unreviewed static official header derivative')
 
 
-def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle, page_captures=None, page_actual_urls=None):
+LOCALIZED_HEADER_CSS = '''
+.archive-header-lettering-ru .archive-header-nav>details>summary{background:transparent!important;color:transparent!important;text-shadow:none!important;border-radius:0}
+.archive-header-lettering-ru .archive-header-nav>details>summary:hover,.archive-header-lettering-ru .archive-header-nav>details[open]>summary{box-shadow:inset 0 0 0 1px #e4d6a8;background:#ffffff12!important}
+.archive-header-lettering-ru>.archive-header-download{background:transparent!important;color:transparent!important;text-shadow:none!important}
+.archive-header-lettering-ru .archive-header-hit-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+html[data-reader-readable] .archive-header-lettering-ru .archive-header-hit-label{position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip-path:none!important;white-space:normal!important}
+html[data-reader-readable] .archive-header-lettering-ru .archive-header-nav>details>summary{background:#1b4c4e!important;color:#fff3d3!important}
+html[data-reader-readable] .archive-header-lettering-ru>.archive-header-download{background:#f3ead4!important;color:#145c94!important}
+'''
+
+
+def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle, page_captures=None, page_actual_urls=None, localized_asset=None):
     """Insert the reviewed derivative after translation and original-link audit."""
     variant = header_variant(raw, record, scope)
     if not variant or bundle is None or not PAGE.fullmatch(page_path):
@@ -295,12 +306,18 @@ def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle, pag
     if text.count(original_target) != 1 or len(re.findall(r'</head\s*>', text, flags=re.I)) != 1:
         return data, None, None
     prefix = page_path.rsplit('pages/', 1)[0]
-    asset = derived_asset(prefix, variant)
+    asset = localized_asset or derived_asset(prefix, variant)
+    if localized_asset and (asset.get('variant') != variant or asset.get('kind') != 'localized-header-image'
+                            or not asset.get('path', '').startswith(prefix + 'assets/')):
+        raise ValueError('Localized header does not match the selected original frame')
     image = soup.new_tag('img', src=posixpath.relpath(asset['path'], posixpath.dirname(page_path)),
                          width='1060', height='340', alt='Официальная шапка Pandora Saga')
     image['title'] = ('Статический кадр оригинальной Flash-шапки ' + variant +
                       ' года; анимация не исполняется. Для старых страниц это выбранный вариант оформления, не доказательство совпадения всех исторических кадров.')
     wrapper = soup.new_tag('div', attrs={'class': ['archive-official-header', 'archive-official-header-' + variant]})
+    if localized_asset:
+        wrapper['class'].append('archive-header-lettering-ru')
+        image['title'] += ' Надписи заменены русскими внутри изображения; рисунок вне областей текста сохранён.'
     wrapper.append(image)
     links = []
     entries = {}
@@ -359,12 +376,21 @@ def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle, pag
     wrapper.append(home)
     download = entries['00_02']
     download['class'] = ['archive-header-download']
+    if localized_asset:
+        label = soup.new_tag('span', attrs={'class': 'archive-header-hit-label'})
+        label.string = download.get_text()
+        download.clear(); download.append(label)
     wrapper.append(download)
     navigation = soup.new_tag('nav', attrs={'class': 'archive-header-nav', 'aria-label': 'Меню официального сайта'})
     for i, label in enumerate(GROUP_LABELS, 1):
         group = soup.new_tag('details', attrs={'name': 'archive-official-header-menu'})
         summary = soup.new_tag('summary')
-        summary.string = label
+        if localized_asset:
+            hit_label = soup.new_tag('span', attrs={'class': 'archive-header-hit-label'})
+            hit_label.string = label
+            summary.append(hit_label)
+        else:
+            summary.string = label
         group.append(summary)
         panel = soup.new_tag('div', attrs={'class': 'archive-header-menu'})
         for key, entry in entries.items():
@@ -376,7 +402,7 @@ def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle, pag
     target.clear()
     target.append(wrapper)
     style = soup.new_tag('style', id='archive-official-header-style')
-    style.string = HEADER_CSS
+    style.string = HEADER_CSS + (LOCALIZED_HEADER_CSS if localized_asset else '')
     updated = text.replace(original_target, str(target), 1)
     updated = re.sub(r'</head\s*>', lambda match: str(style) + match[0], updated, count=1, flags=re.I)
     metadata = {'kind': 'static-rendered-frame', 'variant': variant, 'sourceRawSha256': record['sha256'],
@@ -387,6 +413,8 @@ def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle, pag
                 'authenticationRequiredLinks':sum(bool(link.get('recordedRedirect',{}).get('authenticationRequired')) for link in links),
                 'navigationFallbackLinks':sum('navigationFallback' in link for link in links),
                 'unavailableLinks': sum(link['path'] is None for link in links), 'links': links}
+    if localized_asset:
+        metadata.update(kind='localized-header-image', imageLocalized=True, imageLocalizationBundleSha256=asset['localizationBundleSha256'])
     return updated.encode('utf-8'), metadata, asset
 
 

@@ -25,7 +25,8 @@ from seal_wayback import PIN, fingerprint
 from import_common import key, css_refs, canonical_zip, raster_data_uri
 from reviewed_editorial_corrections import correct_reviewed_legacy_packet
 from export_editorial_overlays import SOURCE_ID, validate as validate_editorial
-from static_official_header import load_header_bundle, insert_header
+from static_official_header import load_header_bundle, insert_header, header_variant
+from localized_official_headers import load_localized_headers, localized_header_asset, header_bytes
 from static_official_media import load_media_bundle, insert_media
 from localized_official_images import (load_image_bundle, prepare_image_derivatives, rewrite_official_images,
                                        advertising_asset)
@@ -405,10 +406,13 @@ def verify_assembly_input(source_dir, inp):
         if any(prov['counts'].get(k,0)!=counts[k] for k in ('image','css')):
             raise ValueError('Local static count mismatch')
 
-def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=(),official_header=None,official_media=None,official_images=None):
+def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=(),official_header=None,official_media=None,official_images=None,official_header_localization=None):
     if output.exists():raise ValueError('Use a new private ZIP output')
     if any(not ID.fullmatch(x) for x in double_cr):raise ValueError('Invalid reviewed ID')
     header_bundle=load_header_bundle(official_header) if official_header else None
+    if official_header_localization and not header_bundle:
+        raise ValueError('Header localization requires its verified original header bundle')
+    localized_headers=load_localized_headers(official_header_localization,header_bundle) if official_header_localization else None
     media_bundle=load_media_bundle(official_media) if official_media else None
     image_bundle=load_image_bundle(official_images) if official_images else None
     with TemporaryDirectory(prefix='private-review-') as td:
@@ -488,10 +492,12 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                         if header_bundle or media_bundle:
                             raw=member(z,n.rsplit('/',1)[0]+'/'+records[p]['raw'],MAX_RECORD)
                         if header_bundle:
-                            data,header_info,asset=insert_header(data,raw,records[p],m.get('scope'),row['path'],pages_by_url,header_bundle,page_captures,page_actual_urls)
+                            variant=header_variant(raw,records[p],m.get('scope'))
+                            localized_asset=localized_header_asset(prefix,variant,localized_headers)
+                            data,header_info,asset=insert_header(data,raw,records[p],m.get('scope'),row['path'],pages_by_url,header_bundle,page_captures,page_actual_urls,localized_asset)
                             if header_info:
                                 row['derivedHeader']=header_info;derived_assets[asset['path']]=asset
-                                derived_data[asset['path']]=header_bundle['images'][asset['variant']]
+                                derived_data[asset['path']]=header_bytes(asset,header_bundle,localized_headers)
                         if media_bundle:
                             advertising=advertising_asset(prefix,image_bundle) if m.get('scope')=='pandorasaga.com/' else None
                             options={'advertising':advertising} if advertising else {}
@@ -555,6 +561,12 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                 derived_links=sum(h['localLinks'] for h in headers)
                 report['derivedAssets']=[derived_assets[path] for path in sorted(derived_assets)]
                 report['derivedHeader']={'kind':'static-rendered-frame','bundleSha256':header_bundle['sha256'],'pages':len(headers),'addedRussianLabels':sum(h['addedRussianLabels'] for h in headers),'unavailableLinks':sum(h['unavailableLinks'] for h in headers)}
+                if localized_headers:
+                    localized_count=sum(h.get('imageLocalized',False) for h in headers)
+                    report['derivedHeader'].update(localizationBundleSha256=localized_headers['sha256'],
+                        reviewedLocalizedImages=len(localized_headers['headers']),localizedPages=localized_count,
+                        kind='localized-header-image' if headers and localized_count==len(headers) else
+                             'mixed-static-and-localized-headers' if localized_count else 'static-rendered-frame')
                 report['navigation'].update(originalLocalHtmlLinks=len(links)-derived_links,derivedLocalHtmlLinks=derived_links)
             if media_bundle:
                 media=[r['derivedMedia'] for r in rows if r.get('derivedMedia')]
@@ -598,8 +610,9 @@ def main():
     p.add_argument('--official-header',type=Path,help='Verified source and static-render provenance bundle; original SWF scripts are never executed')
     p.add_argument('--official-media',type=Path,help='Verified official background/carousel source data; historical scripts are never executed')
     p.add_argument('--official-images',type=Path,help='Verified text-only official image localizations and optional explicitly editorial advertising artwork')
+    p.add_argument('--official-header-localization',type=Path,help='Verified Russian lettering inside pinned static header images')
     a=p.parse_args()
-    r=build(a.assembly,a.source_dir,a.export,a.cert,a.secret,a.output,a.legacy,a.reviewed_double_cr,a.official_header,a.official_media,a.official_images)
+    r=build(a.assembly,a.source_dir,a.export,a.cert,a.secret,a.output,a.legacy,a.reviewed_double_cr,a.official_header,a.official_media,a.official_images,a.official_header_localization)
     done=[x for x in r['pages'] if x['status']=='translated']
     print(json.dumps({'pages':len(r['pages']),'translated':len(done),'nodes':sum(x['nodes'] for x in done),'changedSourceHash':sum(x['changedSourceHash'] for x in done),'reviewedDoubleCr':sum(x['reviewedDoubleCr'] for x in done),'bundles':len(r['bundles'])}))
 if __name__=='__main__':main()
