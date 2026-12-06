@@ -1,7 +1,7 @@
 /* Owner-only release reader: ciphertext over HTTPS; the private key stays in this browser. */
 'use strict';
 (()=>{
-const LIMIT=64*1024*1024, SHA=/^[a-f0-9]{64}$/, PART=/^part-\d{3}\.bin$/;
+const LIMIT=128*1024*1024, SHA=/^[a-f0-9]{64}$/, PART=/^part-\d{3}\.bin$/;
 const fail=message=>{throw new Error(message)};
 function decode64(s){
   if(typeof s!=='string'||s.length>16384||!/^[A-Za-z0-9+/]+={0,2}$/.test(s)||s.length%4)fail('Некорректный формат ключа или манифеста');

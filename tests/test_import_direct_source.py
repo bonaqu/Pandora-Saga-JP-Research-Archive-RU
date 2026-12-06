@@ -46,6 +46,16 @@ class DirectSourceTests(unittest.TestCase):
             target = folder / 'elsewhere';target.write_bytes(original);part.symlink_to(target)
             with self.assertRaises(ValueError):validate(folder)
 
+    def test_localized_images_remain_a_distinct_encrypted_source_kind(self):
+        with TemporaryDirectory() as td:
+            folder = Path(td);m = self.fixture(folder)
+            m['kind'] = 'localized-official-image-presentation';self.write(folder, m)
+            self.assertEqual(validate(folder), m)
+            self.assertNotEqual(validate(folder)['kind'], 'direct-archive-recovery')
+            self.assertNotEqual(validate(folder)['kind'], 'static-flash-presentation')
+            self.write(folder, {**m, 'images': ['unpermitted-plaintext-payload']})
+            with self.assertRaises(ValueError):validate(folder)
+
     def test_only_authenticated_cms_inventory_passes(self):
         with TemporaryDirectory() as td:
             folder = Path(td);m = self.fixture(folder)

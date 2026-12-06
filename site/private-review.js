@@ -1,7 +1,7 @@
 /* Private archive reader. The selected file is never sent anywhere. */
 'use strict';
 (() => {
-const LIMIT = {zip: 64*1024*1024, total: 128*1024*1024, entry: 16*1024*1024, count: 10000};
+const LIMIT = {zip: 128*1024*1024, total: 256*1024*1024, entry: 16*1024*1024, count: 10000};
 const PAGE = /^raw_import\/[a-zA-Z0-9._-]+\/clean\/pages\/[0-9a-f]{24}\.html$/;
 const ASSET = /^raw_import\/[a-zA-Z0-9._-]+\/clean\/assets\/(?:[0-9a-f]{24}\.(?:jpg|jpeg|png|gif|webp|ico|css|woff|woff2)|missing\.svg)$/;
 const decoder = new TextDecoder('utf-8', {fatal:true});
@@ -50,6 +50,15 @@ function resolveLocal(base,ref){
   if(typeof ref!=='string')return null;ref=ref.trim();if(!ref||/^[a-z][a-z\d+.-]*:|^\/|\\|[\x00-\x1f\x7f]/i.test(ref))return null;
   const hash=ref.indexOf('#'),fragment=hash<0?'':ref.slice(hash+1),path=hash<0?ref:ref.slice(0,hash);if(path.includes('?')||path.includes('%'))return null;
   if(!path)return {path:base,fragment};const parts=base.split('/').slice(0,-1);for(const token of path.split('/')){if(!token||token==='.')continue;if(token==='..'){if(!parts.length)return null;parts.pop();}else parts.push(token);}return {path:parts.join('/'),fragment};
+}
+function officialNavigationNote(from,to,marker){
+  const official=value=>typeof value==='string'&&/^https?:\/\/pandorasaga\.com\/[^#\\\s]*$/.test(value);
+  if(from?.scope!=='pandorasaga.com/'||to?.scope!=='pandorasaga.com/'||!official(from.url)||!official(to.url)||marker?.kind!=='opposite-scheme')return '';
+  const {requested,destination,capture}=marker;
+  if(!official(requested)||!official(destination)||destination!==to.url||!/^\d{14}$/.test(capture||'')||capture!==to.capture)return '';
+  const counterpart=requested.startsWith('http:')?'https:'+requested.slice(5):'http:'+requested.slice(6);
+  if(counterpart!==destination)return '';
+  return 'Исходная ссылка: '+requested+'\nСохранённая версия: '+destination+' · снимок '+capture.slice(6,8)+'.'+capture.slice(4,6)+'.'+capture.slice(0,4);
 }
 function localImage(base,ref,resource){
   const r=resolveLocal(base,ref);return r&&ASSET.test(r.path)&&/\.(?:jpg|jpeg|png|gif|webp|ico|svg)$/i.test(r.path)?resource(r.path)||'':'';
@@ -236,7 +245,58 @@ async function archiveCache(action,value){
   const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('pandora-private-review-v1',1);let blocked=false;r.onupgradeneeded=()=>{r.result.createObjectStore('archives')};r.onsuccess=()=>{if(blocked)r.result.close();else resolve(r.result);};r.onerror=()=>reject(r.error);r.onblocked=()=>{blocked=true;reject(new Error('Локальное хранилище занято'));};});
   try{return await new Promise((resolve,reject)=>{const tx=db.transaction('archives',action==='get'?'readonly':'readwrite'),store=tx.objectStore('archives'),r=action==='get'?store.get('current'):action==='put'?store.put(value,'current'):store.delete('current');tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error||r.error);tx.onabort=()=>reject(tx.error||new Error('Операция отменена'));});}finally{db.close();}
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={readZip,openReview,resolveLocal,rewriteCss,validRasterDataUri,localImage,localSrcset,crc32,sha256,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,siteNavigationTarget,visualState,navigationHistory,officialPageTitle,officialPaginationNumber,orderedGroups,safeReaderState,queryTerms,excerpt,findOffsets,archiveDoctype};
+// The retained Astia page has its common header CSS, but both page-specific
+// stylesheets are missing. This is a labelled editorial layout, not recovered
+// index.css. Disable it if a future package restores either missing sheet.
+function officialAstiaPresentation(p,missingStyles){
+ if(p?.scope!=='pandorasaga.com/'||p.status!=='translated'||p.url!=='http://pandorasaga.com/sp/astia/'||
+    p.capture!=='20130523143638'||p.sourceNodes!==84||missingStyles!==2||
+    !p.path?.endsWith('/07b98d1b441bfb49dfe68510.html'))return null;
+ const prefix='html[data-reader-adaptive]:not([data-reader-readable])';
+ const rules=[
+  ['body','color:#302a22;font:15px/1.6 Arial,sans-serif;background:#191719'],
+  ['#headBox','min-width:0!important;height:auto;min-height:40px;box-sizing:border-box'],
+  ['.top','clear:both;padding:24px 12px 40px;background:#e8dfcb'],
+  ['.main_frame','max-width:980px;margin:0 auto;border:1px solid #786344;background:#fff9e9;box-shadow:0 4px 16px #211b1726'],
+  ['.con_box','padding:0 28px 26px'],
+  ['.archive-astia-title','display:block;margin:0 -28px 18px;padding:22px 28px;border-bottom:3px solid #ac9563;background:#242025;color:#f7ecd0;font:700 30px/1.25 Arial,sans-serif'],
+  ['.archive-astia-notice','display:block;margin:0 0 20px;padding:11px 14px;border:1px solid #c5b68f;background:#f1ead8;color:#625744;font:13px/1.5 Arial,sans-serif'],
+  ['.text_01','margin:14px 0 22px;line-height:1.65'],
+  ['.text_02 h2','margin:24px 0 12px;font:700 20px/1.35 Arial,sans-serif;color:#443221'],
+  ['.com_02','margin:30px 0 14px'],
+  ['.archive-astia-section','display:block;margin:0;padding:8px 12px;border-left:4px solid #9a7c43;background:#ece0c1;color:#4b3320;font:700 19px/1.35 Arial,sans-serif'],
+  ['.com_02>img[data-archive-missing=true]','display:none!important'],
+  ['.con_box img','max-width:100%;height:auto'],
+  ['.bodar,.bodar_02','height:1px;margin:26px 0;background:#b9a67c'],
+  ['.room_box','max-width:100%;margin:12px 0 28px;overflow-x:auto;border:1px solid #9a8561'],
+  ['table.room','width:100%;border-collapse:collapse;table-layout:auto;font:15px/1.55 Arial,sans-serif'],
+  ['.room th,.room td','padding:10px 12px;border:1px solid #c7b995;vertical-align:top;text-align:left;overflow-wrap:anywhere'],
+  ['.room th','width:24%;background:#e8ddbd;color:#3b3020;font-weight:700'],
+  ['.room td','background:#fffaf0'],
+  ['.img_box','display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0'],
+  ['.img_box>div','min-width:0'],
+  ['.img_box a,.img_box img','display:block'],
+  ['#footBox','min-width:0!important;height:90px'],
+  ['#footBox .btntopBox','right:14px;left:auto;margin-left:0'],
+  ['footer[data-archive-credit]','margin:0;padding:16px 20px;background:#191719;color:#ddd2b9;font:12px/1.5 Arial,sans-serif;overflow-wrap:anywhere']
+ ];
+ const css='.archive-astia-title,.archive-astia-notice,.archive-astia-section{display:none}'+
+   rules.map(([selector,body])=>selector.split(',').map(s=>prefix+' '+s).join(',')+'{'+body+'}').join('')+
+   '@media(max-width:600px){'+prefix+' .top{padding:12px 6px 24px}'+prefix+' .con_box{padding:0 14px 18px}'+
+   prefix+' .archive-astia-title{margin:0 -14px 14px;padding:18px 14px;font-size:25px}'+
+   prefix+' #headBox .titleBox{float:none;display:block}'+prefix+' #headBox .btnBox{float:none;margin:4px 12px 10px}'+
+   prefix+' .room th,'+prefix+' .room td{padding:8px;font-size:14px}'+prefix+' .room th{width:35%}'+prefix+' .img_box{grid-template-columns:1fr}}'+
+   'html[data-reader-readable] .archive-astia-title,html[data-reader-readable] .archive-astia-notice,html[data-reader-readable] .archive-astia-section{display:block}'+
+   'html[data-reader-readable] #footBox .btntopBox{position:relative!important;left:auto!important;right:auto!important;margin:11px 0 0 auto!important;max-width:100%}';
+ return {kind:'editorial-layout-reconstruction',title:'Арена Астира',css,
+   note:'Разметка и недостающие подписи разделов восстановлены по сохранившемуся тексту. Исходная таблица стилей не найдена в проверенных архивных снимках.'};
+}
+function officialAstiaHome(pages){
+ return [...pages.values()].find(p=>p.scope==='pandorasaga.com/'&&p.status==='translated'&&
+   p.url==='http://pandorasaga.com/index.action'&&p.capture==='20130501093209'&&
+   p.path?.endsWith('/e6a4cbbdffa35cd4be622dbb.html'))||null;
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={readZip,openReview,resolveLocal,rewriteCss,validRasterDataUri,localImage,localSrcset,crc32,sha256,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,siteNavigationTarget,visualState,navigationHistory,officialPageTitle,officialPaginationNumber,orderedGroups,safeReaderState,queryTerms,excerpt,findOffsets,archiveDoctype,officialNavigationNote,officialAstiaPresentation,officialAstiaHome};
 if(typeof document==='undefined')return;
 const el=id=>document.getElementById(id);if(!el('private-review-file'))return;
 const file=el('private-review-file'),search=el('private-review-search'),scope=el('private-review-scope'),select=el('private-review-page'),status=el('private-review-status'),details=el('private-review-details'),frame=el('private-review-frame'),controls=el('private-review-controls');
@@ -331,6 +391,43 @@ function updateFavorites(){
  resume.hidden=!last||last===current;resume.disabled=!last;
 }
 function savePosition(){if(rememberPosition&&current){prefs.last=pageId(current);writePrefs();}updateFavorites();}
+// Japanese portal faces may give Cyrillic full-width glyphs even when
+// letter-spacing is normal. Substitute only that script, using local fonts.
+const CYRILLIC_FACES=[
+ ['400','normal',['Arial','Liberation Sans','Noto Sans','DejaVu Sans']],
+ ['700','normal',['Arial Bold','Liberation Sans Bold','Noto Sans Bold','DejaVu Sans Bold']],
+ ['400','italic',['Arial Italic','Liberation Sans Italic','Noto Sans Italic','DejaVu Sans Oblique']],
+ ['700','italic',['Arial Bold Italic','Liberation Sans Bold Italic','Noto Sans Bold Italic','DejaVu Sans Bold Oblique']]
+].map(([weight,style,names])=>'@font-face{font-family:"Archive Reader Cyrillic";font-weight:'+weight+';font-style:'+style+';src:'+names.map(name=>'local("'+name+'")').join(',')+';unicode-range:U+0400-052F,U+1C80-1C8F,U+2DE0-2DFF,U+A640-A69F}').join('');
+function officialTypographyPage(p){
+ if(p?.scope!=='pandorasaga.com/'||p.status!=='translated')return false;
+ try{const u=new URL(p.url);return ['http:','https:'].includes(u.protocol)&&u.host==='pandorasaga.com'&&!u.username&&!u.password;}catch{return false;}
+}
+function normalizeOfficialTypography(doc){
+ if(!doc?.body)return 0;
+ doc.querySelector('style[data-reader-cyrillic-style]')?.remove();
+ for(const n of doc.querySelectorAll('[data-reader-cyrillic]'))n.removeAttribute('data-reader-cyrillic');
+ if(!adaptiveStyle.checked&&!readingStyle.checked||!officialTypographyPage(review?.pages.get(current)))return 0;
+ const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),seen=new Set(),families=new Map();let text;
+ while((text=walker.nextNode())){
+  if(!/[\u0400-\u052f\u1c80-\u1c8f\u2de0-\u2dff\ua640-\ua69f]/u.test(text.nodeValue))continue;
+  const node=text.parentElement;
+  if(!node||seen.has(node)||['style','script','title'].includes(node.localName))continue;seen.add(node);
+  const family=doc.defaultView.getComputedStyle(node).fontFamily;
+  if(!/(?:ＭＳ\s*[ＰP]?ゴシック|\bMS\s+(?:P?Gothic|UI\s+Gothic)\b|\bOsaka\b|ヒラギノ|\bHiragino\b)/iu.test(family))continue;
+  if(!families.has(family))families.set(family,[]);families.get(family).push(node);
+ }
+ if(!families.size)return 0;
+ const style=doc.createElement('style');style.setAttribute('data-reader-style','');style.setAttribute('data-reader-cyrillic-style','');doc.head.append(style);
+ let sequence=0,count=0;
+ for(const [family,nodes] of families){
+  const marker=String(++sequence),selector='[data-reader-cyrillic="'+marker+'"]';
+  const i=style.sheet.insertRule('html[data-reader-adaptive] '+selector+',html[data-reader-readable] '+selector+'{}',style.sheet.cssRules.length);
+  style.sheet.cssRules[i].style.setProperty('font-family','"Archive Reader Cyrillic", '+family,'important');
+  for(const node of nodes){node.setAttribute('data-reader-cyrillic',marker);count++;}
+ }
+ return count;
+}
 // Some translated portal tabs need more room than their Japanese table cells.
 // Use only spare width within the retained row; keep its height and artwork.
 function fitOfficialTabLabels(doc){
@@ -409,6 +506,44 @@ function fitOfficialTabLabels(doc){
  if(style&&!style.sheet.cssRules.length)style.remove();
  return count;
 }
+// Keep this retained 16-column enhancement grid readable inside its article.
+// The table itself is unchanged; disabling assistance unwraps the scroll box.
+function containOfficialStatisticsTable(doc){
+ if(!doc?.body)return 0;
+ const positions=new Map(),wrappers=[...doc.querySelectorAll('[data-reader-table-scroll]')];
+ const clear=()=>{
+  for(const wrapper of wrappers){
+   const table=wrapper.firstElementChild;
+   if(wrapper.children.length===1&&table?.localName==='table'){positions.set(table,{left:wrapper.scrollLeft,focused:doc.activeElement===wrapper});wrapper.replaceWith(table);}
+  }
+  doc.querySelector('style[data-reader-table-scroll-style]')?.remove();
+  return 0;
+ };
+ if(!adaptiveStyle.checked||readingStyle.checked)return clear();
+ const p=review?.pages.get(current),capture={
+  'http://pandorasaga.com/top/information_detail.action?id=3614':'20130523134657',
+  'https://pandorasaga.com/top/information_detail.action?id=3614':'20101127114213'
+ };
+ if(p?.scope!=='pandorasaga.com/'||p.status!=='translated'||!capture[p.url]||p.capture!==capture[p.url])return clear();
+ const candidates=[...doc.querySelectorAll('.topics_main table')].filter(table=>{
+  const rows=table.rows;
+  return !table.parentElement.closest('table')&&!table.querySelector('table')&&rows.length===13&&rows[0].cells.length===4&&
+   rows[0].cells[0].rowSpan===3&&[...rows[0].cells].slice(1).every(cell=>cell.colSpan===5)&&
+   rows[1].cells.length===12&&rows[2].cells.length===6&&[...rows].slice(3).every(row=>row.cells.length===16);
+ });
+ if(candidates.length!==1)return clear();
+ const table=candidates[0],article=table.closest('.topics_main'),s=doc.defaultView.getComputedStyle(table),a=doc.defaultView.getComputedStyle(article);
+ const available=article.clientWidth-(parseFloat(a.paddingLeft)||0)-(parseFloat(a.paddingRight)||0);
+ if(table.closest('[hidden],[aria-hidden=true]')||s.display!=='table'||s.position!=='static'||s.transform!=='none'||s.visibility!=='visible'||available<=0||table.offsetWidth<=available+4)return clear();
+ if(wrappers.length===1&&table.parentElement===wrappers[0]&&wrappers[0].children.length===1&&doc.querySelector('style[data-reader-table-scroll-style]'))return 1;
+ clear();
+ const style=doc.createElement('style');style.setAttribute('data-reader-style','');style.setAttribute('data-reader-table-scroll-style','');
+ style.textContent='[data-reader-table-scroll]{box-sizing:border-box;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}[data-reader-table-scroll]:focus-visible{outline:2px solid #31565f;outline-offset:2px}';doc.head.append(style);
+ const wrapper=doc.createElement('div');wrapper.setAttribute('data-reader-table-scroll','true');wrapper.setAttribute('role','region');wrapper.setAttribute('tabindex','0');wrapper.setAttribute('aria-label','Таблица характеристик: прокрутка по горизонтали');
+ table.before(wrapper);wrapper.append(table);const prior=positions.get(table);wrapper.scrollLeft=prior?.left||0;
+ if(prior?.focused)wrapper.focus({preventScroll:true});
+ return 1;
+}
 // Repair only measurable clipping of visible text; keep the restored stylesheet and geometry elsewhere.
 function repairClippedText(doc){
  if(!doc?.body)return 0;
@@ -471,7 +606,9 @@ function applyViewOptions(doc){
  if(linkHints.checked)doc.documentElement.setAttribute('data-reader-hints','true');else doc.documentElement.removeAttribute('data-reader-hints');
  if(readingStyle.checked)doc.documentElement.setAttribute('data-reader-readable','true');else doc.documentElement.removeAttribute('data-reader-readable');
  const fit=zoom.value==='fit';let scale=fit?1:Number(zoom.value)/100;root.style.zoom=String(scale);
+ normalizeOfficialTypography(doc);
  fitOfficialTabLabels(doc);
+ containOfficialStatisticsTable(doc);
  repairClippedText(doc);
  if(fit){
   const width=doc.defaultView.innerWidth;if(width>0)scale=Math.min(1,width/Math.max(width,sc.scrollWidth));
@@ -540,7 +677,8 @@ function refreshPageTools(doc){
   seen.add(src);const label=(img.getAttribute('alt')||img.getAttribute('title')||img.querySelector('img')?.getAttribute('alt')||img.textContent||'Сохранённое изображение '+(galleryItems.length+1)).trim().slice(0,180);
   galleryItems.push({src,label});
  }
- galleryCount.textContent=galleryItems.length+' сохранённых изображений · '+doc.querySelectorAll('img[data-archive-missing=true]').length+' заглушек';
+ const previews=doc.querySelectorAll('img[data-reader-derived-preview=linked-original]').length;
+ galleryCount.textContent=galleryItems.length+' сохранённых изображений · '+doc.querySelectorAll('img[data-archive-missing=true]:not([data-reader-derived-preview])').length+' заглушек'+(previews?' · предпросмотров из полных изображений: '+previews:'');
  galleryOpen.textContent='Изображения ('+galleryItems.length+')';galleryOpen.disabled=!galleryItems.length;
  for(const node of doc.querySelectorAll('h1,h2,h3,h4,h5,h6')){
   const label=node.textContent.trim().replace(/\s+/g,' ').slice(0,160);
@@ -628,11 +766,64 @@ function unavailableOfficialTimeline(node,p){
  const style=box.style;
  return style.length===6&&style.width==='473px'&&style.height==='350px'&&style.marginTop==='16px'&&style.marginRight==='auto'&&style.marginBottom==='6px'&&style.marginLeft==='auto';
 }
+// This exact retained document misspells its outer body as <boby>. Removing
+// that inert wrapper would also erase its text, images and local news link.
+// Only unwrap its verified shape; every child still passes the normal filter.
+function unwrapRetainedOfficialBodyTypo(fragment,p){
+ if(p?.scope!=='pandorasaga.com/'||p.url!=='http://pandorasaga.com/sp/efect/ice.html'||p.capture!=='20101127180442')return;
+ const nodes=fragment.querySelectorAll('boby');
+ if(nodes.length!==1||nodes[0].parentNode!==fragment||nodes[0].attributes.length)return;
+ nodes[0].replaceWith(...nodes[0].childNodes);
+}
+// Three retained announcements use the inert typo <front> around a name.
+// Preserve the text as the original browser did, without inventing typography.
+function unwrapRetainedOfficialFrontTypo(fragment,p){
+ const sources={
+  'http://pandorasaga.com/top/information_detail.action?id=6216':['20130523133548','4'],
+  'http://pandorasaga.com/top/information_detail.action?id=6283':['20130523122811','3'],
+  'http://pandorasaga.com/top/information_detail.action?id=6362':['20130523130347','3']
+ };
+ const source=sources[p?.url];if(p?.scope!=='pandorasaga.com/'||!source||p.capture!==source[0])return;
+ const nodes=fragment.querySelectorAll('front');if(nodes.length!==1)return;
+ const node=nodes[0];
+ if(!node.parentElement?.matches('.topics_main > b')||node.attributes.length!==2||node.getAttribute('color')!=='#FF6600'||node.getAttribute('size')!==source[1]||node.childNodes.length!==1||node.firstChild.nodeType!==3||!node.textContent.trim())return;
+ node.replaceWith(...node.childNodes);
+}
+// A source anchor can explicitly preserve the full image after its thumbnail
+// is lost. Reuse that already resolved local raster as a labelled preview,
+// never as evidence that the thumbnail itself was recovered.
+function restoreLinkedOfficialPreviews(fragment,p,candidates){
+ if(!officialTypographyPage(p))return 0;
+ const derived=new Set([...(Array.isArray(p.derivedImageLocalization?.assetPaths)?p.derivedImageLocalization.assetPaths:[]),
+  p.derivedHeader?.assetPath,p.derivedMedia?.carousel?.placeholderArtwork?.path].filter(Boolean));
+ const note='Предпросмотр из сохранённого полного изображения; исходная миниатюра не сохранилась';
+ let count=0;
+ for(const {anchor,img,path,url,label} of candidates){
+  if(derived.has(path)||!fragment.contains(anchor)||img.parentElement!==anchor||anchor.childElementCount!==1||
+     anchor.firstElementChild!==img||anchor.textContent.trim()||img.getAttribute('data-archive-missing')!=='true'||
+     img.hasAttribute('srcset')||anchor.getAttribute('data-review-image')!==url)continue;
+  img.setAttribute('src',url);img.setAttribute('data-reader-derived-preview','linked-original');
+  img.setAttribute('title',(label?label+' · ':'')+note);
+  img.style.setProperty('object-fit','contain','important');
+  if(img.hasAttribute('data-reader-unknown-width')){
+   img.style.setProperty('width','auto','important');img.style.setProperty('max-width','min(300px,100%)','important');
+  }
+  if(img.hasAttribute('data-reader-unknown-height')){
+   img.style.setProperty('height','auto','important');img.style.setProperty('max-height','none','important');
+  }
+  if(!anchor.hasAttribute('aria-label')&&!img.getAttribute('alt'))anchor.setAttribute('aria-label','Открыть сохранённое полное изображение');
+  count++;
+ }
+ return count;
+}
 function renderHtml(raw,base){
-  const t=document.createElement('template');t.innerHTML=raw;let missingStyles=0;
+  const t=document.createElement('template');t.innerHTML=raw;let missingStyles=0;const linkedPreviewCandidates=[];
+  unwrapRetainedOfficialBodyTypo(t.content,review.pages.get(base));
+  unwrapRetainedOfficialFrontTypo(t.content,review.pages.get(base));
   for(const node of [...t.content.querySelectorAll('*')]){
     const tag=node.localName.toLowerCase();if(!TAGS.has(tag)){node.remove();continue;}
     const compactTimeline=unavailableOfficialTimeline(node,review.pages.get(base));
+    const navigationMarker={kind:node.getAttribute('data-archive-navigation-fallback'),requested:node.getAttribute('data-archive-navigation-requested'),destination:node.getAttribute('data-archive-navigation-destination'),capture:node.getAttribute('data-archive-navigation-capture')};
     const href=node.getAttribute('href')||node.getAttribute('xlink:href'),src=node.getAttribute('src'),srcset=node.getAttribute('srcset'),missing=node.getAttribute('data-archive-missing')==='true',rel=(node.getAttribute('rel')||'').toLowerCase();safeAttrs(node,base);
     if(compactTimeline)node.parentElement.setAttribute('data-reader-empty-official-timeline','true');
     if(tag==='link'){const r=resolveLocal(base,href);if(rel!=='stylesheet'||!r||!r.path.endsWith('.css')||!resource(r.path)){if(rel==='stylesheet')missingStyles++;node.remove();continue;}node.setAttribute('rel','stylesheet');node.setAttribute('href',resource(r.path));}
@@ -654,15 +845,33 @@ function renderHtml(raw,base){
       const r=resolveLocal(base,src),url=r&&/\.(?:jpg|jpeg|png|gif|webp|ico)$/i.test(r.path)?localImage(base,src,resource):'';
       if(url)node.setAttribute('src',url);
     }
-    if(tag==='a'||tag==='area'){const r=resolveLocal(base,href),image=localImage(base,href,resource);if(r&&review.pages.has(r.path)){node.setAttribute('href','#');node.setAttribute('data-review-path',r.path);node.setAttribute('data-review-fragment',r.fragment);}else if(image){node.setAttribute('href','#');node.setAttribute('data-review-image',image);}else if(href||node.querySelector('img[data-archive-missing=true]')||(!node.id&&!node.getAttribute('name')&&(node.textContent.trim()||node.querySelector('img')))){node.setAttribute('data-reader-unavailable','true');const title=node.getAttribute('title');node.setAttribute('title',(title?title+' — ':'')+'Переход не сохранён в архиве');}}
+    if(tag==='a'||tag==='area'){
+      const r=resolveLocal(base,href),image=localImage(base,href,resource);
+      if(r&&review.pages.has(r.path)){
+        node.setAttribute('href','#');node.setAttribute('data-review-path',r.path);node.setAttribute('data-review-fragment',r.fragment);
+        const note=officialNavigationNote(review.pages.get(base),review.pages.get(r.path),navigationMarker);
+        if(note){node.setAttribute('data-reader-navigation-fallback','opposite-scheme');const title=node.getAttribute('title');node.setAttribute('title',(title?title+'\n':'')+note);}
+      }else if(image){
+        node.setAttribute('href','#');node.setAttribute('data-review-image',image);
+        const img=node.firstElementChild,prefix=base.slice(0,base.lastIndexOf('/pages/')+1);
+        if(tag==='a'&&r&&!r.fragment&&r.path.startsWith(prefix+'assets/')&&/\.(?:jpg|jpeg|png|gif|webp|ico)$/i.test(r.path)&&
+           img?.localName==='img'&&img.getAttribute('data-archive-missing')==='true'&&node.childElementCount===1&&
+           [...node.childNodes].every(n=>n===img||n.nodeType===3&&!n.nodeValue.trim())){
+          linkedPreviewCandidates.push({anchor:node,img,path:r.path,url:image,label:(img.getAttribute('alt')||img.getAttribute('title')||'').trim()});
+        }
+      }else if(href||node.querySelector('img[data-archive-missing=true]')||(!node.id&&!node.getAttribute('name')&&(node.textContent.trim()||node.querySelector('img')))){
+        node.setAttribute('data-reader-unavailable','true');const title=node.getAttribute('title');node.setAttribute('title',(title?title+' — ':'')+'Переход не сохранён в архиве');
+      }
+    }
     if(tag==='use'&&href&&/^#[a-zA-Z0-9_-]+$/.test(href))node.setAttribute('href',href);
     if(['input','textarea','select','button'].includes(tag))node.setAttribute('disabled','');
   }
   // A lost image used as the only navigation label is still a usable text link when its target survives.
   const currentPage=review.pages.get(base),officialPager=officialPaginationUrl(currentPage);
+  restoreLinkedOfficialPreviews(t.content,currentPage,linkedPreviewCandidates);
   for(const a of t.content.querySelectorAll('a[data-review-path],a[data-review-image],a[data-reader-unavailable]')){
     const images=[...a.querySelectorAll('img')];
-    if(a.textContent.trim()||!images.length||images.some(img=>img.getAttribute('data-archive-missing')!=='true'))continue;
+    if(a.textContent.trim()||!images.length||images.some(img=>img.getAttribute('data-archive-missing')!=='true'||img.hasAttribute('data-reader-derived-preview')))continue;
     const dest=review.pages.get(a.getAttribute('data-review-path'));
     const alt=[...new Set(images.map(img=>(img.getAttribute('alt')||'').trim().replace(/\s+/g,' ')).filter(Boolean))].join(' · ');
     const target=dest?.displayTitle|| (dest?pageLabel(dest):'');
@@ -683,7 +892,33 @@ function renderHtml(raw,base){
     }else if(!a.hasAttribute('aria-label'))a.setAttribute('aria-label',label);
     a.append(span);
   }
+  const astia=officialAstiaPresentation(currentPage,missingStyles),astiaContent=t.content.querySelector('.top>.foot>.main_frame>.bg_box>.con_box');
+  if(astia&&astiaContent&&astiaContent.querySelectorAll('table.room').length===2){
+    const style=document.createElement('style');style.setAttribute('data-reader-style','');style.setAttribute('data-reader-astia-style',astia.kind);style.textContent=astia.css;t.content.append(style);
+    const title=document.createElement('h1'),note=document.createElement('aside');title.className='archive-astia-title';title.textContent=astia.title;
+    note.className='archive-astia-notice';note.setAttribute('data-reader-presentation-note',astia.kind);note.textContent=astia.note;astiaContent.prepend(title,note);
+    const sectionNames=['Вход на арену','Как создать комнату','Правила боя','Участие в бою','Награды'];
+    const sections=[...astiaContent.querySelectorAll(':scope>.com_02')];
+    if(sections.length===sectionNames.length)sections.forEach((section,index)=>{
+      if(section.children.length!==1||!section.firstElementChild.matches('img[data-archive-missing=true]'))return;
+      const heading=document.createElement('h2');heading.className='archive-astia-section';heading.setAttribute('data-reader-editorial-heading','true');heading.textContent=sectionNames[index];section.append(heading);
+    });
+    // The source header's empty ?mid= homepage route was not retained. Provide
+    // a labelled archive navigation action to the pinned 2013 homepage; this
+    // does not assert that the two historical query URLs were equivalent.
+    const home=officialAstiaHome(review.pages);
+    if(home)for(const a of t.content.querySelectorAll('#headBox>.titleBox>a,#headBox>a.btnBox')){
+      if(a.hasAttribute('href')||a.hasAttribute('data-review-path'))continue;
+      a.removeAttribute('data-reader-unavailable');a.setAttribute('href','#');a.setAttribute('data-review-path',home.path);a.setAttribute('data-review-fragment','');
+      a.setAttribute('data-reader-editorial-home','true');a.setAttribute('aria-label','Главная официального сайта — архивная копия от 1 мая 2013 года');
+      const sourceTitle=(a.getAttribute('title')||'').replace(/(?: — )?Переход не сохранён в архиве$/,'');
+      a.setAttribute('title',[sourceTitle,'Открыть сохранённую главную страницу от 1 мая 2013 года. Исходный переход http://pandorasaga.com/index.action?mid= не сохранён.'].filter(Boolean).join('\n'));
+    }
+  }
   const head=document.createElement('div');for(const n of [...t.content.querySelectorAll('style,link,title')])head.append(n);
+  if(officialTypographyPage(currentPage)){
+    const fonts=document.createElement('style');fonts.setAttribute('data-reader-style','');fonts.setAttribute('data-reader-cyrillic-faces','');fonts.textContent=CYRILLIC_FACES;head.append(fonts);
+  }
   const div=document.createElement('div');div.append(t.content);
   return archiveDoctype(raw)+'<html'+rootAttrs(raw,'html',base)+' data-reader-missing-styles="'+missingStyles+'"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP+'">'+head.innerHTML+'<style data-reader-style>html[data-reader-adaptive]:not([data-reader-readable]) div[data-reader-empty-official-timeline=true]{height:auto!important}html[data-reader-adaptive] table.pagenumber td[width="20"] > a[data-reader-pagination=true] > .archive-fallback-link{box-sizing:border-box;padding:2px;min-width:18px;text-align:center;white-space:nowrap;overflow-wrap:normal}[data-reader-banner-close]:focus-visible{outline:2px solid white;outline-offset:2px;box-shadow:0 0 0 4px #242424}html[data-reader-adaptive] [data-reader-clipped]{height:auto!important;max-height:none!important;overflow-y:visible!important}html[data-reader-adaptive] [data-reader-clipped=x],html[data-reader-adaptive] [data-reader-clipped=both]{white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;overflow-x:visible!important}html[data-reader-adaptive] [data-reader-clipped=both]{overflow:visible!important}.archive-fallback-link{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] img[data-archive-missing=true]{display:none!important}html[data-reader-adaptive] a[data-reader-fallback-link=true] .archive-fallback-link{display:inline-block!important;max-width:100%;padding:2px 6px;border:1px solid currentColor;border-radius:3px;font:inherit;line-height:1.35;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}html[data-reader-adaptive] a[data-reader-unavailable] .archive-fallback-link{border-style:dotted;text-decoration:none;cursor:not-allowed}::highlight(archive-find){background:#ffe27a;color:#161616}::highlight(archive-find-current){background:#f7a43c;color:#161616}html[data-reader-hints] [data-reader-unavailable]{text-decoration:underline dotted!important;cursor:not-allowed!important}html[data-reader-hints] img[data-archive-missing=true]{outline:1px dashed #9b6b32!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width][data-reader-unknown-height]{width:48px!important;height:28px!important;object-fit:contain!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-width]:not([data-reader-unknown-height]){width:auto!important;max-width:64px!important}html[data-reader-adaptive] img[data-archive-missing=true][data-reader-unknown-height]:not([data-reader-unknown-width]){height:auto!important;max-height:64px!important;object-fit:contain!important}html[data-reader-readable],html[data-reader-readable] body{min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;background:#faf8f3!important;color:#242321!important;font:16px/1.65 system-ui,sans-serif!important}html[data-reader-readable] body{padding:clamp(10px,2vw,18px)!important;margin:0 auto!important;max-width:1100px!important;box-sizing:border-box!important}html[data-reader-readable] a{color:#145c94!important;text-decoration:underline!important}html[data-reader-readable] :is(p,li,td,th,div,span,font,dd,dt,blockquote,section,article,aside,center,pre,code){color:inherit!important;line-height:1.55!important;font-size:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(div,section,article,aside,center,main,header,footer,p,li,dd,dt){min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}html[data-reader-readable] :is(td,th,table){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;height:auto!important}html[data-reader-readable] table{width:100%!important;table-layout:auto!important}html[data-reader-readable] :is(td,th,div,span,p,font,li,dd,dt){background-color:transparent!important;background-image:none!important}html[data-reader-readable] :is(td,th){vertical-align:top!important}html[data-reader-readable] img:not([data-archive-missing=true]){max-width:100%!important;height:auto!important}html[data-reader-readable] pre{white-space:pre-wrap!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6){line-height:1.3!important;color:#29241c!important;overflow-wrap:anywhere!important}html[data-reader-readable] :is(h1,h2,h3,h4,h5,h6) font{font-size:inherit!important}</style></head><body'+rootAttrs(raw,'body',base)+'>'+div.innerHTML+'</body></html>';
 }
@@ -718,12 +953,14 @@ function captureScroll(){
 let loadedDocument=null;
 function show(path,fragment='',record=true,position=null){
   if(!review?.pages.has(path))return;renderError='';if(record){captureScroll();history.visit(path,fragment);}loadedDocument=null;const p=review.pages.get(path);current=path;siteVisits.set(p.scope,{path,fragment,...(position?{position:{...position}}:{})});select.value=path;syncNav();highlightPage(path);revealActivePage();pageTitle.textContent=p.displayTitle;pageTitle.title=scopeName(p.scope);updateSourceAddress(p);updateBreadcrumb(p);copyLink.disabled=false;findToggle.disabled=false;emptyView.hidden=true;notice.textContent='';pageInfo.textContent='';resetPageTools();details.textContent=detailText(p);savePosition();bookmark.href=pageBookmark(path);if(!opening)syncPageAddress(path);bookmark.hidden=false;bookmarkStatus.textContent='';
-  const token=++viewGeneration;frame.onload=()=>{if(token!==viewGeneration)return;const doc=frame.contentDocument;if(!doc)return;loadedDocument=doc;restoreLocalInteractions(doc,p);applyViewOptions(doc);let resizeTimer;doc.defaultView.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(token===viewGeneration&&doc===frame.contentDocument){applyViewOptions(doc);}},120);});refreshPageTools(doc);updateLayoutStatus(doc);scanFind();doc.addEventListener('keydown',handleFindKey);const available=doc.querySelectorAll('[data-review-path]').length,unavailable=doc.querySelectorAll('[data-reader-unavailable]').length;pageInfo.textContent=available+' локальных переходов · '+unavailable+' без сохранённого перехода';const jump=part=>{details.textContent=detailText(p)+(scrollFragment(doc,part)?'':' · Якорь отсутствует в сохранённой странице');};doc.addEventListener('click',e=>{const dead=e.target.closest?.('[data-reader-unavailable]');if(dead){e.preventDefault();notice.textContent='Эта ссылка не ведёт к сохранённой странице. Попробуйте найти нужный раздел в списке слева.';return;}const image=e.target.closest?.('a[data-review-image],area[data-review-image]');if(image){e.preventDefault();const item=galleryItems.find(item=>item.src===image.getAttribute('data-review-image'));if(item)openImage(item);return;}const a=e.target.closest?.('a[data-review-path],area[data-review-path]');if(!a)return;notice.textContent='';e.preventDefault();const dest=a.getAttribute('data-review-path'),part=a.getAttribute('data-review-fragment');if(dest===current){captureScroll();history.visit(dest,part);syncNav();jump(part);}else navigate(dest,part);});jump(fragment);if(position){const sc=doc.scrollingElement||doc.documentElement;sc.scrollLeft=position.x;sc.scrollTop=position.y;} };
+  const token=++viewGeneration;frame.onload=()=>{if(token!==viewGeneration)return;const doc=frame.contentDocument;if(!doc)return;loadedDocument=doc;restoreLocalInteractions(doc,p);applyViewOptions(doc);doc.fonts.ready.then(()=>{if(token===viewGeneration&&doc===frame.contentDocument)applyViewOptions(doc);});let resizeTimer;doc.defaultView.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(token===viewGeneration&&doc===frame.contentDocument){applyViewOptions(doc);}},120);});refreshPageTools(doc);updateLayoutStatus(doc);scanFind();doc.addEventListener('keydown',handleFindKey);const available=doc.querySelectorAll('[data-review-path]').length,unavailable=doc.querySelectorAll('[data-reader-unavailable]').length;pageInfo.textContent=available+' локальных переходов · '+unavailable+' без сохранённого перехода';const jump=part=>{details.textContent=detailText(p)+(scrollFragment(doc,part)?'':' · Якорь отсутствует в сохранённой странице');};doc.addEventListener('click',e=>{const dead=e.target.closest?.('[data-reader-unavailable]');if(dead){e.preventDefault();notice.textContent='Эта ссылка не ведёт к сохранённой странице. Попробуйте найти нужный раздел в списке слева.';return;}const image=e.target.closest?.('a[data-review-image],area[data-review-image]');if(image){e.preventDefault();const item=galleryItems.find(item=>item.src===image.getAttribute('data-review-image'));if(item)openImage(item);return;}const a=e.target.closest?.('a[data-review-path],area[data-review-path]');if(!a)return;notice.textContent='';e.preventDefault();const dest=a.getAttribute('data-review-path'),part=a.getAttribute('data-review-fragment');if(dest===current){captureScroll();history.visit(dest,part);syncNav();jump(part);}else navigate(dest,part);});jump(fragment);if(position){const sc=doc.scrollingElement||doc.documentElement;sc.scrollLeft=position.x;sc.scrollTop=position.y;} };
   try{frame.srcdoc=renderHtml(decoder.decode(review.entries.get(path)),path);frame.hidden=false;}catch(e){renderError=e?.message||'ошибка HTML';frame.onload=null;frame.srcdoc='';frame.hidden=true;details.textContent=detailText(p)+' · Не удалось отобразить эту страницу: '+renderError+'. Выберите другую страницу.';}
 }
 function searchText(p){
   if(textIndex.has(p.path))return textIndex.get(p.path);
   const t=document.createElement('template');t.innerHTML=decoder.decode(review.entries.get(p.path));
+  unwrapRetainedOfficialBodyTypo(t.content,p);
+  unwrapRetainedOfficialFrontTypo(t.content,p);
   // Template parsing is inert. Match only text retained by the viewer, not scripts, style or hidden inputs.
   for(const n of [...t.content.querySelectorAll('*')]){
     if(!TAGS.has(n.localName.toLowerCase())||['style','title','link','input','textarea','select','button'].includes(n.localName.toLowerCase()))n.remove();
@@ -747,7 +984,7 @@ async function saveCurrent(){
 async function openBlob(blob,name,fromCache=false,fromCloud=false){
   const token=++generation;opening=true;syncStorage();updateStatus.textContent='Проверяю ZIP и контрольные суммы…';
   try{
-    if(!(blob instanceof Blob)||blob.size>LIMIT.zip)fail('Неверный ZIP или размер больше 64 МБ');
+    if(!(blob instanceof Blob)||blob.size>LIMIT.zip)fail('Неверный ZIP или размер больше '+(LIMIT.zip/1024/1024)+' МиБ');
     const bytes=await blob.arrayBuffer(),hash=await sha256(bytes);
     if(token!==generation)return false;
     if(review&&hash===reviewHash){cloudMode=fromCloud;updateStatus.textContent='Этот ZIP уже открыт.';return true;}

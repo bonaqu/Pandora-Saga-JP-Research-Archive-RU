@@ -27,6 +27,8 @@ from reviewed_editorial_corrections import correct_reviewed_legacy_packet
 from export_editorial_overlays import SOURCE_ID, validate as validate_editorial
 from static_official_header import load_header_bundle, insert_header
 from static_official_media import load_media_bundle, insert_media
+from localized_official_images import (load_image_bundle, prepare_image_derivatives, rewrite_official_images,
+                                       advertising_asset)
 
 ID = re.compile(r'[0-9a-f]{24}')
 FOLDER = re.compile(r'editorial/batch-(' + SOURCE_ID + r')(?:-[a-z0-9-]+)?')
@@ -399,11 +401,12 @@ def verify_assembly_input(source_dir, inp):
         if any(prov['counts'].get(k,0)!=counts[k] for k in ('image','css')):
             raise ValueError('Local static count mismatch')
 
-def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=(),official_header=None,official_media=None):
+def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=(),official_header=None,official_media=None,official_images=None):
     if output.exists():raise ValueError('Use a new private ZIP output')
     if any(not ID.fullmatch(x) for x in double_cr):raise ValueError('Invalid reviewed ID')
     header_bundle=load_header_bundle(official_header) if official_header else None
     media_bundle=load_media_bundle(official_media) if official_media else None
+    image_bundle=load_image_bundle(official_images) if official_images else None
     with TemporaryDirectory(prefix='private-review-') as td:
         stage=Path(td);packets,bundles=verified_packets(export,source_dir,cert,secret,stage)
         if legacy:
@@ -411,12 +414,13 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                 for n in z.namelist():
                     if re.search(r'/translation-packets/[0-9a-f]{24}\.json$',n):
                         packets[Path(n).stem].append((json.loads(member(z,n,MAX_RECORD)),None,'legacy'))
-        rows=[];total=0;links=[];asset_refs=[];asset_paths=set();css_empty=0;css_inline=0;fragment_data={};derived_assets={}
+        rows=[];total=0;links=[];asset_refs=[];asset_paths=set();css_empty=0;css_inline=0;fragment_data={};derived_assets={};derived_data={}
         with ZipFile(assembly) as z,ZipFile(stage/'review.zip','w',ZIP_DEFLATED) as out:
             ar=json.loads(member(z,'raw_import/assembly-report.json',MAX_RECORD))
             for inp in ar['inputs']:
                 verify_assembly_input(source_dir,inp)
-            pages_by_url={};ambiguous_urls=set();assets_by_url={};ambiguous_assets=set()
+            image_plan=prepare_image_derivatives(z,image_bundle) if image_bundle else None
+            pages_by_url={};page_captures={};page_actual_urls={};ambiguous_urls=set();assets_by_url={};ambiguous_assets=set()
             if header_bundle or media_bundle:
                 for manifest_name in sorted(z.namelist()):
                     if not SCOPE.fullmatch(manifest_name):continue
@@ -435,8 +439,13 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                         if not PAGE.fullmatch(entry['path']):continue
                         url,path=entry['url'],page_prefix+entry['path']
                         if url in pages_by_url and pages_by_url[url]!=path:ambiguous_urls.add(url)
-                        else:pages_by_url[url]=path
-                for url in ambiguous_urls:pages_by_url.pop(url,None)
+                        else:
+                            pages_by_url[url]=path
+                            page_captures[url]=source_records.get(entry['path'],{}).get('timestamp')
+                            page_actual_urls[url]=source_records.get(entry['path'],{}).get('actual')
+                # Keep an explicit blocked key so a scheme fallback cannot
+                # replace an ambiguous exact destination.
+                for url in ambiguous_urls:pages_by_url[url]=None;page_captures.pop(url,None);page_actual_urls.pop(url,None)
                 for url in ambiguous_assets:assets_by_url.pop(url,None)
             for n in sorted(z.namelist()):
                 if not SCOPE.fullmatch(n):continue
@@ -454,6 +463,9 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                         pid=Path(p).stem;src=stage/'source.html';src.write_bytes(data)
                         match,status=choose(packets[pid],src,records[p]['sha256'],pid in double_cr,page_id=pid)
                         row={'path':prefix+p,'url':r['url'],'status':status,'sourceSha256':sha(data),'nodes':0,'sourceNodes':len(packet(src)['entries']),'capture':records[p].get('timestamp','')}
+                        if r.get('navigationFallbacks'):row['navigationFallbacks']=r['navigationFallbacks']
+                        if r.get('staticGalleryLinks'):row['staticGalleryLinks']=r['staticGalleryLinks']
+                        if r.get('staticPopupLinks'):row['staticPopupLinks']=r['staticPopupLinks']
                         limit=source_limit(records[p])
                         if limit:row['sourceLimit']=limit
                         if match:
@@ -470,12 +482,26 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                         if header_bundle or media_bundle:
                             raw=member(z,n.rsplit('/',1)[0]+'/'+records[p]['raw'],MAX_RECORD)
                         if header_bundle:
-                            data,header_info,asset=insert_header(data,raw,records[p],m.get('scope'),row['path'],pages_by_url,header_bundle)
+                            data,header_info,asset=insert_header(data,raw,records[p],m.get('scope'),row['path'],pages_by_url,header_bundle,page_captures,page_actual_urls)
                             if header_info:
                                 row['derivedHeader']=header_info;derived_assets[asset['path']]=asset
+                                derived_data[asset['path']]=header_bundle['images'][asset['variant']]
                         if media_bundle:
-                            data,media_info=insert_media(data,raw,records[p],m.get('scope'),row['path'],pages_by_url,assets_by_url,media_bundle)
+                            advertising=advertising_asset(prefix,image_bundle) if m.get('scope')=='pandorasaga.com/' else None
+                            options={'advertising':advertising} if advertising else {}
+                            data,media_info=insert_media(data,raw,records[p],m.get('scope'),row['path'],pages_by_url,assets_by_url,media_bundle,**options)
                             if media_info:row['derivedMedia']=media_info
+                            placeholder=(media_info or {}).get('carousel',{}).get('placeholderArtwork')
+                            if placeholder:
+                                if placeholder!=advertising:raise ValueError('Unverified advertising placeholder insertion')
+                                derived_assets[placeholder['path']]=placeholder
+                                derived_data[placeholder['path']]=image_bundle['files'][image_bundle['advertising']['image']['file']]
+                        if image_plan:
+                            data,image_info=rewrite_official_images(data,m.get('scope'),row['path'],image_plan)
+                            if image_info:
+                                row['derivedImageLocalization']=image_info
+                                for path in image_info['assetPaths']:
+                                    derived_assets[path]=image_plan['assets'][path];derived_data[path]=image_plan['data'][path]
                         row['outputSha256']=sha(data);rows.append(row)
                         refs,visual=visual_refs(data,row['path']);asset_refs.extend(refs);row['visual']=visual
                         row['scope']=m.get('scope') or urlsplit(row['url']).netloc
@@ -499,9 +525,11 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                 if 'assets/missing.svg' not in seen:
                     out.writestr(prefix+'assets/missing.svg',member(z,prefix+'assets/missing.svg',MAX_RECORD))
             for path,asset in sorted(derived_assets.items()):
-                if path in asset_paths:raise ValueError('Derived header collides with an original asset')
-                data=header_bundle['images'][asset['variant']];total+=len(data)
+                if path in asset_paths:raise ValueError('Derived presentation collides with an original asset')
+                data=derived_data[path];total+=len(data)
                 if total>MAX_TOTAL:raise ValueError('Review size limit')
+                if path.endswith('.css'):
+                    refs,visual=visual_refs(data,path,True);asset_refs.extend(refs);css_empty+=visual['emptyCssReferences'];css_inline+=visual['inlineRasterReferences']
                 out.writestr(path,data);asset_paths.add(path)
             if len(rows)!=ar['cleanedHtml']:raise ValueError('Assembly page total mismatch')
             targets={r['path'] for r in rows}
@@ -512,6 +540,10 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
             visuals={k:sum(r['visual'][k] for r in rows) for k in ('imageElements','placeholderImages','stylesheetLinks','emptyCssReferences','inlineRasterReferences')}
             visuals.update(localAssetReferences=len(asset_refs),missingLocalAssetTargets=missing_assets,pagesWithPlaceholders=sum(r['visual']['placeholderImages']>0 for r in rows),emptyCssReferences=visuals['emptyCssReferences']+css_empty,inlineRasterReferences=visuals['inlineRasterReferences']+css_inline)
             report={'version':1,'visual':visuals,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
+            gallery_links=sum(len(r.get('staticGalleryLinks',[])) for r in rows)
+            if gallery_links:report['navigation']['staticGalleryImageLinks']=gallery_links
+            popup_links=sum(len(r.get('staticPopupLinks',[])) for r in rows)
+            if popup_links:report['navigation']['staticPopupPageLinks']=popup_links
             if header_bundle:
                 headers=[r['derivedHeader'] for r in rows if r.get('derivedHeader')]
                 derived_links=sum(h['localLinks'] for h in headers)
@@ -526,6 +558,16 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                     'addedRussianLabels':sum(m['addedRussianLabels'] for m in media),'retainedCarouselArtwork':0}
                 report['navigation'].update(derivedFragmentLinks=sum(c['fragments']['links'] for c in carousels),
                     derivedFragmentTargets=sum(c['fragments']['targets'] for c in carousels),missingDerivedFragments=sum(c['fragments']['missing'] for c in carousels))
+            if image_bundle:
+                localized=[r['derivedImageLocalization'] for r in rows if r.get('derivedImageLocalization')]
+                report['derivedAssets']=[derived_assets[path] for path in sorted(derived_assets)]
+                report['derivedImageLocalization']={'kind':'localized-official-images','bundleSha256':image_bundle['sha256'],
+                    'reviewedImages':len(image_bundle['images']),'pages':len(localized),
+                    'rewrittenReferences':sum(r['rewrittenReferences'] for r in localized),
+                    'localizedImages':sum(a['kind']=='localized-image' for a in derived_assets.values()),
+                    'derivedCss':sum(a['kind']=='localized-official-css' for a in derived_assets.values()),
+                    'advertisingPlaceholders':sum(a['kind']=='editorial-ad-placeholder' for a in derived_assets.values()),
+                    'htmlTextChanged':False}
             fragments,missing_fragments=audit_fragments(fragment_data)
             report['navigation'].update(fragments)
             for row in rows:
@@ -549,8 +591,9 @@ def main():
     p.add_argument('--legacy',type=Path);p.add_argument('--reviewed-double-cr',action='append',default=[])
     p.add_argument('--official-header',type=Path,help='Verified source and static-render provenance bundle; original SWF scripts are never executed')
     p.add_argument('--official-media',type=Path,help='Verified official background/carousel source data; historical scripts are never executed')
+    p.add_argument('--official-images',type=Path,help='Verified text-only official image localizations and optional explicitly editorial advertising artwork')
     a=p.parse_args()
-    r=build(a.assembly,a.source_dir,a.export,a.cert,a.secret,a.output,a.legacy,a.reviewed_double_cr,a.official_header,a.official_media)
+    r=build(a.assembly,a.source_dir,a.export,a.cert,a.secret,a.output,a.legacy,a.reviewed_double_cr,a.official_header,a.official_media,a.official_images)
     done=[x for x in r['pages'] if x['status']=='translated']
     print(json.dumps({'pages':len(r['pages']),'translated':len(done),'nodes':sum(x['nodes'] for x in done),'changedSourceHash':sum(x['changedSourceHash'] for x in done),'reviewedDoubleCr':sum(x['reviewedDoubleCr'] for x in done),'bundles':len(r['bundles'])}))
 if __name__=='__main__':main()

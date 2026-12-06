@@ -128,6 +128,32 @@ class StaticOfficialMediaTests(unittest.TestCase):
         restored = restored.replace(str(soup.select_one('.archive-official-carousel-missing')).encode(), str(before).encode(), 1)
         self.assertEqual(restored, original)
 
+    def test_editorial_meme_is_confined_to_missing_ad_slot_and_preserves_surrounding_bytes(self):
+        raw = source(); original = clean(raw)
+        ad = {'kind': 'editorial-ad-placeholder', 'path': PREFIX + 'assets/' + 'e' * 24 + '.png',
+              'sha256': 'e' * 64, 'width': 495, 'height': 190}
+        with patch.object(media, 'HOME', {**media.HOME, 'sha256': media.sha(raw)}):
+            out, meta = media.insert_media(original, raw, record(raw), media.SCOPE, PAGE, {}, assets(), bundle(), advertising=ad)
+            available = {**assets(), bundle()['entries'][0]['image']: {'path': ASSET}}
+            kept, kept_meta = media.insert_media(original, raw, record(raw), media.SCOPE, PAGE, {}, available, bundle(), advertising=ad)
+            self.assertNotIn(b'archive-official-carousel-placeholder"', kept)
+            self.assertNotIn('placeholderArtwork', kept_meta['carousel'])
+            with self.assertRaises(ValueError):
+                media.insert_media(original, raw, record(raw), media.SCOPE, PAGE, {}, assets(), bundle(), advertising={**ad, 'path': '../outside.png'})
+        soup = BeautifulSoup(out, 'html.parser')
+        image = soup.select_one('img.archive-official-carousel-placeholder')
+        self.assertEqual(image['width'], '495'); self.assertEqual(image['height'], '190')
+        self.assertIn('Архивная заглушка', image['alt'])
+        self.assertEqual(meta['carousel']['retainedArtwork'], 0)
+        self.assertEqual(meta['carousel']['placeholderImages'], 1)
+        self.assertEqual(meta['carousel']['placeholderArtwork'], ad)
+        restored = out
+        for selector in ('#archive-official-media-style', '.archive-official-background-note', 'img.archive-official-carousel-placeholder'):
+            restored = restored.replace(str(soup.select_one(selector)).encode(), b'', 1)
+        before = BeautifulSoup(original, 'html.parser').select_one('.info_bn > span.archive-inactive')
+        restored = restored.replace(str(soup.select_one('.archive-official-carousel-missing')).encode(), str(before).encode(), 1)
+        self.assertEqual(restored, original)
+
     def test_bundle_rejects_changed_source_provenance_and_extra_members(self):
         with TemporaryDirectory() as td:
             directory = Path(td);pins = copy.deepcopy(media.SOURCES)

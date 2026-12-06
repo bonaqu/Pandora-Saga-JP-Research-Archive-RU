@@ -39,7 +39,7 @@ jobs:
           fi
       - run: python scripts/build.py
       - run: python scripts/check.py
-      - run: node --check reader-extension/background.js && node --check reader-extension/reader.js && node --check reader-extension/auto-bridge.js && node --check reader-extension/site-bridge.js && node --check site/reader-links.js && node --test tests/reader.test.cjs tests/private-review.test.cjs
+      - run: node --check reader-extension/background.js && node --check reader-extension/reader.js && node --check reader-extension/auto-bridge.js && node --check reader-extension/site-bridge.js && node --check site/reader-links.js && node --test tests/*.test.cjs
       - name: Browser smoke tests (system Chrome)
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.51.1
@@ -67,11 +67,17 @@ jobs:
             scripts/seal_direct_source.py
             scripts/static_official_header.py
             scripts/static_official_media.py
+            scripts/official_navigation.py
+            scripts/official_gallery.py
+            scripts/official_popup.py
+            scripts/localized_official_images.py
+            scripts/reproduce_official_image_edits.cjs
             scripts/audit_private_assets.py
             scripts/audit_private_browser.py
             scripts/suggest_editorial_reuse.py
             scripts/archive_catalog.py
             scripts/extract_review_catalog.py
+            scripts/publish_reader_release.py
             scripts/prepare_local_static.py
             scripts/requirements-visual-audit.txt
             scripts/cloud_wayback.py

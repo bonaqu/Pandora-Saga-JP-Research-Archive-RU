@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from seal_wayback import ALGORITHM, PIN, fingerprint, unseal as unseal_cms
 
-KINDS = {'direct-archive-recovery', 'static-flash-presentation'}
+KINDS = {'direct-archive-recovery', 'static-flash-presentation', 'localized-official-image-presentation'}
 CHUNK = 256 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
 SHA = re.compile(r'[0-9a-f]{64}')

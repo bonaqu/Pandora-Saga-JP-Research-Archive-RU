@@ -332,10 +332,11 @@ if direct_sources:
     assert re.fullmatch(r'[0-9a-f]{40}',retained['commit'])
     assert retained['directSourcePackages']==len(direct_sources)
     assert retained['derivedPresentationPackages']==sum(r['kind']=='static-flash-presentation' for r in retained['packages'])
+    assert retained.get('localizedImagePresentationPackages',0)==sum(r['kind']=='localized-official-image-presentation' for r in retained['packages'])
     assert {r['sourceSha256'] for r in retained['packages'] if r['kind']=='direct-archive-recovery'}=={r['sha256'] for r in direct_sources}
     assert len({r['sourceSha256'] for r in retained['packages']})==len(retained['packages'])
     for package in retained['packages']:
-        assert package['kind'] in ('direct-archive-recovery','static-flash-presentation')
+        assert package['kind'] in ('direct-archive-recovery','static-flash-presentation','localized-official-image-presentation')
         assert re.fullmatch(r'[0-9a-f]{64}',package['sourceSha256'])
         assert package['manifest']=='raw-wayback-dump/direct-sources/source-'+package['sourceSha256']+'/manifest.json'
         assert re.fullmatch(r'[0-9a-f]{64}',package['ciphertextSha256'])
@@ -372,10 +373,15 @@ if 'assetDecodeAudit' in review:
     assert asset_audit['placeholderFiles']==assembly['scopes']
     assert 0<=asset_audit['onePixelImages']<=asset_audit['images']
     assert asset_audit['bytesChecked']>0
-    assert asset_audit.get('derivedAssets',0)==asset_audit.get('derivedImages',0)
+    assert asset_audit.get('derivedAssets',0)==asset_audit.get('derivedImages',0)+asset_audit.get('derivedCss',0)
     assert type(asset_audit.get('derivedImages',0)) is int and asset_audit.get('derivedImages',0)>=0
+    assert type(asset_audit.get('derivedCss',0)) is int and asset_audit.get('derivedCss',0)>=0
+    if 'derivedKinds' in asset_audit:
+        assert all(type(count) is int and count>0 for count in asset_audit['derivedKinds'].values())
+        assert sum(asset_audit['derivedKinds'].values())==asset_audit.get('derivedAssets',0)
+        assert asset_audit['derivedKinds'].get('localized-official-css',0)==asset_audit.get('derivedCss',0)
     assert type(asset_audit.get('derivedBytesChecked',0)) is int and asset_audit.get('derivedBytesChecked',0)>=0
-    assert bool(asset_audit.get('derivedImages',0))==bool(asset_audit.get('derivedBytesChecked',0))
+    assert bool(asset_audit.get('derivedAssets',0))==bool(asset_audit.get('derivedBytesChecked',0))
 if 'browserAudit' in review:
     browser=review['browserAudit']
     assert browser['version']==1
@@ -383,7 +389,7 @@ if 'browserAudit' in review:
     assert browser['reviewSha256']==review['navigation']['archiveSha256']
     assert browser['expectedPages']==assembly['formats']['html']
     assert type(browser['renderedPages']) is int and 0<=browser['renderedPages']<=browser['expectedPages']
-    assert browser['inventoryAssetFiles']==review['assetDecodeAudit']['assets']+review['assetDecodeAudit']['placeholderFiles']+review['assetDecodeAudit'].get('derivedImages',0)
+    assert browser['inventoryAssetFiles']==review['assetDecodeAudit']['assets']+review['assetDecodeAudit']['placeholderFiles']+review['assetDecodeAudit'].get('derivedAssets',0)
     if browser['status']=='offline-browser-render-only':assert browser['renderedPages']==browser['expectedPages']
     if browser['status']=='offline-browser-preflight-only':assert browser['renderedPages']==0
     if browser['status']=='offline-browser-blocked':assert browser['reason']=='ERR_BLOCKED_BY_ADMINISTRATOR'
@@ -468,7 +474,7 @@ if 'localStaticPilot' in assembly:
         assert browser['version']==1 and browser['status']=='offline-browser-render-only'
         assert browser['reviewSha256']==pilot['reviewSha256']
         assert browser['expectedPages']==browser['renderedPages']==pilot['browserRenderedPages']==pilot['html']
-        assert browser['inventoryAssetFiles']==pilot['decodedAssets']+assembly['scopes']+pilot.get('derivedImages',0) and browser['chromium']
+        assert browser['inventoryAssetFiles']==pilot['decodedAssets']+assembly['scopes']+pilot.get('derivedImages',0)+pilot.get('derivedCss',0) and browser['chromium']
         assert browser['note']
     if 'viewerAudit' in pilot:check_viewer_audit(pilot['viewerAudit'],pilot['reviewSha256'],pilot['html'])
     if pilot['baseReviewSha256']==review['navigation']['archiveSha256']:
@@ -477,6 +483,7 @@ if 'localStaticPilot' in assembly:
         assert pilot.get('directSourcePackages',0)==len(direct_sources)
         if direct_sources:assert pilot['baseSourcePackages']==len(assembly['sourceRunIds'])+len(direct_sources)
         assert pilot.get('baseDerivedImages',0)==review['assetDecodeAudit'].get('derivedImages',0)
+        assert pilot.get('baseDerivedCss',0)==review['assetDecodeAudit'].get('derivedCss',0)
         assert pilot['translatedHtml']==review['appliedHtml'] and pilot['html']==assembly['formats']['html']
         assert pilot['placeholderBefore']==review['visual']['placeholderImages']
         assert pilot['stylesheetBefore']==review['visual']['stylesheetLinks']
@@ -538,7 +545,8 @@ if 'navigation' in review:
 if 'derivedPresentation' in assembly:
     derived=assembly['derivedPresentation']
     assert derived['version']==1 and derived['status']=='static-derived-presentation-only'
-    assert derived['derivedImages']==review['assetDecodeAudit']['derivedImages']==assembly['localStaticPilot']['derivedImages']
+    assert derived['derivedImages']==review['assetDecodeAudit'].get('derivedKinds',{}).get('static-rendered-frame',review['assetDecodeAudit']['derivedImages'])
+    assert derived['derivedImages']==assembly['localStaticPilot'].get('derivedKinds',{}).get('static-rendered-frame',assembly['localStaticPilot']['derivedImages'])
     assert derived['packages']==[r for r in assembly['directSourceRetention']['packages'] if r['kind']=='static-flash-presentation']
     for mode in ('base','extended'):
         presentation=derived[mode]
@@ -566,6 +574,97 @@ if 'derivedMediaPresentation' in assembly:
         assert max(presentation['backgroundPages'],presentation['carouselNotices'])<=proof['verifiedMediaPages']<=presentation['addedRussianLabels']
     assert all(review['navigation'][k]==0 for k in ('derivedFragmentLinks','derivedFragmentTargets','missingDerivedFragments'))
     assert media['note']
+def check_derived_image_localization(assembly):
+    """Bind public presentation counts to the retained image and audit evidence."""
+    review=assembly['privateReview'];pilot=assembly.get('localStaticPilot',{})
+    asset=review.get('assetDecodeAudit',{})
+    kinds={'base':asset.get('derivedKinds',{}),'extended':pilot.get('derivedKinds',{})}
+    localized_kinds={'localized-image','editorial-ad-placeholder','localized-official-css'}
+    if 'derivedImageLocalization' not in assembly:
+        # Published releases before image localization remain valid, but new
+        # derivative counts cannot omit their source/preservation evidence.
+        assert not any(localized_kinds.intersection(row) for row in kinds.values())
+        return
+    images=assembly['derivedImageLocalization']
+    assert images['version']==1 and images['status']=='verified-separate-russian-image-presentation'
+    source_sha=images['sourceBundleSha256']
+    assert re.fullmatch(r'[0-9a-f]{64}',source_sha)
+    assert re.fullmatch(r'[0-9a-f]{64}',images['presentationModuleSha256'])
+    retained=assembly['directSourceRetention']
+    packages=[row for row in retained['packages'] if row['kind']=='localized-official-image-presentation']
+    assert retained['localizedImagePresentationPackages']==len(packages)==1
+    assert images['retainedPackage']==packages[0] and packages[0]['sourceSha256']==source_sha
+    assert packages[0]['manifest']=='raw-wayback-dump/direct-sources/source-'+source_sha+'/manifest.json'
+    assert images['htmlTextChanged'] is False
+    assert type(images['reviewedImages']) is int and images['reviewedImages']>0
+    assert isinstance(images['pixelChecks'],dict) and len(images['pixelChecks'])==images['reviewedImages']
+    for identifier,pixels in images['pixelChecks'].items():
+        assert isinstance(identifier,str) and re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}',identifier)
+        required={'maskedPixels','outsidePixels','changedTextPixels','outsideChangedPixels','outsideAlphaChangedPixels'}
+        assert set(pixels) in (required,required|{'insideAlphaChangedPixels'})
+        assert all(type(count) is int and count>=0 for count in pixels.values())
+        assert 0<pixels['changedTextPixels']<=pixels['maskedPixels']
+        assert pixels['outsideChangedPixels']==pixels['outsideAlphaChangedPixels']==0
+        if 'insideAlphaChangedPixels' in pixels:
+            # Transparent lettering needs new glyph alpha inside the reviewed
+            # text mask; the exact-bundle audit still forbids outside changes.
+            assert pixels['insideAlphaChangedPixels']<=pixels['changedTextPixels']
+    assert images['derivedKinds']==kinds and all(kinds.values())
+    assert images['originalAssetsPreserved']==assembly['originalAssetPreservation']
+    header=assembly['derivedPresentation']
+    assert type(header['derivedImages']) is int and header['derivedImages']==2
+    for mode in ('base','extended'):
+        summary=images[mode];counts=kinds[mode]
+        assert set(counts)<={'static-rendered-frame',*localized_kinds}
+        assert all(type(count) is int and count>0 for count in counts.values())
+        assert counts.get('static-rendered-frame')==header['derivedImages']
+        assert summary['kind']=='localized-official-images' and summary['bundleSha256']==source_sha
+        assert summary['reviewedImages']==images['reviewedImages'] and summary['htmlTextChanged'] is False
+        for field in ('pages','rewrittenReferences','localizedImages','derivedCss','advertisingPlaceholders'):
+            assert type(summary[field]) is int and summary[field]>=0
+        assert summary['pages']<=review['officialHtmlTotal'] and summary['rewrittenReferences']>=summary['pages']
+        assert summary['localizedImages']==counts.get('localized-image',0)<=images['reviewedImages']
+        assert summary['derivedCss']==counts.get('localized-official-css',0)
+        assert summary['advertisingPlaceholders']==counts.get('editorial-ad-placeholder',0)<=1
+        if mode=='base':
+            assembly_sha=assembly['privateArchiveSha256'];review_sha=review['navigation']['archiveSha256']
+            derived_images=asset['derivedImages'];derived_css=asset['derivedCss']
+            assert asset['assemblySha256']==assembly_sha and asset['reviewSha256']==review_sha
+            assert asset['officialImagesBundleSha256']==source_sha
+            assert asset['derivedAssets']==sum(counts.values())
+        else:
+            assembly_sha=pilot['assemblySha256'];review_sha=pilot['reviewSha256']
+            derived_images=pilot['derivedImages'];derived_css=pilot['derivedCss']
+        assert derived_css==summary['derivedCss']
+        assert derived_images==header['derivedImages']+summary['localizedImages']+summary['advertisingPlaceholders']
+        binding=images['assetAuditBindings'][mode]
+        assert binding=={'assemblySha256':assembly_sha,'reviewSha256':review_sha,'officialImagesBundleSha256':source_sha}
+        original=images['originalAssetsPreserved'][mode]
+        assert original['version']==1 and original['assemblySha256']==assembly_sha and original['reviewSha256']==review_sha
+        assert original['previousAssemblySha256']==assembly['sourcePreservation'][mode]['previousAssemblySha256']
+        assert re.fullmatch(r'[0-9a-f]{64}',original['previousReviewSha256'])
+        assert original['allPriorRawCaptureBytesAndIdentitiesPreserved'] is True
+        assert original['originalNonCssAssetBytesUnchanged'] is True
+        for field in ('previousRawCaptures','originalImageFilesPreserved','originalFontFilesPreserved','originalCssFilesPreserved',
+                      'originalAssetPathsPreserved','cssFilesWithReferenceOnlyChanges','byteIdenticalAssetBytes'):
+            assert type(original[field]) is int and original[field]>=0
+        assert original['previousRawCaptures']==assembly['sourcePreservation'][mode]['previousSelectedCaptures']>0
+        assert original['originalAssetPathsPreserved']==sum(original[key] for key in ('originalImageFilesPreserved','originalFontFilesPreserved','originalCssFilesPreserved'))
+        assert original['cssFilesWithReferenceOnlyChanges']<=original['originalCssFilesPreserved']
+        assert original['byteIdenticalAssetBytes']>0 and original['note']
+    control=images['controlTextPreservation']
+    assert control==assembly['derivedMediaPresentation']['controlTextPreservation']
+    assert control['version']==2 and control['status']=='verified-original-and-header-text-preserved'
+    assert re.fullmatch(r'[0-9a-f]{64}',control['controlReviewSha256'])
+    assert control['finalReviewSha256']==pilot['reviewSha256'] and control['officialImagesBundleSha256']==source_sha
+    assert control['html']==assembly['formats']['html'] and control['originalEditorialNodes']==review['nodes']
+    assert control['derivedHeaderLabelsCompared']==header['extended']['addedRussianLabels']
+    assert control['headerPagesWithExactReinsertion']==header['extended']['pages']
+    assert control['mediaPagesReversedWithExactReinsertion']==assembly['derivedMediaPresentation']['byteSurgeryProof']['extended']['verifiedMediaPages']
+    assert control['localizedImagePageRewritesReproduced']==images['extended']['pages']
+    assert control['allOrderedTextAndTextAttributesPreserved'] is True and control['allOtherHtmlBytesPreserved'] is True
+    assert images['note'] and control['scope']
+check_derived_image_localization(assembly)
 assert 0<review['verifiedEditorialBundles']<=review['verifiedEditorialPages']<=review['appliedHtml']
 if 'reviewedPrunedHtml' in review:
     assert type(review['reviewedPrunedHtml']) is int and 0<=review['reviewedPrunedHtml']<=review['appliedHtml']

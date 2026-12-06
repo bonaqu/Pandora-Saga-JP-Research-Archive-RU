@@ -8,6 +8,9 @@ from cryptography.hazmat.primitives import hashes,serialization
 from cryptography.hazmat.primitives.asymmetric import padding,rsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from publish_reader_release import validate_release,review_zip_metadata,verify_catalog_binding
+# Even a maximum-size ZIP plus its GCM tag fits within the existing 512-part
+# bound. Previously published 192 KiB chunks remain valid for the reader.
+CHUNK=384*1024
 def seal(src,pub,out,catalog=None):
     src,pub,out=map(Path,(src,pub,out))
     raw=src.read_bytes()
@@ -22,8 +25,8 @@ def seal(src,pub,out,catalog=None):
     sha=lambda b:hashlib.sha256(b).hexdigest()
     manifest=dict(version=1,algorithm='RSA-OAEP-3072-SHA256+A256GCM',zipSha256=sha(raw),zipBytes=len(raw),ciphertextSha256=sha(cipher),ciphertextBytes=len(cipher),wrappedKey=enc(wrap),nonce=enc(nonce),filename=src.name,pages=metadata['pages'],translated=metadata['translated'],parts=[])
     out.mkdir(parents=True,exist_ok=False)
-    for i in range(0,len(cipher),192*1024):
-        b=cipher[i:i+192*1024];name=f'part-{i//(192*1024):03d}.bin'
+    for i in range(0,len(cipher),CHUNK):
+        b=cipher[i:i+CHUNK];name=f'part-{i//CHUNK:03d}.bin'
         (out/name).write_bytes(b);manifest['parts'].append(dict(file=name,bytes=len(b),sha256=sha(b)))
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
     validate_release(out)
