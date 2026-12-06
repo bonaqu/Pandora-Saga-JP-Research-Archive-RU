@@ -25,50 +25,34 @@
     "resetIndexes": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 14,
-  "fanVisualPrioritized": 143,
-  "navigationPrioritized": 14,
+  "visualPrioritized": 17,
+  "fanVisualPrioritized": 156,
+  "navigationPrioritized": 2,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 3,
+  "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4519,
+  "queueBefore": 4602,
   "queueAfter": 4602,
   "statusCounts": {
-    "accepted": 371,
-    "retry": 1023,
+    "accepted": 372,
+    "retry": 1047,
     "rejected-language": 9,
-    "unresolved": 65,
+    "unresolved": 67,
     "rejected-topic": 17,
-    "pending": 3117
+    "pending": 3090
   },
   "acceptedThisRun": {
-    "image": 1,
-    "html": 2,
-    "css": 1
+    "image": 1
   },
-  "cleanPages": 2,
+  "cleanPages": 0,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 167,
+  "cdxChecked": 169,
   "cleanup": [
     {
-      "site": "blog.goo.ne.jp-toumakdk--c44078e5",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 2,
-      "generation": "clean"
-    },
-    {
       "site": "pandorasaga.com--3a38b18f",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "www.4gamer.net-games-042-G004203--1897d4da",
       "status": "cleaned",
       "pages": 0,
       "files": 1,
@@ -77,45 +61,24 @@
   ],
   "captures": [
     {
-      "url": "http://www.4gamer.net/image/global_tab_pc_2.gif",
+      "url": "http://pandorasaga.com/img/sub/ber_out06.jpg",
       "format": "image",
-      "capture": "20100830141911",
-      "sha256": "fd85017a8a59a025f8495ef926fbb39a70654c7137eb91b2dd2ba3d4af702264",
-      "bytes": 735
-    },
-    {
-      "url": "https://blog.goo.ne.jp/toumakdk/e/f8011b888c32fbafb067ff2361e985ec",
-      "format": "html",
-      "capture": "20251113105947",
-      "sha256": "7468a839714d9a5a83c1f39f6d2fb732479a4b7644c62b8a956754dd6a170b5d",
-      "bytes": 36210
-    },
-    {
-      "url": "https://i.xgoo.jp/gb25/styles/pc/reaction.css?e8328c18f",
-      "format": "css",
-      "capture": "20251103173305",
-      "sha256": "f8064e8e8700fb51f05d94927add5d66c385d56f89b8b8f9fdd63fd85d63458b",
-      "bytes": 9254
-    },
-    {
-      "url": "http://pandorasaga.com/community/community1_6.html",
-      "format": "html",
-      "capture": "20101127232252",
-      "sha256": "309dfb035ae60ed3b2df81ec8760e35b2e73ef91c022078f0e2da531968ab78a",
-      "bytes": 8996
+      "capture": "20130512202325",
+      "sha256": "8528b739ec4d2ad5f09fa2cfc25f996e745e565f1cbf78a9e0416dc80fd9c2e3",
+      "bytes": 5767
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "fanNavigationPrioritized": 165,
+  "fanNavigationPrioritized": 166,
   "fanNavigationCoveragePrioritized": 46,
   "fanNavigationCoverageAttempts": 2,
   "fanNavigationCoverageAttemptedScopes": 2,
-  "sealedRun": "47618583976",
+  "sealedRun": "47654961536",
   "sealedParts": 1,
-  "sealedBytes": 40897,
+  "sealedBytes": 13688,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "ed175d1596df550580463cae8dd979fb3a8d9edf1c7793d71e8f6fc713e3e775"
+  "stateSha256": "ef01dc7faa27f01e9760578a4acc2afe18f57cd63d5b403c5372198251e3ac40"
 }
