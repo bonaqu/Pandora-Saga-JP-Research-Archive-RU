@@ -1,3 +1,12 @@
+## 2026-12-06 — r50: localized official headers and native browser history
+- Replace lettering inside two authenticated historical header PNGs with reviewed Russian artwork, used on 283 official pages. Reproduce the results from retained source frames, generated lettering, exact text rectangles and a pinned compositor; preserve every original pixel outside those rectangles.
+- Remove visible HTML labels covering the localized image lettering while retaining accessible local menu controls. Keep the 409-page corpus, all original source bytes, editorial packets and 98 previously reviewed ordinary image localizations.
+- Make browser Back/Forward and reader buttons share real top-level history. Preserve direct links, branch navigation, scroll and same-page fragments; prevent duplicate iframe history entries.
+- Restrict new crawling and restoration to the official portal. Preserve deferred fan-site checkpoints, validate official provenance for external static resources, distinguish genuine late game pages from post-closure parking/redirect responses, and retain request budgets and service cooldowns.
+- Apply the owner's explicit dwarf = дворф terminology to the public crosswalk and official navigation; retain the former source wording as provenance rather than attributing the override to the historical source.
+- Verify repeated base/extended builds, all 409 pages in each browser/reader audit, authenticated release opening with the existing key, both official homepage history sequences and cached reload with zero repeated part requests.
+- Keep late official-site recovery separate from this presentation release. Do not claim complete page coverage, complete image localization or complete historical visual fidelity.
+
 ## 2026-12-06 — r49: 409 Russian pages and official-site restoration
 
 - Add 19 authenticated official HTML editions, 1,147 translated Japanese nodes and 14 explicitly reviewed additional text labels. Preserve every previous page and editorial packet.

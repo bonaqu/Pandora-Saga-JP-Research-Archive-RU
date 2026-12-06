@@ -115,7 +115,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await privateFrame.locator('#top-link').click();assert(!(await page.locator('#private-review-details').textContent()).includes('Якорь отсутствует'));
  assert.equal(await privateFrame.locator('script,iframe,meta[http-equiv="refresh"]').count(),0);
  await privateFrame.locator('#next').evaluate(e=>{e.ownerDocument.body.style.minHeight='2500px';e.ownerDocument.scrollingElement.scrollTop=400;});
- await privateFrame.locator('#next').evaluate(e=>e.click());await privateFrame.locator('#target').waitFor();
+ await page.evaluate(()=>document.getElementById('private-review-frame').contentDocument.getElementById('next').click());await privateFrame.locator('#target').waitFor();
  assert.equal(await page.locator('#private-review-page').inputValue(),p2);
  await page.locator('#private-review-back').click();await privateFrame.locator('#one').waitFor();
  assert.equal(await page.locator('#private-review-page').inputValue(),p1);
@@ -446,6 +446,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.goto(base+'/catalog.html');await page.locator('#q').fill('DeathKnight');assert(await page.locator('#cards article:visible').count()>0);
  await page.goto(base+'/fansites.html');await page.locator('#siteq').fill('Highlander');assert(await page.locator('.site-tile:visible').count()>0);
  await page.goto(base+'/official.html');assert(await page.locator('.retro-layout a').count()>50);
+ await require('./reader-browser-history.cjs')(browser,base);
  await require('./reader-interactions.cjs')(browser,base);
  await require('./reader-pagination.cjs')(browser,base);
  await require('./reader-origin-address.cjs')(browser,base);

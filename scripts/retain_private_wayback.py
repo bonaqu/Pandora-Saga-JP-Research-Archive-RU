@@ -10,7 +10,13 @@ def private_repo(repo):
 def mark_retained(state,report,run_id):
     s=json.loads(state.read_text(encoding='utf-8'));p=json.loads(report.read_text(encoding='utf-8'))
     hashes={(r['url'],r['sha256']) for r in p.get('captures',[])}
+    official_only=p.get('activeScopePolicy')=='official-site-first'
+    captures={(r['url'],r['sha256'],r.get('capture')) for r in p.get('captures',[])}
     for q in s['queue'].values():
+        # A shared asset or identical bytes in an older version must not rewrite
+        # deferred fan state or the retention provenance of another capture.
+        if official_only and (q.get('scope')!='pandorasaga.com/' or
+                (q['url'],q.get('sha256'),q.get('capture',q.get('stamp'))) not in captures):continue
         if (q['url'],q.get('sha256')) in hashes and q['status']=='accepted':q.update(retained=True,retainedRun=run_id)
     tmp=state.with_suffix('.tmp');tmp.write_text(json.dumps(s,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(state)
 def main():

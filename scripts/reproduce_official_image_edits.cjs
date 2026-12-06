@@ -75,8 +75,11 @@ async function reproduce(bundleDirectory, outputDirectory, python) {
     throw Error('Output must be outside the retained input bundle');
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
-  if (manifest.version !== 1 || manifest.status !== 'reviewed-official-image-localization' ||
-      !Array.isArray(manifest.images) || manifest.images.length > 256) {
+  const headers = manifest.status === 'reviewed-official-header-localization';
+  const items = headers && Array.isArray(manifest.headers) ? manifest.headers.map(item =>
+    ({...item, id: 'header-' + item.variant})) : manifest.images;
+  if (manifest.version !== 1 || (!headers && manifest.status !== 'reviewed-official-image-localization') ||
+      !Array.isArray(items) || items.length > (headers ? 2 : 256)) {
     throw Error('Unsupported reviewed image manifest');
   }
   const source = descriptor => {
@@ -96,9 +99,9 @@ async function reproduce(bundleDirectory, outputDirectory, python) {
   fs.mkdirSync(out, {recursive: true});
   const results = [];
   const identifiers = new Set();
-  for (const item of manifest.images) {
+  for (const item of items) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || identifiers.has(item.id) ||
-        item.kind !== 'localized-image' || item.reviewed !== true) {
+        item.kind !== (headers ? 'localized-header-image' : 'localized-image') || item.reviewed !== true) {
       throw Error('Invalid reviewed image identity');
     }
     identifiers.add(item.id);
@@ -129,6 +132,28 @@ async function reproduce(bundleDirectory, outputDirectory, python) {
       'import sys; from PIL import Image; im=Image.open(sys.argv[1]); sys.stdout.buffer.write(im.convert("RGBA").tobytes())',
       originalFile], {maxBuffer: 64 * 1024 * 1024});
     if (original.length !== width * height * 4) throw Error('Original pixel dimensions differ');
+    let replacement;
+    if (recipe.textRegions) {
+      if (recipe.crop !== null || Object.hasOwn(recipe, 'targetRectangle') ||
+          !Array.isArray(recipe.textRegions) || recipe.textRegions.length !== rectangles.length ||
+          JSON.stringify(recipe.textRegions.map(r => r.targetRectangle)) !== JSON.stringify(rectangles)) {
+        throw Error('Generated text regions must match every reviewed native text rectangle');
+      }
+      replacement = Buffer.from(original);
+      for (const region of recipe.textRegions) {
+        const source = region.sourceRectangle, target = region.targetRectangle;
+        if (!Array.isArray(source) || source.length !== 4 || source.some(n => !Number.isInteger(n)) ||
+            source[0] < 0 || source[1] < 0 || source[2] <= source[0] || source[3] <= source[1]) {
+          throw Error('Invalid generated source rectangle');
+        }
+        const {data: patch, info} = await sharp(generatedFile).extract({left: source[0], top: source[1],
+          width: source[2] - source[0], height: source[3] - source[1]})
+          .resize(target[2] - target[0], target[3] - target[1], {fit: 'fill', kernel: 'lanczos3'})
+          .ensureAlpha().raw().toBuffer({resolveWithObject: true});
+        if (info.channels !== 4) throw Error('Unexpected generated image channels');
+        replacement = placeGeneratedPixels(replacement, patch, width, height, target);
+      }
+    } else {
     let edited = sharp(generatedFile);
     if (recipe.crop) {
       const [left, top, cropWidth, cropHeight] = recipe.crop;
@@ -144,7 +169,8 @@ async function reproduce(bundleDirectory, outputDirectory, python) {
     const {data: patch, info} = await edited.resize(targetWidth, targetHeight,
       {fit: 'fill', kernel: 'lanczos3'}).ensureAlpha().raw().toBuffer({resolveWithObject: true});
     if (info.channels !== 4) throw Error('Unexpected generated image channels');
-    const replacement = target ? placeGeneratedPixels(original, patch, width, height, target) : patch;
+    replacement = target ? placeGeneratedPixels(original, patch, width, height, target) : patch;
+    }
     const {pixels, editedPixels} = compositeReviewedPixels(original, replacement,
       width, height, rectangles, feather, recipe.copyChannels);
     const png = await sharp(pixels, {raw: {width, height, channels: 4}})

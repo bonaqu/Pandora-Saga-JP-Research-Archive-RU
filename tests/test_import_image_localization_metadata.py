@@ -13,18 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 def checker():
     path = ROOT / 'scripts/check.py'
     tree = ast.parse(path.read_text(encoding='utf-8'))
-    function = next(node for node in tree.body if isinstance(node, ast.FunctionDef)
-                    and node.name == 'check_derived_image_localization')
+    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)
+                 and node.name in ('check_derived_image_localization', 'check_derived_header_presentation')]
     header = next(node for node in tree.body if isinstance(node, ast.If)
                   and isinstance(node.test, ast.Compare) and isinstance(node.test.left, ast.Constant)
                   and node.test.left.value == 'derivedPresentation')
     namespace = {'re': re}
-    exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), 'exec'), namespace)
+    exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), 'exec'), namespace)
     header_code = compile(ast.Module(body=[header], type_ignores=[]), str(path), 'exec')
 
     def check(value):
         namespace['check_derived_image_localization'](value)
-        exec(header_code, {'assembly': value, 'review': value['privateReview']})
+        exec(header_code, {**namespace, 'assembly': value, 'review': value['privateReview']})
     return check
 
 

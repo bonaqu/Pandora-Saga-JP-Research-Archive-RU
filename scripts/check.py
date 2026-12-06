@@ -22,6 +22,8 @@ terms=json.loads((root/'terminology-crosswalk.json').read_text(encoding='utf-8')
 assert len(terms)>=280 and len({x['id'] for x in terms})==len(terms)
 assert next(x for x in terms if x['id']=='skill_entry.7.9')['ru']=='Пятикратный выстрел'
 assert next(x for x in terms if x['id']=='job.9')['ru']=='Стрелок'
+assert next(x for x in terms if x['id']=='race.2')['ru']=='Дворф'
+assert next(x for x in terms if x['id']=='racial_skill.2.1')['ru']=='Дух дворфа'
 print('Terminology crosswalk checked:',len(terms))
 assert len({r['id'] for r in rows})==len(rows)
 print('All internal links and source IDs checked:',len(rows))
@@ -333,10 +335,11 @@ if direct_sources:
     assert retained['directSourcePackages']==len(direct_sources)
     assert retained['derivedPresentationPackages']==sum(r['kind']=='static-flash-presentation' for r in retained['packages'])
     assert retained.get('localizedImagePresentationPackages',0)==sum(r['kind']=='localized-official-image-presentation' for r in retained['packages'])
+    assert retained.get('localizedHeaderPresentationPackages',0)==sum(r['kind']=='localized-official-header-presentation' for r in retained['packages'])
     assert {r['sourceSha256'] for r in retained['packages'] if r['kind']=='direct-archive-recovery'}=={r['sha256'] for r in direct_sources}
     assert len({r['sourceSha256'] for r in retained['packages']})==len(retained['packages'])
     for package in retained['packages']:
-        assert package['kind'] in ('direct-archive-recovery','static-flash-presentation','localized-official-image-presentation')
+        assert package['kind'] in ('direct-archive-recovery','static-flash-presentation','localized-official-image-presentation','localized-official-header-presentation')
         assert re.fullmatch(r'[0-9a-f]{64}',package['sourceSha256'])
         assert package['manifest']=='raw-wayback-dump/direct-sources/source-'+package['sourceSha256']+'/manifest.json'
         assert re.fullmatch(r'[0-9a-f]{64}',package['ciphertextSha256'])
@@ -542,19 +545,89 @@ if 'navigation' in review:
     if 'derivedLocalHtmlLinks' in navigation:
         assert all(type(navigation[k]) is int and navigation[k]>=0 for k in ('originalLocalHtmlLinks','derivedLocalHtmlLinks'))
         assert navigation['localHtmlLinks']==navigation['originalLocalHtmlLinks']+navigation['derivedLocalHtmlLinks']
-if 'derivedPresentation' in assembly:
+def check_derived_header_presentation(assembly):
+    """Keep original rendered frames and translated header images distinct."""
+    review=assembly['privateReview'];asset=review.get('assetDecodeAudit',{})
+    pilot=assembly.get('localStaticPilot',{})
+    kinds={'base':asset.get('derivedKinds',{}),'extended':pilot.get('derivedKinds',{})}
+    header_kinds={'static-rendered-frame','localized-header-image'}
+    if 'derivedPresentation' not in assembly:
+        assert not any(header_kinds.intersection(counts) for counts in kinds.values())
+        assert 'derivedHeaderLocalization' not in assembly
+        return
     derived=assembly['derivedPresentation']
-    assert derived['version']==1 and derived['status']=='static-derived-presentation-only'
-    assert derived['derivedImages']==review['assetDecodeAudit'].get('derivedKinds',{}).get('static-rendered-frame',review['assetDecodeAudit']['derivedImages'])
-    assert derived['derivedImages']==assembly['localStaticPilot'].get('derivedKinds',{}).get('static-rendered-frame',assembly['localStaticPilot']['derivedImages'])
+    assert type(derived['version']) is int and derived['version'] in (1,2)
+    assert type(derived['derivedImages']) is int and derived['derivedImages']>0
     assert derived['packages']==[r for r in assembly['directSourceRetention']['packages'] if r['kind']=='static-flash-presentation']
+    counts_by_mode={mode:{kind:count for kind,count in kinds[mode].items() if kind in header_kinds} for mode in kinds}
+    if derived['version']==1:
+        assert derived['status']=='static-derived-presentation-only'
+        assert not any(counts.get('localized-header-image',0) for counts in kinds.values())
+        assert derived['derivedImages']==kinds['base'].get('static-rendered-frame',asset['derivedImages'])
+        assert derived['derivedImages']==kinds['extended'].get('static-rendered-frame',pilot['derivedImages'])
+    else:
+        assert derived['status']=='verified-header-presentation-only'
+        assert derived['derivedKinds']==counts_by_mode
+        assert all(counts and sum(counts.values())==derived['derivedImages'] for counts in counts_by_mode.values())
+        assert all(type(count) is int and count>0 for counts in counts_by_mode.values() for count in counts.values())
     for mode in ('base','extended'):
         presentation=derived[mode]
-        assert presentation['kind']=='static-rendered-frame'
+        counts=counts_by_mode[mode]
+        expected_kind=('mixed-static-and-localized-headers' if counts.get('static-rendered-frame',0) else 'localized-header-image') if counts.get('localized-header-image',0) else 'static-rendered-frame'
+        assert presentation['kind']==expected_kind
         assert presentation['bundleSha256'] in {r['sourceSha256'] for r in derived['packages']}
         assert type(presentation['pages']) is int and 0<presentation['pages']<=review['officialHtmlTotal']
         assert all(type(presentation[k]) is int and presentation[k]>=0 for k in ('addedRussianLabels','unavailableLinks'))
     assert derived['note']
+    localized=any(counts.get('localized-header-image',0) for counts in kinds.values())
+    if not localized:
+        assert 'derivedHeaderLocalization' not in assembly
+        return
+    assert derived['version']==2 and 'derivedHeaderLocalization' in assembly
+    headers=assembly['derivedHeaderLocalization']
+    assert headers['version']==1 and headers['status']=='verified-separate-russian-header-presentation'
+    source_sha=headers['sourceBundleSha256'];original_sha=headers['sourceHeaderBundleSha256']
+    assert all(re.fullmatch(r'[0-9a-f]{64}',value) for value in (source_sha,original_sha,headers['presentationModuleSha256']))
+    retained=assembly['directSourceRetention']
+    packages=[row for row in retained['packages'] if row['kind']=='localized-official-header-presentation']
+    assert retained['localizedHeaderPresentationPackages']==len(packages)==1
+    assert headers['retainedPackage']==packages[0] and packages[0]['sourceSha256']==source_sha
+    assert packages[0]['manifest']=='raw-wayback-dump/direct-sources/source-'+source_sha+'/manifest.json'
+    assert headers['historicalTextChanged'] is False and headers['sourceHeaderFramesPreservedInBundle'] is True
+    assert type(headers['reviewedImages']) is int and headers['reviewedImages']>0
+    assert isinstance(headers['pixelChecks'],dict) and len(headers['pixelChecks'])==headers['reviewedImages']
+    for identifier,pixels in headers['pixelChecks'].items():
+        assert isinstance(identifier,str) and re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}',identifier)
+        required={'maskedPixels','outsidePixels','changedTextPixels','outsideChangedPixels','outsideAlphaChangedPixels'}
+        assert set(pixels) in (required,required|{'insideAlphaChangedPixels'})
+        assert all(type(count) is int and count>=0 for count in pixels.values())
+        assert 0<pixels['changedTextPixels']<=pixels['maskedPixels']
+        assert pixels['outsideChangedPixels']==pixels['outsideAlphaChangedPixels']==0
+        if 'insideAlphaChangedPixels' in pixels:assert pixels['insideAlphaChangedPixels']<=pixels['changedTextPixels']
+    assert headers['derivedKinds']==counts_by_mode
+    assert asset['officialHeaderLocalizationBundleSha256']==source_sha
+    for mode in ('base','extended'):
+        presentation=derived[mode];counts=counts_by_mode[mode]
+        assert presentation['bundleSha256']==original_sha
+        assert presentation['localizationBundleSha256']==source_sha
+        assert presentation['reviewedLocalizedImages']==headers['reviewedImages']
+        assert counts.get('localized-header-image',0)<=headers['reviewedImages']
+        assert type(presentation['localizedPages']) is int and 0<=presentation['localizedPages']<=presentation['pages']
+        assert (presentation['localizedPages']>0)==bool(counts.get('localized-header-image',0))
+        if presentation['kind']=='localized-header-image':assert presentation['localizedPages']==presentation['pages']
+        if presentation['kind']=='mixed-static-and-localized-headers':assert presentation['localizedPages']<presentation['pages']
+        assembly_sha=assembly['privateArchiveSha256'] if mode=='base' else pilot['assemblySha256']
+        review_sha=review['navigation']['archiveSha256'] if mode=='base' else pilot['reviewSha256']
+        assert headers['assetAuditBindings'][mode]=={'assemblySha256':assembly_sha,'reviewSha256':review_sha,'officialHeaderLocalizationBundleSha256':source_sha}
+    control=headers['controlTextPreservation']
+    assert control==assembly['derivedMediaPresentation']['controlTextPreservation']
+    assert control['officialHeaderLocalizationBundleSha256']==source_sha
+    assert control['finalReviewSha256']==pilot['reviewSha256']
+    assert control['html']==assembly['formats']['html'] and control['originalEditorialNodes']==review['nodes']
+    assert control['allOrderedTextAndTextAttributesPreserved'] is True and control['allOtherHtmlBytesPreserved'] is True
+    assert headers['note']
+if 'derivedPresentation' in assembly:
+    check_derived_header_presentation(assembly)
 if 'derivedMediaPresentation' in assembly:
     media=assembly['derivedMediaPresentation']
     assert media['version']==1 and media['status']=='static-archived-media-presentation-only'
@@ -576,6 +649,7 @@ if 'derivedMediaPresentation' in assembly:
     assert media['note']
 def check_derived_image_localization(assembly):
     """Bind public presentation counts to the retained image and audit evidence."""
+    check_derived_header_presentation(assembly)
     review=assembly['privateReview'];pilot=assembly.get('localStaticPilot',{})
     asset=review.get('assetDecodeAudit',{})
     kinds={'base':asset.get('derivedKinds',{}),'extended':pilot.get('derivedKinds',{})}
@@ -612,12 +686,12 @@ def check_derived_image_localization(assembly):
     assert images['derivedKinds']==kinds and all(kinds.values())
     assert images['originalAssetsPreserved']==assembly['originalAssetPreservation']
     header=assembly['derivedPresentation']
-    assert type(header['derivedImages']) is int and header['derivedImages']==2
+    assert type(header['derivedImages']) is int and header['derivedImages']>0
     for mode in ('base','extended'):
         summary=images[mode];counts=kinds[mode]
-        assert set(counts)<={'static-rendered-frame',*localized_kinds}
+        assert set(counts)<={'static-rendered-frame','localized-header-image',*localized_kinds}
         assert all(type(count) is int and count>0 for count in counts.values())
-        assert counts.get('static-rendered-frame')==header['derivedImages']
+        assert counts.get('static-rendered-frame',0)+counts.get('localized-header-image',0)==header['derivedImages']
         assert summary['kind']=='localized-official-images' and summary['bundleSha256']==source_sha
         assert summary['reviewedImages']==images['reviewedImages'] and summary['htmlTextChanged'] is False
         for field in ('pages','rewrittenReferences','localizedImages','derivedCss','advertisingPlaceholders'):

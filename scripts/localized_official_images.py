@@ -158,6 +158,11 @@ def _checked_pixels(original, localized, width, height, rectangles, generation):
         _rectangles([target], width, height)
         if rectangles != [target]:
             raise ValueError('Generated crop target must match the one reviewed text rectangle')
+    if descriptor and 'textRegions' in descriptor:
+        targets = [region['targetRectangle'] for region in descriptor['textRegions']]
+        _rectangles(targets, width, height)
+        if targets != rectangles:
+            raise ValueError('Generated text regions must match every reviewed native text rectangle')
     if descriptor and descriptor['alpha'] == 'original' and original[3::4] != localized[3::4]:
         raise ValueError('Pixel preservation descriptor requires all original alpha values')
     if descriptor and descriptor['alpha'] == 'generated-inside-text-mask':
@@ -186,7 +191,7 @@ def _generation(generation, files, expected, method):
 
 def _pixel_preservation(descriptor, image=None):
     _keys(descriptor, ('tool', 'version', 'resizeKernel', 'crop', 'copyChannels', 'alpha', 'sourceDecoder'),
-          ('edgeFeatherPixels', 'targetRectangle'))
+          ('edgeFeatherPixels', 'targetRectangle', 'textRegions'))
     if (descriptor['tool'] != 'sharp' or descriptor['resizeKernel'] != 'lanczos3'
             or (descriptor['copyChannels'], descriptor['alpha']) not in (
                 ('rgb', 'original'), ('rgba', 'generated-inside-text-mask'))
@@ -203,6 +208,19 @@ def _pixel_preservation(descriptor, image=None):
         if (not isinstance(target, list) or len(target) != 4 or any(type(v) is not int for v in target)
                 or not (0 <= target[0] < target[2] <= MAX_PIXELS and 0 <= target[1] < target[3] <= MAX_PIXELS)):
             raise ValueError('Invalid generated crop target rectangle')
+    if 'textRegions' in descriptor:
+        regions = descriptor['textRegions']
+        if (descriptor['crop'] is not None or 'targetRectangle' in descriptor
+                or not isinstance(regions, list) or not 1 <= len(regions) <= 128):
+            raise ValueError('Invalid generated text region mapping')
+        targets = []
+        for region in regions:
+            _keys(region, ('sourceRectangle', 'targetRectangle'))
+            _rectangles([region['sourceRectangle']], image['width'] if image else MAX_PIXELS, image['height'] if image else MAX_PIXELS)
+            _rectangles([region['targetRectangle']], MAX_PIXELS, MAX_PIXELS)
+            targets.append(tuple(region['targetRectangle']))
+        if len(set(targets)) != len(targets):
+            raise ValueError('Duplicate generated target rectangle')
     crop = descriptor['crop']
     if crop is not None:
         if (not isinstance(crop, list) or len(crop) != 4 or any(type(v) is not int for v in crop)

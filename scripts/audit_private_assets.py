@@ -15,6 +15,7 @@ from assemble_wayback import file_hash, member, MAX_RECORD, MAX_TOTAL
 from build_private_review import ASSET, SCOPE, sha, visual_refs
 from import_common import css_refs, raster_data_uri
 from static_official_header import validate_derived_asset
+from localized_official_headers import KIND as HEADER_KIND, load_localized_headers, validate_localized_header_asset
 from localized_official_images import (LOCALIZED_KIND, ADVERTISING_KIND, CSS_KIND,
                                        validate_localized_derivative, validate_advertising_derivative,
                                        validate_css_derivative, load_image_bundle, prepare_image_derivatives,
@@ -78,7 +79,7 @@ def decode_inline_rasters(data,is_css=False):
             rows.append({'sha256':sha(raw),'bytes':len(raw),**decode_image(raw,'.jpg' if fmt=='jpeg' else '.'+fmt)})
     return rows
 
-def audit(assembly,review,official_images=None):
+def audit(assembly,review,official_images=None,official_header_localization=None):
     counts=Counter();assets=[];total=0;inline=[];derived=[];derived_total=0;originals={};derived_kinds=Counter()
     with ZipFile(assembly) as src,ZipFile(review) as z:
         infos=z.infolist();names={i.filename for i in infos}
@@ -89,6 +90,10 @@ def audit(assembly,review,official_images=None):
         needs_image_bundle=any(row.get('kind') in localized_kinds for row in report.get('derivedAssets',[]))
         if needs_image_bundle and not official_images:raise ValueError('Official image derivatives require their verified source bundle for audit')
         image_bundle=load_image_bundle(official_images) if official_images else None
+        needs_header_bundle=any(row.get('kind')==HEADER_KIND for row in report.get('derivedAssets',[]))
+        if needs_header_bundle and not official_header_localization:
+            raise ValueError('Localized headers require their verified source and lettering bundle for audit')
+        localized_headers=load_localized_headers(official_header_localization) if official_header_localization else None
         image_plan=prepare_image_derivatives(src,image_bundle) if image_bundle else None
         expected={'OPEN-PRIVATE-REVIEW.html','review-manifest.json'}
         for row in report['pages']:
@@ -152,6 +157,7 @@ def audit(assembly,review,official_images=None):
                     approved=image_plan['assets'].get(path);approved_data=image_plan['data'].get(path)
                 if row!=approved or data!=approved_data:raise ValueError('Official derivative differs from its verified image bundle')
             if kind=='static-rendered-frame':validate_derived_asset(row,data)
+            elif kind==HEADER_KIND:validate_localized_header_asset(row,data,localized_headers)
             elif kind==LOCALIZED_KIND:validate_localized_derivative(row,data,originals)
             elif kind==ADVERTISING_KIND:validate_advertising_derivative(row,data)
             elif kind==CSS_KIND:validate_css_derivative(row,data,originals,derivatives)
@@ -171,13 +177,15 @@ def audit(assembly,review,official_images=None):
     if 'derivedAssets' in report:result.update(derivedAssets=len(derived),derivedImages=len(derived)-derived_kinds[CSS_KIND],
         derivedCss=derived_kinds[CSS_KIND],derivedKinds=dict(sorted(derived_kinds.items())),derivedBytesChecked=derived_total,derivedFiles=derived)
     if image_bundle:result['officialImagesBundleSha256']=image_bundle['sha256']
+    if localized_headers:result['officialHeaderLocalizationBundleSha256']=localized_headers['sha256']
     return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ('assembly','review','output'):p.add_argument('--'+arg,type=Path,required=True)
     p.add_argument('--official-images',type=Path,help='Exact verified source bundle required for localized images, their CSS and editorial ad derivatives')
-    a=p.parse_args();result=audit(a.assembly,a.review,a.official_images)
+    p.add_argument('--official-header-localization',type=Path)
+    a=p.parse_args();result=audit(a.assembly,a.review,a.official_images,a.official_header_localization)
     with a.output.open('x',encoding='utf-8') as f:json.dump(result,f,ensure_ascii=False,indent=2);f.write('\n')
     print(json.dumps({k:v for k,v in result.items() if k!='files'},ensure_ascii=False))
 if __name__=='__main__':main()
