@@ -26,7 +26,12 @@ def git(root, *args, data=None, check=True):
     p = subprocess.run(['git', '--no-replace-objects', '-C', str(root), *args], input=data,
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if check and p.returncode:
-        raise RuntimeError('Git operation failed: ' + p.stderr.decode(errors='replace')[-2500:])
+        details = p.stderr.decode(errors='replace')[-2500:]
+        if 'push' in args and '--porcelain' in args:
+            # Porcelain rejection reasons are on stdout. Only push status is
+            # logged; never print object contents, environment or credentials.
+            details += '\nGit push status:\n' + p.stdout.decode(errors='replace')[-2500:]
+        raise RuntimeError('Git operation failed: ' + details)
     return p
 
 
