@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "storage": "authenticated-encrypted-direct-source",
+  "kind": "static-flash-presentation",
+  "sourceSha256": "b1a0ac1769c20fb763b58c1a51aeef86b5d590ecc7e0d0a643126566b7d387d4",
+  "zipSha256": "b1a0ac1769c20fb763b58c1a51aeef86b5d590ecc7e0d0a643126566b7d387d4",
+  "algorithm": "CMS AuthEnvelopedData AES-256-GCM; RSA-3072 OAEP SHA-256",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "ciphertextSha256": "c60e0f648c754b4701b16c9d2225fa07045643f958b5a2a8c91474b466919ca7",
+  "ciphertextBytes": 1692312,
+  "parts": [
+    {
+      "file": "package.cms.part0000",
+      "bytes": 262144,
+      "sha256": "1ed62ea77e10280a3c91e7cc8fcfea2a3a514ade24009f84878277ab263e1035"
+    },
+    {
+      "file": "package.cms.part0001",
+      "bytes": 262144,
+      "sha256": "1121e3a4cc92149247a9941915090fbd5ad7eae9170ca40313a1e7ff06022560"
+    },
+    {
+      "file": "package.cms.part0002",
+      "bytes": 262144,
+      "sha256": "5ac5552d280531f4791d3968d6de6ddbf67656613758ba629b50e4202e52343a"
+    },
+    {
+      "file": "package.cms.part0003",
+      "bytes": 262144,
+      "sha256": "8f6e309539f14888ee39d8cef8bdf7cd35cf5131bf4556313462043bce45d222"
+    },
+    {
+      "file": "package.cms.part0004",
+      "bytes": 262144,
+      "sha256": "7d10e1f77c359db9637dcfc3f4cf6ed280ef4c8a12c95ac4801661837e524e1d"
+    },
+    {
+      "file": "package.cms.part0005",
+      "bytes": 262144,
+      "sha256": "fff9c1b5980df09c446f7a8b0ea8d1e43a379d01941dcaad21c0ac59aa5cafe2"
+    },
+    {
+      "file": "package.cms.part0006",
+      "bytes": 119448,
+      "sha256": "5f4cf29c5e912fdb9d5f09671ccf46243a86390d695a0ada0be013b62c6eb7a6"
+    }
+  ]
+}
