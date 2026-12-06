@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "storage": "authenticated-encrypted-direct-source",
+  "kind": "direct-archive-recovery",
+  "sourceSha256": "7ec72889e8796ce8b6268779ae65b4dbee3e5b117534afdb38dcf633b60eab70",
+  "zipSha256": "7ec72889e8796ce8b6268779ae65b4dbee3e5b117534afdb38dcf633b60eab70",
+  "algorithm": "CMS AuthEnvelopedData AES-256-GCM; RSA-3072 OAEP SHA-256",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "ciphertextSha256": "d08fd5a381025ab25004b2ae53a78370ddbdf193505983dcfe85ec68c1f9f916",
+  "ciphertextBytes": 5523067,
+  "parts": [
+    {
+      "file": "package.cms.part0000",
+      "bytes": 262144,
+      "sha256": "9f784f2ae2a666d603118a1b2fbb758ddfd1f3385bf0417661452037880d563b"
+    },
+    {
+      "file": "package.cms.part0001",
+      "bytes": 262144,
+      "sha256": "0c3113cf49c18e4051342a51106bc747c560f700c761896ae2af752a71c36d7a"
+    },
+    {
+      "file": "package.cms.part0002",
+      "bytes": 262144,
+      "sha256": "4131689b44ef8757bffab1afbfaf8d3512388be719a2b150294425b67db60b13"
+    },
+    {
+      "file": "package.cms.part0003",
+      "bytes": 262144,
+      "sha256": "11cf2528a25adf41d5bdfc6676d703443014a33e64363980181d0ea483c84d88"
+    },
+    {
+      "file": "package.cms.part0004",
+      "bytes": 262144,
+      "sha256": "d0f2f7741d157418c9911e0d37e15cee2f77c690338a172e956574f95257a0b6"
+    },
+    {
+      "file": "package.cms.part0005",
+      "bytes": 262144,
+      "sha256": "fe6d9a26ab3fa9f9159daed6963d4d00deaaaec47c79cb1d08831d49d86d3e74"
+    },
+    {
+      "file": "package.cms.part0006",
+      "bytes": 262144,
+      "sha256": "3393967603409d470a4ee09fcd8180cb64cc9c0daa17afad8e76185c5dd58147"
+    },
+    {
+      "file": "package.cms.part0007",
+      "bytes": 262144,
+      "sha256": "77ee90b6beb8d3795ea3ec7d701b55fe6e75f2d038dbe8c2f0b7a9cc3ebfce94"
+    },
+    {
+      "file": "package.cms.part0008",
+      "bytes": 262144,
+      "sha256": "c6477bb57dfc1a214b12ff8b2ee152b919cc60552b533d8014653c3f83db1739"
+    },
+    {
+      "file": "package.cms.part0009",
+      "bytes": 262144,
+      "sha256": "894a915a522c1328a4d4585e40453a56b1c31a57ab70fa459298873ee99727e7"
+    },
+    {
+      "file": "package.cms.part0010",
+      "bytes": 262144,
+      "sha256": "cfaff762d910915eb498bcf151d348a5f3f7e0de7407ee741a25ddc81d433915"
+    },
+    {
+      "file": "package.cms.part0011",
+      "bytes": 262144,
+      "sha256": "6609fd75a9772d6056300847ea23d9f75339a256ff5b84c1e6a1130b255c7734"
+    },
+    {
+      "file": "package.cms.part0012",
+      "bytes": 262144,
+      "sha256": "0b481ee95fd36ffa0800049257cbb7a77b82fee75b3522d6b02191955ebc7637"
+    },
+    {
+      "file": "package.cms.part0013",
+      "bytes": 262144,
+      "sha256": "fdc4978eae9dccd3b9501e0ba165c1a71585419f42a7eae7f4351c4627bc9ade"
+    },
+    {
+      "file": "package.cms.part0014",
+      "bytes": 262144,
+      "sha256": "e84b7f3e79430919fb0ea47851b6a62ec9e9ab9f34035df5b80b701382341fe7"
+    },
+    {
+      "file": "package.cms.part0015",
+      "bytes": 262144,
+      "sha256": "08aecb819cd04d5c6d23f2f0314ec2d7048656d23cda6c8cad887984ee302c5d"
+    },
+    {
+      "file": "package.cms.part0016",
+      "bytes": 262144,
+      "sha256": "e5eb435ec3f832e9ad2dd46d157b1827a00663d1005db84c27b1da54619de659"
+    },
+    {
+      "file": "package.cms.part0017",
+      "bytes": 262144,
+      "sha256": "4e9bb7a19ae4d8fc7385b4f40eb592cc84aede9bdf76ebbcd46214774e8e42a9"
+    },
+    {
+      "file": "package.cms.part0018",
+      "bytes": 262144,
+      "sha256": "545078ed0b6f53504583fbed413e5927f46d7483f07854cf94d8da71699891da"
+    },
+    {
+      "file": "package.cms.part0019",
+      "bytes": 262144,
+      "sha256": "86fc67dcccae42f84a22cf9fd1c040231ee4a065fe7f6f6eb8f10c6193831bd6"
+    },
+    {
+      "file": "package.cms.part0020",
+      "bytes": 262144,
+      "sha256": "3c7e88d5f3c522bdb18721ab84d435cec4448cc6359a1ceaf8ea2e2b5001f303"
+    },
+    {
+      "file": "package.cms.part0021",
+      "bytes": 18043,
+      "sha256": "5567009c46c4230c1e584a0e1ca11a63b083be4b6e90ada5e616dd3be8e299ce"
+    }
+  ]
+}
