@@ -4,14 +4,15 @@ Never supply or commit a private key to this script. Only ciphertext + manifest 
 """
 import base64,hashlib,json,os,re,sys,zipfile
 from pathlib import Path
-from cryptography.hazmat.primitives import hashes,serialization
-from cryptography.hazmat.primitives.asymmetric import padding,rsa
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from publish_reader_release import validate_release,review_zip_metadata,verify_catalog_binding
 # Even a maximum-size ZIP plus its GCM tag fits within the existing 512-part
 # bound. Previously published 192 KiB chunks remain valid for the reader.
 CHUNK=512*1024
 def seal(src,pub,out,catalog=None):
+    # Inspecting release bounds does not require the optional local sealer dependency.
+    from cryptography.hazmat.primitives import hashes,serialization
+    from cryptography.hazmat.primitives.asymmetric import padding,rsa
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     src,pub,out=map(Path,(src,pub,out))
     raw=src.read_bytes()
     metadata=review_zip_metadata(raw)
