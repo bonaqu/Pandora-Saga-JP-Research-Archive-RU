@@ -1,0 +1,277 @@
+{
+  "bundleBytes": 153269255,
+  "bundleSha256": "fbb9c66b21726036865f6964a03d0a7cb9f6eb0b7b4dffe1b40300570c187cdb",
+  "chunkBytes": 4194304,
+  "heads": {
+    "refs/heads/work/r50-private-final": "33d21aba5bdd5029d325906aab053a9c77148ecf",
+    "refs/heads/work/r50-retention-final": "2e878167c58a6765997db2e91aad1628cb623bbe"
+  },
+  "kind": "approved-r50-ciphertext-git-bundle",
+  "parts": [
+    {
+      "bytes": 4194304,
+      "file": "chunk-000.bin",
+      "gitBlobSha": "dff83a9a4507158dd31d7dbda932b73cf365ac5b",
+      "path": "release_upload/r50/chunks/chunk-000.bin",
+      "sha256": "e602e9d80db48658d4f5316fc05c91a427bc2199e1f2d3cac30f70173c744339"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-001.bin",
+      "gitBlobSha": "e8057b68b667ebf6cb96405d6599044491152218",
+      "path": "release_upload/r50/chunks/chunk-001.bin",
+      "sha256": "354e98eb275ff5b8dd4ada15e6647cff336b2f4f44c67c275f4e263ccc89f017"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-002.bin",
+      "gitBlobSha": "73c6ab46a7bab92030dd59464fa3b7467070c59d",
+      "path": "release_upload/r50/chunks/chunk-002.bin",
+      "sha256": "54dc0e201a214dacbbc45b9a8ba4db7da534581e593d733f7a58f4fb1205aa90"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-003.bin",
+      "gitBlobSha": "e9bd926bdf48a608b22f5f045ce625962f9e2372",
+      "path": "release_upload/r50/chunks/chunk-003.bin",
+      "sha256": "9deb74aafda601063b260a2f8a719c469ad5d0c8193480418c8a789e148e7d4b"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-004.bin",
+      "gitBlobSha": "14f4fb62054e5073658cbcb5f034be6c3f4b3899",
+      "path": "release_upload/r50/chunks/chunk-004.bin",
+      "sha256": "b1e1a9ec4b6fb925c2337a3a9e697777a69ae98eab44e66d2f404eca263d4c69"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-005.bin",
+      "gitBlobSha": "8244ff6d3d9cbab3af2f28f9816dbedd5baf3c7f",
+      "path": "release_upload/r50/chunks/chunk-005.bin",
+      "sha256": "6100b0bf1c52730427ad557ca05db773079cfa86d211db7a047594500e6db554"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-006.bin",
+      "gitBlobSha": "d011299c64f2468d77981173f0d9564aea75df69",
+      "path": "release_upload/r50/chunks/chunk-006.bin",
+      "sha256": "17faa16594ebdb69d7148acb490397d1f284f499f42e9f54fca56d505b5e5010"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-007.bin",
+      "gitBlobSha": "ba03331c6bb7e4f63e9c46f891c5f3d1171a2d02",
+      "path": "release_upload/r50/chunks/chunk-007.bin",
+      "sha256": "b4f776ba39303046a25ad481dd24e44dcb83224dca695a5c754845e1ad1d57e6"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-008.bin",
+      "gitBlobSha": "782d624879b96c37d064eec8a04578c4dd2f5616",
+      "path": "release_upload/r50/chunks/chunk-008.bin",
+      "sha256": "291e1d73bb47b271a2dc050e9bd4783c0783e5e62e441b753a45f1943fdfb282"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-009.bin",
+      "gitBlobSha": "de7cdd300405b35f3a05ba4964c061f19e9cc931",
+      "path": "release_upload/r50/chunks/chunk-009.bin",
+      "sha256": "b2e5a86737edd6ae43ef99574598298c6891f25ad0dc11bae0871e3533db2d44"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-010.bin",
+      "gitBlobSha": "a75d503bc6aef982ff8ed7e976d79892513a444c",
+      "path": "release_upload/r50/chunks/chunk-010.bin",
+      "sha256": "28348f0ee9e6ed458ae87efe3196a2f485797f0d6239c9683a630d8fcefe0ea9"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-011.bin",
+      "gitBlobSha": "1be4059a23f0d810530f0c8ab6a7491e29e64675",
+      "path": "release_upload/r50/chunks/chunk-011.bin",
+      "sha256": "9886a18a19d7a88e3c69f0e21cd0bf9a6cb6890ab75d6f5ef3113feac815d3ff"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-012.bin",
+      "gitBlobSha": "729b198d23b53b278a84e69a59a464855a797ab0",
+      "path": "release_upload/r50/chunks/chunk-012.bin",
+      "sha256": "ef176d7be8af9ba1ecfeba0d8dd36c72543430323c9bd514373cf0f307c2f949"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-013.bin",
+      "gitBlobSha": "d3abf089d1bb0082c9b79130d674b632f6b43631",
+      "path": "release_upload/r50/chunks/chunk-013.bin",
+      "sha256": "d6be630d4cb9501011dd307ccb4ee0e6a2169c9000cd6a06c1b9921cf2139c18"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-014.bin",
+      "gitBlobSha": "b2082c78c026853a7d14eeed4aaaff70da7e70ef",
+      "path": "release_upload/r50/chunks/chunk-014.bin",
+      "sha256": "01b16fe74d6d0cdd56dfc1854d6a1efbb2e65f72e071ac46c66dc540cdddc454"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-015.bin",
+      "gitBlobSha": "39f2d10d5b652beb9b021c61881dc845669d7042",
+      "path": "release_upload/r50/chunks/chunk-015.bin",
+      "sha256": "4d266cb0b115913a88f80e60562bbfcc4258dcea8265d1b14e8856805b0456e1"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-016.bin",
+      "gitBlobSha": "b4538887c9744b8e2bad9f82e482ef74cebad737",
+      "path": "release_upload/r50/chunks/chunk-016.bin",
+      "sha256": "9de4b566dc5ebe72045c00b14739bb61e27b18bcf75be98e9af312610911bc88"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-017.bin",
+      "gitBlobSha": "6aee31414d032361ce0bc08f358634ecdf0e1d20",
+      "path": "release_upload/r50/chunks/chunk-017.bin",
+      "sha256": "4556158083b6b8b448dc2b11ea0b7a511f4afb26ab97d59aee715b3664949190"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-018.bin",
+      "gitBlobSha": "5b038883d1c9dbb1ccea99afbe6b2dcfa7803c16",
+      "path": "release_upload/r50/chunks/chunk-018.bin",
+      "sha256": "13ef30bab3cec8043b303054d3569dd70a1a15138be7c759a40f7a36c23d5cf3"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-019.bin",
+      "gitBlobSha": "6bfee7ee435b943345acd3d35906d0af74e6b438",
+      "path": "release_upload/r50/chunks/chunk-019.bin",
+      "sha256": "01dde97cb84fc68df1fb58ebbc87296a0ee59e899b019fe7166260ffaaa0fb16"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-020.bin",
+      "gitBlobSha": "d3cfb3c7d8e8c50ac96acca9259272c277246501",
+      "path": "release_upload/r50/chunks/chunk-020.bin",
+      "sha256": "cd566b55fc1ca53a9db3e7b45167d60581822305ce5a84326a23fd2fe712b829"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-021.bin",
+      "gitBlobSha": "5eca4f98fcc3b34e7fd948d873dac4fb6296e2fb",
+      "path": "release_upload/r50/chunks/chunk-021.bin",
+      "sha256": "3c6ca6aebc3ec0c4fa45d7e45fcefa7032788b1c841865688051a23a29163043"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-022.bin",
+      "gitBlobSha": "2429c436f1b6e9f87d1c880efcbeb11606187114",
+      "path": "release_upload/r50/chunks/chunk-022.bin",
+      "sha256": "cc1c181eff8fa564a53e921915c7d7430644824701a4d602654394aa0fe21a28"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-023.bin",
+      "gitBlobSha": "fa9da733c37624f011b23c37a814bd26bfd5e894",
+      "path": "release_upload/r50/chunks/chunk-023.bin",
+      "sha256": "dac9210020ec0925ba6d68c083a2b5b7f1aada0d655dbd5775b68f5ef328a8bc"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-024.bin",
+      "gitBlobSha": "d99763fb50a31a6ff41cb327163ab53a7dfe7c23",
+      "path": "release_upload/r50/chunks/chunk-024.bin",
+      "sha256": "b93169aed81f80c2ee012479336034ff9ed45360696cac84313679133f2cb69a"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-025.bin",
+      "gitBlobSha": "f0ce26a70af767cc0eac1b45952b418629cf3136",
+      "path": "release_upload/r50/chunks/chunk-025.bin",
+      "sha256": "ec65b487ee21d7681714fd0d02a7f65a0add602c00ead5efa48a1cc7047bcc7c"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-026.bin",
+      "gitBlobSha": "05e58616f3710da31364b554958538f8d48890bd",
+      "path": "release_upload/r50/chunks/chunk-026.bin",
+      "sha256": "aa88e51791fe3edef88325b80aa93387d600162aee865d28d150bbc62e567293"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-027.bin",
+      "gitBlobSha": "c426af1f2d403fc5e94f117dd740b609df0f3604",
+      "path": "release_upload/r50/chunks/chunk-027.bin",
+      "sha256": "5089d6ba51081ea1344522ddd2220628510bc8809770fef6403fcdcf489d4710"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-028.bin",
+      "gitBlobSha": "6e6d9854c945203496d8f30cf3ac7e202d495a2a",
+      "path": "release_upload/r50/chunks/chunk-028.bin",
+      "sha256": "5e9498a699345a70acf0eb8cd6d370edd471f458005880061605755198f68e14"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-029.bin",
+      "gitBlobSha": "b27ede3c774f3501546ba8831f427b2351528b97",
+      "path": "release_upload/r50/chunks/chunk-029.bin",
+      "sha256": "c4b03c1d1fd2613a272ad4e215e92eeec6e6666c4ad67354b711267e9aa51e56"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-030.bin",
+      "gitBlobSha": "e152e4b0c9946abd4296107ac277193b26bf7db6",
+      "path": "release_upload/r50/chunks/chunk-030.bin",
+      "sha256": "eee81c5713441a14f3f424b2f9bb69ae93ab52a40d9db888aa341404cc551394"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-031.bin",
+      "gitBlobSha": "94aae34e488f87de2010bb26fa848efccd1168a2",
+      "path": "release_upload/r50/chunks/chunk-031.bin",
+      "sha256": "a904fa54e7a2f3e3427d3dfe484cf4a0ffd118cc1c474e6bb3c6b1b08b019f7f"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-032.bin",
+      "gitBlobSha": "f45f7e5cb609ec70fff0cb1f10ff586fd7f1a7dc",
+      "path": "release_upload/r50/chunks/chunk-032.bin",
+      "sha256": "fad819c74ff35c8271c0e2f9a4b34f71eb097b4593768a0bf88144d5fd3ab392"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-033.bin",
+      "gitBlobSha": "80e693de8a3ac374b6e3c089ff18b9ace8b3c060",
+      "path": "release_upload/r50/chunks/chunk-033.bin",
+      "sha256": "2ba070fe9949b16384cab75c3a53f54b43b85988636adc494b2fcafd6a8e1d02"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-034.bin",
+      "gitBlobSha": "55748741bcb131af320c4d2b82d6ed2e7bdb5670",
+      "path": "release_upload/r50/chunks/chunk-034.bin",
+      "sha256": "482c05b2f1d00835e0d036202700c06e76e2b1500b54a5fa2b02ee5f1819bd43"
+    },
+    {
+      "bytes": 4194304,
+      "file": "chunk-035.bin",
+      "gitBlobSha": "7eeb7c448c0b82506899ea0437b4f7ac9931f3a9",
+      "path": "release_upload/r50/chunks/chunk-035.bin",
+      "sha256": "16b399b1d94ea8dab176774acfaea4b993f67b92a180dadeb8ef8f9cf1afbe4b"
+    },
+    {
+      "bytes": 2274311,
+      "file": "chunk-036.bin",
+      "gitBlobSha": "8c8313c393c293dcdc3ff51ccb7f20650e23b0c3",
+      "path": "release_upload/r50/chunks/chunk-036.bin",
+      "sha256": "2085c2357815b3ecc4f3e9a639e6d1477309233dfcbc3c48e8e10b39442ec49d"
+    }
+  ],
+  "prerequisites": [
+    "3c8a40980e5fa11c2fa518951accd76cf6ccae8d",
+    "8562a1e72c2efba257437652e318b62fc739dc23"
+  ],
+  "repository": "bonaqu/Pandora-Saga-JP-Research-Archive-RU",
+  "version": 1
+}
