@@ -1,5 +1,11 @@
 {
-  "mode": "bootstrap",
+  "mode": "official_portal",
+  "requestedMode": "official_portal",
+  "activeScopePolicy": "official-site-first",
+  "deferredQueueEntries": 3386,
+  "activeQueueEntries": 1264,
+  "latestOfficialChecks": 0,
+  "latestOfficialCandidates": 0,
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -12,123 +18,50 @@
   },
   "unrelatedGameRemoved": 0,
   "mixedTopicAudit": {
-    "quarantined": 0,
-    "removedUnverifiedDiscoveries": 0
+    "paused": true,
+    "reason": "official-site-first"
   },
   "slmoonTopicAudit": {
-    "quarantined": 0,
-    "removedUnverifiedDiscoveries": 0
+    "paused": true,
+    "reason": "official-site-first"
   },
   "zoomeTopicAudit": {
-    "quarantined": 0,
-    "removedUnverifiedDiscoveries": 0,
-    "resetIndexes": 0
+    "paused": true,
+    "reason": "official-site-first"
   },
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 15,
-  "fanVisualPrioritized": 153,
+  "fanVisualPrioritized": 0,
   "navigationPrioritized": 2,
-  "requests": 45,
-  "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 1,
+  "requests": 0,
+  "priorityReplayBeforeIndex": 0,
+  "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "request budget reached",
-  "queueBefore": 4644,
+  "stop": "archive service cooldown (HTTP 503); no requests before epoch 1796591900.660466",
+  "queueBefore": 4650,
   "queueAfter": 4650,
   "statusCounts": {
-    "accepted": 383,
     "retry": 1095,
-    "rejected-language": 9,
+    "accepted": 383,
     "unresolved": 67,
     "rejected-topic": 17,
+    "rejected-language": 9,
     "pending": 3079
   },
-  "acceptedThisRun": {
-    "image": 4,
-    "html": 2
-  },
-  "cleanPages": 2,
+  "acceptedThisRun": {},
+  "cleanPages": 0,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
-  "cleanup": [
-    {
-      "site": "blog.goo.ne.jp-toumakdk--c44078e5",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "pandorasaga.com--3a38b18f",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    },
-    {
-      "site": "www.4gamer.net-games-042-G004203--1897d4da",
-      "status": "cleaned",
-      "pages": 0,
-      "files": 4,
-      "generation": "clean"
-    }
-  ],
-  "captures": [
-    {
-      "url": "http://www.4gamer.net/image/bg_V2_global_domiru_pc.gif",
-      "format": "image",
-      "capture": "20100830142019",
-      "sha256": "13f2c38efeacc34c7451bd0f5f82fe88f499e99b1efac3964763928fdb44ed9a",
-      "bytes": 2156
-    },
-    {
-      "url": "http://blog.goo.ne.jp/toumakdk/e/2b69b802e792a5f1b39196d23b75bdee",
-      "format": "html",
-      "capture": "20251113105954",
-      "sha256": "5bb482c6f80f6e7b4c792656edc80cbda0d10ad9355bdfa2e314efdaa353c5d5",
-      "bytes": 32533
-    },
-    {
-      "url": "http://www.4gamer.net/image/bg_leftmenu_mobile.gif",
-      "format": "image",
-      "capture": "20100830061741",
-      "sha256": "2750023746c318abc05f6d72173585e3c678abacbd74ae787d4eeeb1ab4eea5a",
-      "bytes": 6333
-    },
-    {
-      "url": "http://www.4gamer.net/image/global_tab_pc_5.gif?090109",
-      "format": "image",
-      "capture": "20100830141921",
-      "sha256": "321ea1ea27f235b96a19eecdf8632d13e87ce86084b5f98b65ee720205420e60",
-      "bytes": 817
-    },
-    {
-      "url": "http://pandorasaga.com/shop/shop_item_list.action?page=7",
-      "format": "html",
-      "capture": "20110602160836",
-      "sha256": "c3194bbbc15f07d422b0c7009191516c9b88b38c7beaa7e9e4c3fb484fd48b68",
-      "bytes": 11798
-    },
-    {
-      "url": "http://www.4gamer.net/image/icatch_red_white_8.gif",
-      "format": "image",
-      "capture": "20100830061549",
-      "sha256": "76629f34af18499bf2c658cd60733fdbe06026199851875d1a35cb20549a7d48",
-      "bytes": 111
-    }
-  ],
-  "storage": "authenticated-encrypted-cms",
-  "serviceRetryAfter": 1796074758.3878226,
+  "cleanup": [],
+  "captures": [],
+  "storage": "private-retention-requested",
+  "serviceRetryAfter": 1796591900.660466,
   "serviceStopCode": 503,
-  "serviceCooldownActive": false,
-  "fanNavigationPrioritized": 165,
-  "fanNavigationCoveragePrioritized": 46,
-  "fanNavigationCoverageAttempts": 2,
-  "fanNavigationCoverageAttemptedScopes": 2,
-  "sealedRun": "47688443659",
-  "sealedParts": 1,
-  "sealedBytes": 54725,
-  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "1aebc227d99ef30a73beff941861c12d86ad20a59480288fbaad98a78ac711d9"
+  "serviceCooldownActive": true,
+  "fanNavigationPrioritized": 0,
+  "fanNavigationCoveragePrioritized": 0,
+  "fanNavigationCoverageAttempts": 0,
+  "fanNavigationCoverageAttemptedScopes": 0,
+  "stateSha256": "59ca6c3d3f9ffc297f45943f0f9a08ef479b53dd560055eb6fadaed3df9c1340"
 }
