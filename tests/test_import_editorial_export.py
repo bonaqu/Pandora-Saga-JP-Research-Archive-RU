@@ -52,4 +52,25 @@ class TestEncryptedExport(unittest.TestCase):
             for change in ({'recipientSha256':'f'*64},{'sourceRun':'9'},{'publicFullTranslationsAdded':1},{'pages':manifest['pages']*2}):
                 with self.assertRaises(ValueError):validate({**manifest,**change},cipher,'123')
 
+    def test_hash_bound_direct_source_export(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);repo=p/'repo';repo.mkdir()
+            folder,manifest,cipher=self.fixture(repo)
+            source='local-'+'f'*64
+            direct=folder.with_name('batch-'+source+'-official-homepages')
+            folder.rename(direct)
+            manifest.update(sourceRun=source,sourceType='direct-archive-recovery',sourceSha256='f'*64)
+            manifest['pages'][0]['sourceRun']=source
+            (direct/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
+            self.commit(repo)
+            result=export(repo,'HEAD',p/'direct.zip')
+            self.assertEqual(result['bundles'][0]['sourceRun'],source)
+            with ZipFile(p/'direct.zip') as z:
+                self.assertEqual(len(z.namelist()),3)
+                self.assertEqual(z.read('editorial/'+direct.name+'/editorial-packets.cms'),cipher)
+            for change in ({'sourceSha256':'e'*64},{'sourceType':'cloud'},{'sourceSha256':None}):
+                with self.assertRaises(ValueError):validate({**manifest,**change},cipher,source)
+            for invalid in ('local-'+('f'*63),'local-'+('F'*64),'../source','local-file.zip'):
+                with self.assertRaises(ValueError):validate({**manifest,'sourceRun':invalid},cipher,invalid)
+
 if __name__=='__main__':unittest.main()

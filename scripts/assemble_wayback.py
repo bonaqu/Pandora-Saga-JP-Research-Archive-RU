@@ -265,10 +265,13 @@ def assemble(inputs, output):
         report['linkComparison'] = []
         report['sharedStaticReferences']=[]
         report['sharedPageReferences']=[]
+        report['reviewedStylesheetBindings']=[]
         with ZipFile(archive) as z:
             for scope,(folder,records) in groups.items():
                 manifest = json.loads(member(z,'raw_import/'+folder.name+'/clean/clean-manifest.json',MAX_RECORD))
                 for row in manifest['files']:
+                    for binding in row.get('reviewedStylesheetBindings',[]):
+                        report['reviewedStylesheetBindings'].append({'scope':scope,'referencedBy':row['url'],**binding})
                     for url in row.get('sharedStaticLinks',[]):
                         report['sharedStaticReferences'].append({'scope':scope,'referencedBy':row['url'],**shared_provenance[(scope,url)]})
                     for url in row.get('sharedPageLinks',[]):

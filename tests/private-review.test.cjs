@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {test}=require('node:test');
 const {deflateRawSync}=require('node:zlib');
 const {createHash}=require('node:crypto');
-const {readZip,openReview,resolveLocal,rewriteCss,validRasterDataUri,localImage,localSrcset,crc32,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,siteNavigationTarget,visualState,navigationHistory,officialPageTitle}=require('../site/private-review.js');
+const {readZip,openReview,resolveLocal,rewriteCss,validRasterDataUri,localImage,localSrcset,crc32,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,siteNavigationTarget,visualState,navigationHistory,officialPageTitle,officialPaginationNumber}=require('../site/private-review.js');
 const prefix='raw_import/example--aabbccdd/clean/', p1=prefix+'pages/'+'1'.repeat(24)+'.html',p2=prefix+'pages/'+'2'.repeat(24)+'.html',css=prefix+'assets/'+'3'.repeat(24)+'.css',img=prefix+'assets/'+'4'.repeat(24)+'.gif';
 function zip(rows,{deflate=true}={}){const local=[],cd=[];let off=0;for(const [name,value] of rows){const n=Buffer.from(name),raw=Buffer.from(value),data=deflate?deflateRawSync(raw):raw,crc=crc32(raw),h=Buffer.alloc(30),c=Buffer.alloc(46);h.writeUInt32LE(0x04034b50);h.writeUInt16LE(20,4);h.writeUInt16LE(deflate?8:0,8);h.writeUInt32LE(crc,14);h.writeUInt32LE(data.length,18);h.writeUInt32LE(raw.length,22);h.writeUInt16LE(n.length,26);c.writeUInt32LE(0x02014b50);c.writeUInt16LE(20,4);c.writeUInt16LE(20,6);c.writeUInt16LE(deflate?8:0,10);c.writeUInt32LE(crc,16);c.writeUInt32LE(data.length,20);c.writeUInt32LE(raw.length,24);c.writeUInt16LE(n.length,28);c.writeUInt32LE(off,42);local.push(h,n,data);cd.push(c,n);off+=h.length+n.length+data.length;}const end=Buffer.alloc(22),central=Buffer.concat(cd);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(rows.length,8);end.writeUInt16LE(rows.length,10);end.writeUInt32LE(central.length,12);end.writeUInt32LE(off,16);return Buffer.concat([...local,central,end]);}
 function fixture(){const one=`<!doctype html><html lang="ru"><head><title>Страница 1</title><link rel="stylesheet" href="../assets/${'3'.repeat(24)}.css"><link rel="prefetch" href="https://untrusted.invalid/a"><meta http-equiv="refresh" content="0;url=https://untrusted.invalid"><script>parent.document.body.textContent='BAD'</script></head><body style="min-height:2500px" bgcolor="#ffffff" background="../assets/${'4'.repeat(24)}.gif"><h1 id="one">Русский текст</h1><a id="next" href="${'2'.repeat(24)}.html#target">Далее</a><table><tr><td id="legacy-bg" background="../assets/${'4'.repeat(24)}.gif">Фон</td><td id="external-bg" background="https://untrusted.invalid/bg">Нет фона</td></tr></table><img id="responsive" src="../assets/${'4'.repeat(24)}.gif" srcset="../assets/${'4'.repeat(24)}.gif 1x, https://untrusted.invalid/x 2x"><a id="top-link" href="#top">Наверх</a><a id="missing-anchor" href="#missing">Недоступный якорь</a><a id="legacy-hash-link" href="#s301">Старый якорь</a><a name="#s301" id="legacy-hash-target" style="display:block;margin-top:450px">Цель старого якоря</a><a id="external" href="https://untrusted.invalid">Внешний</a><img id="image" src="../assets/${'4'.repeat(24)}.gif"><img id="external-image" src="https://untrusted.invalid/x" onerror="alert(1)"><img id="missing-img" data-archive-missing="true" alt="Утраченная иллюстрация" src="../assets/444444444444444444444444.gif"><a id="image-navigation" href="222222222222222222222222.html"><img data-archive-missing="true" src="../assets/444444444444444444444444.gif"></a><a id="lost-image-navigation"><img data-archive-missing="true" alt="Архивная кнопка" src="../assets/444444444444444444444444.gif"></a><h7 id="legacy-h7">Сохранённый нестандартный заголовок</h7><p id="clip-text" style="width:125px;height:12px;line-height:20px;overflow:hidden">Это длинная строка текста, которую старый блок обрезает.</p><div id="clip-nested" style="width:180px;height:20px;overflow:hidden"><table><tr><td><p>Вложенное содержимое инструкции.<br>Вторая строка пояснения.<br>Третья строка пояснения.</p></td></tr></table></div><div id="clip-outer" style="width:180px;height:30px;overflow:hidden"><p id="clip-inner" style="height:16px;overflow:hidden;margin:0">Начало вложенного блока.<br>Его продолжение.<br>И заключительная строка.</p></div><p id="clip-nowrap" style="width:125px;height:20px;line-height:20px;overflow:hidden;white-space:nowrap">Длинная подпись меню должна целиком переноситься на несколько строк.</p><div id="clip-decoration" style="width:180px;height:20px;overflow:hidden">Короткая подпись<img src="../assets/444444444444444444444444.gif" style="display:block;width:60px;height:80px"></div><div id="clip-sprite" style="width:180px;height:20px;overflow:hidden;text-indent:-9999px">Служебная подпись спрайта</div><details id="legacy-details" open><summary>Раздел</summary><p>Текст раздела</p></details><div id="hidden-legacy" hidden>Скрытый блок</div><hr id="old-hr" noshade><div id="wide-legacy" style="width:2200px;height:20px;overflow:hidden;background-color:#000;color:#000;font-size:9px"><p>Длинный русский текст</p></div><iframe src="https://untrusted.invalid"></iframe></body></html>`;const two='<html lang="ja"><body><h1 id="target">第二ページ</h1><a id="back" href="'+ '1'.repeat(24)+'.html#one">Назад</a></body></html>';const page=(p,title,status,text)=>({path:p,title,status,scope:'example.jp/',visual:{placeholderImages:p===p1?1:0,emptyCssReferences:0},outputSha256:createHash('sha256').update(text).digest('hex')});const m={version:1,status:'private-review-only',pages:[page(p1,'Страница 1','translated',one),page(p2,'','no-compatible-edition',two)]};return [['review-manifest.json',JSON.stringify(m)],[p1,one],[p2,two],[css,'h1{color:rgb(17, 34, 51);background-image:url('+ '4'.repeat(24)+'.gif)} @import "https://untrusted.invalid/x.css";'],[img,Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7','base64')]];}
@@ -20,6 +20,37 @@ if(require.main===module || process.env.NODE_TEST_CONTEXT){
  assert.equal(officialPageTitle('Pandora Saga','Объявления ＞ Главная',' Новые   предметы ','http://pandorasaga.com/top/information_detail.action?id=1'),'Новые предметы · /top/information_detail.action?id=1');
  assert.equal(officialPageTitle('Pandora Saga','','','http://pandorasaga.com/'),'Входная заставка');
  assert.equal(officialPageTitle('Pandora Saga','Карта сайта','','https://example.jp/private'),'Карта сайта');
+ });
+ test('official pager numbers require the same verified list and the same remaining query',()=>{
+  const page=url=>({scope:'pandorasaga.com/',url}),route='/community/screen_shot_list.action';
+  const from=page('https://pandorasaga.com'+route+'?page=2&category=all&view=grid');
+  assert.equal(officialPaginationNumber(from,page('http://pandorasaga.com'+route+'?view=grid&category=all&page=3')),'3');
+  for(const name of ['screen_shot','fansite']){
+   const base='http://pandorasaga.com/community/'+name+'_list.action';
+   assert.equal(officialPaginationNumber(page(base),page(base+'?page=2')),'2');
+   assert.equal(officialPaginationNumber(page(base+'?page=2'),page(base)),'','an omitted page must not be guessed as page 1');
+  }
+  for(const query of ['page=3&category=other&view=grid','page=3&category=all','page=3&category=all&view=grid&x=1'])
+   assert.equal(officialPaginationNumber(from,page('https://pandorasaga.com'+route+'?'+query)),'');
+  const duplicate=page('https://pandorasaga.com'+route+'?category=a&category=b&page=2');
+  assert.equal(officialPaginationNumber(duplicate,page('https://pandorasaga.com'+route+'?page=3&category=a&category=b')),'3');
+  assert.equal(officialPaginationNumber(duplicate,page('https://pandorasaga.com'+route+'?page=3&category=b&category=a')),'','repeated non-page values keep their original order');
+ });
+ test('official pager numbers reject ambiguous pages, foreign routes and unverified scopes',()=>{
+  const base='https://pandorasaga.com/community/fansite_list.action',page=url=>({scope:'pandorasaga.com/',url});
+  for(const query of ['page=0','page=-1','page=01','page=1.5','page=1e2','page=+2','page=','page=2&page=2','page=9007199254740992']){
+   assert.equal(officialPaginationNumber(page(base),page(base+'?'+query)),'',query);
+   assert.equal(officialPaginationNumber(page(base+'?'+query),page(base+'?page=3')),'',query);
+  }
+  for(const url of ['https://foreign.invalid/community/fansite_list.action?page=3','https://www.pandorasaga.com/community/fansite_list.action?page=3',
+   'https://pandorasaga.com:8443/community/fansite_list.action?page=3','https://user:pass@pandorasaga.com/community/fansite_list.action?page=3',
+   'ftp://pandorasaga.com/community/fansite_list.action?page=3','https://pandorasaga.com/community/screen_shot_list.action?page=3',
+   'https://pandorasaga.com/top/information_list.action?page=3','javascript:alert(1)'])assert.equal(officialPaginationNumber(page(base),page(url)),'',url);
+  for(const scope of ['fan.example/','pandorasaga.com/community/','www.pandorasaga.com/']){
+   assert.equal(officialPaginationNumber({...page(base),scope},page(base+'?page=3')),'');
+   assert.equal(officialPaginationNumber(page(base),{...page(base+'?page=3'),scope}),'');
+  }
+  assert.equal(officialPaginationNumber(page(base),undefined),'');
  });
  test('navigation history preserves fragments, discards forward branch and caps memory',()=>{
  const h=navigationHistory(3);assert.equal(h.move(-1),null);assert(h.visit(p1));assert(!h.visit(p1));assert(h.visit(p2,'target'));assert(h.visit(p2,'top'));assert.deepEqual(h.move(-1),{path:p2,fragment:'target'});assert.deepEqual(h.move(-1),{path:p1,fragment:''});assert.equal(h.move(-1),null);assert.deepEqual(h.move(1),{path:p2,fragment:'target'});assert(h.visit(p1,'other'));assert(!h.canMove(1));assert(h.visit(p2));assert.deepEqual(h.move(-1),{path:p1,fragment:'other'});assert.deepEqual(h.move(-1),{path:p2,fragment:'target'});assert.equal(h.move(-1),null);h.clear();assert(!h.canMove(1));assert(!h.canMove(-1));
@@ -40,6 +71,12 @@ if(require.main===module || process.env.NODE_TEST_CONTEXT){
  assert.equal(siteNavigationTarget(pages,'missing.jp/'),null);assert.equal(siteNavigationTarget(pages,''),null);
  const splash=entry('1','https://pandorasaga.com/',{scope:'pandorasaga.com/'}),map=entry('2','http://pandorasaga.com/support/support6_1.html',{scope:splash.scope,visual:{placeholderImages:30}});
  assert.equal(siteNavigationTarget(new Map([splash,map].map(p=>[p.path,p])),splash.scope,'1'.repeat(24)).path,map.path);
+ const homepage=entry('5','https://pandorasaga.com/index.action',{scope:splash.scope,visual:{placeholderImages:40}});
+ const portal=new Map([splash,map,homepage].map(p=>[p.path,p]));
+ assert.equal(siteNavigationTarget(portal,splash.scope,'2'.repeat(24)).path,homepage.path);
+ assert.equal(officialPageTitle('Pandora Saga','','Название первой новости',homepage.url),'Главная страница');
+ homepage.sourceLimit={reason:'login'};assert.equal(siteNavigationTarget(portal,splash.scope).path,map.path);
+ delete homepage.sourceLimit;homepage.status='no-compatible-edition';assert.equal(siteNavigationTarget(portal,splash.scope).path,map.path);
  const article=entry('3','https://example.jp/post.html',{scope:'example.jp/post.html'}),fakeIndex=entry('4','https://example.jp/post.html/index.html',{scope:article.scope});
  assert.equal(siteNavigationTarget(new Map([fakeIndex,article].map(p=>[p.path,p])),article.scope,'4'.repeat(24)).path,article.path);
  });

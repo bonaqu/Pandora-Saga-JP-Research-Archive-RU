@@ -23,9 +23,13 @@ from dom_translation import packet, apply, rebase_packet, nodes
 from restore_editorial import restore
 from seal_wayback import PIN, fingerprint
 from import_common import key, css_refs, canonical_zip, raster_data_uri
+from reviewed_editorial_corrections import correct_reviewed_legacy_packet
+from export_editorial_overlays import SOURCE_ID, validate as validate_editorial
+from static_official_header import load_header_bundle, insert_header
+from static_official_media import load_media_bundle, insert_media
 
 ID = re.compile(r'[0-9a-f]{24}')
-FOLDER = re.compile(r'editorial/batch-(\d+)(?:-[a-z0-9-]+)?')
+FOLDER = re.compile(r'editorial/batch-(' + SOURCE_ID + r')(?:-[a-z0-9-]+)?')
 SCOPE = re.compile(r'raw_import/[a-zA-Z0-9._-]+/manifest\.json')
 ASSET = re.compile(r'assets/(?:missing\.svg|[0-9a-f]{24}\.[a-zA-Z0-9]+)')
 PAGE = re.compile(r'pages/[0-9a-f]{24}\.html')
@@ -57,10 +61,13 @@ def verified_packets(export, source_dir, cert, secret, stage):
                     raise ValueError('Damaged overlay ciphertext')
                 if len(m['pages'])!=rec['pages'] or sum(p['nodes'] for p in m['pages'])!=rec['nodes']:
                     raise ValueError('Overlay index counts differ')
+                validate_editorial(m,cipher,rec['sourceRun'])
+                source=source_dir/(rec['sourceRun']+'.zip')
+                if rec['sourceRun'].startswith('local-') and file_hash(source)!=rec['sourceRun'].removeprefix('local-'):
+                    raise ValueError('Direct editorial source ZIP hash mismatch')
                 d=stage/str(i);d.mkdir();mp=d/'manifest.json';mp.write_bytes(raw)
                 cp=d/'overlay.cms';cp.write_bytes(cipher);clear=d/'overlay.zip'
                 subprocess.run(['openssl','cms','-decrypt','-binary','-inform','DER','-in',str(cp),'-recip',str(cert),'-inkey',str(secret),'-out',str(clear)],check=True)
-                source=source_dir/(rec['sourceRun']+'.zip')
                 n=restore(source,clear,mp,d/'verified')
                 with ZipFile(clear) as ov,ZipFile(source) as src:
                     rows=[json.loads(member(ov,p['id']+'.json',MAX_RECORD)) for p in m['pages']] if m.get('format')=='ordered-ru-nodes-v1' else json.loads(member(ov,'translations.json',MAX_RECORD))['pages']
@@ -182,6 +189,7 @@ def choose(packets, source, raw_hash, double_cr=False, *, page_id=None):
     matches=[]
     for old,bound,label in packets:
         if bound is not None and bound!=raw_hash:continue
+        old=correct_reviewed_legacy_packet(old,page_id=page_id,raw_sha256=raw_hash,label=label)
         used_double=False
         try:
             try:current=rebase_packet(old,source)
@@ -344,11 +352,18 @@ def review_index(rows):
 
 def verify_assembly_input(source_dir, inp):
     name=inp['file'];local=re.fullmatch(r'local-static-([0-9a-f]{64})\.zip',name)
-    if not (re.fullmatch(r'\d+\.zip',name) or local):
+    direct=re.fullmatch(r'local-([0-9a-f]{64})\.zip',name)
+    if not (re.fullmatch(r'\d+\.zip',name) or local or direct):
         raise ValueError('Unrecognized assembly source package')
     path=source_dir/name
     if file_hash(path)!=inp['sha256']:
         raise ValueError('Assembly source package mismatch')
+    if direct:
+        # Direct captures are addressed by the complete ZIP hash. The assembly
+        # has already verified the raw inventory; they are not cloud run IDs.
+        if inp['sha256']!=direct[1]:
+            raise ValueError('Direct assembly source identity mismatch')
+        return
     if not local:return
     # Local static packages are a separate, explicitly named provenance class,
     # never treated as authenticated cloud runs or used as editorial sources.
@@ -384,9 +399,11 @@ def verify_assembly_input(source_dir, inp):
         if any(prov['counts'].get(k,0)!=counts[k] for k in ('image','css')):
             raise ValueError('Local static count mismatch')
 
-def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()):
+def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=(),official_header=None,official_media=None):
     if output.exists():raise ValueError('Use a new private ZIP output')
     if any(not ID.fullmatch(x) for x in double_cr):raise ValueError('Invalid reviewed ID')
+    header_bundle=load_header_bundle(official_header) if official_header else None
+    media_bundle=load_media_bundle(official_media) if official_media else None
     with TemporaryDirectory(prefix='private-review-') as td:
         stage=Path(td);packets,bundles=verified_packets(export,source_dir,cert,secret,stage)
         if legacy:
@@ -394,11 +411,33 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                 for n in z.namelist():
                     if re.search(r'/translation-packets/[0-9a-f]{24}\.json$',n):
                         packets[Path(n).stem].append((json.loads(member(z,n,MAX_RECORD)),None,'legacy'))
-        rows=[];total=0;links=[];asset_refs=[];asset_paths=set();css_empty=0;css_inline=0;fragment_data={}
+        rows=[];total=0;links=[];asset_refs=[];asset_paths=set();css_empty=0;css_inline=0;fragment_data={};derived_assets={}
         with ZipFile(assembly) as z,ZipFile(stage/'review.zip','w',ZIP_DEFLATED) as out:
             ar=json.loads(member(z,'raw_import/assembly-report.json',MAX_RECORD))
             for inp in ar['inputs']:
                 verify_assembly_input(source_dir,inp)
+            pages_by_url={};ambiguous_urls=set();assets_by_url={};ambiguous_assets=set()
+            if header_bundle or media_bundle:
+                for manifest_name in sorted(z.namelist()):
+                    if not SCOPE.fullmatch(manifest_name):continue
+                    manifest=json.loads(member(z,manifest_name,MAX_RECORD))
+                    if manifest.get('scope')!='pandorasaga.com/':continue
+                    page_prefix=manifest_name.rsplit('/',1)[0]+'/clean/'
+                    clean=json.loads(member(z,page_prefix+'clean-manifest.json',MAX_RECORD))
+                    source_records={r['clean']:r for r in manifest['records'].values() if r.get('clean')}
+                    for entry in clean['files']:
+                        if media_bundle and ASSET.fullmatch(entry['path']):
+                            original=source_records.get(entry['path'],{})
+                            if original.get('format')=='image' and original.get('status')=='downloaded' and original.get('actual')==entry['url']:
+                                url=entry['url'];asset={'path':page_prefix+entry['path'],'url':url,'sha256':entry['sha256'],'capture':original.get('timestamp')}
+                                if url in assets_by_url and assets_by_url[url]!=asset:ambiguous_assets.add(url)
+                                else:assets_by_url[url]=asset
+                        if not PAGE.fullmatch(entry['path']):continue
+                        url,path=entry['url'],page_prefix+entry['path']
+                        if url in pages_by_url and pages_by_url[url]!=path:ambiguous_urls.add(url)
+                        else:pages_by_url[url]=path
+                for url in ambiguous_urls:pages_by_url.pop(url,None)
+                for url in ambiguous_assets:assets_by_url.pop(url,None)
             for n in sorted(z.namelist()):
                 if not SCOPE.fullmatch(n):continue
                 m=json.loads(member(z,n,MAX_RECORD));prefix=n.rsplit('/',1)[0]+'/clean/'
@@ -428,6 +467,15 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                         fragment_data[row['path']]=fragment_info(data,row['path'])
                         if fragment_data[row['path']]!=fragment_info(src.read_bytes(),row['path']):
                             raise ValueError('Edition changed source fragment navigation')
+                        if header_bundle or media_bundle:
+                            raw=member(z,n.rsplit('/',1)[0]+'/'+records[p]['raw'],MAX_RECORD)
+                        if header_bundle:
+                            data,header_info,asset=insert_header(data,raw,records[p],m.get('scope'),row['path'],pages_by_url,header_bundle)
+                            if header_info:
+                                row['derivedHeader']=header_info;derived_assets[asset['path']]=asset
+                        if media_bundle:
+                            data,media_info=insert_media(data,raw,records[p],m.get('scope'),row['path'],pages_by_url,assets_by_url,media_bundle)
+                            if media_info:row['derivedMedia']=media_info
                         row['outputSha256']=sha(data);rows.append(row)
                         refs,visual=visual_refs(data,row['path']);asset_refs.extend(refs);row['visual']=visual
                         row['scope']=m.get('scope') or urlsplit(row['url']).netloc
@@ -450,6 +498,11 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                 asset_paths.add(prefix+'assets/missing.svg')
                 if 'assets/missing.svg' not in seen:
                     out.writestr(prefix+'assets/missing.svg',member(z,prefix+'assets/missing.svg',MAX_RECORD))
+            for path,asset in sorted(derived_assets.items()):
+                if path in asset_paths:raise ValueError('Derived header collides with an original asset')
+                data=header_bundle['images'][asset['variant']];total+=len(data)
+                if total>MAX_TOTAL:raise ValueError('Review size limit')
+                out.writestr(path,data);asset_paths.add(path)
             if len(rows)!=ar['cleanedHtml']:raise ValueError('Assembly page total mismatch')
             targets={r['path'] for r in rows}
             missing=sum(x not in targets for x in links)
@@ -459,6 +512,20 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
             visuals={k:sum(r['visual'][k] for r in rows) for k in ('imageElements','placeholderImages','stylesheetLinks','emptyCssReferences','inlineRasterReferences')}
             visuals.update(localAssetReferences=len(asset_refs),missingLocalAssetTargets=missing_assets,pagesWithPlaceholders=sum(r['visual']['placeholderImages']>0 for r in rows),emptyCssReferences=visuals['emptyCssReferences']+css_empty,inlineRasterReferences=visuals['inlineRasterReferences']+css_inline)
             report={'version':1,'visual':visuals,'status':'private-review-only','assemblySha256':file_hash(assembly),'bundles':bundles,'pages':rows,'navigation':{'localHtmlLinks':len(links),'missingLocalHtmlTargets':missing,'conflictingEditions':sum(r['status']=='conflicting-compatible-editions' for r in rows)}}
+            if header_bundle:
+                headers=[r['derivedHeader'] for r in rows if r.get('derivedHeader')]
+                derived_links=sum(h['localLinks'] for h in headers)
+                report['derivedAssets']=[derived_assets[path] for path in sorted(derived_assets)]
+                report['derivedHeader']={'kind':'static-rendered-frame','bundleSha256':header_bundle['sha256'],'pages':len(headers),'addedRussianLabels':sum(h['addedRussianLabels'] for h in headers),'unavailableLinks':sum(h['unavailableLinks'] for h in headers)}
+                report['navigation'].update(originalLocalHtmlLinks=len(links)-derived_links,derivedLocalHtmlLinks=derived_links)
+            if media_bundle:
+                media=[r['derivedMedia'] for r in rows if r.get('derivedMedia')]
+                carousels=[m['carousel'] for m in media if m.get('carousel')]
+                report['derivedMedia']={'kind':'static-html-from-archived-data','bundleSha256':media_bundle['sha256'],
+                    'backgroundPages':sum('background' in m for m in media),'carouselNotices':len(carousels),
+                    'addedRussianLabels':sum(m['addedRussianLabels'] for m in media),'retainedCarouselArtwork':0}
+                report['navigation'].update(derivedFragmentLinks=sum(c['fragments']['links'] for c in carousels),
+                    derivedFragmentTargets=sum(c['fragments']['targets'] for c in carousels),missingDerivedFragments=sum(c['fragments']['missing'] for c in carousels))
             fragments,missing_fragments=audit_fragments(fragment_data)
             report['navigation'].update(fragments)
             for row in rows:
@@ -480,8 +547,10 @@ def main():
     for name in ('assembly','source-dir','export','cert','secret','output'):
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--legacy',type=Path);p.add_argument('--reviewed-double-cr',action='append',default=[])
+    p.add_argument('--official-header',type=Path,help='Verified source and static-render provenance bundle; original SWF scripts are never executed')
+    p.add_argument('--official-media',type=Path,help='Verified official background/carousel source data; historical scripts are never executed')
     a=p.parse_args()
-    r=build(a.assembly,a.source_dir,a.export,a.cert,a.secret,a.output,a.legacy,a.reviewed_double_cr)
+    r=build(a.assembly,a.source_dir,a.export,a.cert,a.secret,a.output,a.legacy,a.reviewed_double_cr,a.official_header,a.official_media)
     done=[x for x in r['pages'] if x['status']=='translated']
     print(json.dumps({'pages':len(r['pages']),'translated':len(done),'nodes':sum(x['nodes'] for x in done),'changedSourceHash':sum(x['changedSourceHash'] for x in done),'reviewedDoubleCr':sum(x['reviewedDoubleCr'] for x in done),'bundles':len(r['bundles'])}))
 if __name__=='__main__':main()
