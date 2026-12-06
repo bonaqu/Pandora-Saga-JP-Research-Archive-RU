@@ -74,6 +74,12 @@ def clean_html(raw,rec,records,missing,shared=None,reused=None,shared_pages=None
         if t.attrs is None or t.parent is None:continue
         if t.contents:
             for child in list(t.contents):t.insert_before(child.extract())
+    # Mixed legacy HTML/XHTML can likewise nest the rest of the head inside
+    # a void link element. Keep those siblings in source order before removing
+    # unsupported links; their scripts and URLs still pass normal cleanup.
+    for t in list(soup.find_all('link')):
+        if t.attrs is None or t.parent is None:continue
+        for child in reversed(list(t.contents)):t.insert_after(child.extract())
     for t in list(soup.find_all(id=lambda x:x in ARCHIVE_IDS)):
         if t.parent is not None:t.decompose()
     for c in soup.find_all(string=lambda x:isinstance(x,Comment)):

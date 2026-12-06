@@ -106,6 +106,77 @@ class ReviewTests(unittest.TestCase):
             second=choose([(a,'right','a'),(a,'right','z')],p,'right')
             self.assertEqual(first,second)
             self.assertEqual(first[0][2],'a')
+    def head_title_fixture(self,root):
+        source=root/'source.html';before=root/'before.html'
+        body='<body><p>本文</p><p>名前</p><img alt="画像" src="../assets/image.gif"></body>'
+        before.write_text('<html><head></head>'+body+'</html>',encoding='utf-8')
+        old=packet(before)
+        for entry,text in zip(old['entries'],['Текст','Имя (名前)','Изображение']):entry['ru']=text
+        old['entries'][1]['retainJapanese']=True
+        title='保存された見出し'
+        markup='<html><head><title>'+title+'</title></head>'+body+'</html>'
+        source.write_text(markup,encoding='utf-8')
+        page_id='a'*24;bound='b'*64
+        evidence={'rawSha256':bound,'originalCleanSha256':old['sha256'],
+                  'sourceTitleSha256':sha(title.encode()),'previousNodes':3,'title':'Сохранённый заголовок'}
+        return source,before,old,markup,page_id,bound,evidence
+    def test_reviewed_head_title_restores_only_title_and_preserves_every_prior_value(self):
+        from bs4 import BeautifulSoup
+        from dom_translation import apply,structure
+        with TemporaryDirectory() as td:
+            root=Path(td);source,before,old,markup,pid,bound,evidence=self.head_title_fixture(root)
+            original=json.loads(json.dumps(old))
+            with patch('build_private_review.REVIEWED_HEAD_TITLES',{pid:evidence}):
+                match,status=choose([(old,bound,'cloud')],source,bound,page_id=pid)
+            self.assertEqual(status,'translated');self.assertEqual(old,original)
+            current=match[0]
+            self.assertEqual(current['reviewedRecoveredHeadTitleNodes'],1)
+            self.assertEqual(current['entries'][0]['ru'],'Сохранённый заголовок')
+            self.assertEqual([dict(e,id=i) for i,e in enumerate(current['entries'][1:])],old['entries'])
+            self.assertEqual(current['sha256'],file_hash(source))
+            old_out=root/'old-ru.html';new_out=root/'new-ru.html'
+            apply(before,old,old_out);apply(source,current,new_out)
+            old_doc=BeautifulSoup(old_out.read_text(),'html.parser');new_doc=BeautifulSoup(new_out.read_text(),'html.parser')
+            self.assertEqual(str(old_doc.body),str(new_doc.body))
+            self.assertEqual(new_doc.title.get_text(),'Сохранённый заголовок')
+            self.assertEqual(structure(BeautifulSoup(markup,'html.parser')),structure(new_doc))
+    def test_reviewed_head_title_rejects_unbound_or_changed_source_and_extra_nodes(self):
+        from copy import deepcopy
+        with TemporaryDirectory() as td:
+            root=Path(td);source,before,old,markup,pid,bound,evidence=self.head_title_fixture(root)
+            with patch('build_private_review.REVIEWED_HEAD_TITLES',{pid:evidence}):
+                for actual_binding,identity in ((None,pid),('c'*64,pid),(bound,None),(bound,'d'*24)):
+                    with self.subTest(binding=actual_binding,page=identity):
+                        self.assertEqual(choose([(old,actual_binding,'cloud')],source,bound,page_id=identity)[1],'no-compatible-edition')
+                altered=deepcopy(old);altered['sha256']='e'*64
+                self.assertEqual(choose([(altered,bound,'cloud')],source,bound,page_id=pid)[1],'no-compatible-edition')
+                altered=deepcopy(old);altered['entries'][0]['id']=1
+                self.assertEqual(choose([(altered,bound,'cloud')],source,bound,page_id=pid)[1],'no-compatible-edition')
+                cases={
+                    'changed title':markup.replace('保存された見出し','別の見出し'),
+                    'changed body':markup.replace('<p>本文</p>','<p>別の本文</p>'),
+                    'deleted body node':markup.replace('<p>本文</p>',''),
+                    'added body node':markup.replace('</body>','<p>追加</p></body>'),
+                    'title in body':markup.replace('<head><title>保存された見出し</title></head>','<head></head>').replace('<body>','<body><title>保存された見出し</title>'),
+                    'nested title':markup.replace('<title>','<div><title>').replace('</title>','</title></div>'),
+                    'two titles':markup.replace('</head>','<title>保存された見出し</title></head>'),
+                    'split title':markup.replace('保存された見出し','保存された<!-- split -->見出し'),
+                }
+                for name,html in cases.items():
+                    with self.subTest(name=name):
+                        source.write_text(html,encoding='utf-8')
+                        self.assertEqual(choose([(old,bound,'cloud')],source,bound,page_id=pid)[1],'no-compatible-edition')
+    def test_reviewed_head_title_keeps_conflicting_editions_explicit(self):
+        from copy import deepcopy
+        with TemporaryDirectory() as td:
+            root=Path(td);source,before,old,markup,pid,bound,evidence=self.head_title_fixture(root)
+            other=deepcopy(old);other['entries'][0]['ru']='Другой текст'
+            with patch('build_private_review.REVIEWED_HEAD_TITLES',{pid:evidence}):
+                self.assertEqual(choose([(old,bound,'a'),(other,bound,'b')],source,bound,page_id=pid)[1],'conflicting-compatible-editions')
+                first=choose([(old,bound,'z'),(old,bound,'a')],source,bound,page_id=pid)
+                second=choose([(old,bound,'a'),(old,bound,'z')],source,bound,page_id=pid)
+                self.assertEqual(first,second)
+                self.assertEqual(first[0][2],'a')
     def test_review_preserves_original_navigation_and_assets(self):
         with TemporaryDirectory() as td:
             root=Path(td);source=root/'123.zip';source.write_bytes(b'original package')
