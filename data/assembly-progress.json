@@ -57,29 +57,173 @@
     "47574986151",
     "47581559875",
     "47584278650",
-    "47589234455"
+    "47589234455",
+    "47618583976"
   ],
   "formats": {
-    "html": 216,
+    "html": 390,
     "font": 7,
-    "image": 341,
+    "image": 2630,
     "script": 5,
-    "css": 54,
+    "css": 69,
     "svg-inert": 2
   },
   "scopes": 52,
-  "comparedHtml": 216,
-  "improvedHtml": 197,
+  "comparedHtml": 390,
+  "improvedHtml": 372,
   "worsenedHtml": 1,
-  "unresolvedBefore": 13038,
-  "unresolvedAfter": 9502,
+  "unresolvedBefore": 19912,
+  "unresolvedAfter": 9761,
   "excludedCaptures": 18,
   "duplicateCaptures": 0,
   "alternateCaptures": [],
-  "rawBytesChecked": 19349766,
-  "privateArchiveSha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
-  "note": "r47: 55 облачных пакетов и 3 прямых архивных пакетов; 216 HTML с русской редакцией. Производные статические изображения учитываются отдельно.",
+  "rawBytesChecked": 151715481,
+  "privateArchiveSha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+  "note": "r48: 56 облачных пакетов и 16 прямых архивных пакетов; 390 HTML с русской редакцией. Производные статические изображения учитываются отдельно.",
   "privateReview": {
+    "appliedHtml": 390,
+    "nodes": 50760,
+    "changedSourceHash": 376,
+    "manualLineEndingReviewHtml": 2,
+    "notAppliedInThisReview": 0,
+    "verifiedEditorialBundles": 94,
+    "verifiedEditorialPages": 355,
+    "verifiedEditorialNodes": 48084,
+    "failedEditorialBundles": 0,
+    "officialHtmlTranslated": 300,
+    "officialHtmlTotal": 300,
+    "workload": {
+      "sourceNodes": 50760,
+      "untranslatedNodes": 0,
+      "untranslatedHtml": 0,
+      "limitedUntranslatedHtml": 0,
+      "limitedUntranslatedNodes": 0,
+      "limitedTranslatedHtml": 5,
+      "limitedTranslatedNodes": 464
+    },
+    "reviewedPrunedHtml": 0,
+    "reviewedPrunedNodes": 0,
+    "navigation": {
+      "localHtmlLinks": 12762,
+      "missingLocalHtmlTargets": 0,
+      "conflictingEditions": 0,
+      "staticGalleryImageLinks": 147,
+      "staticPopupPageLinks": 20,
+      "originalLocalHtmlLinks": 5144,
+      "derivedLocalHtmlLinks": 7618,
+      "derivedFragmentLinks": 0,
+      "derivedFragmentTargets": 0,
+      "missingDerivedFragments": 0,
+      "fragmentLinks": 956,
+      "resolvedFragments": 944,
+      "missingFragments": 12,
+      "textFragmentDirectives": 0,
+      "pagesWithMissingFragments": 3,
+      "cleanedPages": 390,
+      "archiveSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+      "note": "Локальные переходы и фрагменты рассчитаны по текущему ZIP; исходные и производные переходы разделены."
+    },
+    "visual": {
+      "imageElements": 8620,
+      "placeholderImages": 2382,
+      "stylesheetLinks": 360,
+      "emptyCssReferences": 788,
+      "inlineRasterReferences": 6,
+      "localAssetReferences": 11267,
+      "missingLocalAssetTargets": 0,
+      "pagesWithPlaceholders": 269,
+      "note": "Счётчики относятся к текущему HTML/CSS. Декодирование исходных и производных ресурсов и браузерная проверка приведены отдельно."
+    },
+    "assetDecodeAudit": {
+      "version": 1,
+      "status": "offline-asset-decode-only",
+      "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+      "reviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+      "pillow": "12.3.0",
+      "fontTools": "4.61.1",
+      "pages": 390,
+      "assets": 2706,
+      "images": 2630,
+      "onePixelImages": 6,
+      "fonts": 7,
+      "css": 69,
+      "placeholderFiles": 52,
+      "inlineRasterReferences": 6,
+      "inlineRasterImages": 2,
+      "bytesChecked": 139889344,
+      "derivedAssets": 98,
+      "derivedImages": 92,
+      "derivedCss": 6,
+      "derivedKinds": {
+        "editorial-ad-placeholder": 1,
+        "localized-image": 89,
+        "localized-official-css": 6,
+        "static-rendered-frame": 2
+      },
+      "derivedBytesChecked": 3700916,
+      "officialImagesBundleSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6",
+      "note": "Исходные изображения, CSS и шрифты проверены по фактическим байтам. derivedImages отдельно содержит кадры шапки, русские версии графики и явно обозначенную рекламную заглушку; derivedCss содержит только производные CSS со ссылками на русскую графику. Каждый kind и image bundle проверены отдельно."
+    },
+    "browserAudit": {
+      "version": 1,
+      "status": "offline-browser-render-only",
+      "reviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+      "expectedPages": 390,
+      "inventoryAssetFiles": 2856,
+      "renderedPages": 390,
+      "chromium": "140.0.7339.186",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "totals": {
+        "images": 8620,
+        "imagesWithoutSource": 0,
+        "placeholderImages": 2382,
+        "loadedImages": 8620,
+        "failedImages": 0,
+        "deferredImages": 0,
+        "stylesheetLinks": 360,
+        "loadedStylesheets": 360,
+        "scriptElements": 0,
+        "activeForms": 0,
+        "pages": 390,
+        "pagesWithBody": 390,
+        "pagesWithHorizontalOverflow": 4,
+        "externalRequests": 0,
+        "missingLocalRequests": 0,
+        "servedRequests": 10198
+      },
+      "note": "Все страницы exact review ZIP отрисованы локально без исторических сценариев и внешних запросов; пиксельная историческая идентичность не заявляется."
+    },
+    "note": "Русские редакции применены к 390 из 390 HTML; проверены 94 зашифрованных редакторских пакетов. Подписи статической шапки, фона и карусели посчитаны отдельно, без увеличения числа исходных DOM-узлов.",
+    "viewerAudit": {
+      "version": 1,
+      "status": "offline-private-reader-render-only",
+      "reviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+      "viewerScriptSha256": "ee30b04191a371dba589467ea3b349d0dfbba7488a60a79a7a7039f56fbfa279",
+      "catalogSha256": "2b5c37a7db5790e2f95bf5a1a6a9816b52dd3ad7572f20ac4096a5fa4164c707",
+      "catalogPages": 390,
+      "chromium": "140.0.7339.186",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedPages": 390,
+      "totals": {
+        "externalRequests": 0,
+        "missingLocalRequests": 0,
+        "pageErrors": 0,
+        "failedImages": 0,
+        "failedRetainedStylesheets": 0,
+        "pagesWithHorizontalOverflow": 2,
+        "officialContentJumpPages": 267,
+        "fc2BannerClosePages": 17
+      },
+      "limitations": "Offline rendering in the exact current reader with the supplied shared catalog. Missing original assets and labelled derived previews are reported separately from failed retained-resource loads. Historical scripts and remote requests remain disabled. Every page was rendered in this run. The separate private report records source-text retention, all original anchor bindings, gallery/popup/authentication interaction coverage, and mobile checks."
+    }
+  },
+  "previousReview": {
     "appliedHtml": 216,
     "nodes": 30928,
     "changedSourceHash": 201,
@@ -190,7 +334,7 @@
       "version": 1,
       "status": "offline-private-reader-render-only",
       "reviewSha256": "7775db0289947cbb9ab4da908b83b5e793b340e1cedd84aec239b1a0e2d52264",
-      "viewerScriptSha256": "ee30b04191a371dba589467ea3b349d0dfbba7488a60a79a7a7039f56fbfa279",
+      "viewerScriptSha256": "bbe29e2392a0e7bc8d78cfeb6fc22de0bf6097bfcf28107cbfe9b8928f2e6421",
       "catalogSha256": "0feea2a5f718d930f79fda1ceccd19adc8c6c69ce5ddf99f836912204a49d97d",
       "catalogPages": 216,
       "chromium": "140.0.7339.186",
@@ -210,146 +354,21 @@
         "fc2BannerClosePages": 17
       },
       "limitations": "Rendering check only. Image counts include archive placeholders. Failed retained stylesheet loads do not count stylesheet URLs already missing in the captured HTML. No original scripts or remote requests are enabled."
-    }
-  },
-  "previousReview": {
-    "appliedHtml": 211,
-    "nodes": 30522,
-    "changedSourceHash": 194,
-    "manualLineEndingReviewHtml": 2,
-    "notAppliedInThisReview": 0,
-    "verifiedEditorialBundles": 79,
-    "verifiedEditorialPages": 176,
-    "verifiedEditorialNodes": 27846,
-    "failedEditorialBundles": 0,
-    "navigation": {
-      "localHtmlLinks": 2324,
-      "missingLocalHtmlTargets": 0,
-      "conflictingEditions": 0,
-      "fragmentLinks": 687,
-      "resolvedFragments": 675,
-      "missingFragments": 12,
-      "textFragmentDirectives": 0,
-      "pagesWithMissingFragments": 3,
-      "cleanedPages": 211,
-      "archiveSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8",
-      "note": "Локальные HTML-переходы и фрагменты пересчитаны по фактической базовой сборке r46."
     },
-    "officialHtmlTranslated": 123,
-    "officialHtmlTotal": 123,
-    "visual": {
-      "imageElements": 4746,
-      "placeholderImages": 3340,
-      "stylesheetLinks": 185,
-      "emptyCssReferences": 761,
-      "inlineRasterReferences": 6,
-      "localAssetReferences": 5388,
-      "missingLocalAssetTargets": 0,
-      "pagesWithPlaceholders": 208,
-      "note": "Счётчики ссылок и заглушек из HTML/CSS; независимая браузерная проверка приведена в browserAudit. Визуальная идентичность историческому сайту не заявляется."
-    },
-    "workload": {
-      "sourceNodes": 30522,
-      "untranslatedNodes": 0,
-      "untranslatedHtml": 0,
-      "limitedUntranslatedHtml": 0,
-      "limitedUntranslatedNodes": 0,
-      "limitedTranslatedHtml": 5,
-      "limitedTranslatedNodes": 464
-    },
-    "assetDecodeAudit": {
-      "version": 1,
-      "status": "offline-asset-decode-only",
-      "assemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
-      "reviewSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8",
-      "pillow": "12.3.0",
-      "fontTools": "4.61.1",
-      "pages": 211,
-      "assets": 144,
-      "images": 105,
-      "onePixelImages": 4,
-      "fonts": 7,
-      "css": 32,
-      "placeholderFiles": 52,
-      "inlineRasterReferences": 6,
-      "inlineRasterImages": 2,
-      "bytesChecked": 5369647,
-      "note": "Проверены декодирование файлов и встроенных raster data URI, шрифты, CSS-ссылки, хеши и инвентарь; inline raster не посчитаны отдельными захватами."
-    },
-    "browserAudit": {
-      "version": 1,
-      "status": "offline-browser-render-only",
-      "reviewSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8",
-      "expectedPages": 211,
-      "inventoryAssetFiles": 196,
-      "renderedPages": 211,
-      "chromium": "140.0.7339.186",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "totals": {
-        "images": 4746,
-        "imagesWithoutSource": 0,
-        "placeholderImages": 3340,
-        "loadedImages": 4746,
-        "failedImages": 0,
-        "deferredImages": 0,
-        "stylesheetLinks": 185,
-        "loadedStylesheets": 185,
-        "scriptElements": 0,
-        "activeForms": 0,
-        "pages": 211,
-        "pagesWithBody": 211,
-        "pagesWithHorizontalOverflow": 21,
-        "externalRequests": 0,
-        "missingLocalRequests": 0,
-        "servedRequests": 2172
-      },
-      "note": "Все страницы текущего ZIP отрисованы в локальном Chromium с отключёнными историческими скриптами и внешней сетью. Это проверка загрузки, а не утверждение о пиксельной идентичности."
-    },
-    "note": "Русские редакции применены к 211 из 211 HTML; проверены 79 зашифрованных редакторских пакетов. Перевод доступного текста ограниченного снимка не восстанавливает утраченное содержимое.",
-    "reviewedPrunedHtml": 0,
-    "reviewedPrunedNodes": 0,
-    "viewerAudit": {
-      "version": 1,
-      "status": "offline-private-reader-render-only",
-      "reviewSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8",
-      "viewerScriptSha256": "bb0cc41ac90da3d9ae813f2fdb45be3d5c35bb34bffa9c67657592f486d31a28",
-      "catalogSha256": "c2037df23258db50f59dab06ad5eb231e817903eff9ece8e8610179a940dccd7",
-      "catalogPages": 211,
-      "chromium": "140.0.7339.186",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "renderedPages": 211,
-      "totals": {
-        "externalRequests": 0,
-        "missingLocalRequests": 0,
-        "pageErrors": 0,
-        "failedImages": 0,
-        "failedRetainedStylesheets": 0,
-        "pagesWithHorizontalOverflow": 2,
-        "officialContentJumpPages": 122,
-        "fc2BannerClosePages": 17
-      },
-      "limitations": "Rendering check only. Image counts include archive placeholders. Failed retained stylesheet loads do not count stylesheet URLs already missing in the captured HTML. No original scripts or remote requests are enabled."
-    },
-    "assembledHtml": 211,
-    "sourceRunId": "47584278650"
+    "assembledHtml": 216,
+    "sourceRunId": "47589234455"
   },
   "visualRecovery": {
-    "officialHtmlChecked": 127,
-    "officialHtmlWithRestoredMainCss": 126,
-    "eligiblePriorityUrls": 21,
+    "officialHtmlChecked": 300,
+    "officialHtmlWithRestoredMainCss": 269,
+    "eligiblePriorityUrls": 25,
     "priorityUrlsThroughCss": 13,
-    "extraPriorityUrls": 14,
-    "reducedDependencyWeights": 10,
-    "basePriorityUrlsResolvedByLocalSupplement": 18,
+    "extraPriorityUrls": 18,
+    "reducedDependencyWeights": 11,
+    "basePriorityUrlsResolvedByLocalSupplement": 22,
     "extendedMissingPriorityUrls": 3,
-    "extendedInventoryAssemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
-    "sourceRunId": "47589234455",
+    "extendedInventoryAssemblySha256": "7c7a4cc443d549d4b5bd375b782ed90c507f47bf22e4672f3bee80ce61cf26e4",
+    "sourceRunId": "47618583976",
     "note": "Основной реестр привязан к базовой сборке, включая прямые архивные входы. Отдельно проверено, какие exact URL уже есть в расширенной сборке с прежним local-static дополнением. sourceRunId обозначает облачный checkpoint очереди, а не происхождение прямых пакетов."
   },
   "sharedStaticRecovery": {
@@ -377,16 +396,16 @@
   },
   "reproducibility": {
     "version": 2,
-    "sourcePackages": 58,
-    "cloudSourcePackages": 55,
-    "directSourcePackages": 3,
-    "extendedSourcePackages": 59,
+    "sourcePackages": 72,
+    "cloudSourcePackages": 56,
+    "directSourcePackages": 16,
+    "extendedSourcePackages": 73,
     "localStaticSourcePackages": 1,
-    "editorialBundles": 81,
+    "editorialBundles": 94,
     "assemblyRuns": 2,
     "reviewRuns": 2,
-    "assemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
-    "reviewSha256": "7775db0289947cbb9ab4da908b83b5e793b340e1cedd84aec239b1a0e2d52264",
+    "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+    "reviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
     "python": "3.12.16",
     "zlib": "1.3.2",
     "beautifulsoup": "4.13.4",
@@ -398,11 +417,11 @@
     "sourceArchive": "raw_import-20261130-021043.zip",
     "sourceSha256": "fc21653243927e60bc6388f5d2821482f08b835514ea7fca5f068cba5c5f88d8",
     "supplementSha256": "7cbb5d747953bbc4edf146d997d6a550bd4dd667d896cdcfbada7ade1cf306e4",
-    "baseAssemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
-    "baseReviewSha256": "7775db0289947cbb9ab4da908b83b5e793b340e1cedd84aec239b1a0e2d52264",
-    "assemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
-    "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
-    "cloudSourcePackages": 55,
+    "baseAssemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+    "baseReviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+    "assemblySha256": "7c7a4cc443d549d4b5bd375b782ed90c507f47bf22e4672f3bee80ce61cf26e4",
+    "reviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+    "cloudSourcePackages": 56,
     "localSourcePackages": 1,
     "addedImages": 74,
     "addedCss": 8,
@@ -410,25 +429,25 @@
     "ineligibleIdentity": 4,
     "rawBytes": 1871589,
     "secondSourceMatches": 82,
-    "html": 216,
-    "translatedHtml": 216,
-    "placeholderBefore": 2735,
-    "placeholderAfter": 2355,
-    "officialPlaceholderBefore": 1028,
-    "officialPlaceholderAfter": 648,
-    "stylesheetBefore": 194,
-    "stylesheetAfter": 320,
-    "emptyCssBefore": 821,
-    "emptyCssAfter": 792,
-    "baseDecodedAssets": 402,
-    "decodedAssets": 472,
+    "html": 390,
+    "translatedHtml": 390,
+    "placeholderBefore": 2382,
+    "placeholderAfter": 1830,
+    "officialPlaceholderBefore": 667,
+    "officialPlaceholderAfter": 115,
+    "stylesheetBefore": 360,
+    "stylesheetAfter": 629,
+    "emptyCssBefore": 788,
+    "emptyCssAfter": 754,
+    "baseDecodedAssets": 2706,
+    "decodedAssets": 2776,
     "missingLocalTargets": 0,
-    "browserPreflightPages": 216,
-    "browserRenderedPages": 216,
+    "browserPreflightPages": 390,
+    "browserRenderedPages": 390,
     "supplementRuns": 2,
     "assemblyRuns": 2,
     "reviewRuns": 2,
-    "note": "К той же базовой сборке из облачных и прямых источников последним добавлено прежнее local-static дополнение с неизменным SHA-256. original и derived изображения разделены; все четыре ZIP повторены побайтово.",
+    "note": "К той же базовой сборке последним добавлено прежнее local-static дополнение с неизменным SHA-256 и прежними сведениями о хранении. Исходные ресурсы, кадры шапки, переводная графика, рекламная заглушка и производные CSS разделены; все четыре пары ZIP повторены побайтово.",
     "retainedCommit": "4c23a2e62913b42ae8781b6215464f96f71a4f4c",
     "ciphertextSha256": "d3b20a5e2aec6b95462e741409f93e8679fcaabb607bf577d5bba520d8bc2b5f",
     "ciphertextBytes": 1772726,
@@ -438,48 +457,48 @@
     "browserAudit": {
       "version": 1,
       "status": "offline-browser-render-only",
-      "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
-      "expectedPages": 216,
-      "inventoryAssetFiles": 526,
-      "renderedPages": 216,
+      "reviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+      "expectedPages": 390,
+      "inventoryAssetFiles": 2928,
+      "renderedPages": 390,
       "chromium": "140.0.7339.186",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "totals": {
-        "images": 5066,
+        "images": 8620,
         "imagesWithoutSource": 0,
-        "placeholderImages": 2355,
-        "loadedImages": 5066,
+        "placeholderImages": 1830,
+        "loadedImages": 8620,
         "failedImages": 0,
         "deferredImages": 0,
-        "stylesheetLinks": 320,
-        "loadedStylesheets": 320,
+        "stylesheetLinks": 629,
+        "loadedStylesheets": 629,
         "scriptElements": 0,
         "activeForms": 0,
-        "pages": 216,
-        "pagesWithBody": 216,
-        "pagesWithHorizontalOverflow": 3,
+        "pages": 390,
+        "pagesWithBody": 390,
+        "pagesWithHorizontalOverflow": 4,
         "externalRequests": 0,
         "missingLocalRequests": 0,
-        "servedRequests": 6875
+        "servedRequests": 15945
       },
       "note": "Все страницы exact review ZIP отрисованы локально без исторических сценариев и внешних запросов; пиксельная историческая идентичность не заявляется."
     },
     "viewerAudit": {
       "version": 1,
       "status": "offline-private-reader-render-only",
-      "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
+      "reviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
       "viewerScriptSha256": "ee30b04191a371dba589467ea3b349d0dfbba7488a60a79a7a7039f56fbfa279",
-      "catalogSha256": "0feea2a5f718d930f79fda1ceccd19adc8c6c69ce5ddf99f836912204a49d97d",
-      "catalogPages": 216,
+      "catalogSha256": "2b5c37a7db5790e2f95bf5a1a6a9816b52dd3ad7572f20ac4096a5fa4164c707",
+      "catalogPages": 390,
       "chromium": "140.0.7339.186",
       "viewport": {
         "width": 1440,
         "height": 900
       },
-      "renderedPages": 216,
+      "renderedPages": 390,
       "totals": {
         "externalRequests": 0,
         "missingLocalRequests": 0,
@@ -487,15 +506,30 @@
         "failedImages": 0,
         "failedRetainedStylesheets": 0,
         "pagesWithHorizontalOverflow": 2,
-        "officialContentJumpPages": 124,
+        "officialContentJumpPages": 267,
         "fc2BannerClosePages": 17
       },
-      "limitations": "Rendering check only. Image counts include archive placeholders. Failed retained stylesheet loads do not count stylesheet URLs already missing in the captured HTML. No original scripts or remote requests are enabled."
+      "limitations": "Offline rendering in the exact current reader with the supplied shared catalog. Missing original assets and labelled derived previews are reported separately from failed retained-resource loads. Historical scripts and remote requests remain disabled. Every page was rendered in this run. The separate private report records source-text retention, all original anchor bindings, gallery/popup/authentication interaction coverage, and mobile checks."
     },
-    "directSourcePackages": 3,
-    "baseSourcePackages": 58,
-    "baseDerivedImages": 2,
-    "derivedImages": 2
+    "directSourcePackages": 16,
+    "baseSourcePackages": 72,
+    "baseDerivedImages": 92,
+    "derivedImages": 94,
+    "baseDerivedCss": 6,
+    "derivedCss": 6,
+    "baseDerivedKinds": {
+      "editorial-ad-placeholder": 1,
+      "localized-image": 89,
+      "localized-official-css": 6,
+      "static-rendered-frame": 2
+    },
+    "derivedKinds": {
+      "editorial-ad-placeholder": 1,
+      "localized-image": 91,
+      "localized-official-css": 6,
+      "static-rendered-frame": 2
+    },
+    "previousRetentionEvidencePreserved": true
   },
   "zoomeTopicAudit": {
     "quarantinedCaptures": 3,
@@ -507,627 +541,211 @@
   },
   "htmlScopes": 50,
   "previousReleaseEvidence": {
-    "release": "r46",
-    "publishedCommit": "e7b04bac8ee008348c778edfd2598cefb0ef75db",
+    "release": "r47",
+    "publishedCommit": "0d4ce729aef4dae30877dc3832abd54c747ac9a1",
     "metadata": {
       "editorialDelta": {
-        "previousAppliedNodes": 29933,
-        "appliedNodes": 30522,
-        "newlyTranslatedHtml": 3,
-        "newlyTranslatedNodes": 581,
-        "restoredPreviouslyTranslatedNodes": 0,
-        "correctedPreviouslyTranslatedHtml": 1,
-        "correctedPreviouslyTranslatedNodes": 1,
-        "recoveredMetadataNodes": 8,
-        "recoveredMetadataNodesOnExistingHtml": 7,
-        "recoveredMetadataNodesOnNewHtml": 1,
-        "appliedNodesOnNewHtml": 582,
+        "previousAppliedNodes": 30522,
+        "appliedNodes": 30928,
+        "newlyTranslatedHtml": 5,
+        "newlyTranslatedNodes": 406,
+        "correctedPreviouslyTranslatedHtml": 4,
+        "correctedPreviouslyTranslatedNodes": 5,
         "textPreservation": {
-          "base": {
-            "previousReviewSha256": "4a51115d4f7058b701c4e01a188b36c3e3fcb7c983f2a751739e019faddf7a0f",
-            "reviewSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8",
-            "verifiedExistingHtml": 208,
-            "unchangedExistingHtml": 201,
-            "changedExistingHtml": 7,
-            "removedHtml": 0,
-            "preservedPriorTextHtml": 207,
-            "correctedExistingHtml": 1,
-            "metadataExtendedExistingHtml": 7,
-            "recoveredExistingMetadataNodes": 7,
-            "unchangedExistingNodes": 29932,
-            "correctedExistingNodes": 1,
-            "approvedCorrection": {
-              "version": 1,
-              "id": "26674b9eea3a87e05278bf80",
-              "sourceRunId": "46340213516",
-              "bundle": "editorial/batch-46340213516-4gamer-interview",
-              "entryId": 98,
-              "correctedNodes": 1,
-              "otherPageNodesUnchanged": 379,
-              "ledgerSha256": "a4d24334f808eb227588e4ecae2eb84f5d346de0d4ff604daa9a6cbf9f17b55c",
-              "rootApprovalSha256": "2865a6f07fe34596a4cc40abf6e849b1a7f399f16fb297c214802bd301bfe5dd",
-              "oldPacketSha256": "194138a46f7237c31a92204c514c5ceacc11c04225ed011170df0480607304e3",
-              "newPacketSha256": "9986c63e7062d5caf2e2f6e9ceb54aca5d8f6275418a36c6f3767e0017bb2cff",
-              "previousPageSha256": "0762645fecbd1cbae22090cffa5eabeffc708263ab470fbb26626d2b538baac7",
-              "zeroBasedVisibleNonemptyTextSlot": 147,
-              "comparison": "one explicitly approved RU value; all other source, text, attributes and retention flags preserved"
-            },
-            "newHtml": 3,
-            "newNodes": 582,
-            "comparison": "ordered prior non-style text and attributes; exact captures; one approved positional correction; only separately SHA-bound title insertions excluded from the prior-node comparison"
-          },
-          "extended": {
-            "previousReviewSha256": "4a51115d4f7058b701c4e01a188b36c3e3fcb7c983f2a751739e019faddf7a0f",
-            "reviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58",
-            "verifiedExistingHtml": 208,
-            "unchangedExistingHtml": 201,
-            "changedExistingHtml": 7,
-            "removedHtml": 0,
-            "preservedPriorTextHtml": 207,
-            "correctedExistingHtml": 1,
-            "metadataExtendedExistingHtml": 7,
-            "recoveredExistingMetadataNodes": 7,
-            "unchangedExistingNodes": 29932,
-            "correctedExistingNodes": 1,
-            "approvedCorrection": {
-              "version": 1,
-              "id": "26674b9eea3a87e05278bf80",
-              "sourceRunId": "46340213516",
-              "bundle": "editorial/batch-46340213516-4gamer-interview",
-              "entryId": 98,
-              "correctedNodes": 1,
-              "otherPageNodesUnchanged": 379,
-              "ledgerSha256": "a4d24334f808eb227588e4ecae2eb84f5d346de0d4ff604daa9a6cbf9f17b55c",
-              "rootApprovalSha256": "2865a6f07fe34596a4cc40abf6e849b1a7f399f16fb297c214802bd301bfe5dd",
-              "oldPacketSha256": "194138a46f7237c31a92204c514c5ceacc11c04225ed011170df0480607304e3",
-              "newPacketSha256": "9986c63e7062d5caf2e2f6e9ceb54aca5d8f6275418a36c6f3767e0017bb2cff",
-              "previousPageSha256": "0762645fecbd1cbae22090cffa5eabeffc708263ab470fbb26626d2b538baac7",
-              "zeroBasedVisibleNonemptyTextSlot": 147,
-              "comparison": "one explicitly approved RU value; all other source, text, attributes and retention flags preserved"
-            },
-            "newHtml": 3,
-            "newNodes": 582,
-            "comparison": "ordered prior non-style text and attributes; exact captures; one approved positional correction; only separately SHA-bound title insertions excluded from the prior-node comparison"
-          }
+          "previousReviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58",
+          "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
+          "verifiedExistingHtml": 211,
+          "preservedPriorTextHtml": 207,
+          "correctedExistingHtml": 4,
+          "correctedExistingNodes": 5,
+          "unchangedExistingNodes": 30517,
+          "derivedHeaderPagesComparedSeparately": 120,
+          "derivedMediaPagesComparedSeparately": 7,
+          "newHtml": 5,
+          "newNodes": 406,
+          "comparison": "ordered existing non-style text and attributes; declared static header excluded; exact media insertions reversed and regenerated byte-for-byte; five approved support-label corrections on four exact raw captures"
         },
-        "note": "Русские редакции применены к 3 дополнительным сохранённым HTML-путям: 581 узлов и атрибутов. Отдельно возвращены восемь проверенных заголовков head/title: семь прежним страницам и один новому HTML. У 201 прежней страницы весь упорядоченный текст неизменен, у шести добавлен только заголовок, у одной добавлен заголовок и исправлен один одобренный русский узел. Остальные 29 932 прежних узла, все адреса, даты исходных снимков и переводимые атрибуты сохранены в обеих сборках. Исправление не посчитано новым узлом; возвращённые заголовки не посчитаны узлами новых зашифрованных пакетов."
-      },
-      "visualBindingRecovery": {
-        "version": 1,
-        "status": "verified-offline-captures-and-resource-binding",
-        "previousReviewSha256": "4a51115d4f7058b701c4e01a188b36c3e3fcb7c983f2a751739e019faddf7a0f",
-        "reviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58",
-        "existingHtml": 208,
-        "newHtml": 3,
-        "html": 211,
-        "changedExistingHtml": 20,
-        "pagesWithRestoredStylesheets": 1,
-        "pagesWithRestoredImages": 6,
-        "stylesheetLinksBefore": 301,
-        "stylesheetLinksAfter": 307,
-        "additionalStylesheetLinksOnExistingHtml": 1,
-        "stylesheetLinksOnNewHtml": 5,
-        "placeholderImagesBefore": 2836,
-        "placeholderImagesAfter": 2960,
-        "restoredImageElementsOnExistingHtml": 6,
-        "placeholderImagesOnNewHtml": 130,
-        "emptyCssReferencesBefore": 605,
-        "emptyCssReferencesAfter": 776,
-        "inlineRasterReferencesBefore": 6,
-        "inlineRasterReferencesAfter": 6,
-        "assetFilesIncludingPlaceholders": 266,
-        "addedAssetFiles": 4,
-        "addedPlaceholderFiles": 0,
-        "newUniqueResourcePayloads": 4,
-        "repeatedResourcePayloadRecords": 0,
-        "changedAssetFiles": 2,
-        "changedAssetsOnlyLocalCssReferences": true,
-        "recoveredExistingCssReferences": 3,
-        "emptyCssReferencesInNewStylesheets": 172,
-        "newResourceUsage": [
-          {
-            "format": "image",
-            "sourcePayloadSha256": "d5fd9cb5af2f6a29e7a0e5c8be9b9b17a5f7cbb33de021eaed5f340345a734cf",
-            "previouslyCapturedPayload": false,
-            "existingHtmlDependencies": 6,
-            "newHtmlDependencies": 0,
-            "storedBytes": 3794
-          },
-          {
-            "format": "image",
-            "sourcePayloadSha256": "c878856c7302977c0a0dfdc513c2aec4b1922e46a059c2b992a679eee9e984d0",
-            "previouslyCapturedPayload": false,
-            "existingHtmlDependencies": 120,
-            "newHtmlDependencies": 2,
-            "storedBytes": 218
-          },
-          {
-            "format": "css",
-            "sourcePayloadSha256": "a74a448740bb5ac3399f37a5ed12982cd374ceac9dc4ddd557af717d4024de25",
-            "previouslyCapturedPayload": false,
-            "existingHtmlDependencies": 1,
-            "newHtmlDependencies": 0,
-            "storedBytes": 27250
-          },
-          {
-            "format": "css",
-            "sourcePayloadSha256": "90fbce58743ce074d2ee3ed49a17d7db91ac4b72293762585fb03d2af383e278",
-            "previouslyCapturedPayload": false,
-            "existingHtmlDependencies": 0,
-            "newHtmlDependencies": 1,
-            "storedBytes": 141712
-          }
-        ],
-        "existingHtmlDependingOnNewResourceRecords": 127,
-        "existingHtmlDependingOnNewPayloads": 127,
-        "note": "Новые записи ресурсов и новые байтовые содержимые посчитаны отдельно: повторно сохранённые ресурсы не выданы за новое оформление. Прежние исходные снимки сохранены. Единственное исправление старого русского узла проверено отдельно в editorialDelta; changedExistingHtml также учитывает изменение ссылок и этот узел. Изменения старых CSS ограничены ссылками на ресурсы. Подключение таблицы стилей не доказывает применение каждого её селектора или точное историческое изображение страницы.",
-        "decodedAssetsBefore": 210,
-        "decodedAssetsAfter": 214,
-        "sourcePackagesBefore": 52,
-        "sourcePackages": 54,
-        "previousSourcePackagesPreserved": true,
-        "inlineRasterUniquePayloads": 2,
-        "correctedExistingTextHtml": 1,
-        "assemblyAndReviewPipelineUnchangedFromR45": false,
-        "unchangedPipelineFiles": [
-          "import_common.py",
-          "audit_private_assets.py",
-          "audit_private_browser.py",
-          "dom_translation.py",
-          "restore_editorial.py",
-          "export_editorial_overlays.py"
-        ],
-        "pipelineBaselineCommit": "1d5c7f8e8577b5081e4ceda8cc123584f42cbc70",
-        "reviewedPipelineChanges": [
-          {
-            "file": "scripts/assemble_wayback.py",
-            "previousSha256": "45cbed97a0699639f4f92717254841df8eba40070754582bed015f1567282ea2",
-            "currentSha256": "9fc0ca5fc1e245c13fb814b61e118852b2aa5b3f01c30c51f44b28cea6d9bc17"
-          },
-          {
-            "file": "scripts/clean_wayback_html.py",
-            "previousSha256": "4da5b2e2cf55229e9aabe7e3923a50341eac1b53d6a15d3870c0bb34bcdf879d",
-            "currentSha256": "8032df2f827ca3dbcbed488554baa1efbfeb285ac67fead11aa49dce9db6501f"
-          },
-          {
-            "file": "scripts/build_private_review.py",
-            "previousSha256": "9b6151ca74ed0a7a8e78ccadddb44abd986f75662af977c31e299663f0445686",
-            "currentSha256": "933bc81d3d08cad427b91240b0c2d0b7d90a6cc85b8bf6c436c1d681e026092a"
-          }
-        ],
-        "buildCodeCommit": "bc5c083308c9d3016c236f179be7135785e532be"
+        "note": "Новые исходные DOM-узлы и точные исправления старых подписей посчитаны отдельно. Производные подписи шапки, фона и карусели не увеличивают эти показатели."
       },
       "sourcePreservation": {
         "base": {
-          "previousAssemblySha256": "7fbf839eb82d3e24ab19499596cf037ccbab7ed29e1ced8eb01ff802e223e88a",
-          "assemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
-          "previousOrderedInputCount": 52,
-          "orderedInputCount": 54,
+          "previousAssemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
+          "assemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
+          "previousOrderedInputCount": 54,
+          "orderedInputCount": 58,
           "previousInputsAndOrderPreserved": true,
+          "previousSelectedCaptures": 362,
+          "selectedCaptures": 625,
+          "previousSelectedCapturesUnchanged": true,
+          "addedSelectedCaptures": 263,
+          "replacedCaptures": 0,
+          "addedUniqueRawPayloads": 210,
+          "addedPreviouslyCapturedPayloadRecords": 7,
+          "alternateCapturesUnchanged": true,
+          "previousRawBytesChecked": 13291432,
+          "rawBytesChecked": 19349766,
           "newSources": [
             {
-              "sourceRunId": "47581559875",
-              "sha256": "27c5d2fc08ba75c231fbbaf75645124dda7cb1dc9b9aabb24f225773b0429f86"
+              "sourceId": "47589234455",
+              "sourceType": "github-actions",
+              "sha256": "c581d8208a0cce1c015ac05d800091620fc38c9d4b72dd890eb7105e3e8cc043"
             },
             {
-              "sourceRunId": "47584278650",
-              "sha256": "488681463fe087f37d1175772b410bd5877c44536a323184d1d7684fae3ae6e1"
+              "sourceId": "local-308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f",
+              "sourceType": "direct-archive-recovery",
+              "sha256": "308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f"
+            },
+            {
+              "sourceId": "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
+              "sourceType": "direct-archive-recovery",
+              "sha256": "e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981"
+            },
+            {
+              "sourceId": "local-116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5",
+              "sourceType": "direct-archive-recovery",
+              "sha256": "116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5"
             }
-          ],
-          "previousSelectedCaptures": 355,
-          "selectedCaptures": 362,
-          "previousSelectedCapturesUnchanged": true,
-          "addedSelectedCaptures": 7,
-          "replacedCaptures": 0,
-          "addedUniqueRawPayloads": 5,
-          "addedPreviouslyCapturedPayloadRecords": 2,
-          "alternateCapturesUnchanged": true,
-          "previousRawBytesChecked": 12955653,
-          "rawBytesChecked": 13291432
+          ]
         },
         "extended": {
-          "previousAssemblySha256": "1f4061431fa06cd2cfc49476de5a5ae9825d203ea74338c107f530f5f00359b5",
-          "assemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
-          "previousOrderedInputCount": 53,
-          "orderedInputCount": 55,
+          "previousAssemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
+          "assemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
+          "previousOrderedInputCount": 55,
+          "orderedInputCount": 59,
           "previousInputsAndOrderPreserved": true,
+          "previousSelectedCaptures": 432,
+          "selectedCaptures": 695,
+          "previousSelectedCapturesUnchanged": true,
+          "addedSelectedCaptures": 263,
+          "replacedCaptures": 0,
+          "addedUniqueRawPayloads": 201,
+          "addedPreviouslyCapturedPayloadRecords": 16,
+          "alternateCapturesUnchanged": true,
+          "previousRawBytesChecked": 15163021,
+          "rawBytesChecked": 21221355,
           "newSources": [
             {
-              "sourceRunId": "47581559875",
-              "sha256": "27c5d2fc08ba75c231fbbaf75645124dda7cb1dc9b9aabb24f225773b0429f86"
+              "sourceId": "47589234455",
+              "sourceType": "github-actions",
+              "sha256": "c581d8208a0cce1c015ac05d800091620fc38c9d4b72dd890eb7105e3e8cc043"
             },
             {
-              "sourceRunId": "47584278650",
-              "sha256": "488681463fe087f37d1175772b410bd5877c44536a323184d1d7684fae3ae6e1"
+              "sourceId": "local-308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f",
+              "sourceType": "direct-archive-recovery",
+              "sha256": "308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f"
+            },
+            {
+              "sourceId": "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
+              "sourceType": "direct-archive-recovery",
+              "sha256": "e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981"
+            },
+            {
+              "sourceId": "local-116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5",
+              "sourceType": "direct-archive-recovery",
+              "sha256": "116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5"
             }
-          ],
-          "previousSelectedCaptures": 425,
-          "selectedCaptures": 432,
-          "previousSelectedCapturesUnchanged": true,
-          "addedSelectedCaptures": 7,
-          "replacedCaptures": 0,
-          "addedUniqueRawPayloads": 5,
-          "addedPreviouslyCapturedPayloadRecords": 2,
-          "alternateCapturesUnchanged": true,
-          "previousRawBytesChecked": 14827242,
-          "rawBytesChecked": 15163021
+          ]
         }
       },
       "editorialRetention": {
-        "version": 1,
+        "version": 2,
         "status": "verified-ciphertext-and-manifest-retained",
         "branch": "raw-wayback-dump",
-        "commit": "736fc354785d4ce680f05b0581917d0704123498",
-        "sourceRunId": "47584278650",
+        "commit": "a5e158d844edd88b023f69b43708c26118c3976c",
         "newBundles": [
           {
-            "folder": "batch-47581559875-complete-r46",
-            "sourceRun": "47581559875",
+            "folder": "batch-47589234455-complete-r47",
+            "sourceRun": "47589234455",
             "pages": 3,
-            "nodes": 581,
-            "ciphertextSha256": "83f4266efe0b19631c1db0b3a980de6915bad1691b142d197dd15f9a3486bff8",
-            "ciphertextBytes": 10297
-          }
-        ],
-        "revisedBundles": [
+            "nodes": 243,
+            "ciphertextSha256": "73335df3bdf72f3eb92ba70a37220a5c887b71dca15d6a2d31729240529ee793",
+            "ciphertextBytes": 7158,
+            "sourceType": "github-actions"
+          },
           {
-            "folder": "batch-46340213516-4gamer-interview",
-            "sourceRun": "46340213516",
-            "pages": 1,
-            "nodes": 380,
-            "ciphertextSha256": "4f202c115bc58c118be2efdf747420e2ec8f7fbe5573b57b0919625cfcdde746",
-            "ciphertextBytes": 11461
+            "folder": "batch-local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981-complete-r47",
+            "sourceRun": "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
+            "pages": 2,
+            "nodes": 163,
+            "ciphertextSha256": "9139a303416535565980e812b49a9f7a5c8bcbe3da1b86826c9162be071ca672",
+            "ciphertextBytes": 5068,
+            "sourceType": "direct-archive-recovery"
           }
         ],
-        "unchangedPriorBundles": 77,
-        "correctedPriorNodes": 1,
-        "newHtml": 3,
-        "newNodes": 581,
-        "verifiedBundles": 79,
-        "matchingCiphertextAndManifestFiles": 158,
-        "retainedExportSha256": "2990a62bc5bfc7c58007bfc93c9ce3d6eccf82906346286bec1aa55b0ddf575d",
-        "note": "Экспорт фактического Git-коммита проверен по всему инвентарю; все CMS и манифесты побайтово совпадают с использованными в сборке пакетами. Из 78 прежних пакетов 77 сохранены побайтово, один заменён под тем же путём с единственной одобренной правкой русского узла; прежняя версия сохранена в Git history. Добавлен один пакет новых HTML-адресов."
+        "revisedBundles": [],
+        "unchangedPriorBundles": 79,
+        "verifiedBundles": 81,
+        "matchingCiphertextAndManifestFiles": 162,
+        "retainedExportSha256": "c33ab137f798814479a77dacfb12dbb562475ff43605789d4c6ec10d10623a15",
+        "newHtml": 5,
+        "newNodes": 406,
+        "newCloudBundles": 1,
+        "newDirectBundles": 1,
+        "note": "Каждый CMS и манифест сверены побайтово с реальным Git-коммитом; прежние зашифрованные пакеты сохранены. local-<sha256> обозначает пакет прямого архивного восстановления, без номера GitHub Actions."
       },
       "capturePayloadDelta": {
-        "version": 1,
-        "sourceRunId": "47584278650",
-        "cutoffSourceRunId": "47584278650",
-        "sourceRunIds": [
-          "47581559875",
-          "47584278650"
+        "version": 2,
+        "cloudCutoffRunId": "47589234455",
+        "newSourceRunIds": [
+          "47589234455"
         ],
-        "htmlSourceRunIds": [
-          "47581559875"
+        "directSourceIds": [
+          "local-308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f",
+          "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
+          "local-116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5"
         ],
-        "addedHtmlIdentities": 3,
-        "newUniqueHtmlPayloads": 1,
+        "htmlSources": [
+          {
+            "sourceId": "47589234455",
+            "sourceType": "github-actions",
+            "html": 3,
+            "nodes": 243
+          },
+          {
+            "sourceId": "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
+            "sourceType": "direct-archive-recovery",
+            "html": 2,
+            "nodes": 163
+          }
+        ],
+        "addedHtmlIdentities": 5,
+        "newUniqueHtmlPayloads": 3,
         "previouslyCapturedHtmlPayloadRecords": 2,
-        "newHtmlPayloadNodes": 443,
-        "repeatedHtmlPayloadNodes": 138,
-        "note": "sourceRunId сохранён для совместимости и обозначает крайний включённый запуск (cutoffSourceRunId), а не происхождение каждого HTML. Все три новые HTML-идентичности пришли из 47581559875; запуск 47584278650 добавил только ресурсы. Один HTML имеет новое байтовое содержимое (443 узла), два — уже сохранённое содержимое с теми же датами снимков и фактическими URL (138 узлов). Повторные HTML не посчитаны новым уникальным содержимым. Отдельная одобренная правка старого узла и восемь возвращённых заголовков не увеличивают эти счётчики."
-      },
-      "headTitleRecovery": {
-        "version": 1,
-        "status": "verified-exact-reviewed-head-title-recovery",
-        "ledgerSha256": "c2333e2929650a7aeb35d752125cf92e1cec839d7dd3c49832a1580545df2820",
-        "rootApprovalSha256": "5bd328eb18c33b2c0eb6c8d3541a8d2ea3911a64831703a367dbf04ee719d49e",
-        "recoveredMetadataNodes": 8,
-        "existingHtml": 7,
-        "newHtml": 1,
-        "encryptedBodyPacketsChanged": 0,
-        "base": {
-          "assemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
-          "reviewSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8",
-          "pages": [
-            {
-              "id": "a81bee4de8680940eb0c5a76",
-              "introducedInR46": false,
-              "previousNodes": 69,
-              "nodes": 70,
-              "sourceTitleSha256": "3227f01fa08e746fe0685b46188cfe768abf33b0d206d59e48e96e2a593a0dbf",
-              "sourceBeforeSha256": "4a8e52da92b19b109a81db2177aec261569a51523a802277410ef8f72f166724",
-              "sourceAfterSha256": "66303418de7b22a0f69822d67d28cace5edd03dde5d96dac5b3e0ec06fd9ee4f",
-              "reviewBeforeSha256": "0a373bd56f61b04ce512126e19bf7702226b18ced61966cf2c9cef2a1f69d3a1",
-              "reviewAfterSha256": "301bc40ffb87cd0cd5f037735218615482d5e80796093b40337a65447c3b17aa",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "74cf487620e507b3cda6e9ad",
-              "introducedInR46": false,
-              "previousNodes": 55,
-              "nodes": 56,
-              "sourceTitleSha256": "aeec5d1e7d79f11fe45794fd0786cab0c7dea8121cd7776265216c1aece0fbb8",
-              "sourceBeforeSha256": "33e2ce7f1c910274bae0915b2b0ad16b914118f75113884cadaeac4d31fd9e50",
-              "sourceAfterSha256": "fb77ce6c6df65ccbd92546db393c72c70176fc8acd072c9edbb2e74b7774e271",
-              "reviewBeforeSha256": "aaaa8e4c7a0f52742764f7bd669553413225f32ef49eecd456148560aaefcca0",
-              "reviewAfterSha256": "cb48fde3895afbbdfea55a66192cb0167f49c78fbb540f6c8c96e8dfd3f1da5a",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "34cb349e13ffa8400a344d33",
-              "introducedInR46": false,
-              "previousNodes": 100,
-              "nodes": 101,
-              "sourceTitleSha256": "96c2cad2911c326d113d7ab11eaf8138b4f19480822628a56cf6efa9731f6101",
-              "sourceBeforeSha256": "1a2ba16b955ba5a6f1c476520a8d7a49031160029266421c2168bdc70f1249f3",
-              "sourceAfterSha256": "752ec520191b6563ce391ee40c7120a4ac66539a847ce94bf7186f3552320855",
-              "reviewBeforeSha256": "b68b06a1212f93648574734eb64f30573c6e89bc67f74d8ed5db4ce24ea4262e",
-              "reviewAfterSha256": "c8212097b93f76559cb43a7f731906601eec30a5b88dc3f9277e48348e2517b5",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "98145c679e2663889e587a24",
-              "introducedInR46": false,
-              "previousNodes": 256,
-              "nodes": 257,
-              "sourceTitleSha256": "0944c7c7a015d7ec97ba125ad257253ef0bb8f36e7ec0fd5690a34efcd4f2acf",
-              "sourceBeforeSha256": "29ef27940a9d2669478194139075de2f8d2de97778efd27aafb1905a70746120",
-              "sourceAfterSha256": "4e638a48c36d08708b63c072b0b067dc97905c6142e293c04971167712a71a20",
-              "reviewBeforeSha256": "820270eeaa3fd88f89c21546e569129f341ea7c3a5b555784291d2e11cbe6d48",
-              "reviewAfterSha256": "430d6d2227401438704a94f3cf0232a299e91d2dcf3ca320fa8b1f80940384af",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "c03d8f95efe0cc9c49372ddf",
-              "introducedInR46": true,
-              "previousNodes": 443,
-              "nodes": 444,
-              "sourceTitleSha256": "f91758148ad718ce1db068f7b17273a339453f073fe2ac4dadb8dbef2630aefe",
-              "sourceBeforeSha256": "56915413e923ebd9601657eda2a7a44aa761eef0adc4103b106e794eeec86e7d",
-              "sourceAfterSha256": "e5ebe3aa3c60f64222da78de1eb7c7ad7997ddfcd4465ed34219fa0a7883a5fb",
-              "reviewBeforeSha256": "42ea551e5de1d70f9ba9e88760410bbc3ac4d294d569aa2f0688ff6d66dbb1f2",
-              "reviewAfterSha256": "34ea87fc214779e5d60607d12fa6fd604f72853209ecc2f083ee7254c9ad7e67",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "26674b9eea3a87e05278bf80",
-              "introducedInR46": false,
-              "previousNodes": 380,
-              "nodes": 381,
-              "sourceTitleSha256": "33703eef0f1c3515839ecad8a5518a0783e218b7907abbd590c2718975575701",
-              "sourceBeforeSha256": "3bc6720317dbf2973dc6d785698a59d36abc699b0b6ab88833fb52b5643b95fc",
-              "sourceAfterSha256": "9836de11e29580e01ed63736494e92a6e9a0452c50e0fe2bd35d3a822dbe3f48",
-              "reviewBeforeSha256": "3c70a52fe3d852cd86dec34f08dfaad7bfb34ff0097906f430517442100b4121",
-              "reviewAfterSha256": "f240df3a3c775309f887e1f0a4eaf7831fa80d29b0d3f34815a7b78fb03e9945",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "6bf061f03f4cc94a6cabdd24",
-              "introducedInR46": false,
-              "previousNodes": 350,
-              "nodes": 351,
-              "sourceTitleSha256": "bc3718b4bbeea407eeb104bf3b8c773542a0518897351408a9f67c061a5be270",
-              "sourceBeforeSha256": "0e2bd37c00804802c27d83c528559e75a7047385013a4f66be710f3225f21bb7",
-              "sourceAfterSha256": "37347579111044fb965d33c587bc4b460e2d175947683f2554f2d54e804f3b11",
-              "reviewBeforeSha256": "7b6e567f615b71a8c8e26fcfc064eae6f19e2517e6fbd1c8e1720298d6b0e846",
-              "reviewAfterSha256": "f70f4326b40bb9c29132061ec286ef4d29dace2c9cfa542e2d5c8213fc2f111f",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "e62271bbc0219cdc7ebe8f11",
-              "introducedInR46": false,
-              "previousNodes": 436,
-              "nodes": 437,
-              "sourceTitleSha256": "92049c5bc34a50c38e13dba4c16ab4a036dd2d1ea4c4e11ed26ca9e19ae784cd",
-              "sourceBeforeSha256": "4ff0a72a2f9875f51fd05b272f0912f6095608f12725af00dd4232de6ea56bbc",
-              "sourceAfterSha256": "cc7bea1e28cdaa5d9dd9ac6bfa861651b05d1c1ef7498c818983dd6118c22c80",
-              "reviewBeforeSha256": "f63c553d223f82fbbd6fc73e812c79ef229be3df6ec4d49878a16a7e7bbba191",
-              "reviewAfterSha256": "cc041cb7a64fa0fef4d9d7a380aa91a20cff2eb5e3ad114f70717942ef7c0041",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            }
-          ],
-          "recoveredMetadataNodes": 8,
-          "existingHtml": 7,
-          "newHtml": 1
-        },
-        "extended": {
-          "assemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
-          "reviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58",
-          "pages": [
-            {
-              "id": "a81bee4de8680940eb0c5a76",
-              "introducedInR46": false,
-              "previousNodes": 69,
-              "nodes": 70,
-              "sourceTitleSha256": "3227f01fa08e746fe0685b46188cfe768abf33b0d206d59e48e96e2a593a0dbf",
-              "sourceBeforeSha256": "4a8e52da92b19b109a81db2177aec261569a51523a802277410ef8f72f166724",
-              "sourceAfterSha256": "66303418de7b22a0f69822d67d28cace5edd03dde5d96dac5b3e0ec06fd9ee4f",
-              "reviewBeforeSha256": "0a373bd56f61b04ce512126e19bf7702226b18ced61966cf2c9cef2a1f69d3a1",
-              "reviewAfterSha256": "301bc40ffb87cd0cd5f037735218615482d5e80796093b40337a65447c3b17aa",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "74cf487620e507b3cda6e9ad",
-              "introducedInR46": false,
-              "previousNodes": 55,
-              "nodes": 56,
-              "sourceTitleSha256": "aeec5d1e7d79f11fe45794fd0786cab0c7dea8121cd7776265216c1aece0fbb8",
-              "sourceBeforeSha256": "33e2ce7f1c910274bae0915b2b0ad16b914118f75113884cadaeac4d31fd9e50",
-              "sourceAfterSha256": "fb77ce6c6df65ccbd92546db393c72c70176fc8acd072c9edbb2e74b7774e271",
-              "reviewBeforeSha256": "aaaa8e4c7a0f52742764f7bd669553413225f32ef49eecd456148560aaefcca0",
-              "reviewAfterSha256": "cb48fde3895afbbdfea55a66192cb0167f49c78fbb540f6c8c96e8dfd3f1da5a",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "34cb349e13ffa8400a344d33",
-              "introducedInR46": false,
-              "previousNodes": 100,
-              "nodes": 101,
-              "sourceTitleSha256": "96c2cad2911c326d113d7ab11eaf8138b4f19480822628a56cf6efa9731f6101",
-              "sourceBeforeSha256": "1a2ba16b955ba5a6f1c476520a8d7a49031160029266421c2168bdc70f1249f3",
-              "sourceAfterSha256": "752ec520191b6563ce391ee40c7120a4ac66539a847ce94bf7186f3552320855",
-              "reviewBeforeSha256": "b68b06a1212f93648574734eb64f30573c6e89bc67f74d8ed5db4ce24ea4262e",
-              "reviewAfterSha256": "c8212097b93f76559cb43a7f731906601eec30a5b88dc3f9277e48348e2517b5",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "98145c679e2663889e587a24",
-              "introducedInR46": false,
-              "previousNodes": 256,
-              "nodes": 257,
-              "sourceTitleSha256": "0944c7c7a015d7ec97ba125ad257253ef0bb8f36e7ec0fd5690a34efcd4f2acf",
-              "sourceBeforeSha256": "29ef27940a9d2669478194139075de2f8d2de97778efd27aafb1905a70746120",
-              "sourceAfterSha256": "4e638a48c36d08708b63c072b0b067dc97905c6142e293c04971167712a71a20",
-              "reviewBeforeSha256": "820270eeaa3fd88f89c21546e569129f341ea7c3a5b555784291d2e11cbe6d48",
-              "reviewAfterSha256": "430d6d2227401438704a94f3cf0232a299e91d2dcf3ca320fa8b1f80940384af",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "c03d8f95efe0cc9c49372ddf",
-              "introducedInR46": true,
-              "previousNodes": 443,
-              "nodes": 444,
-              "sourceTitleSha256": "f91758148ad718ce1db068f7b17273a339453f073fe2ac4dadb8dbef2630aefe",
-              "sourceBeforeSha256": "56915413e923ebd9601657eda2a7a44aa761eef0adc4103b106e794eeec86e7d",
-              "sourceAfterSha256": "e5ebe3aa3c60f64222da78de1eb7c7ad7997ddfcd4465ed34219fa0a7883a5fb",
-              "reviewBeforeSha256": "42ea551e5de1d70f9ba9e88760410bbc3ac4d294d569aa2f0688ff6d66dbb1f2",
-              "reviewAfterSha256": "34ea87fc214779e5d60607d12fa6fd604f72853209ecc2f083ee7254c9ad7e67",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "26674b9eea3a87e05278bf80",
-              "introducedInR46": false,
-              "previousNodes": 380,
-              "nodes": 381,
-              "sourceTitleSha256": "33703eef0f1c3515839ecad8a5518a0783e218b7907abbd590c2718975575701",
-              "sourceBeforeSha256": "3bc6720317dbf2973dc6d785698a59d36abc699b0b6ab88833fb52b5643b95fc",
-              "sourceAfterSha256": "9836de11e29580e01ed63736494e92a6e9a0452c50e0fe2bd35d3a822dbe3f48",
-              "reviewBeforeSha256": "3c70a52fe3d852cd86dec34f08dfaad7bfb34ff0097906f430517442100b4121",
-              "reviewAfterSha256": "f240df3a3c775309f887e1f0a4eaf7831fa80d29b0d3f34815a7b78fb03e9945",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "6bf061f03f4cc94a6cabdd24",
-              "introducedInR46": false,
-              "previousNodes": 350,
-              "nodes": 351,
-              "sourceTitleSha256": "bc3718b4bbeea407eeb104bf3b8c773542a0518897351408a9f67c061a5be270",
-              "sourceBeforeSha256": "0e2bd37c00804802c27d83c528559e75a7047385013a4f66be710f3225f21bb7",
-              "sourceAfterSha256": "37347579111044fb965d33c587bc4b460e2d175947683f2554f2d54e804f3b11",
-              "reviewBeforeSha256": "7b6e567f615b71a8c8e26fcfc064eae6f19e2517e6fbd1c8e1720298d6b0e846",
-              "reviewAfterSha256": "f70f4326b40bb9c29132061ec286ef4d29dace2c9cfa542e2d5c8213fc2f111f",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            },
-            {
-              "id": "e62271bbc0219cdc7ebe8f11",
-              "introducedInR46": false,
-              "previousNodes": 436,
-              "nodes": 437,
-              "sourceTitleSha256": "92049c5bc34a50c38e13dba4c16ab4a036dd2d1ea4c4e11ed26ca9e19ae784cd",
-              "sourceBeforeSha256": "4ff0a72a2f9875f51fd05b272f0912f6095608f12725af00dd4232de6ea56bbc",
-              "sourceAfterSha256": "cc7bea1e28cdaa5d9dd9ac6bfa861651b05d1c1ef7498c818983dd6118c22c80",
-              "reviewBeforeSha256": "f63c553d223f82fbbd6fc73e812c79ef229be3df6ec4d49878a16a7e7bbba191",
-              "reviewAfterSha256": "cc041cb7a64fa0fef4d9d7a380aa91a20cff2eb5e3ad114f70717942ef7c0041",
-              "remainingSourceNodesExact": true,
-              "remainingTranslatedTextAndAttributesExact": true
-            }
-          ],
-          "recoveredMetadataNodes": 8,
-          "existingHtml": 7,
-          "newHtml": 1
-        },
-        "note": "Восстановлены только восемь одобренных заголовков head/title из исходных снимков. Семь относятся к прежним страницам и один к новому HTML. Они посчитаны отдельно от 581 узла новых зашифрованных редакций и от одной правки прежнего русского узла; остальные исходные узлы и русский текст совпадают."
-      },
-      "codeBindingRecovery": {
-        "base": {
-          "version": 1,
-          "status": "verified-source-identical-code-effects",
-          "sourceOnlyAssemblySha256": "93a38e4b8bf1fea9770a7e436613a1896108d5fbdd6a156542e040ebc572b132",
-          "sourceOnlyReviewSha256": "3453c0a7b0cb0089a55ad0802322b2fdebbfb1ff1dd58467ebcd0021d3a423ab",
-          "assemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
-          "reviewSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8",
-          "html": 211,
-          "newRawCaptures": 0,
-          "rawCapturesAndInputOrderUnchanged": true,
-          "assetFilesIncludingPlaceholders": 196,
-          "retainedAssetBytesAndPathsUnchanged": true,
-          "previousAppliedNodes": 30514,
-          "appliedNodes": 30522,
-          "recoveredMetadataNodes": 8,
-          "priorAppliedTextAndAttributesPreserved": true,
-          "stylesheetLinksBefore": 183,
-          "stylesheetLinksAfter": 185,
-          "additionalStylesheetLinks": 2,
-          "pagesWithRestoredStylesheets": 2,
-          "placeholderImagesBefore": 3340,
-          "placeholderImagesAfter": 3340,
-          "restoredImageElements": 0,
-          "note": "Сравнение с диагностической сборкой той же партии отделяет эффект исправления сборщика от новых захватов. Исходные записи, байты ресурсов и уже применённый русский текст совпадают; отдельно восстановлены одобренные заголовки и подключения CSS. Наличие подключения не подтверждает использование каждого CSS-правила или пиксельную идентичность."
-        },
-        "extended": {
-          "version": 1,
-          "status": "verified-source-identical-code-effects",
-          "sourceOnlyAssemblySha256": "b36a7ce5e52f4608b1eb4d08b305153dc679eb3376c7aca0f94d337127dc8f38",
-          "sourceOnlyReviewSha256": "af4b98e33169ead8ab9e35241919bef227903643ff97008cd159f9b34343933b",
-          "assemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
-          "reviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58",
-          "html": 211,
-          "newRawCaptures": 0,
-          "rawCapturesAndInputOrderUnchanged": true,
-          "assetFilesIncludingPlaceholders": 266,
-          "retainedAssetBytesAndPathsUnchanged": true,
-          "previousAppliedNodes": 30514,
-          "appliedNodes": 30522,
-          "recoveredMetadataNodes": 8,
-          "priorAppliedTextAndAttributesPreserved": true,
-          "stylesheetLinksBefore": 305,
-          "stylesheetLinksAfter": 307,
-          "additionalStylesheetLinks": 2,
-          "pagesWithRestoredStylesheets": 2,
-          "placeholderImagesBefore": 2960,
-          "placeholderImagesAfter": 2960,
-          "restoredImageElements": 0,
-          "note": "Сравнение с диагностической сборкой той же партии отделяет эффект исправления сборщика от новых захватов. Исходные записи, байты ресурсов и уже применённый русский текст совпадают; отдельно восстановлены одобренные заголовки и подключения CSS. Наличие подключения не подтверждает использование каждого CSS-правила или пиксельную идентичность."
-        }
+        "newHtmlPayloadNodes": 269,
+        "repeatedHtmlPayloadNodes": 137,
+        "note": "Точные новые URL-идентичности и новые байтовые HTML-полезные нагрузки посчитаны отдельно. Числовые источники обозначают облачные запуски, local-<sha256> — прямые архивные ZIP; производное оформление в эти счётчики не включено."
       },
       "baselineVerification": {
         "version": 1,
         "status": "published-baseline-hashes-verified",
-        "previousRelease": "r45",
-        "publishedCommit": "1d5c7f8e8577b5081e4ceda8cc123584f42cbc70",
-        "html": 208,
-        "nodes": 29933,
-        "sourcePackages": 52,
-        "publishedBaselinePipelineHashesVerified": true,
-        "runtimeUnchanged": true,
-        "note": "Использованы прежние опубликованные ZIP с проверенными SHA-256, неизменными исходными входами и средой. Хеши девяти файлов прежнего конвейера проверены отдельно от разрешённой новой правки сборщика. Новые базовые и расширенные артефакты воспроизведены дважды; повторная сборка прежнего выпуска не заявляется.",
+        "previousRelease": "r46",
+        "publishedCommit": "e7b04bac8ee008348c778edfd2598cefb0ef75db",
+        "html": 211,
+        "nodes": 30522,
+        "cloudSourcePackages": 54,
         "base": {
-          "assemblySha256": "7fbf839eb82d3e24ab19499596cf037ccbab7ed29e1ced8eb01ff802e223e88a",
-          "reviewSha256": "1e0cdd49c5f2fd84cfb1538aad5a571f1e6f7e93d117c1997f376dcac531b86f"
+          "assemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
+          "reviewSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8"
         },
         "extended": {
-          "assemblySha256": "1f4061431fa06cd2cfc49476de5a5ae9825d203ea74338c107f530f5f00359b5",
-          "reviewSha256": "4a51115d4f7058b701c4e01a188b36c3e3fcb7c983f2a751739e019faddf7a0f"
-        }
+          "assemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
+          "reviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58"
+        },
+        "note": "Использованы опубликованные артефакты r46 с фактически проверенными SHA-256; прежний выпуск повторно не собирался."
       },
       "sharedNavigationRecovery": {
         "version": 1,
         "status": "verified-offline-local-navigation",
         "previous": {
-          "assemblySha256": "1f4061431fa06cd2cfc49476de5a5ae9825d203ea74338c107f530f5f00359b5",
-          "reviewSha256": "4a51115d4f7058b701c4e01a188b36c3e3fcb7c983f2a751739e019faddf7a0f",
-          "html": 208,
+          "assemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
+          "reviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58",
+          "html": 211,
           "htmlScopes": 50,
-          "localHtmlLinks": 2251,
+          "localHtmlLinks": 2324,
           "missingLocalTargets": 0,
-          "crossSiteHtmlLinks": 68,
-          "distinctCrossSitePageLinks": 53,
-          "crossSiteSourcePages": 36,
+          "crossSiteHtmlLinks": 71,
+          "distinctCrossSitePageLinks": 55,
+          "crossSiteSourcePages": 38,
           "crossSiteTargetPages": 17,
           "crossSiteSourceScopes": 17,
           "crossSiteTargetScopes": 16,
@@ -1136,49 +754,45 @@
           "imageTargets": 3
         },
         "base": {
-          "assemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
-          "reviewSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8",
-          "html": 211,
+          "assemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
+          "reviewSha256": "7775db0289947cbb9ab4da908b83b5e793b340e1cedd84aec239b1a0e2d52264",
+          "html": 216,
           "htmlScopes": 50,
-          "localHtmlLinks": 2324,
+          "localHtmlLinks": 4785,
           "missingLocalTargets": 0,
-          "crossSiteHtmlLinks": 71,
-          "distinctCrossSitePageLinks": 55,
-          "crossSiteSourcePages": 38,
-          "crossSiteTargetPages": 17,
-          "crossSiteSourceScopes": 17,
+          "crossSiteHtmlLinks": 99,
+          "distinctCrossSitePageLinks": 78,
+          "crossSiteSourcePages": 47,
+          "crossSiteTargetPages": 19,
+          "crossSiteSourceScopes": 23,
           "crossSiteTargetScopes": 16,
           "localImageLinks": 3,
           "imageLinkPages": 2,
-          "imageTargets": 3,
-          "additionalCrossSiteHtmlLinks": 3,
-          "additionalImageLinks": 0
+          "imageTargets": 3
         },
         "extended": {
-          "assemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
-          "reviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58",
-          "html": 211,
+          "assemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
+          "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
+          "html": 216,
           "htmlScopes": 50,
-          "localHtmlLinks": 2324,
+          "localHtmlLinks": 4785,
           "missingLocalTargets": 0,
-          "crossSiteHtmlLinks": 71,
-          "distinctCrossSitePageLinks": 55,
-          "crossSiteSourcePages": 38,
-          "crossSiteTargetPages": 17,
-          "crossSiteSourceScopes": 17,
+          "crossSiteHtmlLinks": 99,
+          "distinctCrossSitePageLinks": 78,
+          "crossSiteSourcePages": 47,
+          "crossSiteTargetPages": 19,
+          "crossSiteSourceScopes": 23,
           "crossSiteTargetScopes": 16,
           "localImageLinks": 3,
           "imageLinkPages": 2,
-          "imageTargets": 3,
-          "additionalCrossSiteHtmlLinks": 3,
-          "additionalImageLinks": 0
+          "imageTargets": 3
         },
-        "note": "Счётчики рассчитаны по a/area href в реальных русских HTML. Межсайтовые цели сверены с точными однозначными страницами и provenance текущей сборки; ссылки на изображения сверены с локальным инвентарём. htmlScopes считает только области с HTML, assembly.scopes также включает области только с ресурсами. Публичный отчёт содержит агрегаты и хеши, без списка частных переходов."
+        "note": "Переходы посчитаны по фактическому DOM и проверены по локальным целям; исходные и производные ссылки также разделены в privateReview.navigation."
       }
     }
   },
-  "cloudSourcePackages": 55,
-  "directSourcePackages": 3,
+  "cloudSourcePackages": 56,
+  "directSourcePackages": 16,
   "directSources": [
     {
       "sourceId": "local-308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f",
@@ -1219,128 +833,182 @@
       "rawBytes": 877968,
       "samePathSchemeRedirects": 0,
       "uniquePayloads": 36
+    },
+    {
+      "sourceId": "local-f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73",
+      "kind": "direct-archive-recovery",
+      "sha256": "f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73",
+      "bytes": 283320,
+      "records": 27,
+      "formats": {
+        "html": 27
+      },
+      "rawBytes": 399468,
+      "samePathSchemeRedirects": 15,
+      "uniquePayloads": 27
+    },
+    {
+      "sourceId": "local-5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5",
+      "kind": "direct-archive-recovery",
+      "sha256": "5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5",
+      "bytes": 146700,
+      "records": 20,
+      "formats": {
+        "html": 20
+      },
+      "rawBytes": 172613,
+      "samePathSchemeRedirects": 2,
+      "uniquePayloads": 20
+    },
+    {
+      "sourceId": "local-69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94",
+      "kind": "direct-archive-recovery",
+      "sha256": "69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94",
+      "bytes": 132444,
+      "records": 14,
+      "formats": {
+        "html": 14
+      },
+      "rawBytes": 163698,
+      "samePathSchemeRedirects": 5,
+      "uniquePayloads": 14
+    },
+    {
+      "sourceId": "local-a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+      "kind": "direct-archive-recovery",
+      "sha256": "a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+      "bytes": 135404,
+      "records": 14,
+      "formats": {
+        "html": 14
+      },
+      "rawBytes": 168333,
+      "samePathSchemeRedirects": 3,
+      "uniquePayloads": 14
+    },
+    {
+      "sourceId": "local-5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103",
+      "kind": "direct-archive-recovery",
+      "sha256": "5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103",
+      "bytes": 116636,
+      "records": 12,
+      "formats": {
+        "html": 12
+      },
+      "rawBytes": 157369,
+      "samePathSchemeRedirects": 0,
+      "uniquePayloads": 11
+    },
+    {
+      "sourceId": "local-677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18",
+      "kind": "direct-archive-recovery",
+      "sha256": "677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18",
+      "bytes": 69219,
+      "records": 1,
+      "formats": {
+        "html": 1
+      },
+      "rawBytes": 332717,
+      "samePathSchemeRedirects": 0,
+      "uniquePayloads": 1
+    },
+    {
+      "sourceId": "local-20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d",
+      "kind": "direct-archive-recovery",
+      "sha256": "20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d",
+      "bytes": 185590,
+      "records": 10,
+      "formats": {
+        "html": 10
+      },
+      "rawBytes": 481168,
+      "samePathSchemeRedirects": 0,
+      "uniquePayloads": 10
+    },
+    {
+      "sourceId": "local-1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588",
+      "kind": "direct-archive-recovery",
+      "sha256": "1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588",
+      "bytes": 258606,
+      "records": 15,
+      "formats": {
+        "html": 15
+      },
+      "rawBytes": 584454,
+      "samePathSchemeRedirects": 0,
+      "uniquePayloads": 15
+    },
+    {
+      "sourceId": "local-78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e",
+      "kind": "direct-archive-recovery",
+      "sha256": "78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e",
+      "bytes": 261573,
+      "records": 15,
+      "formats": {
+        "html": 15
+      },
+      "rawBytes": 553273,
+      "samePathSchemeRedirects": 0,
+      "uniquePayloads": 15
+    },
+    {
+      "sourceId": "local-4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4",
+      "kind": "direct-archive-recovery",
+      "sha256": "4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4",
+      "bytes": 232755,
+      "records": 17,
+      "formats": {
+        "html": 17
+      },
+      "rawBytes": 303740,
+      "samePathSchemeRedirects": 3,
+      "uniquePayloads": 17
+    },
+    {
+      "sourceId": "local-d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57",
+      "kind": "direct-archive-recovery",
+      "sha256": "d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57",
+      "bytes": 229679,
+      "records": 17,
+      "formats": {
+        "html": 17
+      },
+      "rawBytes": 424863,
+      "samePathSchemeRedirects": 9,
+      "uniquePayloads": 17
+    },
+    {
+      "sourceId": "local-b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5",
+      "kind": "direct-archive-recovery",
+      "sha256": "b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5",
+      "bytes": 20175,
+      "records": 10,
+      "formats": {
+        "html": 10
+      },
+      "rawBytes": 4630,
+      "samePathSchemeRedirects": 0,
+      "uniquePayloads": 10
+    },
+    {
+      "sourceId": "local-0dd6f8313e1b2d6b1fac8c45549331981d3361267eb2ddd67e2bc31f6bb170d0",
+      "kind": "direct-archive-recovery",
+      "sha256": "0dd6f8313e1b2d6b1fac8c45549331981d3361267eb2ddd67e2bc31f6bb170d0",
+      "bytes": 127248905,
+      "records": 2302,
+      "formats": {
+        "css": 14,
+        "image": 2288
+      },
+      "rawBytes": 128564194,
+      "samePathSchemeRedirects": 207,
+      "uniquePayloads": 2097
     }
   ],
-  "sourcePreservation": {
-    "base": {
-      "previousAssemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
-      "assemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
-      "previousOrderedInputCount": 54,
-      "orderedInputCount": 58,
-      "previousInputsAndOrderPreserved": true,
-      "previousSelectedCaptures": 362,
-      "selectedCaptures": 625,
-      "previousSelectedCapturesUnchanged": true,
-      "addedSelectedCaptures": 263,
-      "replacedCaptures": 0,
-      "addedUniqueRawPayloads": 210,
-      "addedPreviouslyCapturedPayloadRecords": 7,
-      "alternateCapturesUnchanged": true,
-      "previousRawBytesChecked": 13291432,
-      "rawBytesChecked": 19349766,
-      "newSources": [
-        {
-          "sourceId": "47589234455",
-          "sourceType": "github-actions",
-          "sha256": "c581d8208a0cce1c015ac05d800091620fc38c9d4b72dd890eb7105e3e8cc043"
-        },
-        {
-          "sourceId": "local-308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f",
-          "sourceType": "direct-archive-recovery",
-          "sha256": "308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f"
-        },
-        {
-          "sourceId": "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
-          "sourceType": "direct-archive-recovery",
-          "sha256": "e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981"
-        },
-        {
-          "sourceId": "local-116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5",
-          "sourceType": "direct-archive-recovery",
-          "sha256": "116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5"
-        }
-      ]
-    },
-    "extended": {
-      "previousAssemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
-      "assemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
-      "previousOrderedInputCount": 55,
-      "orderedInputCount": 59,
-      "previousInputsAndOrderPreserved": true,
-      "previousSelectedCaptures": 432,
-      "selectedCaptures": 695,
-      "previousSelectedCapturesUnchanged": true,
-      "addedSelectedCaptures": 263,
-      "replacedCaptures": 0,
-      "addedUniqueRawPayloads": 201,
-      "addedPreviouslyCapturedPayloadRecords": 16,
-      "alternateCapturesUnchanged": true,
-      "previousRawBytesChecked": 15163021,
-      "rawBytesChecked": 21221355,
-      "newSources": [
-        {
-          "sourceId": "47589234455",
-          "sourceType": "github-actions",
-          "sha256": "c581d8208a0cce1c015ac05d800091620fc38c9d4b72dd890eb7105e3e8cc043"
-        },
-        {
-          "sourceId": "local-308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f",
-          "sourceType": "direct-archive-recovery",
-          "sha256": "308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f"
-        },
-        {
-          "sourceId": "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
-          "sourceType": "direct-archive-recovery",
-          "sha256": "e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981"
-        },
-        {
-          "sourceId": "local-116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5",
-          "sourceType": "direct-archive-recovery",
-          "sha256": "116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5"
-        }
-      ]
-    }
-  },
-  "editorialRetention": {
-    "version": 2,
-    "status": "verified-ciphertext-and-manifest-retained",
-    "branch": "raw-wayback-dump",
-    "commit": "a5e158d844edd88b023f69b43708c26118c3976c",
-    "newBundles": [
-      {
-        "folder": "batch-47589234455-complete-r47",
-        "sourceRun": "47589234455",
-        "pages": 3,
-        "nodes": 243,
-        "ciphertextSha256": "73335df3bdf72f3eb92ba70a37220a5c887b71dca15d6a2d31729240529ee793",
-        "ciphertextBytes": 7158,
-        "sourceType": "github-actions"
-      },
-      {
-        "folder": "batch-local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981-complete-r47",
-        "sourceRun": "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
-        "pages": 2,
-        "nodes": 163,
-        "ciphertextSha256": "9139a303416535565980e812b49a9f7a5c8bcbe3da1b86826c9162be071ca672",
-        "ciphertextBytes": 5068,
-        "sourceType": "direct-archive-recovery"
-      }
-    ],
-    "revisedBundles": [],
-    "unchangedPriorBundles": 79,
-    "verifiedBundles": 81,
-    "matchingCiphertextAndManifestFiles": 162,
-    "retainedExportSha256": "c33ab137f798814479a77dacfb12dbb562475ff43605789d4c6ec10d10623a15",
-    "newHtml": 5,
-    "newNodes": 406,
-    "newCloudBundles": 1,
-    "newDirectBundles": 1,
-    "note": "Каждый CMS и манифест сверены побайтово с реальным Git-коммитом; прежние зашифрованные пакеты сохранены. local-<sha256> обозначает пакет прямого архивного восстановления, без номера GitHub Actions."
-  },
   "directSourceRetention": {
     "version": 1,
     "status": "verified-ciphertext-and-manifest-retained",
-    "commit": "a5e158d844edd88b023f69b43708c26118c3976c",
+    "commit": "5ec19b5afa808e8f8f94b7dcad187f29dccf072e",
     "packages": [
       {
         "kind": "direct-archive-recovery",
@@ -1381,140 +1049,124 @@
         "ciphertextSha256": "5abf84b8ad3eec8309b4fe2f2903208e8a757b06ba4576df23f58ec794898c81",
         "ciphertextBytes": 22060,
         "encryptedParts": 1
-      }
-    ],
-    "directSourcePackages": 3,
-    "derivedPresentationPackages": 2,
-    "note": "Исходные прямые захваты и производные статические изображения сохранены как разные kinds. Производные PNG не увеличивают число исходных архивных изображений."
-  },
-  "editorialDelta": {
-    "previousAppliedNodes": 30522,
-    "appliedNodes": 30928,
-    "newlyTranslatedHtml": 5,
-    "newlyTranslatedNodes": 406,
-    "correctedPreviouslyTranslatedHtml": 4,
-    "correctedPreviouslyTranslatedNodes": 5,
-    "textPreservation": {
-      "previousReviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58",
-      "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
-      "verifiedExistingHtml": 211,
-      "preservedPriorTextHtml": 207,
-      "correctedExistingHtml": 4,
-      "correctedExistingNodes": 5,
-      "unchangedExistingNodes": 30517,
-      "derivedHeaderPagesComparedSeparately": 120,
-      "derivedMediaPagesComparedSeparately": 7,
-      "newHtml": 5,
-      "newNodes": 406,
-      "comparison": "ordered existing non-style text and attributes; declared static header excluded; exact media insertions reversed and regenerated byte-for-byte; five approved support-label corrections on four exact raw captures"
-    },
-    "note": "Новые исходные DOM-узлы и точные исправления старых подписей посчитаны отдельно. Производные подписи шапки, фона и карусели не увеличивают эти показатели."
-  },
-  "capturePayloadDelta": {
-    "version": 2,
-    "cloudCutoffRunId": "47589234455",
-    "newSourceRunIds": [
-      "47589234455"
-    ],
-    "directSourceIds": [
-      "local-308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f",
-      "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
-      "local-116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5"
-    ],
-    "htmlSources": [
-      {
-        "sourceId": "47589234455",
-        "sourceType": "github-actions",
-        "html": 3,
-        "nodes": 243
       },
       {
-        "sourceId": "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
-        "sourceType": "direct-archive-recovery",
-        "html": 2,
-        "nodes": 163
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588",
+        "manifest": "raw-wayback-dump/direct-sources/source-1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588/manifest.json",
+        "ciphertextSha256": "f6865941051bbcfeeb3b5abe8f15bd6b4c1adab354f0f0e65204c8e612043e28",
+        "ciphertextBytes": 259238,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d",
+        "manifest": "raw-wayback-dump/direct-sources/source-20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d/manifest.json",
+        "ciphertextSha256": "67d9c9dfd1c07a11583f0786f89741664536322bf2a95495fbe800197c9d41aa",
+        "ciphertextBytes": 186222,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4",
+        "manifest": "raw-wayback-dump/direct-sources/source-4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4/manifest.json",
+        "ciphertextSha256": "7e699384117bc5bae8b714dec5fbe94a4ae5115d49400832a92366e011640e67",
+        "ciphertextBytes": 233387,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5",
+        "manifest": "raw-wayback-dump/direct-sources/source-5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5/manifest.json",
+        "ciphertextSha256": "4d4d3b3361971ebeecedbe4ef07e4db71cd922463f33bd220319339013861318",
+        "ciphertextBytes": 147332,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103",
+        "manifest": "raw-wayback-dump/direct-sources/source-5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103/manifest.json",
+        "ciphertextSha256": "73631a94569ee3fec6e491bc9f88e9aebcfe6065f321fe04582cfdb5e0535700",
+        "ciphertextBytes": 117268,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18",
+        "manifest": "raw-wayback-dump/direct-sources/source-677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18/manifest.json",
+        "ciphertextSha256": "ca845c90da773999c5d3baeb8e9c37e405cb50daeb35ecaa2094fdd19a644b66",
+        "ciphertextBytes": 69851,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94",
+        "manifest": "raw-wayback-dump/direct-sources/source-69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94/manifest.json",
+        "ciphertextSha256": "e4d6e0a2db462ee763a244b1bbd103dfc78bf35de44ef63776fb95359123a1da",
+        "ciphertextBytes": 133076,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e",
+        "manifest": "raw-wayback-dump/direct-sources/source-78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e/manifest.json",
+        "ciphertextSha256": "45e1c5bebc83ad27802243dfad634e00b9ba08239c37b5cd37964f5f318e6d56",
+        "ciphertextBytes": 262205,
+        "encryptedParts": 2
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+        "manifest": "raw-wayback-dump/direct-sources/source-a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4/manifest.json",
+        "ciphertextSha256": "1d0358e43ee4026bcaa17f2ab22655245c464a74ca8f9d283c21b9144249c422",
+        "ciphertextBytes": 136036,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5",
+        "manifest": "raw-wayback-dump/direct-sources/source-b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5/manifest.json",
+        "ciphertextSha256": "4ed1be5bf767878c82f5a6b4b1e3c4e77fc4d5cf0d949a33810c0c740f6a8943",
+        "ciphertextBytes": 20802,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57",
+        "manifest": "raw-wayback-dump/direct-sources/source-d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57/manifest.json",
+        "ciphertextSha256": "47e2e50117af1411033afccbbf5da090a0ba6fdf138325c9ac70aa82f9c21779",
+        "ciphertextBytes": 230311,
+        "encryptedParts": 1
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73",
+        "manifest": "raw-wayback-dump/direct-sources/source-f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73/manifest.json",
+        "ciphertextSha256": "ada4864240e69b487b0308b5b376de3d46ffb6156104fdad890d4c7f6cb5d850",
+        "ciphertextBytes": 283952,
+        "encryptedParts": 2
+      },
+      {
+        "kind": "direct-archive-recovery",
+        "sourceSha256": "0dd6f8313e1b2d6b1fac8c45549331981d3361267eb2ddd67e2bc31f6bb170d0",
+        "manifest": "raw-wayback-dump/direct-sources/source-0dd6f8313e1b2d6b1fac8c45549331981d3361267eb2ddd67e2bc31f6bb170d0/manifest.json",
+        "ciphertextSha256": "f970de58f479f212f1d39fea8f001c376b507d406e8d4f1e8b32c7dda8846ab4",
+        "ciphertextBytes": 127249542,
+        "encryptedParts": 486
+      },
+      {
+        "kind": "localized-official-image-presentation",
+        "sourceSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6",
+        "manifest": "raw-wayback-dump/direct-sources/source-13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6/manifest.json",
+        "ciphertextSha256": "4d988a9d31403115f8bd1c064810bce3edf79e401e6b23695bcfba768325afb1",
+        "ciphertextBytes": 68120232,
+        "encryptedParts": 260
       }
     ],
-    "addedHtmlIdentities": 5,
-    "newUniqueHtmlPayloads": 3,
-    "previouslyCapturedHtmlPayloadRecords": 2,
-    "newHtmlPayloadNodes": 269,
-    "repeatedHtmlPayloadNodes": 137,
-    "note": "Точные новые URL-идентичности и новые байтовые HTML-полезные нагрузки посчитаны отдельно. Числовые источники обозначают облачные запуски, local-<sha256> — прямые архивные ZIP; производное оформление в эти счётчики не включено."
-  },
-  "baselineVerification": {
-    "version": 1,
-    "status": "published-baseline-hashes-verified",
-    "previousRelease": "r46",
-    "publishedCommit": "e7b04bac8ee008348c778edfd2598cefb0ef75db",
-    "html": 211,
-    "nodes": 30522,
-    "cloudSourcePackages": 54,
-    "base": {
-      "assemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
-      "reviewSha256": "c9999b714497758ce465a6ced6ca99591c89780190ab60881f16f5a06ceeddb8"
-    },
-    "extended": {
-      "assemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
-      "reviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58"
-    },
-    "note": "Использованы опубликованные артефакты r46 с фактически проверенными SHA-256; прежний выпуск повторно не собирался."
-  },
-  "sharedNavigationRecovery": {
-    "version": 1,
-    "status": "verified-offline-local-navigation",
-    "previous": {
-      "assemblySha256": "9f813aeb6329729161489308e7351f9809942178fda30432bee1f1405760045c",
-      "reviewSha256": "2364eba5d5a0cd11d516a2baca34e142f441d6b54b5717c1966becd55ae87f58",
-      "html": 211,
-      "htmlScopes": 50,
-      "localHtmlLinks": 2324,
-      "missingLocalTargets": 0,
-      "crossSiteHtmlLinks": 71,
-      "distinctCrossSitePageLinks": 55,
-      "crossSiteSourcePages": 38,
-      "crossSiteTargetPages": 17,
-      "crossSiteSourceScopes": 17,
-      "crossSiteTargetScopes": 16,
-      "localImageLinks": 3,
-      "imageLinkPages": 2,
-      "imageTargets": 3
-    },
-    "base": {
-      "assemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
-      "reviewSha256": "7775db0289947cbb9ab4da908b83b5e793b340e1cedd84aec239b1a0e2d52264",
-      "html": 216,
-      "htmlScopes": 50,
-      "localHtmlLinks": 4785,
-      "missingLocalTargets": 0,
-      "crossSiteHtmlLinks": 99,
-      "distinctCrossSitePageLinks": 78,
-      "crossSiteSourcePages": 47,
-      "crossSiteTargetPages": 19,
-      "crossSiteSourceScopes": 23,
-      "crossSiteTargetScopes": 16,
-      "localImageLinks": 3,
-      "imageLinkPages": 2,
-      "imageTargets": 3
-    },
-    "extended": {
-      "assemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
-      "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
-      "html": 216,
-      "htmlScopes": 50,
-      "localHtmlLinks": 4785,
-      "missingLocalTargets": 0,
-      "crossSiteHtmlLinks": 99,
-      "distinctCrossSitePageLinks": 78,
-      "crossSiteSourcePages": 47,
-      "crossSiteTargetPages": 19,
-      "crossSiteSourceScopes": 23,
-      "crossSiteTargetScopes": 16,
-      "localImageLinks": 3,
-      "imageLinkPages": 2,
-      "imageTargets": 3
-    },
-    "note": "Переходы посчитаны по фактическому DOM и проверены по локальным целям; исходные и производные ссылки также разделены в privateReview.navigation."
+    "directSourcePackages": 16,
+    "derivedPresentationPackages": 2,
+    "localizedImagePresentationPackages": 1,
+    "note": "Прямые исходные захваты, статические кадры Flash/media и русские версии изображений сохранены как разные kinds. Производные изображения и CSS не увеличивают число исходных архивных захватов. Прежнее local-static дополнение сохранено отдельно в localStaticPilot."
   },
   "derivedPresentation": {
     "version": 1,
@@ -1541,16 +1193,16 @@
     "base": {
       "kind": "static-rendered-frame",
       "bundleSha256": "b1a0ac1769c20fb763b58c1a51aeef86b5d590ecc7e0d0a643126566b7d387d4",
-      "pages": 124,
-      "addedRussianLabels": 5208,
-      "unavailableLinks": 2236
+      "pages": 266,
+      "addedRussianLabels": 11172,
+      "unavailableLinks": 1958
     },
     "extended": {
       "kind": "static-rendered-frame",
       "bundleSha256": "b1a0ac1769c20fb763b58c1a51aeef86b5d590ecc7e0d0a643126566b7d387d4",
-      "pages": 124,
-      "addedRussianLabels": 5208,
-      "unavailableLinks": 2236
+      "pages": 266,
+      "addedRussianLabels": 11172,
+      "unavailableLinks": 1958
     },
     "note": "Шапка представлена статическими кадрами из проверенных SWF без выполнения ActionScript; дополнительные пакеты media evidence указаны отдельно. Производные подписи и ссылки не посчитаны исходными DOM-узлами или исходными image captures."
   },
@@ -1558,52 +1210,58 @@
     "version": 1,
     "status": "static-archived-media-presentation-only",
     "sourceBundleSha256": "f4bc5ab72596d34ec15c256581729692debe1d52b994e38cb742b2c9fd9b5d7e",
-    "presentationModuleSha256": "40f749ea593ec5fe230997474afd87522015abf81813b9c4b77bdd551ea91510",
+    "presentationModuleSha256": "eab44f20de71ee7701ca9af41a9281cc30552a6348dd09fcb368e403b23a0f70",
     "base": {
       "kind": "static-html-from-archived-data",
       "bundleSha256": "f4bc5ab72596d34ec15c256581729692debe1d52b994e38cb742b2c9fd9b5d7e",
-      "backgroundPages": 8,
+      "backgroundPages": 63,
       "carouselNotices": 1,
-      "addedRussianLabels": 9,
+      "addedRussianLabels": 64,
       "retainedCarouselArtwork": 0
     },
     "extended": {
       "kind": "static-html-from-archived-data",
       "bundleSha256": "f4bc5ab72596d34ec15c256581729692debe1d52b994e38cb742b2c9fd9b5d7e",
-      "backgroundPages": 8,
+      "backgroundPages": 63,
       "carouselNotices": 1,
-      "addedRussianLabels": 9,
+      "addedRussianLabels": 64,
       "retainedCarouselArtwork": 0
     },
     "byteSurgeryProof": {
       "base": {
-        "reviewSha256": "7775db0289947cbb9ab4da908b83b5e793b340e1cedd84aec239b1a0e2d52264",
-        "verifiedMediaPages": 8,
-        "backgroundPages": 8,
+        "reviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+        "verifiedMediaPages": 63,
+        "backgroundPages": 63,
         "carouselNotices": 1,
-        "addedRussianLabels": 9,
+        "addedRussianLabels": 64,
+        "editorialAdvertisingImages": 1,
         "byteIdenticalReinsertion": true
       },
       "extended": {
-        "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
-        "verifiedMediaPages": 8,
-        "backgroundPages": 8,
+        "reviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+        "verifiedMediaPages": 63,
+        "backgroundPages": 63,
         "carouselNotices": 1,
-        "addedRussianLabels": 9,
+        "addedRussianLabels": 64,
+        "editorialAdvertisingImages": 1,
         "byteIdenticalReinsertion": true
       }
     },
     "controlTextPreservation": {
-      "version": 1,
+      "version": 2,
       "status": "verified-original-and-header-text-preserved",
-      "controlReviewSha256": "ecbe73c6b2e7a37c4e365f5b952d67ead681fc23dbb3e059ed86532768c5578d",
-      "finalReviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
-      "html": 216,
-      "originalEditorialNodes": 30928,
-      "derivedHeaderLabelsCompared": 5208,
-      "mediaPagesReversedWithExactReinsertion": 8,
+      "controlReviewSha256": "7e0298a169bc3a43ac3ea6247e6b67377a061593ad4dd560d6a813c9321306e0",
+      "finalReviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+      "officialImagesBundleSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6",
+      "html": 390,
+      "originalEditorialNodes": 50760,
+      "derivedHeaderLabelsCompared": 11172,
+      "headerPagesWithExactReinsertion": 266,
+      "mediaPagesReversedWithExactReinsertion": 63,
+      "localizedImagePageRewritesReproduced": 285,
       "allOrderedTextAndTextAttributesPreserved": true,
-      "scope": "all control/final HTML; only exact media fragments are reversed and regenerated byte-for-byte; restored image/CSS URLs do not change text"
+      "allOtherHtmlBytesPreserved": true,
+      "scope": "all control/final HTML; exact header/media inserts reversed and regenerated; exact image/CSS URL rewrites regenerated from verified source bundle; no source text or label changes"
     },
     "sources": {
       "xml": {
@@ -1633,6 +1291,1499 @@
         "sha256": "c2de53ac06ca9465f1c7edd8ac513a3eefbc678815fd7f8aa14ee24ff918d4c4"
       }
     },
-    "note": "Фон сохранён 19.08.2013; на странице явно показаны обе даты, совпадение его вида с более ранней страницей не подтверждено. В XML от 07.05.2013 перечислены 11 баннеров, но их графика не найдена: показана компактная отметка, без подстановочных изображений, ссылок или имитации расписания. Исторические JavaScript и Flash не выполняются."
+    "note": "Фон сохранён 19.08.2013; на странице явно показаны обе даты, совпадение с более ранней страницей не подтверждено. В XML от 07.05.2013 перечислены 11 баннеров, их графика не найдена. Только в этом утраченном блоке показана явно обозначенная современная мемная заглушка; исходные сохранённые рекламные изображения не заменены. Исторические JavaScript и Flash не выполняются."
+  },
+  "sourcePreservation": {
+    "base": {
+      "previousAssemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
+      "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+      "previousOrderedInputCount": 58,
+      "orderedInputCount": 72,
+      "previousInputsAndOrderPreserved": true,
+      "previousSelectedCaptures": 625,
+      "selectedCaptures": 3103,
+      "previousSelectedCapturesUnchanged": true,
+      "addedSelectedCaptures": 2478,
+      "replacedCaptures": 0,
+      "addedUniqueRawPayloads": 2234,
+      "addedPreviouslyCapturedPayloadRecords": 53,
+      "alternateCapturesUnchanged": true,
+      "previousRawBytesChecked": 19349766,
+      "rawBytesChecked": 151715481,
+      "newSources": [
+        {
+          "sourceId": "47618583976",
+          "sourceType": "github-actions",
+          "sha256": "26a123a9c97142595337aaf5dbd4112e280cf19d9f302f374501bb371849d4f3"
+        },
+        {
+          "sourceId": "local-f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73"
+        },
+        {
+          "sourceId": "local-5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5"
+        },
+        {
+          "sourceId": "local-69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94"
+        },
+        {
+          "sourceId": "local-a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4"
+        },
+        {
+          "sourceId": "local-5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103"
+        },
+        {
+          "sourceId": "local-677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18"
+        },
+        {
+          "sourceId": "local-20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d"
+        },
+        {
+          "sourceId": "local-1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588"
+        },
+        {
+          "sourceId": "local-78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e"
+        },
+        {
+          "sourceId": "local-4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4"
+        },
+        {
+          "sourceId": "local-d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57"
+        },
+        {
+          "sourceId": "local-b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5"
+        },
+        {
+          "sourceId": "local-0dd6f8313e1b2d6b1fac8c45549331981d3361267eb2ddd67e2bc31f6bb170d0",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "0dd6f8313e1b2d6b1fac8c45549331981d3361267eb2ddd67e2bc31f6bb170d0"
+        }
+      ]
+    },
+    "extended": {
+      "previousAssemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
+      "assemblySha256": "7c7a4cc443d549d4b5bd375b782ed90c507f47bf22e4672f3bee80ce61cf26e4",
+      "previousOrderedInputCount": 59,
+      "orderedInputCount": 73,
+      "previousInputsAndOrderPreserved": true,
+      "previousSelectedCaptures": 695,
+      "selectedCaptures": 3173,
+      "previousSelectedCapturesUnchanged": true,
+      "addedSelectedCaptures": 2478,
+      "replacedCaptures": 0,
+      "addedUniqueRawPayloads": 2218,
+      "addedPreviouslyCapturedPayloadRecords": 69,
+      "alternateCapturesUnchanged": true,
+      "previousRawBytesChecked": 21221355,
+      "rawBytesChecked": 153587070,
+      "newSources": [
+        {
+          "sourceId": "47618583976",
+          "sourceType": "github-actions",
+          "sha256": "26a123a9c97142595337aaf5dbd4112e280cf19d9f302f374501bb371849d4f3"
+        },
+        {
+          "sourceId": "local-f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73"
+        },
+        {
+          "sourceId": "local-5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5"
+        },
+        {
+          "sourceId": "local-69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94"
+        },
+        {
+          "sourceId": "local-a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4"
+        },
+        {
+          "sourceId": "local-5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103"
+        },
+        {
+          "sourceId": "local-677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18"
+        },
+        {
+          "sourceId": "local-20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d"
+        },
+        {
+          "sourceId": "local-1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588"
+        },
+        {
+          "sourceId": "local-78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e"
+        },
+        {
+          "sourceId": "local-4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4"
+        },
+        {
+          "sourceId": "local-d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57"
+        },
+        {
+          "sourceId": "local-b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5"
+        },
+        {
+          "sourceId": "local-0dd6f8313e1b2d6b1fac8c45549331981d3361267eb2ddd67e2bc31f6bb170d0",
+          "sourceType": "direct-archive-recovery",
+          "sha256": "0dd6f8313e1b2d6b1fac8c45549331981d3361267eb2ddd67e2bc31f6bb170d0"
+        }
+      ]
+    }
+  },
+  "editorialRetention": {
+    "version": 2,
+    "status": "verified-ciphertext-and-manifest-retained",
+    "branch": "raw-wayback-dump",
+    "commit": "5ec19b5afa808e8f8f94b7dcad187f29dccf072e",
+    "newBundles": [
+      {
+        "folder": "batch-47618583976-complete-r48",
+        "sourceRun": "47618583976",
+        "pages": 2,
+        "nodes": 175,
+        "ciphertextSha256": "91b28efec1eca76dad05082db5839c6af1671ecea2ac92775c7cad65ead0b314",
+        "ciphertextBytes": 5340,
+        "sourceType": "github-actions"
+      },
+      {
+        "folder": "batch-local-1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588-complete-r48",
+        "sourceRun": "local-1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588",
+        "pages": 15,
+        "nodes": 2614,
+        "ciphertextSha256": "d4874d330405c78ceca8e6dd48795d51d3ff53024145cd5c26e7f7b0c6b4d15a",
+        "ciphertextBytes": 46214,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d-complete-r48",
+        "sourceRun": "local-20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d",
+        "pages": 10,
+        "nodes": 2086,
+        "ciphertextSha256": "f634ecb1ec7408fd365ec9cf93337315658da78442e3a6a84d1aaf6a668dfcb6",
+        "ciphertextBytes": 32200,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4-complete-r48",
+        "sourceRun": "local-4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4",
+        "pages": 17,
+        "nodes": 1501,
+        "ciphertextSha256": "df1913560335361f758a9b55adc1084009e9b63ea64b023824880571eca7924a",
+        "ciphertextBytes": 42439,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5-complete-r48",
+        "sourceRun": "local-5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5",
+        "pages": 20,
+        "nodes": 751,
+        "ciphertextSha256": "a6a2456deb5f372fde85faba56785563ef4eef53c4c780d1baf9525d94648311",
+        "ciphertextBytes": 26515,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103-complete-r48",
+        "sourceRun": "local-5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103",
+        "pages": 12,
+        "nodes": 546,
+        "ciphertextSha256": "23b8e9a11a5ed423bf1e98a16930dfad4e5ba5742a7bf7251d20478331d9c634",
+        "ciphertextBytes": 16720,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18-complete-r48",
+        "sourceRun": "local-677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18",
+        "pages": 1,
+        "nodes": 3366,
+        "ciphertextSha256": "2fc87c6fb107e46c539d5568ce59b45a7e8f5ae962801fefe32f76d160dd0ad4",
+        "ciphertextBytes": 13165,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94-complete-r48",
+        "sourceRun": "local-69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94",
+        "pages": 14,
+        "nodes": 630,
+        "ciphertextSha256": "156ad82c6ef2df569e9ec0c3e4af63fd812f34bcfcaaffba2a35ed4e72256e14",
+        "ciphertextBytes": 19812,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e-complete-r48",
+        "sourceRun": "local-78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e",
+        "pages": 15,
+        "nodes": 2777,
+        "ciphertextSha256": "bcca5b3d936bd8a010a71f2760d9b01cf513b1ed6fd87130f8247f971387204e",
+        "ciphertextBytes": 47628,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4-complete-r48",
+        "sourceRun": "local-a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+        "pages": 14,
+        "nodes": 657,
+        "ciphertextSha256": "7811d254c808974e9fb726bed7790681622bb73cd2bfa866bcedcf6e2639d1eb",
+        "ciphertextBytes": 19609,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5-complete-r48",
+        "sourceRun": "local-b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5",
+        "pages": 10,
+        "nodes": 0,
+        "ciphertextSha256": "82741f9f5c830bf3cd472fc50eafbd3204581ccf78806082545abcc5ce704121",
+        "ciphertextBytes": 4013,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57-complete-r48",
+        "sourceRun": "local-d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57",
+        "pages": 17,
+        "nodes": 2330,
+        "ciphertextSha256": "707ef37ea83143ac797e1be6732f22b0ab5b6157929665d9ceac127b73021e42",
+        "ciphertextBytes": 46375,
+        "sourceType": "direct-archive-recovery"
+      },
+      {
+        "folder": "batch-local-f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73-complete-r48",
+        "sourceRun": "local-f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73",
+        "pages": 27,
+        "nodes": 2399,
+        "ciphertextSha256": "30054cae2c3414dbad4d91b5555905dfc00cf2e4f4fff19542e5ba6328f21d10",
+        "ciphertextBytes": 53646,
+        "sourceType": "direct-archive-recovery"
+      }
+    ],
+    "revisedBundles": [],
+    "unchangedPriorBundles": 81,
+    "verifiedBundles": 94,
+    "matchingCiphertextAndManifestFiles": 188,
+    "retainedExportSha256": "01cee8e4c31438ce9d79533b19cce9acaaa61952396e38446fb71d49d54eb9c9",
+    "newHtml": 174,
+    "newNodes": 19832,
+    "newCloudBundles": 1,
+    "newDirectBundles": 12,
+    "note": "Каждый CMS и манифест сверены побайтово с реальным Git-коммитом; прежние зашифрованные пакеты сохранены. local-<sha256> обозначает пакет прямого архивного восстановления, без номера GitHub Actions."
+  },
+  "originalAssetPreservation": {
+    "base": {
+      "version": 1,
+      "previousAssemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
+      "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+      "previousReviewSha256": "7775db0289947cbb9ab4da908b83b5e793b340e1cedd84aec239b1a0e2d52264",
+      "reviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+      "previousRawCaptures": 625,
+      "allPriorRawCaptureBytesAndIdentitiesPreserved": true,
+      "originalImageFilesPreserved": 341,
+      "originalFontFilesPreserved": 7,
+      "originalCssFilesPreserved": 54,
+      "originalAssetPathsPreserved": 402,
+      "originalNonCssAssetBytesUnchanged": true,
+      "cssFilesWithReferenceOnlyChanges": 2,
+      "byteIdenticalAssetBytes": 11063487,
+      "note": "Каждый прежний raw capture сохранён с прежними датой, URL и SHA-256. Исходные изображения и шрифты не заменены переводными версиями; производные файлы имеют отдельные пути. Изменения очищенных CSS ограничены адресами ресурсов, исходные CSS сохранены побайтово."
+    },
+    "extended": {
+      "version": 1,
+      "previousAssemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
+      "assemblySha256": "7c7a4cc443d549d4b5bd375b782ed90c507f47bf22e4672f3bee80ce61cf26e4",
+      "previousReviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
+      "reviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+      "previousRawCaptures": 695,
+      "allPriorRawCaptureBytesAndIdentitiesPreserved": true,
+      "originalImageFilesPreserved": 405,
+      "originalFontFilesPreserved": 7,
+      "originalCssFilesPreserved": 60,
+      "originalAssetPathsPreserved": 472,
+      "originalNonCssAssetBytesUnchanged": true,
+      "cssFilesWithReferenceOnlyChanges": 2,
+      "byteIdenticalAssetBytes": 12762071,
+      "note": "Каждый прежний raw capture сохранён с прежними датой, URL и SHA-256. Исходные изображения и шрифты не заменены переводными версиями; производные файлы имеют отдельные пути. Изменения очищенных CSS ограничены адресами ресурсов, исходные CSS сохранены побайтово."
+    }
+  },
+  "editorialDelta": {
+    "previousAppliedNodes": 30928,
+    "appliedNodes": 50760,
+    "newlyTranslatedHtml": 174,
+    "newlyTranslatedNodes": 19832,
+    "correctedPreviouslyTranslatedHtml": 0,
+    "correctedPreviouslyTranslatedNodes": 0,
+    "textPreservation": {
+      "version": 2,
+      "previousReviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
+      "reviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+      "verifiedExistingHtml": 216,
+      "preservedPriorTextHtml": 216,
+      "correctedExistingHtml": 0,
+      "correctedExistingNodes": 0,
+      "unchangedExistingNodes": 30928,
+      "changedExistingHtmlBytes": 129,
+      "previousDerivedHeaderPagesVerified": 124,
+      "previousDerivedMediaPagesVerified": 8,
+      "derivedHeaderPagesComparedSeparately": 124,
+      "derivedMediaPagesComparedSeparately": 8,
+      "previousPresentationCodeSha256": {
+        "header": "31aa232f59851e798f5df194a952adf68b41454f1a86785b12fa489656b20f92",
+        "media": "40f749ea593ec5fe230997474afd87522015abf81813b9c4b77bdd551ea91510"
+      },
+      "newHtml": 174,
+      "newNodes": 19832,
+      "allPriorTextAndTextAttributesPreserved": true,
+      "comparison": "ordered existing non-style text and text attributes; only verified declared header/media insertions reversed on both releases and regenerated byte-for-byte by their exact published/current insertion code; no editorial exceptions"
+    },
+    "note": "Все ранее опубликованные русские текстовые узлы и текстовые атрибуты сохранены без исправлений. Новые исходные DOM-узлы посчитаны отдельно; переводные изображения и производные подписи оформления не увеличивают эти показатели."
+  },
+  "capturePayloadDelta": {
+    "version": 2,
+    "cloudCutoffRunId": "47618583976",
+    "newSourceRunIds": [
+      "47618583976"
+    ],
+    "directSourceIds": [
+      "local-308c313e5770270953394edec184c23e1c465e31f7b812c0b63a605192522f5f",
+      "local-e938155e24fd505307a5e349e6d5abdaf8843cd243f2474413c958e1f598c981",
+      "local-116f56bed9d63e3dc4dfad97db55c96cbe5eeaf80e38dbadf74fee1c6f4ff2d5",
+      "local-f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73",
+      "local-5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5",
+      "local-69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94",
+      "local-a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+      "local-5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103",
+      "local-677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18",
+      "local-20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d",
+      "local-1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588",
+      "local-78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e",
+      "local-4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4",
+      "local-d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57",
+      "local-b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5",
+      "local-0dd6f8313e1b2d6b1fac8c45549331981d3361267eb2ddd67e2bc31f6bb170d0"
+    ],
+    "htmlSources": [
+      {
+        "sourceId": "47618583976",
+        "sourceType": "github-actions",
+        "html": 2,
+        "nodes": 175
+      },
+      {
+        "sourceId": "local-f299006f72cc2e0427cc03b211e07f4c0bc378fe60db21b061cc649876a86f73",
+        "sourceType": "direct-archive-recovery",
+        "html": 27,
+        "nodes": 2399
+      },
+      {
+        "sourceId": "local-5425cff1e682f6e30faf4a7a15ac061aeb58e68868916ce2fbab8bc97301a2b5",
+        "sourceType": "direct-archive-recovery",
+        "html": 20,
+        "nodes": 751
+      },
+      {
+        "sourceId": "local-69c9bae2e9c02b3a12d7d6ec0bb8110ccccdeb7b944985ff300a868c96344c94",
+        "sourceType": "direct-archive-recovery",
+        "html": 14,
+        "nodes": 630
+      },
+      {
+        "sourceId": "local-a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+        "sourceType": "direct-archive-recovery",
+        "html": 14,
+        "nodes": 657
+      },
+      {
+        "sourceId": "local-5c8bb7633bc5a8a81f9221096b7d34ca3fde46cea5a08c2f841b338c646c5103",
+        "sourceType": "direct-archive-recovery",
+        "html": 12,
+        "nodes": 546
+      },
+      {
+        "sourceId": "local-677afc797e18ba720f170f482e11c91994068e75331d3b012c0be2ffd12e0c18",
+        "sourceType": "direct-archive-recovery",
+        "html": 1,
+        "nodes": 3366
+      },
+      {
+        "sourceId": "local-20e6271ae0c50ad4e553fe18b2c9e97cbd6021419c8307acb0aa1c5a18ecd11d",
+        "sourceType": "direct-archive-recovery",
+        "html": 10,
+        "nodes": 2086
+      },
+      {
+        "sourceId": "local-1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588",
+        "sourceType": "direct-archive-recovery",
+        "html": 15,
+        "nodes": 2614
+      },
+      {
+        "sourceId": "local-78dc040418a4c87157b8a5067098ea9f8e457881ed4c62f33a0a38a22daf1f4e",
+        "sourceType": "direct-archive-recovery",
+        "html": 15,
+        "nodes": 2777
+      },
+      {
+        "sourceId": "local-4a47a5ae2e179bbf1cab11255d91b66ecdaa2899537bb0c653c62e53c255c1a4",
+        "sourceType": "direct-archive-recovery",
+        "html": 17,
+        "nodes": 1501
+      },
+      {
+        "sourceId": "local-d76b210ca03b44405546906e7eca858a62e4660a47d71d7f49d5c6b68464bf57",
+        "sourceType": "direct-archive-recovery",
+        "html": 17,
+        "nodes": 2330
+      },
+      {
+        "sourceId": "local-b31a705168903eabfb9f986a84042b23906137f2fb7f81887f8f54ba144e07a5",
+        "sourceType": "direct-archive-recovery",
+        "html": 10,
+        "nodes": 0
+      }
+    ],
+    "addedHtmlIdentities": 174,
+    "newUniqueHtmlPayloads": 172,
+    "previouslyCapturedHtmlPayloadRecords": 1,
+    "newHtmlPayloadNodes": 19794,
+    "repeatedHtmlPayloadNodes": 38,
+    "note": "Точные новые URL-идентичности и новые байтовые HTML-полезные нагрузки посчитаны отдельно. Числовые источники обозначают облачные запуски, local-<sha256> — прямые архивные ZIP; производное оформление в эти счётчики не включено."
+  },
+  "baselineVerification": {
+    "version": 1,
+    "status": "published-baseline-hashes-verified",
+    "previousRelease": "r47",
+    "publishedCommit": "0d4ce729aef4dae30877dc3832abd54c747ac9a1",
+    "html": 216,
+    "nodes": 30928,
+    "cloudSourcePackages": 55,
+    "base": {
+      "assemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
+      "reviewSha256": "7775db0289947cbb9ab4da908b83b5e793b340e1cedd84aec239b1a0e2d52264"
+    },
+    "extended": {
+      "assemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
+      "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe"
+    },
+    "note": "Использованы опубликованные артефакты r47 с фактически проверенными SHA-256; прежний выпуск повторно не собирался."
+  },
+  "sharedNavigationRecovery": {
+    "version": 2,
+    "status": "verified-offline-local-navigation",
+    "previous": {
+      "assemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
+      "reviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
+      "html": 216,
+      "htmlScopes": 50,
+      "localHtmlLinks": 4785,
+      "missingLocalTargets": 0,
+      "crossSiteHtmlLinks": 99,
+      "distinctCrossSitePageLinks": 78,
+      "crossSiteSourcePages": 47,
+      "crossSiteTargetPages": 19,
+      "crossSiteSourceScopes": 23,
+      "crossSiteTargetScopes": 16,
+      "localImageLinks": 3,
+      "imageLinkPages": 2,
+      "imageTargets": 3
+    },
+    "base": {
+      "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+      "reviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+      "html": 390,
+      "htmlScopes": 50,
+      "localHtmlLinks": 12762,
+      "missingLocalTargets": 0,
+      "crossSiteHtmlLinks": 111,
+      "distinctCrossSitePageLinks": 85,
+      "crossSiteSourcePages": 49,
+      "crossSiteTargetPages": 20,
+      "crossSiteSourceScopes": 23,
+      "crossSiteTargetScopes": 17,
+      "localImageLinks": 219,
+      "imageLinkPages": 22,
+      "imageTargets": 198,
+      "verifiedNavigationMarkers": true,
+      "staticGalleryImageLinks": 147,
+      "staticGallerySourcePages": 13,
+      "staticGalleryImageTargets": 130,
+      "staticPopupPageLinks": 20,
+      "staticPopupSourcePages": 2,
+      "staticPopupHtmlTargets": 10,
+      "oppositeSchemeNavigationLinks": 4212,
+      "oppositeSchemeNavigationPages": 191,
+      "oppositeSchemeNavigationTargets": 77,
+      "authenticationDocumentHtmlLinks": 106,
+      "authenticationDocumentTargets": 2,
+      "localHtmlLinksExcludingAuthenticationDocuments": 12656,
+      "headerAuthenticationRequiredLinks": 103,
+      "headerMenuProfiles": [
+        {
+          "authenticationRequiredLinks": 0,
+          "localLinks": 28,
+          "localSectionLinks": 28,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 21,
+          "sourceScheme": "http",
+          "unavailableLinks": 8,
+          "variant": "2010",
+          "pages": 58
+        },
+        {
+          "authenticationRequiredLinks": 0,
+          "localLinks": 28,
+          "localSectionLinks": 28,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 21,
+          "sourceScheme": "https",
+          "unavailableLinks": 8,
+          "variant": "2010",
+          "pages": 42
+        },
+        {
+          "authenticationRequiredLinks": 0,
+          "localLinks": 29,
+          "localSectionLinks": 29,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 22,
+          "sourceScheme": "http",
+          "unavailableLinks": 7,
+          "variant": "2013",
+          "pages": 63
+        },
+        {
+          "authenticationRequiredLinks": 1,
+          "localLinks": 29,
+          "localSectionLinks": 28,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 0,
+          "sourceScheme": "http",
+          "unavailableLinks": 7,
+          "variant": "2010",
+          "pages": 14
+        },
+        {
+          "authenticationRequiredLinks": 1,
+          "localLinks": 29,
+          "localSectionLinks": 28,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 0,
+          "sourceScheme": "https",
+          "unavailableLinks": 7,
+          "variant": "2010",
+          "pages": 85
+        },
+        {
+          "authenticationRequiredLinks": 1,
+          "localLinks": 30,
+          "localSectionLinks": 29,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 0,
+          "sourceScheme": "https",
+          "unavailableLinks": 6,
+          "variant": "2013",
+          "pages": 4
+        }
+      ],
+      "accountFunctionalityRestored": false,
+      "note": "Каждый gallery, ss и переход между схемами сверены с исходным HTML, записью сохранённого адреса, датой захвата и локальным DOM. Документы отказа в доступе посчитаны отдельно; наличие локальной ссылки на них не означает восстановление личного кабинета. Публичные разделы меню исключают сохранённые перенаправления."
+    },
+    "extended": {
+      "assemblySha256": "7c7a4cc443d549d4b5bd375b782ed90c507f47bf22e4672f3bee80ce61cf26e4",
+      "reviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+      "html": 390,
+      "htmlScopes": 50,
+      "localHtmlLinks": 12762,
+      "missingLocalTargets": 0,
+      "crossSiteHtmlLinks": 111,
+      "distinctCrossSitePageLinks": 85,
+      "crossSiteSourcePages": 49,
+      "crossSiteTargetPages": 20,
+      "crossSiteSourceScopes": 23,
+      "crossSiteTargetScopes": 17,
+      "localImageLinks": 219,
+      "imageLinkPages": 22,
+      "imageTargets": 198,
+      "verifiedNavigationMarkers": true,
+      "staticGalleryImageLinks": 147,
+      "staticGallerySourcePages": 13,
+      "staticGalleryImageTargets": 130,
+      "staticPopupPageLinks": 20,
+      "staticPopupSourcePages": 2,
+      "staticPopupHtmlTargets": 10,
+      "oppositeSchemeNavigationLinks": 4212,
+      "oppositeSchemeNavigationPages": 191,
+      "oppositeSchemeNavigationTargets": 77,
+      "authenticationDocumentHtmlLinks": 106,
+      "authenticationDocumentTargets": 2,
+      "localHtmlLinksExcludingAuthenticationDocuments": 12656,
+      "headerAuthenticationRequiredLinks": 103,
+      "headerMenuProfiles": [
+        {
+          "authenticationRequiredLinks": 0,
+          "localLinks": 28,
+          "localSectionLinks": 28,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 21,
+          "sourceScheme": "http",
+          "unavailableLinks": 8,
+          "variant": "2010",
+          "pages": 58
+        },
+        {
+          "authenticationRequiredLinks": 0,
+          "localLinks": 28,
+          "localSectionLinks": 28,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 21,
+          "sourceScheme": "https",
+          "unavailableLinks": 8,
+          "variant": "2010",
+          "pages": 42
+        },
+        {
+          "authenticationRequiredLinks": 0,
+          "localLinks": 29,
+          "localSectionLinks": 29,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 22,
+          "sourceScheme": "http",
+          "unavailableLinks": 7,
+          "variant": "2013",
+          "pages": 63
+        },
+        {
+          "authenticationRequiredLinks": 1,
+          "localLinks": 29,
+          "localSectionLinks": 28,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 0,
+          "sourceScheme": "http",
+          "unavailableLinks": 7,
+          "variant": "2010",
+          "pages": 14
+        },
+        {
+          "authenticationRequiredLinks": 1,
+          "localLinks": 29,
+          "localSectionLinks": 28,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 0,
+          "sourceScheme": "https",
+          "unavailableLinks": 7,
+          "variant": "2010",
+          "pages": 85
+        },
+        {
+          "authenticationRequiredLinks": 1,
+          "localLinks": 30,
+          "localSectionLinks": 29,
+          "menuEntries": 36,
+          "navigationFallbackLinks": 0,
+          "sourceScheme": "https",
+          "unavailableLinks": 6,
+          "variant": "2013",
+          "pages": 4
+        }
+      ],
+      "accountFunctionalityRestored": false,
+      "note": "Каждый gallery, ss и переход между схемами сверены с исходным HTML, записью сохранённого адреса, датой захвата и локальным DOM. Документы отказа в доступе посчитаны отдельно; наличие локальной ссылки на них не означает восстановление личного кабинета. Публичные разделы меню исключают сохранённые перенаправления."
+    },
+    "note": "Переходы посчитаны по DOM и проверены по точным сохранённым целям. Gallery, ss, переходы между схемами и документы отказа в доступе посчитаны отдельно. Ссылка на документ отказа не считается восстановленным личным кабинетом."
+  },
+  "derivedImageLocalization": {
+    "version": 1,
+    "status": "verified-separate-russian-image-presentation",
+    "sourceBundleSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6",
+    "retainedPackage": {
+      "kind": "localized-official-image-presentation",
+      "sourceSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6",
+      "manifest": "raw-wayback-dump/direct-sources/source-13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6/manifest.json",
+      "ciphertextSha256": "4d988a9d31403115f8bd1c064810bce3edf79e401e6b23695bcfba768325afb1",
+      "ciphertextBytes": 68120232,
+      "encryptedParts": 260
+    },
+    "presentationModuleSha256": "ce5eb9b29f7116b9842486352eace7c855dcb69494e9189b71425a6b7fd59116",
+    "reviewedImages": 91,
+    "pixelChecks": {
+      "novice": {
+        "maskedPixels": 4000,
+        "outsidePixels": 11136,
+        "changedTextPixels": 3865,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "about": {
+        "maskedPixels": 3792,
+        "outsidePixels": 11344,
+        "changedTextPixels": 3720,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "tutorial": {
+        "maskedPixels": 6751,
+        "outsidePixels": 8385,
+        "changedTextPixels": 6673,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "register2010": {
+        "maskedPixels": 10080,
+        "outsidePixels": 9144,
+        "changedTextPixels": 9956,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "start": {
+        "maskedPixels": 4379,
+        "outsidePixels": 10757,
+        "changedTextPixels": 4284,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "diary": {
+        "maskedPixels": 3892,
+        "outsidePixels": 11772,
+        "changedTextPixels": 3854,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "register2013": {
+        "maskedPixels": 13114,
+        "outsidePixels": 6110,
+        "changedTextPixels": 12984,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "category-news": {
+        "maskedPixels": 650,
+        "outsidePixels": 1000,
+        "changedTextPixels": 650,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "category-campaign": {
+        "maskedPixels": 663,
+        "outsidePixels": 987,
+        "changedTextPixels": 663,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "category-update": {
+        "maskedPixels": 676,
+        "outsidePixels": 974,
+        "changedTextPixels": 676,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "category-event": {
+        "maskedPixels": 663,
+        "outsidePixels": 987,
+        "changedTextPixels": 663,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "category-maintenance": {
+        "maskedPixels": 676,
+        "outsidePixels": 974,
+        "changedTextPixels": 676,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "back": {
+        "maskedPixels": 1197,
+        "outsidePixels": 2259,
+        "changedTextPixels": 1168,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "fansite-owner": {
+        "maskedPixels": 1003,
+        "outsidePixels": 1027,
+        "changedTextPixels": 995,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "fansite-title": {
+        "maskedPixels": 1003,
+        "outsidePixels": 1027,
+        "changedTextPixels": 994,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "support": {
+        "maskedPixels": 4598,
+        "outsidePixels": 5374,
+        "changedTextPixels": 4546,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "maintenance": {
+        "maskedPixels": 10559,
+        "outsidePixels": 13553,
+        "changedTextPixels": 10559,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "bar-library": {
+        "maskedPixels": 2794,
+        "outsidePixels": 18870,
+        "changedTextPixels": 2789,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "bar-shop": {
+        "maskedPixels": 5104,
+        "outsidePixels": 16560,
+        "changedTextPixels": 5093,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "bar-faq": {
+        "maskedPixels": 4158,
+        "outsidePixels": 17506,
+        "changedTextPixels": 4151,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "bar-news": {
+        "maskedPixels": 2352,
+        "outsidePixels": 13521,
+        "changedTextPixels": 2347,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "bar-event": {
+        "maskedPixels": 4830,
+        "outsidePixels": 11043,
+        "changedTextPixels": 4815,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "bar-update": {
+        "maskedPixels": 3654,
+        "outsidePixels": 12219,
+        "changedTextPixels": 3648,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "bar-screenshot": {
+        "maskedPixels": 4515,
+        "outsidePixels": 11358,
+        "changedTextPixels": 4490,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "next-v2": {
+        "maskedPixels": 1197,
+        "outsidePixels": 2259,
+        "changedTextPixels": 1173,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "download": {
+        "maskedPixels": 4582,
+        "outsidePixels": 10554,
+        "changedTextPixels": 4515,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "point-shop": {
+        "maskedPixels": 3264,
+        "outsidePixels": 12136,
+        "changedTextPixels": 3258,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "item-shop": {
+        "maskedPixels": 3336,
+        "outsidePixels": 12064,
+        "changedTextPixels": 3333,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-weapons": {
+        "maskedPixels": 3500,
+        "outsidePixels": 6125,
+        "changedTextPixels": 3495,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "equipment-sets": {
+        "maskedPixels": 3360,
+        "outsidePixels": 6265,
+        "changedTextPixels": 3357,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "mini-games": {
+        "maskedPixels": 2300,
+        "outsidePixels": 13100,
+        "changedTextPixels": 2296,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "refinement-workshop": {
+        "maskedPixels": 2784,
+        "outsidePixels": 12616,
+        "changedTextPixels": 2778,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "fansites": {
+        "maskedPixels": 3650,
+        "outsidePixels": 11750,
+        "changedTextPixels": 3636,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "rankings": {
+        "maskedPixels": 2650,
+        "outsidePixels": 12750,
+        "changedTextPixels": 2649,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-community01": {
+        "maskedPixels": 5382,
+        "outsidePixels": 16282,
+        "changedTextPixels": 5374,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-gamedata01-1": {
+        "maskedPixels": 2730,
+        "outsidePixels": 18934,
+        "changedTextPixels": 2717,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-guide05": {
+        "maskedPixels": 4108,
+        "outsidePixels": 17556,
+        "changedTextPixels": 4105,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-out10": {
+        "maskedPixels": 6474,
+        "outsidePixels": 15190,
+        "changedTextPixels": 6440,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-gamedata02": {
+        "maskedPixels": 2574,
+        "outsidePixels": 19090,
+        "changedTextPixels": 2565,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-gamedata07": {
+        "maskedPixels": 4004,
+        "outsidePixels": 17660,
+        "changedTextPixels": 3978,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-guide03": {
+        "maskedPixels": 3770,
+        "outsidePixels": 17894,
+        "changedTextPixels": 3751,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-gamedata01-2": {
+        "maskedPixels": 2730,
+        "outsidePixels": 18934,
+        "changedTextPixels": 2707,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-gamedata06": {
+        "maskedPixels": 3952,
+        "outsidePixels": 17712,
+        "changedTextPixels": 3941,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-guide02": {
+        "maskedPixels": 4940,
+        "outsidePixels": 16724,
+        "changedTextPixels": 4914,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-out06": {
+        "maskedPixels": 2704,
+        "outsidePixels": 18960,
+        "changedTextPixels": 2685,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-error": {
+        "maskedPixels": 2626,
+        "outsidePixels": 19038,
+        "changedTextPixels": 2619,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-gamedata03": {
+        "maskedPixels": 3276,
+        "outsidePixels": 18388,
+        "changedTextPixels": 3264,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-guide01": {
+        "maskedPixels": 7202,
+        "outsidePixels": 14462,
+        "changedTextPixels": 7178,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-out08": {
+        "maskedPixels": 6604,
+        "outsidePixels": 15060,
+        "changedTextPixels": 6580,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-gamedata08": {
+        "maskedPixels": 5486,
+        "outsidePixels": 16178,
+        "changedTextPixels": 5453,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-out03": {
+        "maskedPixels": 12818,
+        "outsidePixels": 8846,
+        "changedTextPixels": 12771,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-shop01": {
+        "maskedPixels": 4914,
+        "outsidePixels": 16750,
+        "changedTextPixels": 4894,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-support02": {
+        "maskedPixels": 5772,
+        "outsidePixels": 15892,
+        "changedTextPixels": 5748,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-support04": {
+        "maskedPixels": 5122,
+        "outsidePixels": 16542,
+        "changedTextPixels": 5096,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-ranking": {
+        "maskedPixels": 3224,
+        "outsidePixels": 18440,
+        "changedTextPixels": 3213,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-diary": {
+        "maskedPixels": 6188,
+        "outsidePixels": 15476,
+        "changedTextPixels": 6162,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-gamedata04": {
+        "maskedPixels": 3120,
+        "outsidePixels": 18544,
+        "changedTextPixels": 3108,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-gamedata05": {
+        "maskedPixels": 2080,
+        "outsidePixels": 19584,
+        "changedTextPixels": 2069,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-guide04": {
+        "maskedPixels": 7982,
+        "outsidePixels": 13682,
+        "changedTextPixels": 7945,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-mypage01": {
+        "maskedPixels": 10218,
+        "outsidePixels": 11446,
+        "changedTextPixels": 10188,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-out01": {
+        "maskedPixels": 7176,
+        "outsidePixels": 14488,
+        "changedTextPixels": 7144,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-out07": {
+        "maskedPixels": 4966,
+        "outsidePixels": 16698,
+        "changedTextPixels": 4944,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-shop03": {
+        "maskedPixels": 3588,
+        "outsidePixels": 18076,
+        "changedTextPixels": 3570,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-shop04": {
+        "maskedPixels": 5642,
+        "outsidePixels": 16022,
+        "changedTextPixels": 5621,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-shop05": {
+        "maskedPixels": 10296,
+        "outsidePixels": 11368,
+        "changedTextPixels": 10254,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-shop06": {
+        "maskedPixels": 6578,
+        "outsidePixels": 15086,
+        "changedTextPixels": 6550,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-support05": {
+        "maskedPixels": 6162,
+        "outsidePixels": 15502,
+        "changedTextPixels": 6146,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-support07": {
+        "maskedPixels": 6162,
+        "outsidePixels": 15502,
+        "changedTextPixels": 6144,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-support08": {
+        "maskedPixels": 5304,
+        "outsidePixels": 16360,
+        "changedTextPixels": 5276,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "section-support09": {
+        "maskedPixels": 9776,
+        "outsidePixels": 11888,
+        "changedTextPixels": 9732,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "astia-create-room": {
+        "maskedPixels": 5238,
+        "outsidePixels": 2352,
+        "changedTextPixels": 4993,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "common-official-home": {
+        "maskedPixels": 5040,
+        "outsidePixels": 2640,
+        "changedTextPixels": 4863,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "common-back-top": {
+        "maskedPixels": 4464,
+        "outsidePixels": 576,
+        "changedTextPixels": 4464,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0,
+        "insideAlphaChangedPixels": 2159
+      },
+      "effect-butterfly-title": {
+        "maskedPixels": 5838,
+        "outsidePixels": 7035,
+        "changedTextPixels": 4555,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-dark-title": {
+        "maskedPixels": 5838,
+        "outsidePixels": 7035,
+        "changedTextPixels": 4315,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-fire-title": {
+        "maskedPixels": 5838,
+        "outsidePixels": 7035,
+        "changedTextPixels": 4333,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-horn-title": {
+        "maskedPixels": 5838,
+        "outsidePixels": 7035,
+        "changedTextPixels": 4280,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-ice-title": {
+        "maskedPixels": 5838,
+        "outsidePixels": 7035,
+        "changedTextPixels": 4381,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-light-title": {
+        "maskedPixels": 5838,
+        "outsidePixels": 7035,
+        "changedTextPixels": 4582,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-poison-title": {
+        "maskedPixels": 5838,
+        "outsidePixels": 7035,
+        "changedTextPixels": 4336,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-rainbow-title": {
+        "maskedPixels": 5838,
+        "outsidePixels": 7035,
+        "changedTextPixels": 4280,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-thunder-title": {
+        "maskedPixels": 5838,
+        "outsidePixels": 7035,
+        "changedTextPixels": 4604,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-butterfly-details": {
+        "maskedPixels": 7182,
+        "outsidePixels": 12722,
+        "changedTextPixels": 7134,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-dark-details": {
+        "maskedPixels": 7182,
+        "outsidePixels": 12722,
+        "changedTextPixels": 7120,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-fire-details": {
+        "maskedPixels": 7182,
+        "outsidePixels": 12722,
+        "changedTextPixels": 6852,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-horn-details": {
+        "maskedPixels": 7182,
+        "outsidePixels": 12722,
+        "changedTextPixels": 7176,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-ice-details": {
+        "maskedPixels": 7182,
+        "outsidePixels": 12722,
+        "changedTextPixels": 7155,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-light-details": {
+        "maskedPixels": 7182,
+        "outsidePixels": 12722,
+        "changedTextPixels": 7150,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-poison-details": {
+        "maskedPixels": 7182,
+        "outsidePixels": 12722,
+        "changedTextPixels": 7017,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-rainbow-details": {
+        "maskedPixels": 7182,
+        "outsidePixels": 12722,
+        "changedTextPixels": 7168,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      },
+      "effect-thunder-details": {
+        "maskedPixels": 7182,
+        "outsidePixels": 12722,
+        "changedTextPixels": 7165,
+        "outsideChangedPixels": 0,
+        "outsideAlphaChangedPixels": 0
+      }
+    },
+    "base": {
+      "kind": "localized-official-images",
+      "bundleSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6",
+      "reviewedImages": 91,
+      "pages": 285,
+      "rewrittenReferences": 2455,
+      "localizedImages": 89,
+      "derivedCss": 6,
+      "advertisingPlaceholders": 1,
+      "htmlTextChanged": false
+    },
+    "extended": {
+      "kind": "localized-official-images",
+      "bundleSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6",
+      "reviewedImages": 91,
+      "pages": 285,
+      "rewrittenReferences": 2868,
+      "localizedImages": 91,
+      "derivedCss": 6,
+      "advertisingPlaceholders": 1,
+      "htmlTextChanged": false
+    },
+    "derivedKinds": {
+      "base": {
+        "editorial-ad-placeholder": 1,
+        "localized-image": 89,
+        "localized-official-css": 6,
+        "static-rendered-frame": 2
+      },
+      "extended": {
+        "editorial-ad-placeholder": 1,
+        "localized-image": 91,
+        "localized-official-css": 6,
+        "static-rendered-frame": 2
+      }
+    },
+    "assetAuditBindings": {
+      "base": {
+        "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+        "reviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+        "officialImagesBundleSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6"
+      },
+      "extended": {
+        "assemblySha256": "7c7a4cc443d549d4b5bd375b782ed90c507f47bf22e4672f3bee80ce61cf26e4",
+        "reviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+        "officialImagesBundleSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6"
+      }
+    },
+    "htmlTextChanged": false,
+    "originalAssetsPreserved": {
+      "base": {
+        "version": 1,
+        "previousAssemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
+        "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+        "previousReviewSha256": "7775db0289947cbb9ab4da908b83b5e793b340e1cedd84aec239b1a0e2d52264",
+        "reviewSha256": "650cd0562746e71937c8269a47992159d5a4b9843c5340070505332fe7610c3d",
+        "previousRawCaptures": 625,
+        "allPriorRawCaptureBytesAndIdentitiesPreserved": true,
+        "originalImageFilesPreserved": 341,
+        "originalFontFilesPreserved": 7,
+        "originalCssFilesPreserved": 54,
+        "originalAssetPathsPreserved": 402,
+        "originalNonCssAssetBytesUnchanged": true,
+        "cssFilesWithReferenceOnlyChanges": 2,
+        "byteIdenticalAssetBytes": 11063487,
+        "note": "Каждый прежний raw capture сохранён с прежними датой, URL и SHA-256. Исходные изображения и шрифты не заменены переводными версиями; производные файлы имеют отдельные пути. Изменения очищенных CSS ограничены адресами ресурсов, исходные CSS сохранены побайтово."
+      },
+      "extended": {
+        "version": 1,
+        "previousAssemblySha256": "8c7613c72d6dadd2c8cca5cd023898934f25a471fda819368a64ab69da27f443",
+        "assemblySha256": "7c7a4cc443d549d4b5bd375b782ed90c507f47bf22e4672f3bee80ce61cf26e4",
+        "previousReviewSha256": "d8487ecfd1d668ffddbda181e34f4b5d2033282d31f1fc827ce96f8aa2210bfe",
+        "reviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+        "previousRawCaptures": 695,
+        "allPriorRawCaptureBytesAndIdentitiesPreserved": true,
+        "originalImageFilesPreserved": 405,
+        "originalFontFilesPreserved": 7,
+        "originalCssFilesPreserved": 60,
+        "originalAssetPathsPreserved": 472,
+        "originalNonCssAssetBytesUnchanged": true,
+        "cssFilesWithReferenceOnlyChanges": 2,
+        "byteIdenticalAssetBytes": 12762071,
+        "note": "Каждый прежний raw capture сохранён с прежними датой, URL и SHA-256. Исходные изображения и шрифты не заменены переводными версиями; производные файлы имеют отдельные пути. Изменения очищенных CSS ограничены адресами ресурсов, исходные CSS сохранены побайтово."
+      }
+    },
+    "controlTextPreservation": {
+      "version": 2,
+      "status": "verified-original-and-header-text-preserved",
+      "controlReviewSha256": "7e0298a169bc3a43ac3ea6247e6b67377a061593ad4dd560d6a813c9321306e0",
+      "finalReviewSha256": "ff1839f8b1ccdf47dfcba65768b17b60de073e7bb1668b974d0af51cc8df0940",
+      "officialImagesBundleSha256": "13fae824cd4445439b6930b75f0311fcbcd4486214beb58d1051ee9c3321d6a6",
+      "html": 390,
+      "originalEditorialNodes": 50760,
+      "derivedHeaderLabelsCompared": 11172,
+      "headerPagesWithExactReinsertion": 266,
+      "mediaPagesReversedWithExactReinsertion": 63,
+      "localizedImagePageRewritesReproduced": 285,
+      "allOrderedTextAndTextAttributesPreserved": true,
+      "allOtherHtmlBytesPreserved": true,
+      "scope": "all control/final HTML; exact header/media inserts reversed and regenerated; exact image/CSS URL rewrites regenerated from verified source bundle; no source text or label changes"
+    },
+    "note": "Русские надписи встроены в отдельные производные файлы по проверенным областям текста. Пиксели вне этих областей совпадают с исходниками; это проверено побайтовым сравнением декодированных изображений. Современная рекламная заглушка учтена отдельным kind. Исходные изображения сохранены. Изменения HTML и производных CSS ограничены точными ссылками на подтверждённые версии; число исходных текстовых узлов не увеличено."
   }
 }

@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "sourceRunId": "47589234455",
-  "assemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
+  "sourceRunId": "47618583976",
+  "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
   "method": "Distinct non-official HTML pages with an exact missing internal page URL in the same scope. Existing public pending/retry page targets only; rows require at least two source pages. Separate coverageRows retain at most two non-root targets per scope with one captured HTML, preferring different routes before scheme-only alternatives. Coverage reference counts remain one; no cross-account URLs, private targets or new discoveries.",
-  "nonOfficialHtmlChecked": 89,
+  "nonOfficialHtmlChecked": 90,
   "nonOfficialScopesChecked": 49,
   "rows": [
     {
@@ -320,6 +320,101 @@
       "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/games/042/G004203/index_userreview.html",
       "referenceCount": 4
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/arcv",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/c/3b2603e3d334f66af6dfadd2bfcc1f97",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/c/60459f804a3e726c2add56e8a136f5f8",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/c/78f16874d4fd8e8581c2f5349e2bb996",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/c/ccb6f3a6d9a8d6b498d34c7a803c4ff3",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/00bb3722df040ccd3bd95912271ee908",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/74a8b3e411e69732567f75dadc1f2428",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/a41700ce91a86eb39f5fe7b22ef11715",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/ab6cb403d4418b578739d7741197f198",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/b34e9067101e9b8d56cf482707871738",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/c9f60332ec835137929feae721b4bedb",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/d43057bd5ca828b51a1fb8db7551ee9c",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/ecdf2d4eddad6f30275e74738667d4d5",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/eebb65490f00c1664598b5ae350d04bb",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/f5b0dba8a76467670a1e10ebe1964283",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/fa8afba99bc9373357137500f4a4902b",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/follower",
+      "referenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/toumakdk/rss2.xml",
+      "referenceCount": 3
     },
     {
       "scope": "carori.blog66.fc2.com/",
@@ -693,102 +788,7 @@
     },
     {
       "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/arcv",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/c/3b2603e3d334f66af6dfadd2bfcc1f97",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/c/60459f804a3e726c2add56e8a136f5f8",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/c/78f16874d4fd8e8581c2f5349e2bb996",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/c/ccb6f3a6d9a8d6b498d34c7a803c4ff3",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/00bb3722df040ccd3bd95912271ee908",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/74a8b3e411e69732567f75dadc1f2428",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/a41700ce91a86eb39f5fe7b22ef11715",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/ab6cb403d4418b578739d7741197f198",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/b34e9067101e9b8d56cf482707871738",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/c9f60332ec835137929feae721b4bedb",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/d43057bd5ca828b51a1fb8db7551ee9c",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/ecdf2d4eddad6f30275e74738667d4d5",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/eebb65490f00c1664598b5ae350d04bb",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/f5b0dba8a76467670a1e10ebe1964283",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/f8011b888c32fbafb067ff2361e985ec",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/e/fa8afba99bc9373357137500f4a4902b",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/follower",
-      "referenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/toumakdk/rss2.xml",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/a66689bad5881ea6a9470c4961ee6c97",
       "referenceCount": 2
     },
     {
@@ -1020,13 +1020,13 @@
     },
     {
       "scope": "peacemaker33.blog.fc2.com/",
-      "url": "http://peacemaker33.blog.fc2.com/blog-entry-2.html",
+      "url": "http://peacemaker33.blog.fc2.com/blog-category-1.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "peacemaker33.blog.fc2.com/",
-      "url": "http://peacemaker33.blog.fc2.com/blog-category-1.html",
+      "url": "http://peacemaker33.blog.fc2.com/blog-entry-32.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
@@ -1056,13 +1056,13 @@
     },
     {
       "scope": "rainac.blog136.fc2.com/",
-      "url": "http://rainac.blog136.fc2.com/blog-date-201109.html",
+      "url": "http://rainac.blog136.fc2.com/blog-date-201111.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "rainac.blog136.fc2.com/",
-      "url": "http://rainac.blog136.fc2.com/blog-date-201111.html",
+      "url": "http://rainac.blog136.fc2.com/blog-category-1.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },

@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "sourceRunId": "47589234455",
-  "assemblySha256": "46cc455bced003b7b2651cfdc2019082c2085250f77b59e30292e780b5ae9b99",
+  "sourceRunId": "47618583976",
+  "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
   "method": "Raw distinct non-official HTML dependencies per exact scope and URL, directly or through restored local CSS; union per page, cycles visited once. Existing pending/retry queue only, minimum two pages. priorityReferenceCount preserves the raw count unless every recorded raw consumer in the scope proves an exclusively head-icon URL removed by the reader; any other use, CSS dependency or uncertainty keeps the full weight. No resource is removed from the normal queue.",
-  "nonOfficialHtmlChecked": 89,
+  "nonOfficialHtmlChecked": 90,
   "nonOfficialScopesChecked": 49,
   "rows": [
     {
@@ -648,14 +648,6 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/global_tab_pc_2.gif",
-      "referenceCount": 4,
-      "directPages": 0,
-      "cssDependentPages": 4,
-      "priorityReferenceCount": 4
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/global_tab_pc_3.gif",
       "referenceCount": 4,
       "directPages": 0,
@@ -781,6 +773,190 @@
       "directPages": 0,
       "cssDependentPages": 4,
       "priorityReferenceCount": 4
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://adcdn.goo.ne.jp/images/0common/blog_ad.min.css",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/css/user_template/onegoo.css?e8328c18f",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/css/user_template/static-v2.css?e8328c18f",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blog.goo.ne.jp/tpl_master/css/d3f38a909b9b419b014f0989606997f2.css",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blogimg.goo.ne.jp/img/static/blog/btn_rss.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blogimg.goo.ne.jp/img/static/blog/mod_global_header_goo_logo.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://blogimg.goo.ne.jp/img_emoji/m_0151.gif",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-clap.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-clap_active.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-comment.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-comment_active.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-fight.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-fight_active.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-good.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-good_active.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-more.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/gb25/img/common/btn/btn-emotion-more_active.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/img/icon/x_logo.png",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/img/icon/x_logo.png?e8328c18f",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://i.xgoo.jp/img/static/blog/sprite_userblog.png",
+      "referenceCount": 3,
+      "directPages": 0,
+      "cssDependentPages": 3,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://u.xgoo.jp/img/sns/button/facebook.png",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://u.xgoo.jp/img/sns/button/hatena.png",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
+    },
+    {
+      "scope": "blog.goo.ne.jp/toumakdk/",
+      "url": "https://u.xgoo.jp/img/sns/button/line.png",
+      "referenceCount": 3,
+      "directPages": 3,
+      "cssDependentPages": 0,
+      "priorityReferenceCount": 3
     },
     {
       "scope": "pandorasaga.blog.jp/",
@@ -1021,86 +1197,6 @@
       "directPages": 0,
       "cssDependentPages": 3,
       "priorityReferenceCount": 3
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://adcdn.goo.ne.jp/images/0common/blog_ad.min.css",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blog.goo.ne.jp/tpl_master/css/d3f38a909b9b419b014f0989606997f2.css",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blogimg.goo.ne.jp/img/static/blog/btn_rss.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blogimg.goo.ne.jp/img/static/blog/mod_global_header_goo_logo.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://blogimg.goo.ne.jp/img_emoji/m_0151.gif",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://i.xgoo.jp/img/icon/x_logo.png",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://i.xgoo.jp/img/icon/x_logo.png?e8328c18f",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://u.xgoo.jp/img/sns/button/facebook.png",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://u.xgoo.jp/img/sns/button/hatena.png",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "scope": "blog.goo.ne.jp/toumakdk/",
-      "url": "https://u.xgoo.jp/img/sns/button/line.png",
-      "referenceCount": 2,
-      "directPages": 2,
-      "cssDependentPages": 0,
-      "priorityReferenceCount": 2
     },
     {
       "scope": "carori.blog66.fc2.com/",
