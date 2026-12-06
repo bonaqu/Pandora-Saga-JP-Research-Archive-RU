@@ -19,6 +19,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from bs4 import BeautifulSoup
 from assemble_wayback import member, file_hash, MAX_RECORD
 from import_common import canonical_zip
+from official_navigation import official_address,official_scheme_counterpart,mark_navigation_fallback
 
 SCOPE = 'pandorasaga.com/'
 PREFIX = re.compile(r'raw_import/pandorasaga\.com--[0-9a-f]{8}/clean/')
@@ -101,15 +102,15 @@ HEADER_CSS = '''
 .archive-header-home{position:absolute;left:492px;top:90px;width:266px;height:165px;border:0;background:none;color:#fff4d8;text-decoration:none}
 .archive-header-home-label{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:#16342fed;border:1px solid #ab8f52;border-radius:3px;padding:4px 8px;opacity:0}
 .archive-header-home:hover>.archive-header-home-label,.archive-header-home:focus-visible>.archive-header-home-label{opacity:1}
-.archive-header-download{position:absolute;left:86px;top:183px;width:164px;height:54px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:5px;background:linear-gradient(#493322,#261a10);border:1px solid #aa8555;border-radius:4px;color:#ffe9ba!important;text-decoration:none!important;text-align:center;font:bold 17px/1.15 Arial,sans-serif;text-shadow:1px 1px #000}
-.archive-header-download:hover{background:linear-gradient(#63472e,#3b2818)}
+.archive-header-download{position:absolute;left:107px;top:174px;width:144px;height:53px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:2px 6px;transform:rotate(-2deg);background:linear-gradient(#695539,#59462e);border:0;border-radius:0;color:#e8ad89!important;text-decoration:none!important;text-align:center;text-transform:uppercase;font:bold 20px/1.02 Arial,sans-serif;letter-spacing:0;text-shadow:-1px -1px 0 #f7dfb3,1px 1px 0 #2b1d13,2px 2px 2px #24170d}
+.archive-header-download[href]:hover{filter:brightness(1.15)}
 .archive-official-header-2013>.archive-header-home{left:335px;top:0;width:400px;height:195px}
-.archive-official-header-2013>.archive-header-download{left:85px;top:243px;width:164px;height:62px}
+.archive-official-header-2013>.archive-header-download{left:83px;top:232px;width:178px;height:68px;transform:rotate(-3deg);font-size:24px}
 .archive-header-download[aria-disabled=true]{color:#c4b393!important;cursor:default}
 html[data-reader-readable] .header:has(.archive-official-header){width:auto!important;height:auto!important;max-width:100%!important}
 html[data-reader-readable] .archive-official-header{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;display:flex;flex-wrap:wrap;gap:8px}
 html[data-reader-readable] .archive-official-header>img{width:100%!important;max-width:100%!important;height:auto!important;flex:0 0 100%}
-html[data-reader-readable] .archive-official-header>.archive-header-home,html[data-reader-readable] .archive-official-header>.archive-header-download{position:static!important;display:block!important;width:auto!important;min-width:0!important;height:auto!important;max-width:100%!important;margin:0;padding:7px 10px;font:14px/1.35 Arial,sans-serif;background:#f3ead4!important;color:#145c94!important;text-shadow:none}
+html[data-reader-readable] .archive-official-header>.archive-header-home,html[data-reader-readable] .archive-official-header>.archive-header-download{position:static!important;display:block!important;width:auto!important;min-width:0!important;height:auto!important;max-width:100%!important;margin:0;padding:7px 10px;font:14px/1.35 Arial,sans-serif;background:#f3ead4!important;color:#145c94!important;text-shadow:none;transform:none!important;text-transform:none;filter:none}
 html[data-reader-readable] .archive-official-header .archive-header-home-label{position:static!important;display:inline!important;transform:none!important;opacity:1!important;white-space:normal!important;background:none!important;border:0;padding:0}
 html[data-reader-readable] .archive-official-header>.archive-header-nav{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;flex:0 0 100%}
 html[data-reader-readable] .archive-header-nav>details>.archive-header-menu{position:static!important;min-width:0!important;max-width:none!important;width:auto!important;height:auto!important;box-shadow:none;background:#f3ead4!important}
@@ -269,7 +270,7 @@ def validate_derived_asset(record, data):
         raise ValueError('Unreviewed static official header derivative')
 
 
-def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle):
+def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle, page_captures=None, page_actual_urls=None):
     """Insert the reviewed derivative after translation and original-link audit."""
     variant = header_variant(raw, record, scope)
     if not variant or bundle is None or not PAGE.fullmatch(page_path):
@@ -306,16 +307,47 @@ def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle):
     for menu in bundle['menus'][variant]:
         address = urljoin(record['actual'], menu['url'])
         destination = pages_by_url.get(address)
+        alternate = official_scheme_counterpart(address,pages_by_url)
+        binding = None
+        if alternate:
+            candidate=pages_by_url[alternate]
+            actual=official_address((page_actual_urls or {}).get(alternate))
+            expected=official_address(alternate)
+            capture=(page_captures or {}).get(alternate)
+            if (isinstance(candidate,str) and PAGE.fullmatch(candidate) and actual and
+                (actual.path,actual.query)==(expected.path,expected.query) and
+                re.fullmatch(r'\d{14}',capture or '')):
+                destination=candidate
+                binding={'kind':'official-opposite-scheme-navigation','originalUrl':address,
+                         'destinationUrl':alternate,'destinationActualUrl':actual.geturl(),
+                         'path':destination,'capture':capture}
         valid = isinstance(destination, str) and PAGE.fullmatch(destination)
+        # An exact retained request can contain the historical access-denied
+        # document. Keep it reviewable, but do not count it as restored section
+        # content or use it for an opposite-scheme navigation substitution.
+        redirect = None
+        exact_actual=official_address((page_actual_urls or {}).get(address))
+        expected=official_address(address)
+        if valid and not binding and exact_actual and expected and (exact_actual.path,exact_actual.query)!=(expected.path,expected.query):
+            redirect={'kind':'recorded-archive-redirect','originalUrl':address,
+                      'destinationActualUrl':exact_actual.geturl(),
+                      'capture':(page_captures or {}).get(address),
+                      'authenticationRequired':exact_actual.path in ('/deny.action','/login.action')}
         tag = soup.new_tag('a' if valid else 'span')
         tag['id'] = 'archive-header-menu-' + menu['key']
         tag['title'] = menu['labelRussian'] if valid else menu['labelRussian'] + ' — страница не сохранена в архиве'
         if valid:
             tag['href'] = posixpath.relpath(destination, posixpath.dirname(page_path))
+            if binding:mark_navigation_fallback(tag,binding)
+            if redirect and redirect['authenticationRequired']:
+                tag['data-archive-service-required']='authentication'
+                tag['title']=menu['labelRussian']+' — сохранена страница отказа в доступе; раздел требовал авторизации'
         else:
             tag['aria-disabled'] = 'true'
         tag.string = menu['labelRussian']
-        links.append({'key': menu['key'], 'originalUrl': address, 'path': destination if valid else None})
+        links.append({'key': menu['key'], 'originalUrl': address, 'path': destination if valid else None,
+                      **({'navigationFallback':binding} if binding and valid else {}),
+                      **({'recordedRedirect':redirect} if redirect else {})})
         entries[menu['key']] = tag
     home = entries['00_01']
     home['class'] = ['archive-header-home']
@@ -351,6 +383,9 @@ def insert_header(data, raw, record, scope, page_path, pages_by_url, bundle):
                 'sourceCapture': record['timestamp'], 'bundleSha256': bundle['sha256'],
                 'assetPath': asset['path'], 'menuEntries': len(links), 'addedRussianLabels': len(links) + len(GROUP_LABELS),
                 'localLinks': sum(link['path'] is not None for link in links),
+                'localSectionLinks':sum(link['path'] is not None and not link.get('recordedRedirect') for link in links),
+                'authenticationRequiredLinks':sum(bool(link.get('recordedRedirect',{}).get('authenticationRequired')) for link in links),
+                'navigationFallbackLinks':sum('navigationFallback' in link for link in links),
                 'unavailableLinks': sum(link['path'] is None for link in links), 'links': links}
     return updated.encode('utf-8'), metadata, asset
 

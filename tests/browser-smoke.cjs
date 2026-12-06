@@ -449,8 +449,13 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await require('./reader-pagination.cjs')(browser,base);
  await require('./reader-origin-address.cjs')(browser,base);
  await require('./reader-official-tab-fit.cjs')(browser,base);
+ await require('./reader-official-typography.cjs')(browser,base);
  await require('./reader-official-widget.cjs')(browser,base);
+ await require('./reader-official-body-typo.cjs')(browser,base);
+ await require('./reader-official-front-typo.cjs')(browser,base);
+ await require('./reader-official-wide-table.cjs')(browser,base);
  await require('./reader-image-input.cjs')(browser,base);
+ await require('./reader-linked-preview.cjs')(browser,base);
  assert.deepEqual(errors,[]);console.log('Browser smoke: filters, compact navigation, historical layout controls, opt-in media, mobile layout and major routes passed');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});

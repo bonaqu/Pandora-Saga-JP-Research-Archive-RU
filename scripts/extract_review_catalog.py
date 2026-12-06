@@ -3,6 +3,7 @@ import argparse,hashlib,json,re,zipfile
 from pathlib import Path
 from bs4 import BeautifulSoup
 from archive_catalog import validate_catalog,official_route
+from publish_reader_release import LIMIT,UNCOMPRESSED_LIMIT
 
 PAGE=re.compile(r'raw_import/[A-Za-z0-9._-]+/clean/pages/[a-f0-9]{24}\.html')
 def digest(data):
@@ -10,7 +11,7 @@ def digest(data):
 
 def extract(review_path,assembly):
     p=Path(review_path)
-    if p.stat().st_size>64*1024*1024:
+    if p.stat().st_size>LIMIT:
         raise ValueError('Review ZIP too large')
     raw=p.read_bytes()
     sha=digest(raw)
@@ -24,7 +25,7 @@ def extract(review_path,assembly):
     with zipfile.ZipFile(p) as z:
         infos=z.infolist()
         names=[i.filename for i in infos]
-        if len(set(names))!=len(names) or len(names)>10000 or sum(i.file_size for i in infos)>128*1024*1024 or any(i.file_size>16*1024*1024 for i in infos):
+        if len(set(names))!=len(names) or len(names)>10000 or sum(i.file_size for i in infos)>UNCOMPRESSED_LIMIT or any(i.file_size>16*1024*1024 for i in infos):
             raise ValueError('Invalid review inventory')
         m=json.loads(z.read('review-manifest.json'))
         if m['version']!=1 or m['status']!='private-review-only':

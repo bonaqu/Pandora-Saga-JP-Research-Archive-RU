@@ -4,6 +4,9 @@ import argparse, json, os, shutil, tempfile, time
 from pathlib import Path
 from bs4 import Comment
 from import_common import *
+from official_navigation import retained_scheme_navigation,mark_navigation_fallback
+from official_gallery import retained_gallery_link,mark_gallery_link
+from official_popup import retained_popup_link,mark_popup_link
 
 CSP="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; frame-src 'none'"
 PLACEHOLDER='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><rect width="320" height="180" fill="#29251f"/><rect x="5" y="5" width="310" height="170" fill="none" stroke="#a78b57"/><path d="M142 67l18-14 18 14v25l-18 17-18-17z" fill="#806b47" stroke="#d4ba7d"/><text x="160" y="137" text-anchor="middle" fill="#e2c491" font-family="sans-serif" font-size="12">Изображение не сохранено</text></svg>'
@@ -12,6 +15,75 @@ PLACEHOLDER='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" vi
 # different top/sub captures. Bind only these exact old templates to the
 # already retained 2010 chain. This is not a general HTTP/HTTPS fallback.
 OFFICIAL_2010_HTML = {
+    # Twelve exact early news captures from the final frozen r48 public pass.
+    '7cacf0ab2ed456e047aed0df5ffaba1f3352fbd63261184d8f494c7ad2a85cc2':'20101127114100',
+    'cf845899d9b2397e6434910a105c65ac648f2312d22c1780c37196dae5ee0c7e':'20101127111438',
+    '512e1c662b59c040f8e230284e9440fa02cedf7cdf6b51eb42c3af9e4a36fcbc':'20101127130259',
+    '96059859c08048db45454979b2d2a7e5d64f6f6f7ce2d6ae13103709a995811a':'20101127101847',
+    '533eb0a74cf3611ec57c596bd9f9c29d81f625c923c535289ecf6ae51ee532da':'20101127105946',
+    '9806d9d1579f08c773c59686c690124c464aad0915daf080bad9534bbd4cea9e':'20101127095817',
+    'ced97162c7572910c8f7490f4046375dc0c768464222f6026146c3e111e30e60':'20101127103302',
+    '292383c04f7900b6fb28320def18e78f6a9e4a434628e69508c28c5a7e778fd5':'20101127120906',
+    '9b1587736b4aa3c0f4783768073ccc30243fb52891bc60a84194dc4518a87b59':'20101127113954',
+    '55ab97470bf857e63c8ba61bd0ddb92b2831be1d9cfcf0420bfa532da09b8458':'20101127113914',
+    '9170dd53a2e4b78f90d0077fe103e8958d17326cf45ef914498da18a787bcca5':'20101127113938',
+    '6919229d07165b98d1bd75ab381c0a5251af2a2137c6ad0b54ec2514583fa4ac':'20101127114115',
+    # Exact early product/catalog templates in r48 public batches 02 and 03.
+    '18a6cdd4b0cfe24f7e5f049d9a417b5b27161bd118b2c2b27ce94b806a4e63eb':'20110602160553',
+    '14cf38472dfd6384911eed322684ef674ee84862db8408c976f6333275b2f194':'20110602161029',
+    'dbf9399f0473f5b68a26570715143725c7281553d28675548ed62d12b91ada04':'20110602173828',
+    '051cd1ba6151c1dbab9a96fa3fb02d1eecefb5b04373a2a5e7fb336d485520e9':'20110602160657',
+    'cd5bb0fabd393905354172a56d097204f69acd4eb04da745cfb235bd61f1021d':'20110602160631',
+    'c9452b8e2331674fe9cd2b16954ad8e3ddfce7643fb5b4495e51ae0e4d37dd14':'20110602160626',
+    '2c71f51c3319c37fdba70e60e338a3dcb1391f748604caf56017731e8834f9ee':'20110602160621',
+    'f1134b751a1241a8889e2cc92b0b67760d040159f9fdf453d3449a84604af391':'20110602160617',
+    '08e18709b20d5c253f9a95e8b27d1f9b90f7f156bb222e8462d9e06f10a65add':'20110602160612',
+    '30e53640be05dba73eb6df58335c2353656b0a3e798f2ea3cde9cfaa9bde213c':'20110602180746',
+    'c8d8e6018c3f8b1ca03957095c043a1a66b71b452f2bd22407e8a519bc397aaf':'20110602180734',
+    '2731bb80f503c32171d58a60d9d0fdd327b4474fec241da4140f9d0006178b55':'20110602160524',
+    '3dde78d8883f0a46961a577182022a486fd20cf8a71bd603b943c0b5066c9165':'20110602160519',
+    '3b9c147f3b88298cc4b6c25a647d7f97253fccdd780ca8c4ad8825fff1542735':'20110602160459',
+    '17b5a5f0dd9d579c0f7d3ce90d6995049105b4b83d597e0b636f13b32ac29fb2':'20101127192614',
+    '7bb002378b9f125681ba034e0d415de978ed17de92d529b3f8860328ae3a3a23':'20110602160528',
+    '88f045d51d3b506c6f255a0a9371e0db6dbd6e024bd6c107ed8c6e263e3ab3bf':'20110602160559',
+    '4e264543f8a8faa026029d7b10ef2f883dcaf40f1d61ab25272935f401b9c661':'20110602160812',
+    '5b5a39f8e9c7bd109e897bbd0ae7ddb1d6483d35c01c3bab7571a7fbfeec575b':'20110602160822',
+    '37f30734509350c24877de89c9ade8b17d39d295e61c1871e4b48e0f0408fbe9':'20110602160826',
+    '160b97a9890b4d39f6be8d184fc005257786d2fd4e4fe75bb154980f815f35cb':'20110602160831',
+    'c3194bbbc15f07d422b0c7009191516c9b88b38c7beaa7e9e4c3fb484fd48b68':'20110602160836',
+    '12ee435a966cea33b3a4445c7197f15cbcbef5117a5db0b8c582f5fbda0505c1':'20110602160743',
+    'e86d15ea809b7b6cc14573fe795f08277e3f9173057a4f0cb3379154573281a4':'20110602160732',
+    '6d3e0fe8cdbdf2d63b0dadeb1364c7f6f2be760f0ccd4fc41ed696b44e790b95':'20110602180752',
+    # Nine exact early product-card templates recovered in r48 public batch 01.
+    'a13f4bc52db26d7370c2cf55392a5cdab4e4d1a0c86c1043fc29f308bc1d656d':'20110602160848',
+    '916d1a35bf03902363c956916abae92e2ad8f78171748c3ee60c0b86b629a9ee':'20110602160843',
+    '3461576ac9c77ddd415dabf0f0636b5d1011fcbc75a28e9cd6ddad9347d60c56':'20110602160854',
+    '2a29913cfcab4277ea007e5bfadfea4c1ef71d2dc4c980d3b9fcfe7b6a25726a':'20110602160923',
+    '838a6a92862f4acb18b01703e830f32f30ee825bb455ebc4ad0b16f1573922ee':'20110602160913',
+    'e53b2af2d18565c528c80b7712c3f74f581e071afe7149b2fb509b0a25726d68':'20110602160903',
+    'f31c38b50d681d91bde6095e3299723442c2469cbb1e22ebcadd77573cc878ef':'20110602160542',
+    'a45f0c6b089291bfba2aaf790930749e1f4252063a50342e1a351f4a82fa2e88':'20110602160713',
+    '6c2dd10882c40daa8a6a11acbe6538a27f7cc6cbb60771b30084fd326a366ea6':'20110602161033',
+    # Exact early templates in the second, reviewed r48 deep-section batch.
+    '0b13f812f07e5188f1facb689158fb909419d23029bec3d0bb288ba5ae74e044':'20110602163125',
+    'f0d3cd1c244a09ffadbea0ab6ce1a201e8bf3f9d72de8a8769e0203790afd5b5':'20110602163836',
+    '3ec94d34852965585e5c5181e4b0962b928ffffe1fc0db16ac0a80cd9e2e51f5':'20101128042836',
+    '02fa57767c8658dafb07cdc516479110db98d5abafc2b19e4a87d7be3d543531':'20101127211343',
+    '9d0682dcbb09e318cc346852d8419ec06beea4035994abb96605287de8c88849':'20101127102131',
+    # Additional retained early templates recovered with the r48 navigation batch.
+    '8fa3e02ced0fba7c5db3b1e91d5c82ddea4a859408306833c88554b616fc2fe3':'20101127175718',
+    '94a25bac6e9d3f8ea55a094d84ad21e7b2af067d96aa2e3a0baa463eb2781fe4':'20101127155852',
+    '6de28e2ff4e599944a32b863efe2a219c3bd930994daf40a48eb75cf7ec00fdf':'20101127094620',
+    '88a944f508ef4d19d6fabfd5f8739d670ff95f2291faaf05c914ffe6cf3b0f6e':'20101127121253',
+    '6430f8c4520a36e5ae4dd60a5a6aca22b42ed5e8aae884128dd76fdf6090bee4':'20101127170408',
+    'a3ee3c0644b8b7d16a499309ade0754c998b40e8772998abce89139b0e11ff92':'20101127192042',
+    'ea1a7b11718ea5602922c1420bde827688e64aa591c92011520aa6c094a03a9d':'20101127173929',
+    'd48fbefb960befdaa09c4c9dfb987fb1d5c3e56c2ded72bc0c5d4b371b748d97':'20101127155321',
+    'fed980c8e3341ab2e88d2296b0df13962d566aa8c2161b7751b367f3aa70afa0':'20110602163204',
+    'f244c7b7c57511cf173326e01bf4da6fe2a3d6e612cf6f7d0cbf94b0c9ee6722':'20101128040859',
+    '3bdb477f873cdbedf7eae6843eebc8e04baa61ba2c8a31c0beed82ff74380a33':'20101127175532',
+    '137f27b09ec933fb0cd09d7985c49ac91d976962c09afcd7bcd6d6ac68733c00':'20101128043415',
+    '5a625ead4389d6f331d1b57bffb5cf2da62386b66801f580ca7c6bf3a4b78035':'20101128042458',
     '03475e8de1dc9354117ccc9ac880b87f8cfb04298cdf38029c6aef254d53ba97':'20110602160724',
     '04d25b3819c30290e68e865def42558b60267bd0d6264a11c81bb96da693a91b':'20101128042929',
     '0d4e1692f66576d39df826d711eec48f4686328ac8b6b566d9a88797b4a90c0e':'20101127204847',
@@ -101,7 +173,7 @@ def relative(src,dest):
     # Anchor both virtual ZIP paths, independent of the process working directory.
     root='/archive/scope/clean/'
     return posixpath.relpath(root+dest,root+posixpath.dirname(src))
-def rewriter(records,rec,missing,shared=None,reused=None,shared_pages=None,linked_pages=None):
+def rewriter(records,rec,missing,shared=None,reused=None,shared_pages=None,linked_pages=None,navigation_bindings=None):
     aliases=dict(records)
     redirects={}
     for v in records.values():
@@ -121,6 +193,14 @@ def rewriter(records,rec,missing,shared=None,reused=None,shared_pages=None,linke
             if kind!='link' and dest['format']=='html':return None
             tail=urlsplit(value).fragment
             return relative(rec['clean'],dest['clean'])+('#'+tail if tail else '')
+        # A labelled navigation substitution, not an alias capture. Preserve
+        # exact targets and ambiguous redirects; never substitute an asset.
+        if kind=='link' and u not in aliases and u not in redirects:
+            binding=retained_scheme_navigation(u,records,rec)
+            if binding:
+                if navigation_bindings is not None:navigation_bindings.append(binding)
+                tail=urlsplit(value).fragment
+                return relative(rec['clean'],binding['path'])+('#'+tail if tail else '')
         # A link may visit an exact, uniquely selected page already present in
         # this offline assembly. Do not treat it as an asset, follow redirects,
         # or replace a record owned by the current scope.
@@ -154,9 +234,10 @@ def clean_css(text,rewrite):
     text=CSS_IMPORT.sub(lambda m:m[1]+'"'+(rewrite(m[3],'asset') or '')+'"',text)
     text=re.sub(r'@charset\s+["\'][^"\']+["\']\s*;', '',text,flags=re.I)
     return text
-def clean_html(raw,rec,records,missing,shared=None,reused=None,shared_pages=None,linked_pages=None,stylesheet_bindings=None):
+def clean_html(raw,rec,records,missing,shared=None,reused=None,shared_pages=None,linked_pages=None,stylesheet_bindings=None,navigation_bindings=None,gallery_bindings=None,popup_bindings=None):
     soup,enc=parse(raw,rec.get('charset'))
-    rewrite=rewriter(records,rec,missing,shared,reused,shared_pages,linked_pages)
+    navigation_bindings=[] if navigation_bindings is None else navigation_bindings
+    rewrite=rewriter(records,rec,missing,shared,reused,shared_pages,linked_pages,navigation_bindings)
     # BeautifulSoup's html.parser may interpret a legacy XHTML Content-Type
     # declaration as a non-void meta element. Preserve its children rather
     # than deleting the rest of the head along with the declaration.
@@ -188,6 +269,8 @@ def clean_html(raw,rec,records,missing,shared=None,reused=None,shared_pages=None
     reviewed_stylesheet=reviewed_official_stylesheet(raw,rec,records,soup)
     for t in list(soup.find_all(True)):
         if t.attrs is None or t.parent is None:continue
+        gallery=retained_gallery_link(t,raw,rec,records)
+        popup=retained_popup_link(t,raw,rec,records)
         for k in list(t.attrs):
             if k.startswith('on') or k in ('action','formaction','ping','target','srcdoc','integrity','nonce','autofocus'):del t[k]
         if t.name=='link':
@@ -197,13 +280,26 @@ def clean_html(raw,rec,records,missing,shared=None,reused=None,shared_pages=None
         for k in ('href','src','poster','background'):
             if not t.has_attr(k):continue
             kind='link' if t.name in ('a','area') and k=='href' else 'asset'
-            if (reviewed_stylesheet and t.name=='link' and k=='href' and
+            previous_bindings=len(navigation_bindings)
+            if gallery and k=='href':
+                dest=relative(rec['clean'],gallery['path'])
+                mark_gallery_link(t,gallery)
+                if gallery_bindings is not None:gallery_bindings.append(gallery)
+            elif popup and k=='href':
+                dest=relative(rec['clean'],popup['path'])
+                mark_popup_link(t,popup)
+                if popup_bindings is not None:popup_bindings.append(popup)
+                if popup.get('navigationFallback'):navigation_bindings.append(popup['navigationFallback'])
+            elif (reviewed_stylesheet and t.name=='link' and k=='href' and
                 'stylesheet' in t.get('rel',[]) and
                 original(t[k],rec['actual'])==reviewed_stylesheet['originalUrl']):
                 dest=relative(rec['clean'],reviewed_stylesheet['path'])
                 if stylesheet_bindings is not None:stylesheet_bindings.append(dict(reviewed_stylesheet))
             else:dest=rewrite(t[k],kind)
-            if dest:t[k]=dest
+            if dest:
+                t[k]=dest
+                if kind=='link' and len(navigation_bindings)>previous_bindings:
+                    mark_navigation_fallback(t,navigation_bindings[-1])
             elif t.name=='img' and k=='src':t[k]=relative(rec['clean'],'assets/missing.svg');t['data-archive-missing']='true'
             else:del t[k]
         # Old pages usually use src; retain only locally resolved srcset candidates.
@@ -247,14 +343,17 @@ def clean_site(folder,shared=None,shared_pages=None):
         if rec.get('status')!='downloaded' or not rec.get('clean') or rec.get('parseError'):continue
         raw=safe_file(folder,rec['raw']).read_bytes()
         if digest(raw)!=rec['sha256']:raise ValueError('raw hash mismatch: '+url)
-        dest=safe_file(tmp,rec['clean']);dest.parent.mkdir(parents=True,exist_ok=True);missing=set();reused=set();linked_pages=set();stylesheet_bindings=[]
+        dest=safe_file(tmp,rec['clean']);dest.parent.mkdir(parents=True,exist_ok=True);missing=set();reused=set();linked_pages=set();stylesheet_bindings=[];navigation_bindings=[];gallery_bindings=[];popup_bindings=[]
         if rec['format']=='html':
-            text,enc=clean_html(raw,rec,records,missing,shared,reused,shared_pages,linked_pages,stylesheet_bindings);dest.write_text(text,encoding='utf-8')
+            text,enc=clean_html(raw,rec,records,missing,shared,reused,shared_pages,linked_pages,stylesheet_bindings,navigation_bindings,gallery_bindings,popup_bindings);dest.write_text(text,encoding='utf-8')
         elif rec['format']=='css':
             text,enc=decode(raw,rec.get('charset'));dest.write_text(clean_css(text,rewriter(records,rec,missing,shared,reused)),encoding='utf-8')
         else:dest.write_bytes(raw)
         results.append({'url':url,'path':rec['clean'],'sha256':digest(dest.read_bytes()),'unresolvedLinks':sorted(missing),'sharedStaticLinks':sorted(reused),'sharedPageLinks':sorted(linked_pages)})
         if stylesheet_bindings:results[-1]['reviewedStylesheetBindings']=stylesheet_bindings
+        if navigation_bindings:results[-1]['navigationFallbacks']=navigation_bindings
+        if gallery_bindings:results[-1]['staticGalleryLinks']=gallery_bindings
+        if popup_bindings:results[-1]['staticPopupLinks']=popup_bindings
     (tmp/'clean-manifest.json').write_text(json.dumps({'version':1,'status':'cleaned-not-translated','files':results},ensure_ascii=False,indent=2),encoding='utf-8')
     # Keep translation packets independent of directory swaps. If an old
     # clean directory is locked, use the completed staging directory directly.

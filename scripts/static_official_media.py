@@ -55,6 +55,7 @@ MEDIA_CSS = '''
 .header:has(.archive-official-background-note){position:relative;overflow:visible}
 .archive-official-background-note{position:absolute;top:318px;right:104px;z-index:25;max-width:660px;padding:2px 6px;border-radius:2px;background:#1a302fe8;color:#f8eaca;font:10px/1.3 Arial,sans-serif;white-space:nowrap}
 .archive-official-carousel-missing{width:495px;box-sizing:border-box;margin:0 0 5px;padding:5px 8px;border:1px dotted #8f7a4b;background:#f2e6c6;color:#4b402a;font:11px/1.35 Arial,sans-serif}
+.archive-official-carousel-placeholder{display:block;width:495px;height:190px;max-width:100%;margin:0;border:0}
 html[data-reader-readable] .archive-official-background-note{position:static!important;display:block!important;max-width:100%!important;margin:5px 0;padding:3px 6px;white-space:normal!important;font:12px/1.4 Arial,sans-serif!important}
 html[data-reader-readable] .archive-official-carousel-missing{width:100%!important;font:13px/1.45 Arial,sans-serif!important}
 '''.strip()
@@ -155,7 +156,7 @@ def carousel_source(raw_soup, record, page_path):
             ('/banner/banner.swf', '495', '190', 'banner_info=http://pandorasaga.com/banner_pattern/gr_front.xml&datetime_url=https://blog.druaga-mmo.com/watch.cgi'))
 
 
-def insert_media(data, raw, record, scope, page_path, pages_by_url, assets_by_url, bundle):
+def insert_media(data, raw, record, scope, page_path, pages_by_url, assets_by_url, bundle, advertising=None):
     if not bundle or not PAGE.fullmatch(page_path) or header_variant(raw, record, scope) != '2013':
         return data, None
     text = data.decode('utf-8')
@@ -198,13 +199,29 @@ def insert_media(data, raw, record, scope, page_path, pages_by_url, assets_by_ur
         notice = soup.new_tag('p', attrs={'class': 'archive-official-carousel-missing'})
         notice.string = CAPTION
         notice['title'] = 'В сохранённом XML перечислено 11 баннеров; их изображения недоступны. Пустая рамка и элементы управления из SWF не заменяют утраченную графику.'
+        replacement = str(notice)
+        placeholder_asset = None
+        if advertising and not any(entry['image'] in assets_by_url for entry in bundle['entries']):
+            if (advertising.get('kind') != 'editorial-ad-placeholder' or
+                (advertising.get('width'), advertising.get('height')) != (495, 190) or
+                not re.fullmatch(r'raw_import/pandorasaga\.com--[0-9a-f]{8}/clean/assets/[0-9a-f]{24}\.png', advertising.get('path', ''))):
+                raise ValueError('Unverified advertising placeholder descriptor')
+            image = soup.new_tag('img', attrs={'class': 'archive-official-carousel-placeholder',
+                'src': posixpath.relpath(advertising['path'], posixpath.dirname(page_path)),
+                'width': '495', 'height': '190',
+                'alt': 'Здесь была реклама. Мимик съел бюджет. Архивная заглушка.',
+                'title': 'Современная шуточная заглушка для утраченного рекламного блока; оригинальные баннеры не заменены.'})
+            replacement = str(image) + replacement
+            placeholder_asset = dict(advertising)
         offset = text.index(parent_text) + parent_text.index(placeholder_text)
-        text = text[:offset] + str(notice) + text[offset + len(placeholder_text):]
+        text = text[:offset] + replacement + text[offset + len(placeholder_text):]
         metadata['carousel'] = {'kind': 'unavailable-archived-carousel', 'xmlSource': source_metadata('xml'), 'flashSource': source_metadata('swf'),
                                 'caption': str(notice.string), 'scheduleSimulated': False,
                                 'listedEntries': len(bundle['entries']), 'retainedArtwork': 0,
                                 'localLinks': 0, 'omittedOriginalLinks': len(bundle['entries']),
                                 'fragments': {'links': 0, 'targets': 0, 'missing': 0}}
+        if placeholder_asset:
+            metadata['carousel'].update(placeholderArtwork=placeholder_asset, placeholderImages=1)
         if MEDIA_CSS not in css:
             css.append(MEDIA_CSS)
     if not css:

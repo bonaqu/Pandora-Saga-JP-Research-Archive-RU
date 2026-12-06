@@ -266,10 +266,19 @@ def assemble(inputs, output):
         report['sharedStaticReferences']=[]
         report['sharedPageReferences']=[]
         report['reviewedStylesheetBindings']=[]
+        report['navigationFallbackReferences']=[]
+        report['staticGalleryReferences']=[]
+        report['staticPopupReferences']=[]
         with ZipFile(archive) as z:
             for scope,(folder,records) in groups.items():
                 manifest = json.loads(member(z,'raw_import/'+folder.name+'/clean/clean-manifest.json',MAX_RECORD))
                 for row in manifest['files']:
+                    for binding in row.get('staticGalleryLinks',[]):
+                        report['staticGalleryReferences'].append({'scope':scope,'referencedBy':row['url'],**binding})
+                    for binding in row.get('staticPopupLinks',[]):
+                        report['staticPopupReferences'].append({'scope':scope,'referencedBy':row['url'],**binding})
+                    for binding in row.get('navigationFallbacks',[]):
+                        report['navigationFallbackReferences'].append({'scope':scope,'referencedBy':row['url'],**binding})
                     for binding in row.get('reviewedStylesheetBindings',[]):
                         report['reviewedStylesheetBindings'].append({'scope':scope,'referencedBy':row['url'],**binding})
                     for url in row.get('sharedStaticLinks',[]):

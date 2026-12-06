@@ -1,7 +1,8 @@
 """Verify encrypted reader assets before copying only ciphertext into Pages."""
 import base64,hashlib,io,json,re,shutil,zipfile
 from pathlib import Path
-LIMIT=64*1024*1024
+LIMIT=192*1024*1024
+UNCOMPRESSED_LIMIT=256*1024*1024
 def digest(b):return hashlib.sha256(b).hexdigest()
 def valid_sha(v):return isinstance(v,str) and re.fullmatch(r'[0-9a-f]{64}',v)
 def validate_release(folder):
@@ -36,7 +37,7 @@ def review_zip_metadata(raw):
     if not 22<=len(raw)<=LIMIT:raise ValueError('ZIP size limit')
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         members=z.infolist()
-        if not 1<=len(members)<=10000 or sum(i.file_size for i in members)>128*1024*1024:
+        if not 1<=len(members)<=10000 or sum(i.file_size for i in members)>UNCOMPRESSED_LIMIT:
             raise ValueError('ZIP inventory limit')
         names=set();htmls=set()
         for i in members:

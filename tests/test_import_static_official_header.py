@@ -80,16 +80,25 @@ class StaticOfficialHeaderTests(unittest.TestCase):
         raw = source_document();clean = clean_document(raw)
         bundle = {'sha256': 'c' * 64, 'menus': {'2010': header.parse_menu(menu_fixture())}}
         index = {'https://pandorasaga.com/fixture-00_01.html': DESTINATION,
-                 # Opposite scheme alone is deliberately not a replacement.
+                 # An opposite scheme may be an explicit navigation fallback;
+                 # it is never counted as a newly recovered source capture.
                  'http://pandorasaga.com/fixture-01_01.html': DESTINATION}
-        output, metadata, asset = header.insert_header(clean, raw, record(raw), header.SCOPE, PAGE, index, bundle)
+        captures={'http://pandorasaga.com/fixture-01_01.html':'20101128012255'}
+        actuals={'http://pandorasaga.com/fixture-01_01.html':'http://pandorasaga.com/fixture-01_01.html'}
+        output, metadata, asset = header.insert_header(clean, raw, record(raw), header.SCOPE, PAGE, index, bundle,captures,actuals)
         soup = BeautifulSoup(output, 'html.parser');original = BeautifulSoup(clean, 'html.parser')
-        self.assertEqual(metadata['localLinks'], 1)
-        self.assertEqual(metadata['unavailableLinks'], 35)
+        self.assertEqual(metadata['localLinks'], 2)
+        self.assertEqual(metadata['unavailableLinks'], 34)
+        self.assertEqual(metadata['navigationFallbackLinks'],1)
         self.assertEqual(metadata['addedRussianLabels'], 42)
         self.assertEqual(len(soup.select('.archive-header-nav > details > summary')), 6)
         self.assertEqual(soup.select_one('#archive-header-menu-00_01')['href'], 'b' * 24 + '.html')
-        unavailable = soup.select_one('#archive-header-menu-01_01')
+        fallback=soup.select_one('#archive-header-menu-01_01')
+        self.assertEqual(fallback.name,'a');self.assertEqual(fallback['href'],'b'*24+'.html')
+        self.assertEqual(fallback['data-archive-navigation-requested'],'https://pandorasaga.com/fixture-01_01.html')
+        self.assertEqual(fallback['data-archive-navigation-destination'],'http://pandorasaga.com/fixture-01_01.html')
+        self.assertEqual(fallback['data-archive-navigation-capture'],'20101128012255')
+        unavailable = soup.select_one('#archive-header-menu-01_02')
         self.assertEqual(unavailable.name, 'span');self.assertNotIn('href', unavailable.attrs)
         self.assertEqual(unavailable['aria-disabled'], 'true')
         self.assertFalse(soup.select('object,embed,script,form'))
@@ -102,6 +111,33 @@ class StaticOfficialHeaderTests(unittest.TestCase):
         self.assertEqual(unchanged, (output, None, None))
         changed = clean.replace(b'[', b'[Changed ', 1)
         self.assertEqual(header.insert_header(changed, raw, record(raw), header.SCOPE, PAGE, index, bundle), (changed, None, None))
+
+    def test_scheme_fallback_rejects_denied_changed_and_unknown_actual_routes(self):
+        raw=source_document();clean=clean_document(raw)
+        bundle={'sha256':'c'*64,'menus':{'2010':header.parse_menu(menu_fixture())}}
+        alternate='http://pandorasaga.com/fixture-01_01.html'
+        for actual in ('https://pandorasaga.com/deny.action','http://pandorasaga.com/fixture-01_01.html?id=other',
+                       'https://other.invalid/fixture-01_01.html',None):
+            output,meta,_=header.insert_header(clean,raw,record(raw),header.SCOPE,PAGE,{alternate:DESTINATION},bundle,
+                                              {alternate:'20101127182201'},{alternate:actual})
+            link=BeautifulSoup(output,'html.parser').select_one('#archive-header-menu-01_01')
+            self.assertEqual(link.name,'span');self.assertNotIn('href',link.attrs)
+            self.assertEqual(meta['navigationFallbackLinks'],0)
+            self.assertEqual(meta['localSectionLinks'],0)
+
+    def test_exact_access_denied_document_remains_reviewable_but_is_not_section_content(self):
+        raw=source_document();clean=clean_document(raw)
+        bundle={'sha256':'c'*64,'menus':{'2010':header.parse_menu(menu_fixture())}}
+        exact='https://pandorasaga.com/fixture-01_01.html'
+        output,meta,_=header.insert_header(clean,raw,record(raw),header.SCOPE,PAGE,{exact:DESTINATION},bundle,
+                                          {exact:'20101127182201'},{exact:'https://pandorasaga.com/deny.action'})
+        link=BeautifulSoup(output,'html.parser').select_one('#archive-header-menu-01_01')
+        self.assertEqual(link.name,'a');self.assertEqual(link['data-archive-service-required'],'authentication')
+        self.assertIn('отказа в доступе',link['title'])
+        self.assertEqual((meta['localLinks'],meta['localSectionLinks'],meta['authenticationRequiredLinks']),(1,0,1))
+        entry=next(r for r in meta['links'] if r['key']=='01_01')
+        self.assertEqual(entry['recordedRedirect']['destinationActualUrl'],'https://pandorasaga.com/deny.action')
+        self.assertNotIn('navigationFallback',entry)
 
     def fixture_bundle(self, directory):
         pins = copy.deepcopy(header.HEADERS);files = {}

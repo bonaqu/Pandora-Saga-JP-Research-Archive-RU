@@ -112,6 +112,21 @@ if(require.main===module || process.env.NODE_TEST_CONTEXT){
  });
 }
 
+test('expanded reader accepts a bounded large manifest and still rejects oversized payloads',()=>{
+ const cloud=require('../site/reader-cloud.js'),limit=192*1024*1024;
+ const manifest=(bytes,chunk=512*1024)=>{
+  const parts=[];for(let left=bytes+16;left>0;){const size=Math.min(left,chunk);parts.push({file:'part-'+String(parts.length).padStart(3,'0')+'.bin',bytes:size,sha256:'a'.repeat(64)});left-=size;}
+  return {version:1,algorithm:'RSA-OAEP-3072-SHA256+A256GCM',zipSha256:'b'.repeat(64),zipBytes:bytes,ciphertextSha256:'c'.repeat(64),ciphertextBytes:bytes+16,
+   wrappedKey:Buffer.alloc(384).toString('base64'),nonce:Buffer.alloc(12).toString('base64'),filename:'Pandora-Saga-RU-Private-Review-large.zip',pages:390,translated:390,parts};
+ };
+ for(const size of [76_671_605,limit])assert.equal(cloud.validate(manifest(size)).zipBytes,size);
+ for(const chunk of [192*1024,384*1024])assert.equal(cloud.validate(manifest(76_671_605,chunk)).zipBytes,76_671_605);
+ assert.throws(()=>cloud.validate(manifest(limit,384*1024)),/манифест/);
+ assert.throws(()=>cloud.validate(manifest(limit+1)),/манифест/);
+ const oversizedPart=manifest(2*1024*1024);oversizedPart.parts=[{file:'part-000.bin',bytes:oversizedPart.ciphertextBytes,sha256:'a'.repeat(64)}];assert.throws(()=>cloud.validate(oversizedPart),/часть/);
+ const badTag=manifest(limit);badTag.ciphertextBytes--;assert.throws(()=>cloud.validate(badTag),/манифест/);
+});
+
 test('cloud release decrypts only with the correct nonextractable RSA key and authenticated bytes',async()=>{
  const {encryptedFixture}=require('./reader-cloud-fixture.cjs');
  const cloud=require('../site/reader-cloud.js'),clear=zip(fixture());

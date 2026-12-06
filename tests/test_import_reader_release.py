@@ -1,7 +1,7 @@
 import io,json,sys,unittest,zipfile,hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from publish_reader_release import review_zip_metadata,verify_catalog_binding
+from publish_reader_release import review_zip_metadata,verify_catalog_binding,LIMIT,UNCOMPRESSED_LIMIT
 
 def fixture(extra=(),wrong_hash=False,duplicate_id=False,omit_page=False):
     page='raw_import/test--1234/clean/pages/'+'1'*24+'.html'
@@ -19,6 +19,15 @@ def fixture(extra=(),wrong_hash=False,duplicate_id=False,omit_page=False):
     return out.getvalue()
 
 class ReaderReleaseTests(unittest.TestCase):
+    def test_expanded_archive_has_bounded_chunks_and_rejects_excess(self):
+        from seal_reader_release import CHUNK
+        self.assertEqual(LIMIT,192*1024*1024)
+        self.assertEqual(UNCOMPRESSED_LIMIT,256*1024*1024)
+        self.assertLessEqual((LIMIT+16+CHUNK-1)//CHUNK,512)
+        self.assertLessEqual(CHUNK,1024*1024)
+        class Oversize:
+            def __len__(self):return LIMIT+1
+        with self.assertRaisesRegex(ValueError,'ZIP size limit'):review_zip_metadata(Oversize())
     def test_exact_binding(self):
         raw=fixture();m=review_zip_metadata(raw)
         self.assertEqual(m,dict(zipSha256=hashlib.sha256(raw).hexdigest(),pages=1,translated=1))

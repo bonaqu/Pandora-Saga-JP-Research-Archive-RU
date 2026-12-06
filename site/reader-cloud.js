@@ -1,7 +1,7 @@
 /* Owner-only release reader: ciphertext over HTTPS; the private key stays in this browser. */
 'use strict';
 (()=>{
-const LIMIT=64*1024*1024, SHA=/^[a-f0-9]{64}$/, PART=/^part-\d{3}\.bin$/;
+const LIMIT=192*1024*1024, SHA=/^[a-f0-9]{64}$/, PART=/^part-\d{3}\.bin$/;
 const fail=message=>{throw new Error(message)};
 function decode64(s){
   if(typeof s!=='string'||s.length>16384||!/^[A-Za-z0-9+/]+={0,2}$/.test(s)||s.length%4)fail('Некорректный формат ключа или манифеста');
@@ -50,16 +50,32 @@ async function decryptAuthenticated(m,cipher,aes){
   return clear;
 }
 async function boundedFetch(url,max,signal){
-  const res=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal});
-  if(!res.ok)fail('Облачный архив недоступен (HTTP '+res.status+')');
-  // Content-Length describes the encoded HTTP representation, not the decoded Fetch body.
-  // gzip/deflate framing can enlarge incompressible ciphertext. Cap decoded bytes instead.
-  const label=new URL(url).pathname.split('/').pop();
-  if(!res.body)fail('Пустой ответ сервера');
-  const r=res.body.getReader(),chunks=[];let total=0;
-  try{while(true){const {done,value}=await r.read();if(done)break;total+=value.length;if(total>max)fail(label+': распакованный ответ превышает допустимый размер ('+total+' > '+max+' байт)');chunks.push(value);}}
-  finally{await r.cancel().catch(()=>{});}
-  const out=new Uint8Array(total);let off=0;for(const c of chunks){out.set(c,off);off+=c.length;}return out;
+  // Large releases can take longer than ninety seconds while still making
+  // progress. Bound inactivity per request, including the wait for headers;
+  // progress in another worker must never keep a stalled request alive.
+  const request=new AbortController(),abort=()=>request.abort(signal?.reason);
+  let timer,reader;
+  const progress=()=>{clearTimeout(timer);timer=setTimeout(()=>request.abort(),90000);};
+  if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});
+  progress();
+  try{
+    const res=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:request.signal});
+    if(!res.ok)fail('Облачный архив недоступен (HTTP '+res.status+')');
+    // Content-Length describes the encoded HTTP representation, not the decoded Fetch body.
+    // gzip/deflate framing can enlarge incompressible ciphertext. Cap decoded bytes instead.
+    const label=new URL(url).pathname.split('/').pop();
+    if(!res.body)fail('Пустой ответ сервера');
+    progress();reader=res.body.getReader();const chunks=[];let total=0;
+    while(true){
+      const {done,value}=await reader.read();if(done)break;
+      total+=value.length;if(total>max)fail(label+': распакованный ответ превышает допустимый размер ('+total+' > '+max+' байт)');
+      if(value.length){progress();chunks.push(value);}
+    }
+    const out=new Uint8Array(total);let off=0;for(const c of chunks){out.set(c,off);off+=c.length;}return out;
+  }finally{
+    clearTimeout(timer);signal?.removeEventListener('abort',abort);
+    if(reader)await reader.cancel().catch(()=>{});
+  }
 }
 async function cachedRelease(record,key,expected=null){
   if(!record||record.version!==1||!(record.cipher instanceof Uint8Array))fail('Нет проверенной зашифрованной копии');
@@ -71,7 +87,7 @@ async function cachedRelease(record,key,expected=null){
 async function download(key,progress=()=>{},currentHash='',record=null){
   const base=new URL('reader-release/',location.href);
   if(base.origin!==location.origin)fail('Недопустимый адрес архива');
-  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),90000);
+  const ctrl=new AbortController();
   try{
     let m;
     try{m=validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await boundedFetch(new URL('manifest.json',base),256*1024,ctrl.signal))));}
@@ -105,7 +121,7 @@ async function download(key,progress=()=>{},currentHash='',record=null){
     progress(m.parts.length,m.parts.length,'decrypt');
     if(cipher.byteLength!==m.ciphertextBytes||await sha(cipher)!==m.ciphertextSha256)fail('Облачная копия повреждена');
     return {manifest:m,blob:new Blob([await decryptAuthenticated(m,cipher,aes)],{type:'application/zip'}),record:{version:1,manifest:m,cipher}};
-  }finally{clearTimeout(timer);ctrl.abort();}
+  }finally{ctrl.abort();}
 }
 async function storage(action,slot,value){
   if(!['get','put','delete'].includes(action)||!['reader','cipher'].includes(slot))fail('Некорректная операция хранилища');
