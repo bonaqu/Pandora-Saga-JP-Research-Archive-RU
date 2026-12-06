@@ -1,7 +1,7 @@
 /* Private archive reader. The selected file is never sent anywhere. */
 'use strict';
 (() => {
-const LIMIT = {zip: 128*1024*1024, total: 256*1024*1024, entry: 16*1024*1024, count: 10000};
+const LIMIT = {zip: 192*1024*1024, total: 256*1024*1024, entry: 16*1024*1024, count: 10000};
 const PAGE = /^raw_import\/[a-zA-Z0-9._-]+\/clean\/pages\/[0-9a-f]{24}\.html$/;
 const ASSET = /^raw_import\/[a-zA-Z0-9._-]+\/clean\/assets\/(?:[0-9a-f]{24}\.(?:jpg|jpeg|png|gif|webp|ico|css|woff|woff2)|missing\.svg)$/;
 const decoder = new TextDecoder('utf-8', {fatal:true});

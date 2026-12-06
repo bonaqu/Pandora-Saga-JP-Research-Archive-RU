@@ -1,7 +1,7 @@
 """Verify encrypted reader assets before copying only ciphertext into Pages."""
 import base64,hashlib,io,json,re,shutil,zipfile
 from pathlib import Path
-LIMIT=128*1024*1024
+LIMIT=192*1024*1024
 UNCOMPRESSED_LIMIT=256*1024*1024
 def digest(b):return hashlib.sha256(b).hexdigest()
 def valid_sha(v):return isinstance(v,str) and re.fullmatch(r'[0-9a-f]{64}',v)

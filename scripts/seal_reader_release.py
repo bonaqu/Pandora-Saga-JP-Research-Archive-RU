@@ -10,7 +10,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from publish_reader_release import validate_release,review_zip_metadata,verify_catalog_binding
 # Even a maximum-size ZIP plus its GCM tag fits within the existing 512-part
 # bound. Previously published 192 KiB chunks remain valid for the reader.
-CHUNK=384*1024
+CHUNK=512*1024
 def seal(src,pub,out,catalog=None):
     src,pub,out=map(Path,(src,pub,out))
     raw=src.read_bytes()

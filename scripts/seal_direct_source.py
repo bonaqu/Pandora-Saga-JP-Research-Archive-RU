@@ -15,7 +15,7 @@ from seal_wayback import ALGORITHM, PIN, fingerprint, unseal as unseal_cms
 
 KINDS = {'direct-archive-recovery', 'static-flash-presentation', 'localized-official-image-presentation'}
 CHUNK = 256 * 1024
-MAX_TOTAL = 128 * 1024 * 1024
+MAX_TOTAL = 192 * 1024 * 1024
 SHA = re.compile(r'[0-9a-f]{64}')
 OID = bytes.fromhex('060b2a864886f70d0109100117')
 FIELDS = {'version', 'storage', 'kind', 'sourceSha256', 'algorithm',

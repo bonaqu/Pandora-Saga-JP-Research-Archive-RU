@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from seal_direct_source import validate, sha, OID, PIN, ALGORITHM
+from seal_direct_source import validate, sha, OID, PIN, ALGORITHM, MAX_TOTAL, CHUNK
 
 
 class DirectSourceTests(unittest.TestCase):
@@ -65,6 +65,14 @@ class DirectSourceTests(unittest.TestCase):
             m['parts'][0].update(bytes=len(data), sha256=sha(data))
             self.write(folder, m)
             with self.assertRaises(ValueError):validate(folder)
+
+    def test_expanded_source_budget_still_rejects_excess_before_reading_parts(self):
+        with TemporaryDirectory() as td:
+            folder = Path(td);m = self.fixture(folder)
+            self.write(folder, {**m, 'ciphertextBytes': MAX_TOTAL + 1})
+            with self.assertRaisesRegex(ValueError, 'identity or encryption metadata'):validate(folder)
+            self.write(folder, {**m, 'parts': m['parts'] * (MAX_TOTAL // CHUNK + 1)})
+            with self.assertRaisesRegex(ValueError, 'part count'):validate(folder)
 
 
 if __name__ == '__main__':

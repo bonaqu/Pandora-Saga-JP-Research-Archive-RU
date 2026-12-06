@@ -21,7 +21,7 @@ def fixture(extra=(),wrong_hash=False,duplicate_id=False,omit_page=False):
 class ReaderReleaseTests(unittest.TestCase):
     def test_expanded_archive_has_bounded_chunks_and_rejects_excess(self):
         from seal_reader_release import CHUNK
-        self.assertEqual(LIMIT,128*1024*1024)
+        self.assertEqual(LIMIT,192*1024*1024)
         self.assertEqual(UNCOMPRESSED_LIMIT,256*1024*1024)
         self.assertLessEqual((LIMIT+16+CHUNK-1)//CHUNK,512)
         self.assertLessEqual(CHUNK,1024*1024)
