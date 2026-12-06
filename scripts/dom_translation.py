@@ -19,6 +19,37 @@ def structure(soup):
 def packet(path):
     raw=path.read_bytes();soup=BeautifulSoup(raw.decode('utf-8'),'html.parser')
     return {'version':1,'sha256':digest(raw),'entries':[{'id':i,'kind':k,'attribute':a,'source':v,'ru':None} for i,(k,t,a,v) in enumerate(nodes(soup))]}
+def additional_text_nodes(soup,entries):
+    """Bind reviewed non-Japanese text to every exact source occurrence.
+
+    Additional text is opt-in; the legacy Japanese-node sequence is unchanged.
+    All repeated occurrences must be listed, so a changed count cannot silently
+    redirect a translation to a different identical label during rebase.
+    """
+    if not isinstance(entries,list):raise ValueError('Invalid additional text list')
+    if not entries:return []
+    requested={};ordered=[]
+    for entry in entries:
+        if not isinstance(entry,dict) or set(entry)!={'source','ru','occurrence'}:
+            raise ValueError('Invalid additional text entry')
+        source,ru,occurrence=entry['source'],entry['ru'],entry['occurrence']
+        if (not isinstance(source,str) or not source.strip() or JP.search(source) or
+            not isinstance(ru,str) or not ru.strip() or JP.search(ru) or
+            type(occurrence) is not int or occurrence<0):
+            raise ValueError('Invalid additional text source or translation')
+        occurrences=requested.setdefault(source,set())
+        if occurrence in occurrences:raise ValueError('Duplicate additional text occurrence')
+        occurrences.add(occurrence);ordered.append((source,ru,occurrence))
+    matches={source:[] for source in requested}
+    for text in soup.find_all(string=True):
+        if (isinstance(text,(Comment,Doctype)) or text.parent.name in ('style','script') or
+            text.find_parent(attrs={'data-archive-credit':'true'})):continue
+        if str(text) in matches:matches[str(text)].append(text)
+    for source,occurrences in requested.items():
+        if not matches[source] or occurrences!=set(range(len(matches[source]))):
+            raise ValueError('Additional text source or occurrence count mismatch')
+    return [(matches[source][occurrence],source,ru) for source,ru,occurrence in ordered]
+
 def rebase_packet(old,path,allow_double_cr=False):
     """Reuse reviewed text only if ordered sources differ solely in CRLF/LF.
     The returned packet binds to the new HTML hash; apply still verifies DOM.
@@ -41,12 +72,18 @@ def rebase_packet(old,path,allow_double_cr=False):
             raise ValueError('missing or unreviewed translation '+str(i))
         after['ru']=ru
         if before.get('retainJapanese') is True:after['retainJapanese']=True
+    if 'additionalText' in old:
+        # Unlike the explicitly reviewed legacy JP newline exception, these
+        # additional labels require their exact source text on every rebase.
+        additional_text_nodes(BeautifulSoup(path.read_bytes().decode('utf-8'),'html.parser'),old['additionalText'])
+        fresh['additionalText']=[dict(entry) for entry in old['additionalText']]
     return fresh
 
 def apply(path,pack,out):
     raw=path.read_bytes()
     if pack['version']!=1 or pack['sha256']!=digest(raw):raise ValueError('source changed')
     soup=BeautifulSoup(raw.decode('utf-8'),'html.parser');before=structure(soup);ns=nodes(soup)
+    additional=additional_text_nodes(soup,pack.get('additionalText',[]))
     entries=pack['entries']
     if len(ns)!=len(entries):raise ValueError('node count mismatch')
     for i,((k,t,a,v),e) in enumerate(zip(ns,entries)):
@@ -58,6 +95,9 @@ def apply(path,pack,out):
             left=v[:len(v)-len(v.lstrip())];right=v[len(v.rstrip()):]
             t.replace_with(NavigableString(left+ru.strip()+right))
         else:t[a]=ru
+    for t,v,ru in additional:
+        left=v[:len(v)-len(v.lstrip())];right=v[len(v.rstrip()):]
+        t.replace_with(NavigableString(left+ru.strip()+right))
     if soup.html:soup.html['lang']='ru'
     credit=soup.find(attrs={'data-archive-credit':'true'})
     if credit and credit.string:credit.string=str(credit.string).replace('локальный исходник, не перевод.','русская редакция; требуется проверка перед публикацией.')

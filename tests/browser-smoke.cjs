@@ -263,6 +263,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  assert.equal(await page.locator('#private-review-language').inputValue(),'');
  assert(await page.locator('#private-review-save').isDisabled());
  assert.equal(cloudRequests,3);
+ await require('./reader-cloud-storage.cjs')(page,cloudFixture.manifest);
  await page.reload();await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('Подключено к GitHub'));await privateFrame.locator('#one').waitFor();
  assert.equal(cloudRequests,4);assert((await page.locator('#reader-cloud-status').textContent()).includes('зашифрованного кэша'));
  offline=true;await page.reload();await page.waitForFunction(()=>document.getElementById('reader-cloud-status').textContent.includes('последняя проверенная зашифрованная копия'));await privateFrame.locator('#one').waitFor();assert.equal(cloudRequests,5);
@@ -454,6 +455,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await require('./reader-official-body-typo.cjs')(browser,base);
  await require('./reader-official-front-typo.cjs')(browser,base);
  await require('./reader-official-wide-table.cjs')(browser,base);
+ await require('./reader-official-beginner.cjs')(browser,base);
  await require('./reader-image-input.cjs')(browser,base);
  await require('./reader-linked-preview.cjs')(browser,base);
  assert.deepEqual(errors,[]);console.log('Browser smoke: filters, compact navigation, historical layout controls, opt-in media, mobile layout and major routes passed');

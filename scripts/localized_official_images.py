@@ -153,6 +153,11 @@ def compare_pixels(original, localized, width, height, rectangles):
 def _checked_pixels(original, localized, width, height, rectangles, generation):
     check = compare_pixels(original, localized, width, height, rectangles)
     descriptor = generation.get('pixelPreservation')
+    if descriptor and 'targetRectangle' in descriptor:
+        target = descriptor['targetRectangle']
+        _rectangles([target], width, height)
+        if rectangles != [target]:
+            raise ValueError('Generated crop target must match the one reviewed text rectangle')
     if descriptor and descriptor['alpha'] == 'original' and original[3::4] != localized[3::4]:
         raise ValueError('Pixel preservation descriptor requires all original alpha values')
     if descriptor and descriptor['alpha'] == 'generated-inside-text-mask':
@@ -175,11 +180,13 @@ def _generation(generation, files, expected, method):
         raise ValueError('Invalid image generation prompt')
     if 'pixelPreservation' in generation:
         _pixel_preservation(generation['pixelPreservation'], generation['image'])
+        if 'targetRectangle' in generation['pixelPreservation'] and method != 'imagegen-text-replacement-and-pixel-preservation':
+            raise ValueError('Generated crop target is only valid for a localized text mask')
 
 
 def _pixel_preservation(descriptor, image=None):
     _keys(descriptor, ('tool', 'version', 'resizeKernel', 'crop', 'copyChannels', 'alpha', 'sourceDecoder'),
-          ('edgeFeatherPixels',))
+          ('edgeFeatherPixels', 'targetRectangle'))
     if (descriptor['tool'] != 'sharp' or descriptor['resizeKernel'] != 'lanczos3'
             or (descriptor['copyChannels'], descriptor['alpha']) not in (
                 ('rgb', 'original'), ('rgba', 'generated-inside-text-mask'))
@@ -191,6 +198,11 @@ def _pixel_preservation(descriptor, image=None):
         raise ValueError('Invalid pixel preservation edge feather')
     if descriptor['copyChannels'] == 'rgba' and feather:
         raise ValueError('RGBA text-mask mode does not support edge feather')
+    if 'targetRectangle' in descriptor:
+        target = descriptor['targetRectangle']
+        if (not isinstance(target, list) or len(target) != 4 or any(type(v) is not int for v in target)
+                or not (0 <= target[0] < target[2] <= MAX_PIXELS and 0 <= target[1] < target[3] <= MAX_PIXELS)):
+            raise ValueError('Invalid generated crop target rectangle')
     crop = descriptor['crop']
     if crop is not None:
         if (not isinstance(crop, list) or len(crop) != 4 or any(type(v) is not int for v in crop)
@@ -237,11 +249,19 @@ def validate_manifest(manifest, files):
         if not isinstance(translations, list) or not 1 <= len(translations) <= 256:
             raise ValueError('Missing reviewed image translations')
         for translation in translations:
-            _keys(translation, ('ja', 'ru', 'rectangle'))
-            if (not isinstance(translation['ja'], str) or not re.search(r'[\u3040-\u30ff\u3400-\u9fff]', translation['ja'])
-                    or not isinstance(translation['ru'], str) or not re.search(r'[А-Яа-яЁё]', translation['ru'])
-                    or max(len(translation['ja']), len(translation['ru'])) > 4096):
-                raise ValueError('Invalid reviewed Japanese/Russian image strings')
+            if isinstance(translation, dict) and 'ja' in translation:
+                _keys(translation, ('ja', 'ru', 'rectangle'))
+                source = translation['ja']
+                valid_source = isinstance(source, str) and re.search(r'[\u3040-\u30ff\u3400-\u9fff]', source)
+            else:
+                _keys(translation, ('source', 'sourceLanguage', 'ru', 'rectangle'))
+                source = translation['source']
+                valid_source = (translation['sourceLanguage'] == 'en' and isinstance(source, str)
+                                and re.fullmatch(r'[\x20-\x7e]+', source) and re.search(r'[A-Za-z]', source))
+            if (not valid_source or not isinstance(translation['ru'], str)
+                    or not re.search(r'[А-Яа-яЁё]', translation['ru'])
+                    or max(len(source), len(translation['ru'])) > 4096):
+                raise ValueError('Invalid reviewed source/Russian image strings')
             _number(translation['rectangle'], 0, len(rectangles) - 1)
         if {t['rectangle'] for t in translations} != set(range(len(rectangles))):
             raise ValueError('Allowed text rectangle has no reviewed translation')
@@ -601,6 +621,8 @@ def _validate_generation_metadata(record, method):
     _number(record['imageBytes']); _number(record['promptBytes'], maximum=100_000)
     if 'pixelPreservation' in record:
         _pixel_preservation(record['pixelPreservation'])
+        if 'targetRectangle' in record['pixelPreservation'] and method != 'imagegen-text-replacement-and-pixel-preservation':
+            raise ValueError('Generated crop target is only valid for a localized text mask')
 
 
 def _validate_asset_bytes(record, data, extension):

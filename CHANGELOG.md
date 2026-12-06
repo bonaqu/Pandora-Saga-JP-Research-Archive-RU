@@ -1,3 +1,13 @@
+## 2026-12-06 — r49: 409 Russian pages and official-site restoration
+
+- Add 19 authenticated official HTML editions, 1,147 translated Japanese nodes and 14 explicitly reviewed additional text labels. Preserve every previous page and editorial packet.
+- Retain 47 original image records and one original CSS entrypoint. Preserve the older extended input prefix and its selected captures; the base and extended variants keep their distinct historical `other.css` versions.
+- Extend the localized image package from 91 to 98 reviewed assets, with 96 used in the extended review. Preserve all earlier entries and bytes, reproduce all 98 outputs, and verify exact original pixels outside the seven new text masks.
+- Repair measured beginner-dialogue overflow in the adaptive reader, keep original/readable modes scoped, and make the ice-weapon source credit readable.
+- Store large encrypted reader caches as IndexedDB Blobs; retain legacy typed-array compatibility and all hash/authentication checks. Verify existing-key unlock and cached reload of the 145 MB release with zero repeated part requests.
+- Add 311 available local links on the 390 earlier pages. Replace 1,017 opposite-scheme fallbacks with the exact original HTTP page while retaining the previous HTTPS editions; no local link loss or missing local file targets.
+- Verify repeated base/extended assemblies and reviews, actual original-resource retention, full browser rendering, reader/catalog bindings and authenticated ciphertext. Publish through the fixed reviewed transfer workflow and a checked PR; keep raw retention additive.
+
 ## r43 — 200 Russian pages, recovered resources and verified historical browsing
 
 - Combine three authenticated source batches into 200 complete Russian HTML editions and 29,046 translated nodes. Preserve all 190 previous pages, 28,299 prior nodes and all previous selected captures.

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "sourceRunId": "47618583976",
-  "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+  "assemblySha256": "f4b7373bb341faa7e38c7e0bf87f152154d9974ff38846baed7ca4f035f8c679",
   "method": "Raw distinct non-official HTML dependencies per exact scope and URL, directly or through restored local CSS; union per page, cycles visited once. Existing pending/retry queue only, minimum two pages. priorityReferenceCount preserves the raw count unless every recorded raw consumer in the scope proves an exclusively head-icon URL removed by the reader; any other use, CSS dependency or uncertainty keeps the full weight. No resource is removed from the normal queue.",
   "nonOfficialHtmlChecked": 90,
   "nonOfficialScopesChecked": 49,
@@ -584,14 +584,6 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/bg_subglobal_pc.gif",
-      "referenceCount": 4,
-      "directPages": 0,
-      "cssDependentPages": 4,
-      "priorityReferenceCount": 4
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
       "url": "http://www.4gamer.net/image/bg_top_h1.gif",
       "referenceCount": 4,
       "directPages": 0,
@@ -740,14 +732,6 @@
       "referenceCount": 4,
       "directPages": 3,
       "cssDependentPages": 1,
-      "priorityReferenceCount": 4
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/image/link_icon_10px_red.gif",
-      "referenceCount": 4,
-      "directPages": 0,
-      "cssDependentPages": 4,
       "priorityReferenceCount": 4
     },
     {
