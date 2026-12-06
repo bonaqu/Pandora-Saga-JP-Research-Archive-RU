@@ -273,6 +273,42 @@ class TestAssembly(unittest.TestCase):
             groups['wiki.livedoor.jp/']=(p/'legacy',{page:html,css:{**asset,'status':'failed'}})
             self.assertEqual(shared_static_assets(groups),({},{}))
 
+    def test_legacy_wiki_account_theme_keeps_exact_query_scheme_and_owner(self):
+        import posixpath
+        from copy import deepcopy
+        with TemporaryDirectory() as td:
+            p=Path(td);a=p/'a.zip';b=p/'b.zip';out=p/'out.zip'
+            page='http://wiki.livedoor.jp/bandaidyu/'
+            theme='http://image01.wiki.livedoor.jp/b/u/bandaidyu/site.css?2-3'
+            variants=[theme.replace('?2-3','?2-4'),theme.replace('http:','https:'),theme.replace('/bandaidyu/','/other/')]
+            urls=[theme,*variants]
+            raw=('<html><head>'+''.join('<link rel="stylesheet" href="'+url+'">' for url in urls)+
+                 '</head><body><div id="content">本文</div></body></html>').encode()
+            style=b'#content { width: 720px; }'
+            self.make_archive(a,[(page,raw,'html','20101016061846')],scope='wiki.livedoor.jp/')
+            self.make_archive(b,[(url,style,'css','20220725063320') for url in urls],scope='wiki.livedoor.jp/bandaidyu/')
+            hashes=[digest(path.read_bytes()) for path in (a,b)]
+            report=assemble([a,b],out)
+            self.assertEqual([row['url'] for row in report['sharedStaticReferences']],[theme])
+            with ZipFile(out) as z:
+                name=next(n for n in z.namelist() if n.endswith('/clean/pages/'+key(page)+'.html'))
+                links=BeautifulSoup(z.read(name),'html.parser').find_all('link')
+                target=posixpath.normpath(posixpath.join(posixpath.dirname(name),links[0]['href']))
+                self.assertEqual(z.read(target),style)
+                self.assertTrue(all(not link.has_attr('href') for link in links[1:]))
+                self.assertEqual(z.read(name.split('/clean/')[0]+'/raw/'+key(page)+'.bin'),raw)
+            self.assertEqual(hashes,[digest(path.read_bytes()) for path in (a,b)])
+            html={'actual':page,'format':'html','status':'downloaded','clean':'pages/a.html'}
+            asset={'actual':theme,'format':'css','status':'downloaded','clean':'assets/a.css','sha256':'a','timestamp':'20220725063320'}
+            original={'wiki.livedoor.jp/':(p/'legacy',{page:html}),
+                      'wiki.livedoor.jp/bandaidyu/':(p/'owner',{theme:asset})}
+            for change in ({'actual':theme.replace('http:','https:')},{'status':'failed'},{'parseError':'invalid'},{'format':'html'}):
+                groups=deepcopy(original);groups['wiki.livedoor.jp/bandaidyu/'][1][theme].update(change)
+                self.assertEqual(shared_static_assets(groups),({},{}))
+            for checksum in ('a','different'):
+                groups=deepcopy(original);groups['wiki.livedoor.jp/other/']=(p/'other',{theme:{**asset,'sha256':checksum}})
+                self.assertEqual(shared_static_assets(groups),({},{}))
+
     def test_exact_document_scope_restores_styles_and_nested_font_without_moving_html(self):
         import posixpath
         with TemporaryDirectory() as td:

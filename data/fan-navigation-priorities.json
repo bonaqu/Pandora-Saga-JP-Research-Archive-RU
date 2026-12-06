@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "sourceRunId": "47574986151",
-  "assemblySha256": "7fbf839eb82d3e24ab19499596cf037ccbab7ed29e1ced8eb01ff802e223e88a",
+  "sourceRunId": "47584278650",
+  "assemblySha256": "e4352ae861cea1da4e650f4dbb70c1511fb5e5d989f63ab64ba0bf366dc4c9e9",
   "method": "Distinct non-official HTML pages with an exact missing internal page URL in the same scope. Existing public pending/retry page targets only; rows require at least two source pages. Separate coverageRows retain at most two non-root targets per scope with one captured HTML, preferring different routes before scheme-only alternatives. Coverage reference counts remain one; no cross-account URLs, private targets or new discoveries.",
-  "nonOfficialHtmlChecked": 87,
+  "nonOfficialHtmlChecked": 88,
   "nonOfficialScopesChecked": 49,
   "rows": [
     {
@@ -289,6 +289,36 @@
     {
       "scope": "sassimasen.blog43.fc2.com/",
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-68.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/games/042/G004203/index_movie.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/games/042/G004203/index_news.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/games/042/G004203/index_review.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/games/042/G004203/index_screenshot.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/games/042/G004203/index_special.html",
+      "referenceCount": 4
+    },
+    {
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/games/042/G004203/index_userreview.html",
       "referenceCount": 4
     },
     {
@@ -648,37 +678,12 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/",
+      "url": "http://www.4gamer.net/games/042/G004203/20090409063/",
       "referenceCount": 3
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/index_movie.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/index_news.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/index_review.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/index_screenshot.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/index_special.html",
-      "referenceCount": 3
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/index_userreview.html",
+      "url": "http://www.4gamer.net/games/042/G004203/20090416061/",
       "referenceCount": 3
     },
     {
@@ -828,12 +833,7 @@
     },
     {
       "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/20090409063/",
-      "referenceCount": 2
-    },
-    {
-      "scope": "www.4gamer.net/games/042/G004203/",
-      "url": "http://www.4gamer.net/games/042/G004203/20090416061/",
+      "url": "http://www.4gamer.net/games/042/G004203/20090326045/",
       "referenceCount": 2
     }
   ],
@@ -888,13 +888,13 @@
     },
     {
       "scope": "bosansai.blog.fc2.com/",
-      "url": "http://bosansai.blog.fc2.com/blog-date-201309.html",
+      "url": "http://bosansai.blog.fc2.com/category1-1.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "bosansai.blog.fc2.com/",
-      "url": "http://bosansai.blog.fc2.com/category1-1.html",
+      "url": "http://bosansai.blog.fc2.com/blog-entry-13.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
@@ -936,13 +936,13 @@
     },
     {
       "scope": "gccs7051.blog49.fc2.com/",
-      "url": "http://gccs7051.blog49.fc2.com/blog-category-6.html",
+      "url": "http://gccs7051.blog49.fc2.com/blog-date-200904.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "gccs7051.blog49.fc2.com/",
-      "url": "http://gccs7051.blog49.fc2.com/blog-date-200904.html",
+      "url": "http://gccs7051.blog49.fc2.com/blog-date-200908.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
@@ -1080,13 +1080,13 @@
     },
     {
       "scope": "snkkkkk.blog15.fc2.com/",
-      "url": "http://snkkkkk.blog15.fc2.com/blog-date-201001.html",
+      "url": "http://snkkkkk.blog15.fc2.com/blog-date-201103.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "snkkkkk.blog15.fc2.com/",
-      "url": "http://snkkkkk.blog15.fc2.com/blog-date-201103.html",
+      "url": "http://snkkkkk.blog15.fc2.com/blog-date-201011.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
@@ -1104,13 +1104,13 @@
     },
     {
       "scope": "zenosan.blog9.fc2.com/",
-      "url": "http://zenosan.blog9.fc2.com/blog-date-201403.html",
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201105.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "zenosan.blog9.fc2.com/",
-      "url": "http://zenosan.blog9.fc2.com/blog-date-201105.html",
+      "url": "http://zenosan.blog9.fc2.com/blog-date-201208.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     }

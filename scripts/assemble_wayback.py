@@ -52,6 +52,7 @@ SHARED_STATIC = {
 # reviewed layout resources. This is not a platform-wide Wiki sharing rule.
 LEGACY_WIKI_STATIC = {
     'http://image02.wiki.livedoor.jp/css/usr/common.css':'css',
+    'http://image01.wiki.livedoor.jp/b/u/bandaidyu/site.css?2-3':'css',
     'http://static.wiki.livedoor.jp/img/usr_second/common/header_status_all.gif':'image',
 }
 

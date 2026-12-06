@@ -19,7 +19,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from urllib.parse import urlsplit, unquote
 from bs4 import BeautifulSoup
 from assemble_wayback import member, file_hash, MAX_RECORD, MAX_TOTAL
-from dom_translation import packet, apply, rebase_packet
+from dom_translation import packet, apply, rebase_packet, nodes
 from restore_editorial import restore
 from seal_wayback import PIN, fingerprint
 from import_common import key, css_refs, canonical_zip, raster_data_uri
@@ -89,6 +89,55 @@ PRUNED_CAPTURE = (
 )
 PRUNED_IDS = frozenset((48,49,50,51,64,244,245,246,365,366,367,368,369))
 
+# Reviewed page-title metadata for exact captures whose legacy void-link
+# parsing discarded their head title. Body editions remain in encrypted
+# packets. These bindings permit only one recovered title before the complete,
+# unchanged ordered source sequence; they are not a general insertion rule.
+REVIEWED_HEAD_TITLES = {'a81bee4de8680940eb0c5a76': {'rawSha256': '0b268528c05654f6e925982dbcbbe0a04fb1a3a5f28910f451272db6f0ae4af1',
+                              'originalCleanSha256': '2e8771f8c4c4de0e7370ba4930a8410f083eb4d10e79877a269227215703d504',
+                              'sourceTitleSha256': '3227f01fa08e746fe0685b46188cfe768abf33b0d206d59e48e96e2a593a0dbf',
+                              'previousNodes': 69,
+                              'title': 'Блог Тиби Мацуки'},
+ '74cf487620e507b3cda6e9ad': {'rawSha256': '9ffc39a59e47647a6713969ff6601ef94d5795c66e252c6e4030800ffc7a55c0',
+                              'originalCleanSha256': '33e2ce7f1c910274bae0915b2b0ad16b914118f75113884cadaeac4d31fd9e50',
+                              'sourceTitleSha256': 'aeec5d1e7d79f11fe45794fd0786cab0c7dea8121cd7776265216c1aece0fbb8',
+                              'previousNodes': 55,
+                              'title': 'И сегодня отдыхаем без спешки'},
+ '34cb349e13ffa8400a344d33': {'rawSha256': 'e30b0f0c759d196846e47f3d26476dd2b56e042ca32d3222b34b3c47e340f3ec',
+                              'originalCleanSha256': 'f7c48b5d735117015d60c0026a02ebb507a1feabd42960a0eda353a9169a308d',
+                              'sourceTitleSha256': '96c2cad2911c326d113d7ab11eaf8138b4f19480822628a56cf6efa9731f6101',
+                              'previousNodes': 100,
+                              'title': 'Доска объявлений DeathKnight'},
+ '98145c679e2663889e587a24': {'rawSha256': '0edade2438b397cd0d36682d374e8ee86276863156715df207c119c1d0682cb9',
+                              'originalCleanSha256': '81bf6266d11270a4894a65b94a8c78d389be2d43330ca3151da2009595a99624',
+                              'sourceTitleSha256': '0944c7c7a015d7ec97ba125ad257253ef0bb8f36e7ec0fd5690a34efcd4f2acf',
+                              'previousNodes': 256,
+                              'title': '【Pandora Saga】Лето! Море! Экипировка на все случаи жизни! | Доска объявлений '
+                                       'DeathKnight'},
+ 'c03d8f95efe0cc9c49372ddf': {'rawSha256': '15bf32743acbc6967a3152ec3804969a0ec4ba7c13f51d0ef590d43d2251153f',
+                              'originalCleanSha256': '0ff75aba400befe83bf1c7e4e49181d9f3b5eacbe5f93b9bfb394019dc96d0df',
+                              'sourceTitleSha256': 'f91758148ad718ce1db068f7b17273a339453f073fe2ac4dadb8dbef2630aefe',
+                              'previousNodes': 443,
+                              'title': '4Gamer.net — Pandora Saga [ПК]'},
+ '26674b9eea3a87e05278bf80': {'rawSha256': 'c596b8af024013f09b543ee36013d5f6648782f638a00ceb5a9a70b9b2474163',
+                              'originalCleanSha256': '1afe4232137223b0af5346fc92925cecb3e447ac55e84744d768c8496baa2920',
+                              'sourceTitleSha256': '33703eef0f1c3515839ecad8a5518a0783e218b7907abbd590c2718975575701',
+                              'previousNodes': 380,
+                              'title': '4Gamer.net — Накануне состязания сильнейших кланов! Беседуем с продюсером о прошлом и '
+                                       'будущем Pandora Saga (Pandora Saga)'},
+ '6bf061f03f4cc94a6cabdd24': {'rawSha256': 'd17542a58393f3bc8f8dba41d5cf6a073815716c55121986193a46bc138a56b5',
+                              'originalCleanSha256': '76b4ff5bd3bd9aae6323477b278a02ae42fcde0c09bb03acdade8572827773d0',
+                              'sourceTitleSha256': 'bc3718b4bbeea407eeb104bf3b8c773542a0518897351408a9f67c061a5be270',
+                              'previousNodes': 350,
+                              'title': '4Gamer.net — Pandora Saga: открыт специальный сайт 1-го Pandora Japan Cup (Pandora '
+                                       'Saga)'},
+ 'e62271bbc0219cdc7ebe8f11': {'rawSha256': '7ba682fecca7550c945930b1663786af323326e643fc3a367650cea85024ce2d',
+                              'originalCleanSha256': 'b8692ab4da253a7eeb0e956e13edf7b3f5995f641ae2e47fe9729d199a4cbcac',
+                              'sourceTitleSha256': '92049c5bc34a50c38e13dba4c16ab4a036dd2d1ea4c4e11ed26ca9e19ae784cd',
+                              'previousNodes': 436,
+                              'title': 'В Pandora Saga пройдут «Межклановые состязания» для определения сильнейшего клана '
+                                       'каждого сервера — 4Gamer.net'}}
+
 def rebase_reviewed_pruning(old,source,bound):
     if (bound,old.get('sha256'),file_hash(source))!=PRUNED_CAPTURE:
         raise ValueError('No matching reviewed cleaning projection')
@@ -102,7 +151,31 @@ def rebase_reviewed_pruning(old,source,bound):
         raise ValueError('Unexpected projected node count')
     return current
 
-def choose(packets, source, raw_hash, double_cr=False):
+def rebase_reviewed_head_title(old,source,bound,page_id):
+    evidence=REVIEWED_HEAD_TITLES.get(page_id)
+    if (not evidence or bound!=evidence['rawSha256'] or
+        old.get('sha256')!=evidence['originalCleanSha256'] or
+        len(old.get('entries',[]))!=evidence['previousNodes']):
+        raise ValueError('No matching reviewed head-title recovery')
+    fresh=packet(source)
+    doc=BeautifulSoup(source.read_bytes().decode('utf-8'),'html.parser')
+    titles=doc.find_all('title');source_nodes=nodes(doc)
+    if (len(titles)!=1 or titles[0].parent is not doc.head or len(titles[0].contents)!=1 or
+        len(source_nodes)!=evidence['previousNodes']+1 or source_nodes[0][0]!='text' or
+        source_nodes[0][1] is not titles[0].contents[0] or
+        sha(source_nodes[0][3].encode('utf-8'))!=evidence['sourceTitleSha256']):
+        raise ValueError('Recovered node is not the one reviewed head title')
+    entries=old['entries']
+    if any(entry['id']!=i for i,entry in enumerate(entries)):
+        raise ValueError('Unexpected original ordered nodes')
+    title={**fresh['entries'][0],'ru':evidence['title']}
+    projected=[title,*[dict(entry,id=i+1) for i,entry in enumerate(entries)]]
+    # Strict rebase still checks every source, kind, attribute and translation.
+    current=rebase_packet({**old,'entries':projected},source)
+    current['reviewedRecoveredHeadTitleNodes']=1
+    return current
+
+def choose(packets, source, raw_hash, double_cr=False, *, page_id=None):
     """Use only exact capture-bound cloud candidates; legacy text must match.
     Conflicting compatible translations are never picked silently.
     """
@@ -113,10 +186,12 @@ def choose(packets, source, raw_hash, double_cr=False):
         try:
             try:current=rebase_packet(old,source)
             except ValueError:
-                try:current=rebase_reviewed_pruning(old,source,bound)
+                try:current=rebase_reviewed_head_title(old,source,bound,page_id)
                 except ValueError:
-                    if not double_cr:continue
-                    current=rebase_packet(old,source,allow_double_cr=True);used_double=True
+                    try:current=rebase_reviewed_pruning(old,source,bound)
+                    except ValueError:
+                        if not double_cr:continue
+                        current=rebase_packet(old,source,allow_double_cr=True);used_double=True
         except ValueError:continue
         matches.append((current,used_double,label,old['sha256']!=current['sha256'],bound is not None))
     # Prefer authenticated cloud editions over legacy V7 if both match.
@@ -338,7 +413,7 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                     if sha(data)!=r['sha256']:raise ValueError('Clean member hash mismatch')
                     if PAGE.fullmatch(p):
                         pid=Path(p).stem;src=stage/'source.html';src.write_bytes(data)
-                        match,status=choose(packets[pid],src,records[p]['sha256'],pid in double_cr)
+                        match,status=choose(packets[pid],src,records[p]['sha256'],pid in double_cr,page_id=pid)
                         row={'path':prefix+p,'url':r['url'],'status':status,'sourceSha256':sha(data),'nodes':0,'sourceNodes':len(packet(src)['entries']),'capture':records[p].get('timestamp','')}
                         limit=source_limit(records[p])
                         if limit:row['sourceLimit']=limit
@@ -346,6 +421,8 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                             pack,used,label,changed,_=match
                             dest=stage/'translated.html';apply(src,pack,dest);data=dest.read_bytes()
                             row.update(nodes=len(pack['entries']),edition=label,changedSourceHash=changed,reviewedDoubleCr=used)
+                            if pack.get('reviewedRecoveredHeadTitleNodes'):
+                                row['reviewedRecoveredHeadTitleNodes']=pack['reviewedRecoveredHeadTitleNodes']
                             if (records[p]['sha256']==PRUNED_CAPTURE[0] and row['sourceSha256']==PRUNED_CAPTURE[2] and label=='editorial/batch-46380381746-slmoon-launch'):
                                 row['reviewedPrunedNodes']=len(PRUNED_IDS)
                         fragment_data[row['path']]=fragment_info(data,row['path'])

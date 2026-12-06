@@ -147,6 +147,48 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(soup.link['href'],'../assets/theme.css')
         self.assertEqual(soup.p.get_text(),'Content')
         self.assertIsNone(soup.script)
+    def test_legacy_void_links_preserve_stylesheet_order_title_and_cleanup(self):
+        raw='''<html><head><meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+        <link rel="alternate" href="/rss"><link rev="made" href="mailto:test@example.jp"/>
+        <link rel="stylesheet" href="/theme.css"/><link rel="stylesheet" href="/extra.css"/>
+        <style>body{background:url(/image.gif)}</style><script src="/old.js"></script>
+        <title>保存された見出し</title></head><body><p>本文</p>
+        <form action="/send"><input type="submit" value="送信" onclick="bad()"></form></body></html>'''.encode()
+        parsed=BeautifulSoup(raw,'html.parser')
+        self.assertIsNotNone(parsed.find('link',rev='made').find('title'))
+        rec={'actual':'http://example.jp/article','timestamp':'20100101000000','clean':'pages/a.html'}
+        records={
+            'http://example.jp/theme.css':{'status':'downloaded','format':'css','clean':'assets/theme.css'},
+            'http://example.jp/extra.css':{'status':'downloaded','format':'css','clean':'assets/extra.css'},
+            'http://example.jp/image.gif':{'status':'downloaded','format':'image','clean':'assets/image.gif'},
+        }
+        cleaned,_=clean_html(raw,rec,records,set())
+        soup=BeautifulSoup(cleaned,'html.parser')
+        self.assertEqual([t['href'] for t in soup.find_all('link')],['../assets/theme.css','../assets/extra.css'])
+        self.assertTrue(all(not t.contents for t in soup.find_all('link')))
+        self.assertEqual(soup.title.parent,soup.head)
+        self.assertEqual(soup.title.get_text(),'保存された見出し')
+        self.assertEqual(soup.style.get_text(),'body{background:url("../assets/image.gif")}')
+        self.assertEqual(soup.p.get_text(),'本文')
+        self.assertIsNone(soup.script);self.assertIsNone(soup.form)
+        self.assertTrue(soup.input.has_attr('disabled'));self.assertFalse(soup.input.has_attr('onclick'))
+        self.assertFalse(soup.find('link',rev='made'))
+    def test_nested_link_children_stay_inside_removed_archive_or_active_blocks(self):
+        raw=b'''<html><head><link rel="alternate" href="/rss"><link rel="canonical" href="/page"/>
+        <style>body{color:green}</style><title>Kept title</title><script>bad()</script></head><body>
+        <div id="wm-ipp-base"><link rel="alternate" href="/archive-feed"/><style>.archive{color:red}</style></div>
+        <noscript><link rel="alternate" href="/noscript-feed"/><style>.noscript{color:red}</style></noscript>
+        <iframe src="https://remote.example/"></iframe><p>Kept body</p></body></html>'''
+        rec={'actual':'http://example.jp/article','timestamp':'20100101000000','clean':'pages/a.html'}
+        cleaned,_=clean_html(raw,rec,{},set())
+        soup=BeautifulSoup(cleaned,'html.parser')
+        self.assertEqual(soup.title.get_text(),'Kept title')
+        self.assertEqual([t.get_text() for t in soup.find_all('style')],['body{color:green}'])
+        self.assertEqual(soup.p.get_text(),'Kept body')
+        self.assertIsNone(soup.find(id='wm-ipp-base'))
+        for tag in ('link','script','noscript','iframe'):
+            self.assertIsNone(soup.find(tag))
+        self.assertIsNotNone(soup.find('span',class_='archive-inactive'))
     def test_wiki_static_platform_scope(self):
         seed='https://wikiwiki.jp/pansaga/'
         self.assertTrue(permitted_resource('https://wikiwiki.jp/common/assets/dist/css/skin.css',seed,'asset'))
