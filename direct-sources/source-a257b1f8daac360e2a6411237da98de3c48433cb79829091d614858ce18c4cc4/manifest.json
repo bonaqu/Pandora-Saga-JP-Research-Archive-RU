@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "storage": "authenticated-encrypted-direct-source",
+  "kind": "direct-archive-recovery",
+  "sourceSha256": "a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+  "zipSha256": "a257b1f8daac360e2a6411237da98de3c48433cb79829091d614858ce18c4cc4",
+  "algorithm": "CMS AuthEnvelopedData AES-256-GCM; RSA-3072 OAEP SHA-256",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "ciphertextSha256": "1d0358e43ee4026bcaa17f2ab22655245c464a74ca8f9d283c21b9144249c422",
+  "ciphertextBytes": 136036,
+  "parts": [
+    {
+      "file": "package.cms.part0000",
+      "bytes": 136036,
+      "sha256": "1d0358e43ee4026bcaa17f2ab22655245c464a74ca8f9d283c21b9144249c422"
+    }
+  ]
+}
