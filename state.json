@@ -658,7 +658,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 3,
       "retryAfter": 1796669704.8771317,
-      "navigationReferenceCount": 43
+      "navigationReferenceCount": 44
     },
     "0be6d2fc30d18d22c041e758": {
       "url": "https://pandorasaga.com/beginner/beginner4_1.html",
@@ -1694,7 +1694,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 3,
       "retryAfter": 1796669908.7478526,
-      "navigationReferenceCount": 6
+      "navigationReferenceCount": 7
     },
     "206e8b0631d8f8c08f831d15": {
       "url": "http://pandorasaga.com/sp/colonel/index.html",
@@ -3513,7 +3513,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 3,
       "retryAfter": 1796709488.7930315,
-      "visualReferenceCount": 43
+      "visualReferenceCount": 44
     },
     "3195f5f372db994005ec1a9f": {
       "url": "http://pandorasaga.com/Scripts/AC_RunActiveContent.js",
@@ -3716,7 +3716,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 3,
       "retryAfter": 1796709464.561246,
-      "navigationReferenceCount": 42
+      "navigationReferenceCount": 43
     },
     "2c7fa7c1060a2d24023edecd": {
       "url": "http://pandorasaga.com/img/index/index_guide.gif",
@@ -3920,7 +3920,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 3,
       "retryAfter": 1796709501.9574478,
-      "navigationReferenceCount": 43
+      "navigationReferenceCount": 44
     },
     "51be65b6dedc0b26381ad7e4": {
       "url": "http://pandorasaga.com/support/support5_2.html",
@@ -3934,7 +3934,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 3,
       "retryAfter": 1796709476.663522,
-      "navigationReferenceCount": 43
+      "navigationReferenceCount": 44
     },
     "7e9ffeea849a1f875f80e942": {
       "url": "http://pandorasaga.com/support/support5_4.html",
@@ -4020,7 +4020,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 3,
       "retryAfter": 1796709558.4931993,
-      "visualReferenceCount": 77
+      "visualReferenceCount": 78
     },
     "59e540befd7c5b66ebdd3963": {
       "url": "https://pandorasaga.com/Scripts/AC_RunActiveContent.js",
@@ -4102,7 +4102,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796394569.880044,
-      "visualReferenceCount": 77
+      "visualReferenceCount": 78
     },
     "ac5f121f438e69701a88bc6a": {
       "url": "https://pandorasaga.com/img/index/index_tutorial.gif",
@@ -4116,7 +4116,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796601477.6210074,
-      "visualReferenceCount": 77
+      "visualReferenceCount": 78
     },
     "e732a5cb3caf9791b2048409": {
       "url": "https://pandorasaga.com/img/index/index_guide.gif",
@@ -4130,7 +4130,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796671999.443187,
-      "visualReferenceCount": 77
+      "visualReferenceCount": 78
     },
     "223b6f6e30d6a9e4f34c1a52": {
       "url": "https://pandorasaga.com/img/index/index_diary.gif",
@@ -4198,7 +4198,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 3,
       "retryAfter": 1796709514.0732417,
-      "navigationReferenceCount": 77
+      "navigationReferenceCount": 78
     },
     "4133c0e28d2922583f60c645": {
       "url": "https://pandorasaga.com/gamedata/gamedata7_6.html",
@@ -5372,7 +5372,9 @@
       "provenance": "internal:5134ffb08ae02d6b04589e51",
       "priority": 15,
       "status": "pending",
-      "attempts": 0
+      "attempts": 0,
+      "fanNavigationCoverageReferenceCount": 1,
+      "fanNavigationCoverageRank": 1
     },
     "1ba1bbfe2cce3ac474d98522": {
       "url": "http://gccs7051.blog49.fc2.com/blog-date-200907.html",
@@ -5417,10 +5419,13 @@
       "kind": "page",
       "provenance": "internal:5134ffb08ae02d6b04589e51",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604205.3402536,
       "fanNavigationCoverageReferenceCount": 1,
-      "fanNavigationCoverageRank": 1
+      "fanNavigationCoverageRank": 0
     },
     "1c8f9a03adceace3950e2771": {
       "url": "http://gccs7051.blog49.fc2.com/blog-date-200903.html",
@@ -5529,9 +5534,7 @@
       "priority": 15,
       "status": "retry",
       "attempts": 1,
-      "reason": "HTTP Error 404: NOT FOUND",
-      "fanNavigationCoverageReferenceCount": 1,
-      "fanNavigationCoverageRank": 0
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "5c6ee50de6cf7ae0a86a237c": {
       "url": "http://gccs7051.blog49.fc2.com/blog-category-7.html",
@@ -8774,11 +8777,11 @@
       "provenance": "internal:aace597d5ac333f19d49b95c",
       "priority": 8,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796447153.9914699
+      "networkFailures": 3,
+      "retryAfter": 1796863570.5385914
     },
     "d6aed802b6d404f00a684273": {
       "url": "http://static.fc2.com/image/headbar/sh_fc2blogheadbar_logo.png",
@@ -9312,8 +9315,8 @@
       "kind": "asset",
       "provenance": "internal:98145c679e2663889e587a24",
       "priority": 8,
-      "status": "retry",
-      "attempts": 2,
+      "status": "unresolved",
+      "attempts": 3,
       "externalAsset": true,
       "reason": "encoding could not be decoded losslessly; manual review required"
     },
@@ -9891,10 +9894,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796601326.386295
+      "retryAfter": 1796601326.386295,
+      "fanNavigationReferenceCount": 3
     },
     "091bda86dc81e3b12e8a245b": {
       "url": "http://sassimasen.blog43.fc2.com/blog-entry-70.html",
@@ -10667,11 +10670,12 @@
       "kind": "page",
       "provenance": "internal:0faa4f1501677be70128d7b5",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
+      "reason": "HTTP Error 404: NOT FOUND",
       "fanNavigationCoverageReferenceCount": 1,
-      "fanNavigationCoverageRank": 1
+      "fanNavigationCoverageRank": 0
     },
     "6f117e31549f56fbd5287c6e": {
       "url": "http://snkkkkk.blog15.fc2.com/blog-date-201102.html",
@@ -10715,7 +10719,9 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationCoverageReferenceCount": 1,
+      "fanNavigationCoverageRank": 1
     },
     "3ce5421c935b9d0aa2eb6328": {
       "url": "http://snkkkkk.blog15.fc2.com/blog-date-201010.html",
@@ -10823,9 +10829,7 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND",
-      "fanNavigationCoverageReferenceCount": 1,
-      "fanNavigationCoverageRank": 0
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "03491c2ae3061e5d024b6ab9": {
       "url": "http://snkkkkk.blog15.fc2.com/blog-date-200912.html",
@@ -11159,12 +11163,17 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "retry",
-      "attempts": 2,
+      "status": "accepted",
+      "attempts": 3,
       "externalAsset": true,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796447226.5551238
+      "actual": "http://www.4gamer.net/css/pc_news.css",
+      "capture": "20100511051351",
+      "format": "css",
+      "bytes": 112656,
+      "sha256": "a468418dd470baa067ab67e8754d4dfac9e3e02c4d85cd8db0a55e7c80014ce4",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "47589234455"
     },
     "12707fc1d59c34e7133fc4ae": {
       "url": "http://ds.advg.jp/adpds_deliver/js/pjs.js",
@@ -11221,7 +11230,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796167311.146097,
-      "fanVisualReferenceCount": 3
+      "fanVisualReferenceCount": 4
     },
     "0eaf8a46b4c443fa83f9924c": {
       "url": "http://www.4gamer.net/image/line_solid_786.gif",
@@ -11255,7 +11264,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796157501.6599653,
-      "fanVisualReferenceCount": 2
+      "fanVisualReferenceCount": 3
     },
     "315deac538b7bb64205826a5": {
       "url": "http://www.4gamer.net/image/bg_leftmenu_right_arrow.gif",
@@ -11270,7 +11279,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796157477.5374737,
-      "fanVisualReferenceCount": 3
+      "fanVisualReferenceCount": 4
     },
     "d616a7fe3d4a6076f644461a": {
       "url": "http://www.4gamer.net/image/bg_leftmenu_platform_pc.gif",
@@ -11323,7 +11332,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796162166.6645033,
-      "fanVisualReferenceCount": 3
+      "fanVisualReferenceCount": 4
     },
     "a4cc155b0d70986f952b2cf8": {
       "url": "http://www.4gamer.net/image/button_leftmenu_official.gif",
@@ -11338,7 +11347,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796162178.7609534,
-      "fanVisualReferenceCount": 3
+      "fanVisualReferenceCount": 4
     },
     "a9897bf4c7e0dfcc8030df0b": {
       "url": "http://www.4gamer.net/image/button_leftmenu_amazon.gif",
@@ -11364,7 +11373,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796302470.9452474,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 4
     },
     "f59d41786e5c51e6dca492f6": {
       "url": "http://www.4gamer.net/image/button_leftmenu_review.gif",
@@ -11379,7 +11388,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796166296.2442353,
-      "fanVisualReferenceCount": 3
+      "fanVisualReferenceCount": 4
     },
     "133138e5540f0c25d76c644a": {
       "url": "http://www.4gamer.net/image/bg_leftmenu_score_title_off.gif",
@@ -11413,7 +11422,7 @@
       "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "networkFailures": 1,
       "retryAfter": 1796595330.123971,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 4
     },
     "6f66490c6f01c6e46e747175": {
       "url": "http://www.4gamer.net/games/042/G004203/index_special.html",
@@ -11428,7 +11437,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796599165.0478857,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 4
     },
     "c2fd7a8b3a799bac85adf856": {
       "url": "http://www.4gamer.net/games/042/G004203/index_review.html",
@@ -11437,10 +11446,13 @@
       "kind": "page",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604217.5226188,
+      "fanNavigationReferenceCount": 4
     },
     "6ed3862eeaefca2fd75cc9b5": {
       "url": "http://www.4gamer.net/games/042/G004203/index_movie.html",
@@ -11455,7 +11467,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796599126.1400394,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 4
     },
     "c5f6218b1701ebd3a63723f5": {
       "url": "http://www.4gamer.net/games/042/G004203/index_screenshot.html",
@@ -11464,10 +11476,13 @@
       "kind": "page",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604241.8408728,
+      "fanNavigationReferenceCount": 4
     },
     "58da76ec0e3b0a3775a898ce": {
       "url": "http://www.4gamer.net/img/banner_freerealms_cbt.jpg",
@@ -11476,9 +11491,13 @@
       "kind": "asset",
       "provenance": "internal:6bf061f03f4cc94a6cabdd24",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604229.715302,
+      "fanVisualReferenceCount": 2
     },
     "5694f0439d23b2df289fe583": {
       "url": "http://www.4gamer.net/tags/TS/TS002/screenshot_5.gif",
@@ -11662,7 +11681,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796599461.8331425,
-      "fanNavigationReferenceCount": 2
+      "fanNavigationReferenceCount": 3
     },
     "d3f321b9d00931a9fe964e93": {
       "url": "http://www.4gamer.net/games/042/G004203/20090409063/",
@@ -11674,7 +11693,7 @@
       "status": "pending",
       "attempts": 0,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 2
+      "fanNavigationReferenceCount": 3
     },
     "c7dc456dc73246d00f79a5e4": {
       "url": "http://www.4gamer.net/image/bottom_keyword_news.gif",
@@ -11752,7 +11771,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796162154.5660636,
-      "fanVisualReferenceCount": 3
+      "fanVisualReferenceCount": 4
     },
     "b30ea6f19499bdad3cf96bac": {
       "url": "http://pagead2.googlesyndication.com/pagead/show_ads.js",
@@ -12216,11 +12235,11 @@
       "provenance": "internal:1367565b727d41a64e47f457",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796161511.3480678
+      "networkFailures": 2,
+      "retryAfter": 1796690945.9368155
     },
     "30c80a294e60298110742af6": {
       "url": "https://pandorasaga.com/img/beginner/beginner_hw.jpg",
@@ -12823,7 +12842,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 3,
       "retryAfter": 1796709546.3639364,
-      "navigationReferenceCount": 12
+      "navigationReferenceCount": 13
     },
     "a75a7f0cbf389ec8ee121e16": {
       "url": "http://pandorasaga.com/community/community3_4a.html",
@@ -13119,11 +13138,9 @@
       "provenance": "internal:437ecd92988e8fa2052e21aa",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796161430.6492677
+      "reason": "unsupported"
     },
     "ec9ad2bc9c2c92e50de6733b": {
       "url": "http://pandorasaga.com/img/community/movie/movie_10a.gif",
@@ -13528,11 +13545,11 @@
       "provenance": "internal:a81bee4de8680940eb0c5a76",
       "priority": 8,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796447063.5633137
+      "networkFailures": 3,
+      "retryAfter": 1796863526.9685016
     },
     "c2b16ad411af5b96f5d1a665": {
       "url": "https://c.stat100.ameba.jp/ameblo/assets/651be1d206dd4b0315e54872fc48818d.svg",
@@ -14132,9 +14149,13 @@
       "provenance": "internal:e13e7a7d09e704e6b50123c4",
       "priority": 8,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "availabilityChecked": true,
+      "availabilityHint": null,
+      "networkFailures": 1,
+      "retryAfter": 1796604650.2755258
     },
     "bda66d059edf07ef0e376ed6": {
       "url": "http://dwarfdwarfdwarfdwarf.blog91.fc2.com/blog-entry-28.html",
@@ -14772,10 +14793,18 @@
       "kind": "page",
       "provenance": "internal:68d7eba090857f0e4b534912",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "accepted",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 2
+      "fanNavigationReferenceCount": 2,
+      "actual": "http://pandorasaga.blog.jp/archives/7070580.html",
+      "capture": "20221127093928",
+      "format": "html",
+      "bytes": 34057,
+      "sha256": "2d6f113b0020daec5d0735ef98e415ea41151388df1e8b8258a033ead18b304a",
+      "retained": true,
+      "period": "post-service-capture",
+      "retainedRun": "47589234455"
     },
     "6544b42bda02c20e49a5c8b3": {
       "url": "http://livedoor.blogimg.jp/pandorasaga_team/imgs/9/d/9d56f48b.png",
@@ -15697,9 +15726,7 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND",
-      "fanNavigationCoverageReferenceCount": 1,
-      "fanNavigationCoverageRank": 0
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "d96eccd3ce411084fc2dbb54": {
       "url": "http://zenosan.blog9.fc2.com/blog-date-201402.html",
@@ -15897,7 +15924,9 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationCoverageReferenceCount": 1,
+      "fanNavigationCoverageRank": 1
     },
     "c295bb55af00c8c0b9830f9d": {
       "url": "http://zenosan.blog9.fc2.com/blog-date-201207.html",
@@ -16038,7 +16067,7 @@
       "attempts": 0,
       "externalAsset": false,
       "fanNavigationCoverageReferenceCount": 1,
-      "fanNavigationCoverageRank": 1
+      "fanNavigationCoverageRank": 0
     },
     "8ae17c7325b58c15a655a26e": {
       "url": "http://zenosan.blog9.fc2.com/blog-date-201104.html",
@@ -16675,9 +16704,13 @@
       "kind": "page",
       "provenance": "internal:26674b9eea3a87e05278bf80",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "fanNavigationReferenceCount": 2,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604314.738614
     },
     "43020cee1b6b80294ff3a1a6": {
       "url": "http://www.4gamer.net/games/042/G004203/20090416008/screenshot.html?num=007",
@@ -19234,9 +19267,13 @@
       "kind": "asset",
       "provenance": "internal:d1178afe98e7ff4830603501",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604266.1481423,
+      "visualReferenceCount": 5
     },
     "e55c785c6bacd31030f4e38a": {
       "url": "https://pandorasaga.com/img/sub/ber_out01.jpg",
@@ -21286,7 +21323,7 @@
       "attempts": 0,
       "externalAsset": false,
       "fanNavigationCoverageReferenceCount": 1,
-      "fanNavigationCoverageRank": 1
+      "fanNavigationCoverageRank": 0
     },
     "668cc25698e3e1a275e7fb0b": {
       "url": "http://templates.blog.fc2.com/template/dhw/logo.gif",
@@ -21319,7 +21356,9 @@
       "priority": 15,
       "status": "pending",
       "attempts": 0,
-      "externalAsset": false
+      "externalAsset": false,
+      "fanNavigationCoverageReferenceCount": 1,
+      "fanNavigationCoverageRank": 1
     },
     "5f2036d57316b207bfaa6ec4": {
       "url": "http://bosansai.blog.fc2.com/blog-date-201309.html",
@@ -21331,9 +21370,7 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "reason": "HTTP Error 404: NOT FOUND",
-      "fanNavigationCoverageReferenceCount": 1,
-      "fanNavigationCoverageRank": 0
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "ef02778cf56d70c874b9f6cf": {
       "url": "http://bosansai.blog.fc2.com/blog-date-201308.html",
@@ -24694,11 +24731,11 @@
       "provenance": "internal:0d3d675f3ac43bd710a5d679",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796161547.6884444
+      "networkFailures": 2,
+      "retryAfter": 1796690982.4888391
     },
     "e23545e0c8f060f748fdca83": {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata03.jpg",
@@ -25123,7 +25160,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796685477.7303538,
-      "visualReferenceCount": 31
+      "visualReferenceCount": 32
     },
     "777dc5947c992bb9e2877db8": {
       "url": "http://pandorasaga.com/img/screen_shot_img/91.JPG",
@@ -25317,7 +25354,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796157465.4712977,
-      "visualReferenceCount": 9
+      "visualReferenceCount": 10
     },
     "5bee9c6d995bd2c7c3b3f360": {
       "url": "http://pandorasaga.com/img/shop_1b.gif",
@@ -25332,7 +25369,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796161229.6228347,
-      "visualReferenceCount": 9
+      "visualReferenceCount": 10
     },
     "6aebd07320358dfd67338ca2": {
       "url": "http://pandorasaga.com/img/shop_2.gif",
@@ -25358,7 +25395,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796161499.226538,
-      "visualReferenceCount": 11
+      "visualReferenceCount": 12
     },
     "5693dde50c95f67055888e31": {
       "url": "http://pandorasaga.com/img/shop_4b.gif",
@@ -25373,7 +25410,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796161217.5626192,
-      "visualReferenceCount": 10
+      "visualReferenceCount": 11
     },
     "46504e136f446fd7dfda2ff2": {
       "url": "http://pandorasaga.com/img/shop_5b.gif",
@@ -25388,7 +25425,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796583601.52848,
-      "visualReferenceCount": 7
+      "visualReferenceCount": 8
     },
     "1ed6c73c4b0dfed7105aa5c3": {
       "url": "http://pandorasaga.com/img/shop_6b.gif",
@@ -25793,7 +25830,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796601501.808074,
-      "visualReferenceCount": 118
+      "visualReferenceCount": 120
     },
     "f3bf41cce1e4c6097a96563a": {
       "url": "http://pandorasaga.com/img/index/bg_line.png",
@@ -25827,7 +25864,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796671963.1955001,
-      "visualReferenceCount": 120
+      "visualReferenceCount": 122
     },
     "394c3a468cfbb979e091b399": {
       "url": "http://pandorasaga.com/img/index/index_head_bg.gif",
@@ -25861,7 +25898,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796670668.4536724,
-      "visualReferenceCount": 77
+      "visualReferenceCount": 78
     },
     "37e8518f4c5745104c0aa3f5": {
       "url": "http://pandorasaga.com/img/index/index_bottom_bg.jpg",
@@ -25895,7 +25932,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796671987.331267,
-      "visualReferenceCount": 120
+      "visualReferenceCount": 122
     },
     "b5c8a859bbad8405f9807128": {
       "url": "http://pandorasaga.com/img/index/index_info_main.gif",
@@ -26080,7 +26117,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796446991.0872674,
-      "visualReferenceCount": 120
+      "visualReferenceCount": 122
     },
     "7dab192dd92b9d10bdbc6087": {
       "url": "http://pandorasaga.com/img/index/index_rightbn_main.gif",
@@ -26095,7 +26132,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796446966.9147978,
-      "visualReferenceCount": 120
+      "visualReferenceCount": 122
     },
     "e7c29fbf8de111c49df6ffc7": {
       "url": "http://pandorasaga.com/img/index/index_news_ber.jpg",
@@ -26566,11 +26603,11 @@
       "provenance": "internal:697ed1864ae143d0e030e5c1",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796161466.968764
+      "networkFailures": 2,
+      "retryAfter": 1796690909.3878617
     },
     "8d37413be67b1b0f7b55974b": {
       "url": "https://pandorasaga.com/img/shop_6b.gif",
@@ -26629,7 +26666,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796394533.57767,
-      "visualReferenceCount": 118
+      "visualReferenceCount": 120
     },
     "7e675adcdc22478ac78da99f": {
       "url": "http://pandorasaga.com/img/sub/sub_main_bottom.gif",
@@ -26644,7 +26681,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796446979.0240097,
-      "visualReferenceCount": 118
+      "visualReferenceCount": 120
     },
     "c9c2f5903722d0b31faf6867": {
       "url": "http://pandorasaga.com/img/sub/sub_main_head.gif",
@@ -26678,7 +26715,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796670680.569288,
-      "visualReferenceCount": 120
+      "visualReferenceCount": 122
     },
     "669d889f8082e8a532dcb702": {
       "url": "http://pandorasaga.com/img/sub/menu_under.gif",
@@ -28483,7 +28520,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796583625.729003,
-      "visualReferenceCount": 10
+      "visualReferenceCount": 11
     },
     "33fd7635e0d456bca68e8791": {
       "url": "http://pandorasaga.com/img/shop_7.gif",
@@ -29119,11 +29156,11 @@
       "provenance": "internal:0227ffb474c0f52945f72930",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796161583.9362578
+      "networkFailures": 2,
+      "retryAfter": 1796691018.899512
     },
     "f3d0c01efe1eab841c315515": {
       "url": "http://pandorasaga.com/community/fansite_list.action?page=3",
@@ -32275,10 +32312,13 @@
       "kind": "page",
       "provenance": "internal:04b157fd92033c3ef3c5941e",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604467.745687
     },
     "e5e4079b60d5d33ae3fb023d": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-2.html",
@@ -32326,10 +32366,13 @@
       "kind": "page",
       "provenance": "internal:04b157fd92033c3ef3c5941e",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604521.581633
     },
     "6e2435bab7a4a8305d212c93": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-6.html",
@@ -32368,10 +32411,13 @@
       "kind": "page",
       "provenance": "internal:04b157fd92033c3ef3c5941e",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604431.1954145
     },
     "d01eef16f4c2bf65a4c743ed": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-category-10.html",
@@ -32380,10 +32426,13 @@
       "kind": "page",
       "provenance": "internal:04b157fd92033c3ef3c5941e",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 3,
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604635.4892125
     },
     "80c37c69fa5d0c3aed1c174b": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201211.html",
@@ -32450,8 +32499,8 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "fanNavigationReferenceCount": 3
     },
     "3f0a6ec4d622185342f50d13": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201201.html",
@@ -32500,10 +32549,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796601088.053563
+      "retryAfter": 1796601088.053563,
+      "fanNavigationReferenceCount": 3
     },
     "0ceff58662a9c860bc031c58": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201109.html",
@@ -32587,10 +32636,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796601051.6114304
+      "retryAfter": 1796601051.6114304,
+      "fanNavigationReferenceCount": 3
     },
     "a31b9ea430bd0715424d31f6": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201102.html",
@@ -32602,10 +32651,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796601143.1407745
+      "retryAfter": 1796601143.1407745,
+      "fanNavigationReferenceCount": 3
     },
     "5ac1786ae896c44de0450793": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201012.html",
@@ -32627,10 +32676,11 @@
       "kind": "page",
       "provenance": "internal:04b157fd92033c3ef3c5941e",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 3,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "d988a566025c12f4b0073fad": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201010.html",
@@ -32733,10 +32783,11 @@
       "kind": "page",
       "provenance": "internal:04b157fd92033c3ef3c5941e",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 3,
+      "reason": "HTTP Error 404: NOT FOUND"
     },
     "4bac441e37c3b7514b2652ff": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-201002.html",
@@ -32760,9 +32811,12 @@
       "kind": "page",
       "provenance": "internal:04b157fd92033c3ef3c5941e",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604253.957049,
       "fanNavigationReferenceCount": 3
     },
     "967d56b7d8a8558e0b0da182": {
@@ -32775,10 +32829,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796601015.1642392
+      "retryAfter": 1796601015.1642392,
+      "fanNavigationReferenceCount": 3
     },
     "3455ad410469af6261afafe4": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200911.html",
@@ -32890,8 +32944,8 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
-      "reason": "HTTP Error 404: NOT FOUND"
+      "reason": "HTTP Error 404: NOT FOUND",
+      "fanNavigationReferenceCount": 3
     },
     "2d5726f6e8a3e7354bf17188": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200903.html",
@@ -32918,10 +32972,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796601209.8335285
+      "retryAfter": 1796601209.8335285,
+      "fanNavigationReferenceCount": 3
     },
     "e1400534161f0b5ae03680c9": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200811.html",
@@ -32960,10 +33014,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796601284.9067183
+      "retryAfter": 1796601284.9067183,
+      "fanNavigationReferenceCount": 3
     },
     "a4db3a2acf66b8a9702942ea": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200808.html",
@@ -32975,10 +33029,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3,
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796601179.55377
+      "retryAfter": 1796601179.55377,
+      "fanNavigationReferenceCount": 3
     },
     "d0f8c862b849e748abd9c7a2": {
       "url": "http://tsukivoice.blog66.fc2.com/blog-date-200807.html",
@@ -33024,10 +33078,13 @@
       "kind": "page",
       "provenance": "internal:04b157fd92033c3ef3c5941e",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604594.61189
     },
     "dbc7d42a2223261e429dee4e": {
       "url": "http://blog-imgs-30-origin.fc2.com/t/s/u/tsukivoice/8c5cbc23.jpg",
@@ -35451,10 +35508,13 @@
       "kind": "page",
       "provenance": "internal:54e8b3162c3ac4323417395e",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 2
+      "fanNavigationReferenceCount": 2,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604394.7807922
     },
     "0c5ec64bbc8e7f4eb7096290": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/eebb65490f00c1664598b5ae350d04bb",
@@ -35481,10 +35541,10 @@
       "status": "retry",
       "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 2,
       "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
       "networkFailures": 1,
-      "retryAfter": 1796600985.58178
+      "retryAfter": 1796600985.58178,
+      "fanNavigationReferenceCount": 2
     },
     "5cabc2de760653563f546543": {
       "url": "https://blog.goo.ne.jp/toumakdk/e/ecdf2d4eddad6f30275e74738667d4d5",
@@ -36867,11 +36927,11 @@
       "provenance": "internal:34cb349e13ffa8400a344d33",
       "priority": 8,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796515231.0366113
+      "networkFailures": 2,
+      "retryAfter": 1796690970.2979338
     },
     "1e49bf9fd39e70f81fb09894": {
       "url": "https://stat100.ameba.jp/ameblo/pc/css/templateStd-1.23.0.css",
@@ -43986,11 +44046,11 @@
       "provenance": "css:e2de4444f48e54097fca87c7",
       "priority": 8,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": false,
-      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1796497171.5851014
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 3,
+      "retryAfter": 1796863643.3613348
     },
     "e7e3bf137e5886afa0082c0c": {
       "url": "http://parts.blog.livedoor.jp/img/usr/default_2008/common/common_theme.gif",
@@ -45552,7 +45612,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 2,
       "retryAfter": 1796670629.1209342,
-      "visualReferenceCount": 43
+      "visualReferenceCount": 44
     },
     "29847d6051b489c7e3aab0fc": {
       "url": "http://pandorasaga.com/img/index/index_top_bg-old.jpg",
@@ -45567,7 +45627,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796578263.1332018,
-      "visualReferenceCount": 43
+      "visualReferenceCount": 44
     },
     "e25639ff318e3ac267f9684a": {
       "url": "http://carori.blog66.fc2.com/template/sky/style.css",
@@ -47998,10 +48058,13 @@
       "kind": "page",
       "provenance": "internal:f49275a16d1e277a799e5c67",
       "priority": 15,
-      "status": "pending",
-      "attempts": 0,
+      "status": "retry",
+      "attempts": 1,
       "externalAsset": false,
-      "fanNavigationReferenceCount": 3
+      "fanNavigationReferenceCount": 3,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604558.13513
     },
     "447063056afc481f9820b78d": {
       "url": "https://blog-imgs-27.fc2.com/c/a/r/carori/971488eb.jpg",
@@ -48295,13 +48358,17 @@
       "kind": "page",
       "provenance": "internal:127fa48f3cacebd60dc6f3e7",
       "priority": 15,
-      "status": "retry",
-      "attempts": 1,
+      "status": "accepted",
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796515279.4340394,
-      "navigationReferenceCount": 8
+      "actual": "https://pandorasaga.com/buy_point.action",
+      "capture": "20101127185218",
+      "format": "html",
+      "bytes": 12486,
+      "sha256": "1bb93ecd7f767e5acf78461abc575bfbd62ec31c117309c215a667e5ced26d1c",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "47589234455"
     },
     "4151cd1ad18cb9f9f859e6d0": {
       "url": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=EQUIPMENT",
@@ -48311,11 +48378,11 @@
       "provenance": "internal:127fa48f3cacebd60dc6f3e7",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796515243.137435
+      "networkFailures": 2,
+      "retryAfter": 1796690819.0712552
     },
     "3a32799382c2d3ec7e123a7a": {
       "url": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=SUPPLY",
@@ -48324,12 +48391,17 @@
       "kind": "page",
       "provenance": "internal:127fa48f3cacebd60dc6f3e7",
       "priority": 15,
-      "status": "retry",
-      "attempts": 1,
+      "status": "accepted",
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796515206.8450038
+      "actual": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=SUPPLY",
+      "capture": "20101127192231",
+      "format": "html",
+      "bytes": 14768,
+      "sha256": "4d508733cf4bca598b9bfe56226f94e9474240c94e443882a0a79f1db09cee57",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "47589234455"
     },
     "7bd055949b899b33856ba70f": {
       "url": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=BARGAIN",
@@ -49391,11 +49463,11 @@
       "provenance": "internal:54436200716e46dcc0efc45f",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796515432.7001605
+      "networkFailures": 2,
+      "retryAfter": 1796690855.5528305
     },
     "70596f5bebd4354d6a9f2842": {
       "url": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=UPGMAKE",
@@ -49540,11 +49612,11 @@
       "provenance": "internal:54436200716e46dcc0efc45f",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796515331.3607173
+      "networkFailures": 2,
+      "retryAfter": 1796690702.5606499
     },
     "75567acb9cb6c88a9277bfc1": {
       "url": "http://pandorasaga.com/img/shop_img/873.gif",
@@ -49590,11 +49662,11 @@
       "provenance": "internal:54436200716e46dcc0efc45f",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796515403.951685
+      "networkFailures": 2,
+      "retryAfter": 1796690782.6584072
     },
     "4c59b3e7e8f95cbd93b27101": {
       "url": "http://pandorasaga.com/img/shop_img/871.gif",
@@ -49640,11 +49712,11 @@
       "provenance": "internal:54436200716e46dcc0efc45f",
       "priority": 15,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1796515367.669919
+      "reason": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "networkFailures": 2,
+      "retryAfter": 1796690740.2551687
     },
     "f274b1181a254f5e0100ea94": {
       "url": "http://pandorasaga.com/img/shop_img/870.gif",
@@ -52808,7 +52880,7 @@
       "attempts": 2,
       "externalAsset": false,
       "reason": "reviewed static raster changed URL or payload type",
-      "visualReferenceCount": 41
+      "visualReferenceCount": 42
     },
     "65a7c62f7abfb2491baab551": {
       "url": "https://pandorasaga.com/img/index/regist.gif",
@@ -52823,7 +52895,7 @@
       "reason": "<urlopen error timed out>",
       "networkFailures": 1,
       "retryAfter": 1796594857.782212,
-      "visualReferenceCount": 77
+      "visualReferenceCount": 78
     },
     "296e114458262b0b04c4ea3a": {
       "url": "http://pandorasaga.com/img/support/G.jpg",
@@ -53451,9 +53523,12 @@
       "kind": "asset",
       "provenance": "internal:c03d8f95efe0cc9c49372ddf",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": false
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": false,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604533.8142009
     },
     "3dcba3731e68a1e9a2759e8f": {
       "url": "http://www.4gamer.net/games/042/G004203/screenshot.html?num=024&move=reverse",
@@ -53861,9 +53936,12 @@
       "kind": "asset",
       "provenance": "css:b9eac80a5f4c4184d526de87",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604606.7786124
     },
     "5d0f3e7b28b17a228d2b7289": {
       "url": "http://www.4gamer.net/image/bar_leftmenu_pc_1st.gif",
@@ -55070,9 +55148,17 @@
       "kind": "asset",
       "provenance": "css:a6c064e9b1a4aad8b7f4b994",
       "priority": 8,
-      "status": "pending",
-      "attempts": 0,
-      "externalAsset": true
+      "status": "accepted",
+      "attempts": 1,
+      "externalAsset": true,
+      "actual": "http://image02.wiki.livedoor.jp/img/usr_second/gothic/title_2.gif",
+      "capture": "20171114130259",
+      "format": "image",
+      "bytes": 5647,
+      "sha256": "d51240ad1f8649cb700371a0a2a68affacb86a2b2ceffffcb6b724137880001f",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "47589234455"
     },
     "6eac924d124aac5d736b9df3": {
       "url": "http://image02.wiki.livedoor.jp/img/usr_second/gothic/title_3.gif",
@@ -55138,6 +55224,309 @@
       "scope": "wiki.livedoor.jp/bandaidyu/",
       "kind": "asset",
       "provenance": "css:a6c064e9b1a4aad8b7f4b994",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "c6e4459a93a5f62fadc2c71a": {
+      "url": "http://www.4gamer.net/image/bar_finding_pc.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "f4828524084e965b38ddd69b": {
+      "url": "http://www.4gamer.net/image/bg_author.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "31cf782a9931078c91d50f1f": {
+      "url": "http://www.4gamer.net/image/bg_subcontents_pc.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "59bab8514ef00d41f1a01c2f": {
+      "url": "http://www.4gamer.net/image/bar_keyword_news.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "7016d021b06168d441e9b406": {
+      "url": "http://www.4gamer.net/image/bar_4g_newscontents.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "63f6c6170e1dee0611a5902c": {
+      "url": "http://www.4gamer.net/image/icatch_white_red_11.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "68520b0d070300dc3e0fbba3": {
+      "url": "http://www.4gamer.net/image/line_dotted_265.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "73ba06d3a4de290fcabf7308": {
+      "url": "http://www.4gamer.net/image/bg_review_pc_catch.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "4d96d8f4f4be2de86c6dfb34": {
+      "url": "http://www.4gamer.net/image/bg_preview_pc_catch.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "3447e92cf04f48ab53bb6cb7": {
+      "url": "http://www.4gamer.net/image/bg_manual_title_anchor.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "a073f5435ccfc55f25d23171": {
+      "url": "http://www.4gamer.net/image/bg_streaming_bottom1.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "647431c8eca9b6993689ce23": {
+      "url": "http://www.4gamer.net/image_temp/bg_affiliate_dot.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b15745ca261eda92c595fc4f": {
+      "url": "http://www.4gamer.net/image_temp/bg_affiliate_494.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "43d9728532521d5e59abf92d": {
+      "url": "http://www.4gamer.net/image_temp/bg_affiliate_list_disc.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "622b4624bd61b6635554d73d": {
+      "url": "http://www.4gamer.net/image/bg_search_score_point.gif",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "188ed81aa0f251618c0f9c1c": {
+      "url": "http://www.4gamer.net/img/redstone_background_jack.jpg",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "b0cd807a4050d335964636d1": {
+      "url": "http://www.4gamer.net/img/redstone_header_jack.jpg",
+      "stamp": "20100511051351",
+      "scope": "www.4gamer.net/games/042/G004203/",
+      "kind": "asset",
+      "provenance": "css:8e204071c825b0075efa77b5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "45b4b71cb558f8df9c540936": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/9/d/9d56f48b.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5221ce5d3b437ddd9ebc5913": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/b/3/b3771cff.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "0d6545aa4778d972cf6f01fa": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/e/3/e3e3ad9b.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604479.9136744
+    },
+    "963891dc6950ab963a9f53c1": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/1/1/110e6b3c.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "007f8dda231f2023124e1722": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/1/a/1a1c0b36.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
+      "priority": 8,
+      "status": "retry",
+      "attempts": 1,
+      "externalAsset": true,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 1,
+      "retryAfter": 1796604406.9470272
+    },
+    "19e4a11a431e7b821e98fd2d": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/4/e/4ee02197.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5cc8202295ddcdb7f062d24c": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/d/3/d3fb9410.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "296f1c047a901eada2a26b8f": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/3/7/37ce76ea.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "6d59ebf13e22f78cbaf2d463": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/d/5/d58f3084.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
+      "priority": 8,
+      "status": "pending",
+      "attempts": 0,
+      "externalAsset": true
+    },
+    "5f9d34ab2071fbd784ceb668": {
+      "url": "https://livedoor.blogimg.jp/pandorasaga_team/imgs/9/2/9204af78.png",
+      "stamp": "20221127093928",
+      "scope": "pandorasaga.blog.jp/",
+      "kind": "asset",
+      "provenance": "internal:2779294ff93f768469a7bbc5",
       "priority": 8,
       "status": "pending",
       "attempts": 0,
@@ -56058,6 +56447,18 @@
       "consecutiveFailures": 1,
       "error": "<urlopen error timed out>",
       "retryAfter": 1796600955.0854523
+    },
+    "blog-imgs-27.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796604278.3631933
+    },
+    "blog-imgs-30-origin.fc2.com/": {
+      "attempts": 1,
+      "consecutiveFailures": 1,
+      "error": "<urlopen error timed out>",
+      "retryAfter": 1796604290.4172769
     }
   },
   "verifiedScopes": [

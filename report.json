@@ -25,38 +25,46 @@
     "resetIndexes": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 46,
-  "fanVisualPrioritized": 65,
-  "navigationPrioritized": 16,
+  "visualPrioritized": 47,
+  "fanVisualPrioritized": 66,
+  "navigationPrioritized": 15,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 2,
+  "availabilityChecks": 1,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4480,
-  "queueAfter": 4492,
+  "queueBefore": 4492,
+  "queueAfter": 4519,
   "statusCounts": {
-    "accepted": 362,
-    "retry": 985,
+    "accepted": 367,
+    "retry": 1002,
     "rejected-language": 9,
-    "unresolved": 62,
+    "unresolved": 63,
     "rejected-topic": 17,
-    "pending": 3057
+    "pending": 3061
   },
   "acceptedThisRun": {
-    "image": 1,
-    "css": 1
+    "html": 3,
+    "css": 1,
+    "image": 1
   },
-  "cleanPages": 0,
+  "cleanPages": 3,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 163,
+  "cdxChecked": 165,
   "cleanup": [
     {
-      "site": "carori.blog66.fc2.com--92664dc7",
+      "site": "pandorasaga.blog.jp--a1650c45",
       "status": "cleaned",
-      "pages": 0,
+      "pages": 1,
       "files": 1,
+      "generation": "clean"
+    },
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 2,
+      "files": 2,
       "generation": "clean"
     },
     {
@@ -65,35 +73,63 @@
       "pages": 0,
       "files": 1,
       "generation": "clean"
+    },
+    {
+      "site": "www.4gamer.net-games-042-G004203--1897d4da",
+      "status": "cleaned",
+      "pages": 0,
+      "files": 1,
+      "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://blog-imgs-27.fc2.com/c/a/r/carori/PANDORASAGA.gif",
-      "format": "image",
-      "capture": "20251113122443",
-      "sha256": "d5fd9cb5af2f6a29e7a0e5c8be9b9b17a5f7cbb33de021eaed5f340345a734cf",
-      "bytes": 3794
+      "url": "http://pandorasaga.com/buy_point.action",
+      "format": "html",
+      "capture": "20101127185218",
+      "sha256": "1bb93ecd7f767e5acf78461abc575bfbd62ec31c117309c215a667e5ced26d1c",
+      "bytes": 12486
     },
     {
-      "url": "http://image01.wiki.livedoor.jp/b/u/bandaidyu/site.css?2-3",
+      "url": "http://www.4gamer.net/css/pc_news.css",
       "format": "css",
-      "capture": "20220725063320",
-      "sha256": "a74a448740bb5ac3399f37a5ed12982cd374ceac9dc4ddd557af717d4024de25",
-      "bytes": 27068
+      "capture": "20100511051351",
+      "sha256": "a468418dd470baa067ab67e8754d4dfac9e3e02c4d85cd8db0a55e7c80014ce4",
+      "bytes": 112656
+    },
+    {
+      "url": "http://image02.wiki.livedoor.jp/img/usr_second/gothic/title_2.gif",
+      "format": "image",
+      "capture": "20171114130259",
+      "sha256": "d51240ad1f8649cb700371a0a2a68affacb86a2b2ceffffcb6b724137880001f",
+      "bytes": 5647
+    },
+    {
+      "url": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=SUPPLY",
+      "format": "html",
+      "capture": "20101127192231",
+      "sha256": "4d508733cf4bca598b9bfe56226f94e9474240c94e443882a0a79f1db09cee57",
+      "bytes": 14768
+    },
+    {
+      "url": "http://pandorasaga.blog.jp/archives/7070580.html",
+      "format": "html",
+      "capture": "20221127093928",
+      "sha256": "2d6f113b0020daec5d0735ef98e415ea41151388df1e8b8258a033ead18b304a",
+      "bytes": 34057
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "fanNavigationPrioritized": 165,
+  "fanNavigationPrioritized": 166,
   "fanNavigationCoveragePrioritized": 46,
   "fanNavigationCoverageAttempts": 2,
   "fanNavigationCoverageAttemptedScopes": 2,
-  "sealedRun": "47584278650",
+  "sealedRun": "47589234455",
   "sealedParts": 1,
-  "sealedBytes": 22674,
+  "sealedBytes": 95213,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "8492955c920e39590e80c65cb78c725583ccfc961d8baf3c2470dc6268ebef8a"
+  "stateSha256": "3d7c025e7cca848a4b6be2915d09aa23e2288f76a0ae614f3278e12f1a2ef819"
 }
