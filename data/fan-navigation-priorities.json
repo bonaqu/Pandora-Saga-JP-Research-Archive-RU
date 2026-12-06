@@ -1,7 +1,7 @@
 {
   "version": 2,
   "sourceRunId": "47618583976",
-  "assemblySha256": "1ea23f95273251cb0f36270ca782798469c7c894af1e280c7ec401a046967862",
+  "assemblySha256": "f4b7373bb341faa7e38c7e0bf87f152154d9974ff38846baed7ca4f035f8c679",
   "method": "Distinct non-official HTML pages with an exact missing internal page URL in the same scope. Existing public pending/retry page targets only; rows require at least two source pages. Separate coverageRows retain at most two non-root targets per scope with one captured HTML, preferring different routes before scheme-only alternatives. Coverage reference counts remain one; no cross-account URLs, private targets or new discoveries.",
   "nonOfficialHtmlChecked": 90,
   "nonOfficialScopesChecked": 49,
@@ -60,11 +60,6 @@
       "scope": "pandorasaga.blog.jp/",
       "url": "http://pandorasaga.blog.jp/archives/cat_544658.html",
       "referenceCount": 14
-    },
-    {
-      "scope": "feireng.blog.fc2.com/",
-      "url": "http://feireng.blog.fc2.com/?mode=friends",
-      "referenceCount": 8
     },
     {
       "scope": "feireng.blog.fc2.com/",
@@ -864,13 +859,13 @@
     },
     {
       "scope": "ameblo.jp/ougonnoyoakedan/",
-      "url": "http://ameblo.jp/ougonnoyoakedan/archive1-200905.html",
+      "url": "http://ameblo.jp/ougonnoyoakedan/page-2.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "ameblo.jp/ougonnoyoakedan/",
-      "url": "http://ameblo.jp/ougonnoyoakedan/page-2.html",
+      "url": "http://ameblo.jp/ougonnoyoakedan/theme-10012390028.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
@@ -936,13 +931,13 @@
     },
     {
       "scope": "gccs7051.blog49.fc2.com/",
-      "url": "http://gccs7051.blog49.fc2.com/blog-date-200908.html",
+      "url": "http://gccs7051.blog49.fc2.com/blog-date-201210.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "gccs7051.blog49.fc2.com/",
-      "url": "http://gccs7051.blog49.fc2.com/blog-date-201210.html",
+      "url": "http://gccs7051.blog49.fc2.com/blog-date-201003.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
@@ -1020,13 +1015,13 @@
     },
     {
       "scope": "peacemaker33.blog.fc2.com/",
-      "url": "http://peacemaker33.blog.fc2.com/blog-category-1.html",
+      "url": "http://peacemaker33.blog.fc2.com/blog-entry-32.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "peacemaker33.blog.fc2.com/",
-      "url": "http://peacemaker33.blog.fc2.com/blog-entry-32.html",
+      "url": "http://peacemaker33.blog.fc2.com/blog-category-11.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
@@ -1080,13 +1075,13 @@
     },
     {
       "scope": "snkkkkk.blog15.fc2.com/",
-      "url": "http://snkkkkk.blog15.fc2.com/blog-date-201011.html",
+      "url": "http://snkkkkk.blog15.fc2.com/blog-date-201102.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },
     {
       "scope": "snkkkkk.blog15.fc2.com/",
-      "url": "http://snkkkkk.blog15.fc2.com/blog-date-201102.html",
+      "url": "http://snkkkkk.blog15.fc2.com/blog-date-200911.html",
       "referenceCount": 1,
       "sourcePageCount": 1
     },

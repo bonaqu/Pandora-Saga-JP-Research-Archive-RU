@@ -143,6 +143,39 @@ def assembly_fixture(directory, image, cycle=False, actual_image_url='https://pa
 
 
 class LocalizedOfficialImageTests(unittest.TestCase):
+    def test_explicit_english_source_labels_preserve_legacy_japanese_schema(self):
+        with TemporaryDirectory() as td:
+            directory = Path(td); manifest, files = fixture(directory)
+            item = manifest['images'][0]
+            english = {'source': 'ENTER', 'sourceLanguage': 'en', 'ru': 'Вход', 'rectangle': 0}
+            item['translations'] = [english]
+            bundle = localized.create_image_bundle(manifest, files, directory / 'english.zip')
+            self.assertEqual(bundle['images'][0]['translations'], [english])
+            for bad in ({**english, 'sourceLanguage': 'ja'}, {**english, 'source': '入口'},
+                        {**english, 'source': 'Вход'}, {**english, 'source': '123'},
+                        {**english, 'ja': '入口'}, {**english, 'ru': 'ENTER'},
+                        {'ja': 'ENTER', 'ru': 'Вход', 'rectangle': 0}):
+                item['translations'] = [bad]
+                with self.subTest(translation=bad), self.assertRaises(ValueError):
+                    localized.create_image_bundle(manifest, files, directory / 'bad.zip')
+
+    def test_native_crop_target_must_be_the_exact_single_reviewed_mask(self):
+        with TemporaryDirectory() as td:
+            directory = Path(td); manifest, files = fixture(directory)
+            item = manifest['images'][0]
+            recipe = {'tool': 'sharp', 'version': '0.34.3', 'resizeKernel': 'lanczos3',
+                      'crop': [0, 0, 10, 8], 'copyChannels': 'rgb', 'alpha': 'original',
+                      'sourceDecoder': 'pillow-rgba', 'targetRectangle': [1, 1, 5, 3]}
+            item['generation']['pixelPreservation'] = recipe
+            bundle = localized.create_image_bundle(manifest, files, directory / 'target.zip')
+            self.assertEqual(bundle['images'][0]['generation']['pixelPreservation'], recipe)
+            metadata = localized.generation_metadata(item['generation'])
+            localized._validate_generation_metadata(metadata, item['generation']['method'])
+            for target in (None, [], [1, 1, 5, 4], [1, 1, 7, 3], [1, 1, 1, 3], [True, 1, 5, 3], [-1, 1, 5, 3]):
+                item['generation']['pixelPreservation'] = {**recipe, 'targetRectangle': target}
+                with self.subTest(target=target), self.assertRaises(ValueError):
+                    localized.create_image_bundle(manifest, files, directory / 'bad.zip')
+
     def test_bundle_retains_exact_inputs_and_repeats_byte_for_byte(self):
         with TemporaryDirectory() as td:
             directory = Path(td); manifest, files = fixture(directory)

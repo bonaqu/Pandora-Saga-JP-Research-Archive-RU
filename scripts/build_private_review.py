@@ -82,6 +82,8 @@ def verified_packets(export, source_dir, cert, secret, stage):
                         for j,(e,text) in enumerate(zip(p['entries'],row['ru'])):
                             e['ru']=text
                             if j in row.get('retainJapanese',[]):e['retainJapanese']=True
+                        if 'additionalText' in row:
+                            p['additionalText']=[dict(entry) for entry in row['additionalText']]
                         result[pid].append((p,meta['rawSha256'],folder))
                 report.append({'folder':folder,'pages':n,'nodes':rec['nodes']})
             if len(z.namelist())!=len(names) or set(z.namelist())!=names:
@@ -207,7 +209,9 @@ def choose(packets, source, raw_hash, double_cr=False, *, page_id=None):
     # Prefer authenticated cloud editions over legacy V7 if both match.
     if any(x[4] for x in matches):matches=[x for x in matches if x[4]]
     if not matches:return None,'no-compatible-edition'
-    variants={tuple((e['ru'],bool(e.get('retainJapanese'))) for e in x[0]['entries']) for x in matches}
+    variants={(tuple((e['ru'],bool(e.get('retainJapanese'))) for e in x[0]['entries']),
+               tuple(sorted((e['source'],e['occurrence'],e['ru']) for e in x[0].get('additionalText',[]))))
+              for x in matches}
     if len(variants)!=1:return None,'conflicting-compatible-editions'
     return min(matches,key=lambda x:(x[1],x[3],x[2])),'translated'
 
@@ -472,6 +476,8 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                             pack,used,label,changed,_=match
                             dest=stage/'translated.html';apply(src,pack,dest);data=dest.read_bytes()
                             row.update(nodes=len(pack['entries']),edition=label,changedSourceHash=changed,reviewedDoubleCr=used)
+                            if pack.get('additionalText'):
+                                row['additionalTextNodes']=len(pack['additionalText'])
                             if pack.get('reviewedRecoveredHeadTitleNodes'):
                                 row['reviewedRecoveredHeadTitleNodes']=pack['reviewedRecoveredHeadTitleNodes']
                             if (records[p]['sha256']==PRUNED_CAPTURE[0] and row['sourceSha256']==PRUNED_CAPTURE[2] and label=='editorial/batch-46380381746-slmoon-launch'):

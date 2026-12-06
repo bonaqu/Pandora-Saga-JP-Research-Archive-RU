@@ -1,10 +1,27 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {compositeReviewedPixels} = require('../scripts/reproduce_official_image_edits.cjs');
+const {compositeReviewedPixels, placeGeneratedPixels} = require('../scripts/reproduce_official_image_edits.cjs');
 
 const solid = (width, height, rgba) => Buffer.from(Array.from({length: width * height}, () => rgba).flat());
 const pixel = (bytes, width, x, y) => [...bytes.subarray((y * width + x) * 4, (y * width + x + 1) * 4)];
+
+test('a generated lettering crop occupies only its exact native text rectangle', () => {
+  const original = solid(6, 4, [11, 22, 33, 127]), patch = solid(2, 2, [80, 90, 100, 255]);
+  original.set([41, 52, 63, 0], 0);
+  const before = Buffer.from(original), target = [2, 1, 4, 3];
+  const placed = placeGeneratedPixels(original, patch, 6, 4, target);
+  const {pixels} = compositeReviewedPixels(original, placed, 6, 4, [target]);
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) {
+    assert.deepEqual(pixel(pixels, 6, x, y), x >= 2 && x < 4 && y >= 1 && y < 3 ?
+      [80, 90, 100, 127] : pixel(original, 6, x, y));
+  }
+  assert.deepEqual(original, before);
+  for (const bad of [null, [], [2, 1, 7, 3], [2, 1, 4, 5], [2, 1, 2, 3], [true, 1, 4, 3], [-1, 1, 1, 3]]) {
+    assert.throws(() => placeGeneratedPixels(original, patch, 6, 4, bad), /target rectangle/);
+  }
+  assert.throws(() => placeGeneratedPixels(original, patch.subarray(4), 6, 4, target), /buffer size/);
+});
 
 test('feathering stays inside the approved rectangle and retains every original alpha byte', () => {
   const width = 9, height = 9;

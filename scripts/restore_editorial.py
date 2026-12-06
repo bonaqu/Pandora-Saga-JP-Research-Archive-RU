@@ -86,6 +86,13 @@ def restore(source_zip, overlay_zip, manifest_path, output):
                 entry["ru"] = text
                 if i in retained:
                     entry["retainJapanese"] = True
+            additional = page.get("additionalText", [])
+            count = expected.get("additionalTextNodes", 0)
+            if (not isinstance(additional, list) or type(count) is not int or
+                count < 0 or count != len(additional)):
+                raise ValueError("Additional text node count mismatch")
+            if "additionalText" in page:
+                pack["additionalText"] = additional
             apply(src,pack,dest)
             rendered = dest.read_bytes()
             if sha(rendered) != expected["translatedSha256"]:

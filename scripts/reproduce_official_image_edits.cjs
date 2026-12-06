@@ -5,6 +5,8 @@
 // generated RGB within approved text rectangles; optional inward feathering
 // blends only those RGB values. Explicit RGBA mode also copies generated alpha
 // inside those rectangles, with no feathering. Outside RGBA stays exact.
+// An optional native target rectangle fits a generated crop into one exact text
+// mask; absent that field, all existing full-image recipes remain unchanged.
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
@@ -12,6 +14,23 @@ const {execFileSync} = require('node:child_process');
 
 const sha = data => createHash('sha256').update(data).digest('hex');
 const integer = (n, low, high) => Number.isInteger(n) && n >= low && n <= high;
+
+function placeGeneratedPixels(original, patch, width, height, rectangle) {
+  if (!Array.isArray(rectangle) || rectangle.length !== 4 ||
+      !integer(rectangle[0], 0, width - 1) || !integer(rectangle[1], 0, height - 1) ||
+      !integer(rectangle[2], rectangle[0] + 1, width) || !integer(rectangle[3], rectangle[1] + 1, height)) {
+    throw Error('Invalid generated crop target rectangle');
+  }
+  const [left, top, right, bottom] = rectangle, rowBytes = (right - left) * 4;
+  if (original.length !== width * height * 4 || patch.length !== rowBytes * (bottom - top)) {
+    throw Error('Generated crop target buffer size mismatch');
+  }
+  const pixels = Buffer.from(original);
+  for (let y = top; y < bottom; y++) {
+    patch.copy(pixels, (y * width + left) * 4, (y - top) * rowBytes, (y - top + 1) * rowBytes);
+  }
+  return pixels;
+}
 
 // Buffers, native dimensions and half-open rectangles have already been checked
 // by reproduce. At an overlap the last listed rectangle supplies the distance,
@@ -115,9 +134,17 @@ async function reproduce(bundleDirectory, outputDirectory, python) {
       const [left, top, cropWidth, cropHeight] = recipe.crop;
       edited = edited.extract({left, top, width: cropWidth, height: cropHeight});
     }
-    const {data: replacement, info} = await edited.resize(width, height,
+    const target = recipe.targetRectangle;
+    if (Object.hasOwn(recipe, 'targetRectangle') && (!Array.isArray(target) ||
+        rectangles.length !== 1 || JSON.stringify(target) !== JSON.stringify(rectangles[0]))) {
+      throw Error('Generated crop target must match the one reviewed text rectangle');
+    }
+    const targetWidth = target ? target[2] - target[0] : width;
+    const targetHeight = target ? target[3] - target[1] : height;
+    const {data: patch, info} = await edited.resize(targetWidth, targetHeight,
       {fit: 'fill', kernel: 'lanczos3'}).ensureAlpha().raw().toBuffer({resolveWithObject: true});
     if (info.channels !== 4) throw Error('Unexpected generated image channels');
+    const replacement = target ? placeGeneratedPixels(original, patch, width, height, target) : patch;
     const {pixels, editedPixels} = compositeReviewedPixels(original, replacement,
       width, height, rectangles, feather, recipe.copyChannels);
     const png = await sharp(pixels, {raw: {width, height, channels: 4}})
@@ -153,4 +180,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = {reproduce, compositeReviewedPixels};
+module.exports = {reproduce, compositeReviewedPixels, placeGeneratedPixels};

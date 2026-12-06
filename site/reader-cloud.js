@@ -140,7 +140,27 @@ async function storage(action,slot,value){
   });}finally{db.close();}
 }
 const keyStore=(action,key)=>storage(action,'reader',key);
-const cacheStore=(action,record)=>storage(action,'cipher',record);
+async function cacheStore(action,record){
+  if(action==='put'){
+    if(!record||record.version!==1||!(record.cipher instanceof Uint8Array))fail('Нет проверенной зашифрованной копии');
+    const manifest=validate(record.manifest);
+    if(record.cipher.byteLength!==manifest.ciphertextBytes)fail('Размер зашифрованного кэша не совпадает');
+    // IndexedDB serializes typed arrays inline and caps a single value below
+    // the reader's 192 MiB release limit. Blob bytes are stored separately;
+    // persist only ciphertext and its manifest, never the decrypted ZIP.
+    return storage(action,'cipher',{version:1,manifest,cipher:new Blob([record.cipher],{type:'application/octet-stream'})});
+  }
+  const saved=await storage(action,'cipher',record);
+  if(action==='get'&&saved?.cipher instanceof Blob){
+    if(saved.version!==1)fail('Нет проверенной зашифрованной копии');
+    const manifest=validate(saved.manifest);
+    if(saved.cipher.size!==manifest.ciphertextBytes)fail('Размер зашифрованного кэша не совпадает');
+    return {version:1,manifest,cipher:new Uint8Array(await saved.cipher.arrayBuffer())};
+  }
+  // Previously saved Uint8Array records keep their existing read path.
+  // cachedRelease still authenticates either representation before opening it.
+  return saved;
+}
 const api={validate,importKey,decrypt,download,keyStore,cacheStore,boundedFetch,cachedRelease};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else globalThis.PandoraReaderCloud=Object.freeze(api);
