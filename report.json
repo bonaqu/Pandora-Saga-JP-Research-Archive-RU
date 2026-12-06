@@ -1,5 +1,5 @@
 {
-  "mode": "all_jp_sources",
+  "mode": "bootstrap",
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -25,35 +25,35 @@
     "resetIndexes": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 17,
-  "fanVisualPrioritized": 155,
+  "visualPrioritized": 15,
+  "fanVisualPrioritized": 153,
   "navigationPrioritized": 2,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 0,
+  "availabilityChecks": 1,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4602,
-  "queueAfter": 4644,
+  "queueBefore": 4644,
+  "queueAfter": 4650,
   "statusCounts": {
-    "accepted": 377,
-    "retry": 1072,
+    "accepted": 383,
+    "retry": 1095,
     "rejected-language": 9,
     "unresolved": 67,
     "rejected-topic": 17,
-    "pending": 3102
+    "pending": 3079
   },
   "acceptedThisRun": {
-    "image": 2,
-    "html": 3
+    "image": 4,
+    "html": 2
   },
-  "cleanPages": 3,
+  "cleanPages": 2,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 171,
+  "cdxChecked": 173,
   "cleanup": [
     {
-      "site": "feireng.blog.fc2.com--63531915",
+      "site": "blog.goo.ne.jp-toumakdk--c44078e5",
       "status": "cleaned",
       "pages": 1,
       "files": 1,
@@ -69,46 +69,53 @@
     {
       "site": "www.4gamer.net-games-042-G004203--1897d4da",
       "status": "cleaned",
-      "pages": 1,
-      "files": 3,
+      "pages": 0,
+      "files": 4,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://www.4gamer.net/image/bg_subglobal_pc.gif",
+      "url": "http://www.4gamer.net/image/bg_V2_global_domiru_pc.gif",
       "format": "image",
-      "capture": "20100830141927",
-      "sha256": "8618dc283131bdd7475a99d18f74db59d2e7269c9b56498e7e3f8e88c50a67f8",
-      "bytes": 168
+      "capture": "20100830142019",
+      "sha256": "13f2c38efeacc34c7451bd0f5f82fe88f499e99b1efac3964763928fdb44ed9a",
+      "bytes": 2156
     },
     {
-      "url": "http://feireng.blog.fc2.com/?mode=friends",
+      "url": "http://blog.goo.ne.jp/toumakdk/e/2b69b802e792a5f1b39196d23b75bdee",
       "format": "html",
-      "capture": "20190825135311",
-      "sha256": "1d1f3ede5c4ff6df7ba56d6cc0a66a91c8bb8d53a1762b3c2f88ae35a51f450b",
-      "bytes": 3707
+      "capture": "20251113105954",
+      "sha256": "5bb482c6f80f6e7b4c792656edc80cbda0d10ad9355bdfa2e314efdaa353c5d5",
+      "bytes": 32533
     },
     {
-      "url": "http://www.4gamer.net/games/042/G004203/20090218061/",
-      "format": "html",
-      "capture": "20090427073950",
-      "sha256": "1f7526f31a3626c2499411ef9f4b349aa5e99571e2dc6932fa0a7c8189875ef5",
-      "bytes": 106485
-    },
-    {
-      "url": "http://www.4gamer.net/image/link_icon_10px_red.gif",
+      "url": "http://www.4gamer.net/image/bg_leftmenu_mobile.gif",
       "format": "image",
-      "capture": "20100830061417",
-      "sha256": "77126faf803ea0b46f271738172db18610e2c64202c6a0984430c3e390b589ae",
-      "bytes": 103
+      "capture": "20100830061741",
+      "sha256": "2750023746c318abc05f6d72173585e3c678abacbd74ae787d4eeeb1ab4eea5a",
+      "bytes": 6333
     },
     {
-      "url": "http://pandorasaga.com/shop/shop_item_list.action?sortType=price_asc&page=1",
+      "url": "http://www.4gamer.net/image/global_tab_pc_5.gif?090109",
+      "format": "image",
+      "capture": "20100830141921",
+      "sha256": "321ea1ea27f235b96a19eecdf8632d13e87ce86084b5f98b65ee720205420e60",
+      "bytes": 817
+    },
+    {
+      "url": "http://pandorasaga.com/shop/shop_item_list.action?page=7",
       "format": "html",
-      "capture": "20110602160528",
-      "sha256": "7bb002378b9f125681ba034e0d415de978ed17de92d529b3f8860328ae3a3a23",
-      "bytes": 15929
+      "capture": "20110602160836",
+      "sha256": "c3194bbbc15f07d422b0c7009191516c9b88b38c7beaa7e9e4c3fb484fd48b68",
+      "bytes": 11798
+    },
+    {
+      "url": "http://www.4gamer.net/image/icatch_red_white_8.gif",
+      "format": "image",
+      "capture": "20100830061549",
+      "sha256": "76629f34af18499bf2c658cd60733fdbe06026199851875d1a35cb20549a7d48",
+      "bytes": 111
     }
   ],
   "storage": "authenticated-encrypted-cms",
@@ -119,9 +126,9 @@
   "fanNavigationCoveragePrioritized": 46,
   "fanNavigationCoverageAttempts": 2,
   "fanNavigationCoverageAttemptedScopes": 2,
-  "sealedRun": "47660639592",
+  "sealedRun": "47688443659",
   "sealedParts": 1,
-  "sealedBytes": 76745,
+  "sealedBytes": 54725,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "c74150ae8a461c3d574700205f906eef9e439a6fff71d01a3dfc21239a187606"
+  "stateSha256": "1aebc227d99ef30a73beff941861c12d86ad20a59480288fbaad98a78ac711d9"
 }
