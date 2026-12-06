@@ -1,0 +1,32 @@
+name: Publish verified R49 ciphertext commits
+
+on:
+  push:
+    branches:
+      - work/r49-approved-upload
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wayback-jp-cloud-state
+  cancel-in-progress: false
+
+jobs:
+  publish-fixed-commits:
+    if: github.repository == 'bonaqu/Pandora-Saga-JP-Research-Archive-RU' && github.event_name == 'push' && github.ref == 'refs/heads/work/r49-approved-upload'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact transfer commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: true
+          submodules: false
+          lfs: false
+      - name: Verify the full inventory and publish only pinned raw and candidate refs
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: python3 release_upload/r49/publish_verified.py
