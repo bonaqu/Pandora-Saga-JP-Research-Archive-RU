@@ -25,52 +25,45 @@
     "resetIndexes": 0
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 47,
-  "fanVisualPrioritized": 66,
-  "navigationPrioritized": 15,
+  "visualPrioritized": 14,
+  "fanVisualPrioritized": 143,
+  "navigationPrioritized": 14,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 1,
+  "availabilityChecks": 3,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4492,
-  "queueAfter": 4519,
+  "queueBefore": 4519,
+  "queueAfter": 4602,
   "statusCounts": {
-    "accepted": 367,
-    "retry": 1002,
+    "accepted": 371,
+    "retry": 1023,
     "rejected-language": 9,
-    "unresolved": 63,
+    "unresolved": 65,
     "rejected-topic": 17,
-    "pending": 3061
+    "pending": 3117
   },
   "acceptedThisRun": {
-    "html": 3,
-    "css": 1,
-    "image": 1
+    "image": 1,
+    "html": 2,
+    "css": 1
   },
-  "cleanPages": 3,
+  "cleanPages": 2,
   "verifiedScopes": 50,
   "cdxComplete": 19,
-  "cdxChecked": 165,
+  "cdxChecked": 167,
   "cleanup": [
     {
-      "site": "pandorasaga.blog.jp--a1650c45",
+      "site": "blog.goo.ne.jp-toumakdk--c44078e5",
       "status": "cleaned",
       "pages": 1,
-      "files": 1,
+      "files": 2,
       "generation": "clean"
     },
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 2,
-      "files": 2,
-      "generation": "clean"
-    },
-    {
-      "site": "wiki.livedoor.jp-bandaidyu--6460cdc5",
-      "status": "cleaned",
-      "pages": 0,
+      "pages": 1,
       "files": 1,
       "generation": "clean"
     },
@@ -84,52 +77,45 @@
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/buy_point.action",
-      "format": "html",
-      "capture": "20101127185218",
-      "sha256": "1bb93ecd7f767e5acf78461abc575bfbd62ec31c117309c215a667e5ced26d1c",
-      "bytes": 12486
-    },
-    {
-      "url": "http://www.4gamer.net/css/pc_news.css",
-      "format": "css",
-      "capture": "20100511051351",
-      "sha256": "a468418dd470baa067ab67e8754d4dfac9e3e02c4d85cd8db0a55e7c80014ce4",
-      "bytes": 112656
-    },
-    {
-      "url": "http://image02.wiki.livedoor.jp/img/usr_second/gothic/title_2.gif",
+      "url": "http://www.4gamer.net/image/global_tab_pc_2.gif",
       "format": "image",
-      "capture": "20171114130259",
-      "sha256": "d51240ad1f8649cb700371a0a2a68affacb86a2b2ceffffcb6b724137880001f",
-      "bytes": 5647
+      "capture": "20100830141911",
+      "sha256": "fd85017a8a59a025f8495ef926fbb39a70654c7137eb91b2dd2ba3d4af702264",
+      "bytes": 735
     },
     {
-      "url": "http://pandorasaga.com/shop/shop_item_list.action?LCategoryCode=SUPPLY",
+      "url": "https://blog.goo.ne.jp/toumakdk/e/f8011b888c32fbafb067ff2361e985ec",
       "format": "html",
-      "capture": "20101127192231",
-      "sha256": "4d508733cf4bca598b9bfe56226f94e9474240c94e443882a0a79f1db09cee57",
-      "bytes": 14768
+      "capture": "20251113105947",
+      "sha256": "7468a839714d9a5a83c1f39f6d2fb732479a4b7644c62b8a956754dd6a170b5d",
+      "bytes": 36210
     },
     {
-      "url": "http://pandorasaga.blog.jp/archives/7070580.html",
+      "url": "https://i.xgoo.jp/gb25/styles/pc/reaction.css?e8328c18f",
+      "format": "css",
+      "capture": "20251103173305",
+      "sha256": "f8064e8e8700fb51f05d94927add5d66c385d56f89b8b8f9fdd63fd85d63458b",
+      "bytes": 9254
+    },
+    {
+      "url": "http://pandorasaga.com/community/community1_6.html",
       "format": "html",
-      "capture": "20221127093928",
-      "sha256": "2d6f113b0020daec5d0735ef98e415ea41151388df1e8b8258a033ead18b304a",
-      "bytes": 34057
+      "capture": "20101127232252",
+      "sha256": "309dfb035ae60ed3b2df81ec8760e35b2e73ef91c022078f0e2da531968ab78a",
+      "bytes": 8996
     }
   ],
   "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1796074758.3878226,
   "serviceStopCode": 503,
   "serviceCooldownActive": false,
-  "fanNavigationPrioritized": 166,
+  "fanNavigationPrioritized": 165,
   "fanNavigationCoveragePrioritized": 46,
   "fanNavigationCoverageAttempts": 2,
   "fanNavigationCoverageAttemptedScopes": 2,
-  "sealedRun": "47589234455",
+  "sealedRun": "47618583976",
   "sealedParts": 1,
-  "sealedBytes": 95213,
+  "sealedBytes": 40897,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "3d7c025e7cca848a4b6be2915d09aa23e2288f76a0ae614f3278e12f1a2ef819"
+  "stateSha256": "ed175d1596df550580463cae8dd979fb3a8d9edf1c7793d71e8f6fc713e3e775"
 }
