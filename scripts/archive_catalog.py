@@ -84,7 +84,7 @@ def validate_catalog(data,assembly):
             raise ValueError('Catalog limited capture count mismatch')
     return current,stats
 
-def build_catalog(data,assembly,put,page,esc,source_rows=()):
+def build_catalog(data,assembly,put,page,esc,source_rows=(),news_index=False):
     current,stats=validate_catalog(data,assembly)
     rows=sorted(data['pages'],key=lambda r:(r['scope'].lower(),r['capture'],r['id']))
     titles=title_index(source_rows)
@@ -93,6 +93,7 @@ def build_catalog(data,assembly,put,page,esc,source_rows=()):
     scopes=sorted({r['scope'] for r in rows})
     options=''.join('<option value="'+esc(s)+'">'+esc(s)+'</option>' for s in scopes)
     body='<p><a href="index.html">← Библиотека</a> · <a href="private-review.html">Открыть архив</a></p>'
+    if news_index:body+='<p><a class="read-primary" href="archive-news.html">Новости официального сайта по датам публикации</a></p>'
     body+='<p>Это указатель страниц локального архива, а не публикация их полного содержимого. После подключения личного ключа страницы открываются автоматически; ZIP нужен только в резервном режиме.</p>'
     body+='<p id="archive-catalog-version" class="meta">'+('Актуальный указатель расширенной или базовой сборки.' if current else 'Указатель предыдущей сборки: состав нового ZIP может отличаться.')+'</p>'
     body+='<p><strong>'+str(len(rows))+' HTML · '+str(stats['translated'])+' русских редакций · '+str(len(scopes))+' областей</strong></p>'

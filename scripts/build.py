@@ -107,7 +107,10 @@ def main():
     site_count=build_library(rows,evidence,put,page,esc,ROOT,OUT,attribution,ready)
     shutil.copyfile(ROOT/'site'/'library.js',OUT/'library.js')
     from archive_catalog import build_catalog
-    build_catalog(archive_catalog,archive_status,put,page,esc,rows)
+    from official_news_index import render_news_index
+    news_doc=json.loads((ROOT/'data'/'official-news-public-index.json').read_text(encoding='utf-8'))
+    build_catalog(archive_catalog,archive_status,put,page,esc,rows,news_index=True)
+    render_news_index(archive_catalog,news_doc,put,page,esc)
     shutil.copyfile(ROOT/'site'/'archive-catalog.js',OUT/'archive-catalog.js')
     baseline_sha=archive_status['privateReview']['navigation']['archiveSha256']
     pilot=archive_status.get('localStaticPilot',{})

@@ -9,7 +9,7 @@ from pathlib import PurePosixPath
 
 BASE_FILES = frozenset(('index.html','library.html','private-review.html',
                         'private-review.js','reader-cloud.js','reader-release/manifest.json','style.css','nav.js','localization-index.json',
-                        'archive-catalog.html','archive-catalog.json','archive-catalog.js'))
+                        'archive-catalog.html','archive-catalog.json','archive-catalog.js','archive-news.html','archive-news-oldest.html'))
 ASSETS = frozenset(('.css','.png','.jpg','.jpeg','.gif','.webp','.avif',
                     '.woff','.woff2','.mp4','.webm','.ogg'))
 
