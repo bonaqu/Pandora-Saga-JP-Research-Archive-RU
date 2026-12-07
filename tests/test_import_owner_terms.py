@@ -69,7 +69,7 @@ class OwnerTermsTests(unittest.TestCase):
             with self.subTest(kind=kind):
                 old=copy.deepcopy(self.old)
                 if kind=='wrong-source':old['entries'][0]['source']='別'
-                elif kind=='duplicate-span':old['entries'][0]['ru']+=' опарышами'
+                elif kind=='duplicate-span':old['entries'][0]['ru']+=' с опарышами'
                 else:old['entries'][0]['kind']='attr'
                 with patch.dict(c.OWNER_TERM_PINS,self.binding(old=old),clear=True),self.assertRaises(ValueError):
                     c.correct_reviewed_owner_terms(old,page_id=self.pid,raw_sha256=self.raw,label=self.label)
