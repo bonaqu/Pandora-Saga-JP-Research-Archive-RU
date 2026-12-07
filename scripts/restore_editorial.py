@@ -100,10 +100,16 @@ def restore(source_zip, overlay_zip, manifest_path, output):
                 raise ValueError("Additional attribute node count mismatch")
             if "additionalAttributes" in page:
                 pack["additionalAttributes"] = attributes
+            groups=page.get('joinedLabels',[])
+            if not isinstance(groups,list) or len(groups)!=expected.get('joinedLabelGroups',0):
+                raise ValueError('Joined label group count mismatch')
+            if any(not isinstance(g,dict) or not isinstance(g.get('ids'),list) for g in groups) or sum(len(g['ids'])-1 for g in groups)!=expected.get('joinedLabelContinuationNodes',0):
+                raise ValueError('Joined label continuation count mismatch')
+            if 'joinedLabels' in page:pack['joinedLabels']=groups
             apply(src,pack,dest)
             rendered = dest.read_bytes()
             if sha(rendered) != expected["translatedSha256"]:
-                raise ValueError("Rendered HTML hash mismatch")
+                raise ValueError("Rendered HTML hash mismatch: " + pid + " actual=" + sha(rendered) + " expected=" + expected["translatedSha256"])
             staged[pid+".html"] = rendered
         output.mkdir(parents=True)
         for name, rendered in staged.items():

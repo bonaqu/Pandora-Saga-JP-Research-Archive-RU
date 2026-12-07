@@ -60,6 +60,11 @@ def validate(manifest, cipher, run):
             raise ValueError('Invalid additional text node count')
         if type(page.get('additionalAttributeNodes',0)) is not int or page.get('additionalAttributeNodes',0)<0:
             raise ValueError('Invalid additional attribute node count')
+        for k in ('joinedLabelGroups','joinedLabelContinuationNodes'):
+            if type(page.get(k,0)) is not int or not 0<=page.get(k,0)<=page['nodes']:
+                raise ValueError('Invalid joined label count')
+        if page.get('joinedLabelGroups',0)!=page.get('joinedLabelContinuationNodes',0):
+            raise ValueError('Invalid two-part label counts')
     return {'pages':len(pages),'nodes':sum(p['nodes'] for p in pages),'ciphertextSha256':digest(cipher),'ciphertextBytes':len(cipher)}
 
 def export(repo, ref, output):
