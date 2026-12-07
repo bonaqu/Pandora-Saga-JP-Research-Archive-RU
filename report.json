@@ -3,7 +3,7 @@
   "requestedMode": "official_portal",
   "activeScopePolicy": "official-site-first",
   "deferredQueueEntries": 3386,
-  "activeQueueEntries": 1971,
+  "activeQueueEntries": 2111,
   "latestOfficialChecks": 6,
   "latestOfficialCandidates": 5,
   "excludedRemoved": {
@@ -30,29 +30,29 @@
     "reason": "official-site-first"
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 17,
+  "visualPrioritized": 20,
   "fanVisualPrioritized": 0,
-  "navigationPrioritized": 32,
+  "navigationPrioritized": 31,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 5224,
-  "queueAfter": 5357,
+  "queueBefore": 5357,
+  "queueAfter": 5497,
   "statusCounts": {
-    "retry": 1173,
-    "accepted": 413,
+    "retry": 1205,
+    "accepted": 418,
     "unresolved": 67,
     "rejected-topic": 17,
-    "rejected-language": 10,
-    "pending": 3677
+    "rejected-language": 11,
+    "pending": 3779
   },
   "acceptedThisRun": {
-    "html": 3,
-    "css": 1
+    "css": 1,
+    "html": 4
   },
-  "cleanPages": 3,
+  "cleanPages": 4,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
@@ -60,39 +60,46 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 3,
-      "files": 4,
+      "pages": 4,
+      "files": 5,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/support/support_5_01.html",
-      "format": "html",
-      "capture": "20200221043914",
-      "sha256": "30c1e76b39aa479e1c953c28c8e4f00e02e716d2c0ac2a7716dbf4431edb8fab",
-      "bytes": 43792
-    },
-    {
-      "url": "http://pandorasaga.com/support/support_5_05.html",
-      "format": "html",
-      "capture": "20200221043713",
-      "sha256": "f3f73c6e84dbe9251a472f1d04f26cbfa0030badac56f87075c3252d998c5b0c",
-      "bytes": 13381
-    },
-    {
-      "url": "https://pandorasaga.com/img/other.css",
+      "url": "http://pandorasaga.com/img/main.css",
       "format": "css",
-      "capture": "20131029031257",
-      "sha256": "8edc4bcf16c498bb6cb5ce399748ab5cad41a6bdd1d8d78126b4d5ef33d3caed",
-      "bytes": 338
+      "capture": "20130501122600",
+      "sha256": "2eae14e3451ece63777e60918b7fa95b168a3376ce4ef77a8a531b8c434af476",
+      "bytes": 77
     },
     {
-      "url": "https://pandorasaga.com/beginner/beginner5_1.html",
+      "url": "https://pandorasaga.com/gamedata/gamedata2_2.html",
       "format": "html",
-      "capture": "20200219211054",
-      "sha256": "d19e157f4421f6ffcccb35b7a30878a49fcd2e15ec854601cf6fbdccd0d69a7e",
-      "bytes": 13496
+      "capture": "20130720074159",
+      "sha256": "0e323785d6414d621d21479ead6fc881b354332dc41663937ef42085f9c1fe56",
+      "bytes": 15028
+    },
+    {
+      "url": "https://pandorasaga.com/gamedata/gamedata1_6.html",
+      "format": "html",
+      "capture": "20130712003131",
+      "sha256": "02822c9e4fcaa1f0301073b3ea0e6c62d1a2cd660c16a2c27c34f8e4e4a9860e",
+      "bytes": 12848
+    },
+    {
+      "url": "https://pandorasaga.com/beginner/beginner2_1.html",
+      "format": "html",
+      "capture": "20130712020338",
+      "sha256": "490807a0371fea75905ed2c65d747589a16f280607e9a4a51ffa33aa9f195263",
+      "bytes": 12613
+    },
+    {
+      "url": "https://pandorasaga.com/beginner/beginner4_1.html",
+      "format": "html",
+      "capture": "20200223082138",
+      "sha256": "868f105d22cdc2fc5ed3d2995504420447f95e3e1bd49c084fa1f0412522857a",
+      "bytes": 12426
     }
   ],
   "storage": "authenticated-encrypted-cms",
@@ -103,9 +110,9 @@
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "sealedRun": "47862163179",
+  "sealedRun": "47872958129",
   "sealedParts": 1,
-  "sealedBytes": 60237,
+  "sealedBytes": 47861,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "91469973b20df8e3b2fc7a8ee2fddc1e3a48fac7d4069edc315b99972d26071a"
+  "stateSha256": "40a7fd7f414a5e2750d625180d180d6fecb03d6256a092891e4eaa92e03c5a0f"
 }
