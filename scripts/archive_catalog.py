@@ -7,7 +7,7 @@ FIELDS={'id','title','scope','capture','status','limited','placeholders'}
 STATES={'translated','no-compatible-edition','conflicting-compatible-editions'}
 
 # Only known public official HTML routes; no login/session/query tokens or fan-post URLs.
-SECTIONS={'gamedata':'Игровые данные','beginner':'Руководство новичка','community':'Сообщество','support':'Поддержка','shop':'Магазин','mypage':'Личный кабинет (справка)','top':'Новости','home':'Главная','other':'Другие сайты'}
+SECTIONS={'gamedata':'Игровые данные','beginner':'Руководство новичка','community':'Сообщество','support':'Поддержка','shop':'Магазин','mypage':'Личный кабинет (справка)','top':'Новости','events':'События','home':'Главная','other':'Другие сайты'}
 def official_route(url,scope='pandorasaga.com/',limited=False):
     if limited or scope!='pandorasaga.com/' or not isinstance(url,str) or len(url)>240:
         return ''
@@ -19,7 +19,7 @@ def official_route(url,scope='pandorasaga.com/',limited=False):
         if not re.fullmatch(r'id=[0-9]{1,10}',u.query):return ''
     elif p in ('/community/fansite_list.action','/community/screen_shot_list.action'):
         if u.query and not re.fullmatch(r'page=[0-9]{1,10}',u.query):return ''
-    elif u.query or not (p in ('/','/index.action','/buy_point.action') or re.fullmatch(r'/(?:beginner|gamedata|community|support|shop|mypage)/[A-Za-z0-9_]+\.html',p)):
+    elif u.query or not (p in ('/','/index.action','/buy_point.action') or (re.fullmatch(r'/(?:beginner|gamedata|game_data|community|support|shop|mypage)/[A-Za-z0-9_]+\.html',p) or re.fullmatch(r'/sp/(?:event|effect|equipment|equipment_wiki)/index\.html',p) or re.fullmatch(r'/lp_2013_08/(?:war|race|job|equip)\.html',p))):
         return ''
     return url
 
@@ -28,6 +28,8 @@ def section_of(route):
     path=urlsplit(route).path
     if path in ('/','/index.action'):return 'home'
     if path=='/buy_point.action':return 'shop'
+    if path.startswith('/sp/event/'):return 'events'
+    if path.startswith(('/game_data/','/sp/effect/','/sp/equipment/','/sp/equipment_wiki/','/lp_2013_08/')):return 'gamedata'
     return path.split('/')[1]
 
 def route_key(route):

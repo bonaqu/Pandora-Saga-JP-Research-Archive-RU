@@ -745,6 +745,39 @@ def index_failure(old,error,now):
             'consecutiveFailures':failures,'error':str(error)[:250],
             'retryAfter':now+min(7*86400,86400*2**min(failures-1,3))}
 
+
+def reviewed_late_official_links(doc):
+    """Validate public static links; their source dates are only replay hints."""
+    if (doc.get('version')!=1 or doc.get('status')!='source-linked-targets-not-confirmed-captures'
+            or not re.fullmatch(r'[a-f0-9]{64}',doc.get('sourceReportSha256',''))
+            or type(doc.get('officialRawPagesChecked')) is not int or doc['officialRawPagesChecked']<1):
+        raise ValueError('invalid official source-link inventory')
+    seen=set()
+    for row in doc['rows']:
+        if set(row)!={'url','referenceCount','lateReferenceCount','latestReferringCapture'}:
+            raise ValueError('invalid official source-link row')
+        url=row['url'];stamp=row['latestReferringCapture'];n=row['referenceCount'];late=row['lateReferenceCount']
+        if (not isinstance(url,str) or not re.fullmatch(r'https?://pandorasaga\.com/(?:game_data|gamedata|beginner|support|community|shop)/[A-Za-z0-9_]+\.html',url)
+                or url in seen or original(url)!=url or skip(url)
+                or not isinstance(stamp,str) or not re.fullmatch(r'(?:2019|2020)[0-9]{10}',stamp)
+                or type(n) is not int or type(late) is not int
+                or not 2<=late<=n<=doc['officialRawPagesChecked']):
+            raise ValueError('unsafe or inconsistent official source-link row')
+        datetime.strptime(stamp,'%Y%m%d%H%M%S')
+        seen.add(url)
+    return doc['rows']
+
+def seed_late_official_links(state,doc):
+    """Add missing link targets without changing existing retries or accepted rows."""
+    added=0
+    for row in reviewed_late_official_links(doc):
+        added+=queue_add(state,row['url'],row['latestReferringCapture'],'page',OFFICIAL_SCOPE,
+                         'reviewed-official-source-link',7)
+    return added
+
+def official_late_link_document():
+    return json.loads((ROOT/'data/official-late-link-targets.json').read_text(encoding='utf-8'))
+
 def seed_mode(state,mode,custom=None):
     rows={}
     for filename in ['sources.csv','sources-extra.csv']:
@@ -780,6 +813,7 @@ def seed_mode(state,mode,custom=None):
         for rid,row in rows.items():
             h=urlsplit(row['url']).hostname or ''
             if h=='pandorasaga.com' or h.endswith('.pandorasaga.com'):add(rid,10)
+        seed_late_official_links(state,official_late_link_document())
         # Ordinary asset targets: existing entries/retries, verified-JP scope,
         # capture limits, service cooldown and request budget remain in force.
         for url in sorted(REVIEWED_STATIC_RASTERS):
@@ -1024,8 +1058,16 @@ def run(args,fetch):
         if priority_doc.get('version') not in (1,2):raise ValueError('unsupported visual priority version')
         nav_doc=json.loads((ROOT/'data/official-navigation-priorities.json').read_text(encoding='utf-8'))
         if nav_doc.get('version')!=1:raise ValueError('unsupported navigation priority version')
+        nav_rows=nav_doc['rows']
+        if mode=='official_portal':
+            # Keep the older priority evidence; apply late-page weights only to
+            # exact verified public links and existing eligible queue records.
+            weights={row['url']:row['referenceCount'] for row in nav_rows}
+            for row in reviewed_late_official_links(official_late_link_document()):
+                weights[row['url']]=max(weights.get(row['url'],0),row['lateReferenceCount'])
+            nav_rows=[{'url':url,'referenceCount':count} for url,count in sorted(weights.items())]
         return (visual_reference_priorities(state,priority_doc['rows']),
-                0,navigation_reference_priorities(state,nav_doc['rows']),0,0)
+                0,navigation_reference_priorities(state,nav_rows),0,0)
     apply_priorities()
     checkpoint()
     fetch_pending(min(12,max(1,args.budget//3)),roots=True)
