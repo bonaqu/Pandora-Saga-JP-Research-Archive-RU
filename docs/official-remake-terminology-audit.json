@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "asOf": "2026-12-08",
+  "status": "source-bound-corrections-and-declared-image-terms-checked-release-pending",
+  "remakeSources": [
+    {
+      "path": "localization/game-terms.ru.json",
+      "gitBlob": "4523c5ea0bc1a93e3801054c6d040c0775068a6e"
+    },
+    {
+      "path": "localization/approved-translations.v1.json",
+      "gitBlob": "fe7db487424b9a1453c614df6b9610c0d6bb4ad5"
+    }
+  ],
+  "imageAudit": {
+    "ordinaryImages": 117,
+    "declaredLabels": 187,
+    "knownLabelMatches": 53,
+    "exactPinnedImages": 2,
+    "protectedPixels": 97578,
+    "outsideChangedPixels": 0,
+    "alphaChangedPixels": 0,
+    "negativeCases": 13,
+    "visualInspection": "Two retained sensitive native images inspected. New generated drafts rejected; no new final image produced.",
+    "limits": "Checks declarations and known mask geometry only; no automatic OCR or complete visual fidelity claim."
+  },
+  "htmlAudit": {
+    "reviewSha256": "83c26cc4efef0714a8d365572dbfc4906e944a86d7f2ded1cee1f6e3f8ba32ed",
+    "officialPages": 373,
+    "candidateCounts": {
+      "accuracy": {
+        "pages": 3,
+        "occurrences": 7
+      },
+      "ice": {
+        "pages": 18,
+        "occurrences": 50
+      },
+      "dexterity": {
+        "pages": 3,
+        "occurrences": 4
+      }
+    },
+    "newSourceBoundCorrections": 7,
+    "newSourceEditions": 3,
+    "totalPinnedNodes": 41,
+    "totalPinnedEditions": 12,
+    "authenticatedEditorialBundles": 2,
+    "numericValuesPreserved": true,
+    "fullRebuild": false,
+    "published": false
+  },
+  "limitations": "Old review unchanged; candidates need contextual review, known image labels do not imply all image text or style is reviewed."
+}
