@@ -125,3 +125,28 @@ class CatalogTest(unittest.TestCase):
         latest=self.site_row('http://example.blog.jp/',scope,placeholders=12)
         latest['capture']='20200220004206'
         self.assertEqual(self.chosen_entry([old,latest])['id'],old['id'])
+
+    def test_late_public_routes_and_sections(self):
+        for suffix,section in (
+                ('/game_data/game_data_2_04.html','gamedata'),
+                ('/game_data/game_data_1_01_06_01.html','gamedata'),
+                ('/sp/event/index.html','events'),
+                ('/sp/equipment/index.html','gamedata'),
+                ('/sp/effect/index.html','gamedata'),
+                ('/sp/equipment_wiki/index.html','gamedata'),
+                ('/lp_2013_08/race.html','gamedata')):
+            with self.subTest(suffix=suffix):
+                url='http://pandorasaga.com'+suffix
+                self.assertEqual(official_route(url),url)
+                self.assertEqual(section_of(url),section)
+                self.assertEqual(official_route(url+'?token=private'),'')
+                self.assertEqual(official_route(url,limited=True),'')
+                d,a=self.fixture()
+                d['version']=2
+                d['pages'][0].update(scope='pandorasaga.com/',officialRoute=url)
+                out={}
+                build_catalog(d,a,out.__setitem__,lambda t,b:b,escape)
+                self.assertIn('data-section="'+section+'"',out['archive-catalog.html'])
+                self.assertIn(url,out['archive-catalog.html'])
+        for suffix in ('/game_data/../private.html','/sp/account/index.html','/sp/event/secret.html','/lp_2013_08/login.html'):
+            self.assertEqual(official_route('https://pandorasaga.com'+suffix),'')

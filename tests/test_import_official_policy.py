@@ -214,4 +214,61 @@ class OfficialPolicyTests(unittest.TestCase):
             self.assertEqual(status['acceptedFormats']['html'],3);self.assertEqual(status['acceptedUniqueUrls'],2)
             self.assertEqual(status['queue'],3)
 
+
+class ReviewedLateOfficialLinksTests(unittest.TestCase):
+    def fixture(self):
+        return {'version':1,'status':'source-linked-targets-not-confirmed-captures',
+                'sourceReportSha256':'a'*64,'officialRawPagesChecked':373,
+                'rows':[{'url':'http://pandorasaga.com/game_data/game_data_1_03_01.html',
+                         'referenceCount':32,'lateReferenceCount':32,
+                         'latestReferringCapture':'20200223032839'}]}
+
+    def test_seed_only_missing_exact_public_pages(self):
+        state=cloud.fresh_state();doc=self.fixture();url=doc['rows'][0]['url']
+        self.assertEqual(cloud.seed_late_official_links(state,doc),1)
+        ident=cloud.key(cloud.OFFICIAL_SCOPE+'|'+url);q=state['queue'][ident]
+        self.assertEqual(q['stamp'],'20200223032839')
+        self.assertEqual(q['status'],'pending')
+        self.assertNotIn('capture',q)
+        q.update(status='retry',attempts=4,retryAfter=NOW+3600)
+        before=copy.deepcopy(state)
+        self.assertEqual(cloud.seed_late_official_links(state,doc),0)
+        self.assertEqual(state,before)
+        q.update(status='accepted',capture='20130501123456')
+        before=copy.deepcopy(state)
+        self.assertEqual(cloud.seed_late_official_links(state,doc),0)
+        self.assertEqual(state,before)
+
+    def test_no_private_or_unknown_routes(self):
+        for suffix in ('/mypage/private.html','/game_data/../account.html','/game_data/x.html?token=abc',
+                       '/game_data/x.html#part','/sp/unknown/index.html','/game_data/%2e%2e.html'):
+            with self.subTest(suffix=suffix):
+                doc=self.fixture();doc['rows'][0]['url']='https://pandorasaga.com'+suffix
+                state=cloud.fresh_state()
+                with self.assertRaises(ValueError):cloud.seed_late_official_links(state,doc)
+                self.assertEqual(state['queue'],{})
+        for change in ({'url':'https://evil.example/game_data/x.html'},
+                       {'url':'https://pandorasaga.com.evil.example/game_data/x.html'},
+                       {'latestReferringCapture':'20260223032839'},
+                       {'latestReferringCapture':'20200231032839'},
+                       {'lateReferenceCount':33},{'referenceCount':True}):
+            with self.subTest(change=change):
+                doc=self.fixture();doc['rows'][0].update(change)
+                with self.assertRaises(ValueError):cloud.seed_late_official_links(cloud.fresh_state(),doc)
+        doc=self.fixture();state=cloud.fresh_state();state['privateTargets']=[doc['rows'][0]['url']]
+        self.assertEqual(cloud.seed_late_official_links(state,doc),0)
+        self.assertEqual(state['queue'],{})
+
+    def test_inventory_and_official_only_mode(self):
+        doc=cloud.official_late_link_document()
+        rows=cloud.reviewed_late_official_links(doc)
+        self.assertGreaterEqual(len(rows),20)
+        state=cloud.fresh_state()
+        cloud.seed_mode(state,'official_portal')
+        for row in rows:
+            self.assertIn(cloud.key(cloud.OFFICIAL_SCOPE+'|'+row['url']),state['queue'])
+        state=cloud.fresh_state()
+        cloud.seed_mode(state,'custom',URL)
+        self.assertFalse(any(q.get('provenance')=='reviewed-official-source-link' for q in state['queue'].values()))
+
 if __name__=='__main__':unittest.main()
