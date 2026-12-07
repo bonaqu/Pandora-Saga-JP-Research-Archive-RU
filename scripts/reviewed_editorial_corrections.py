@@ -8,6 +8,7 @@ DOM validation still run after this narrow editorial correction.
 from copy import deepcopy
 import hashlib
 import json
+from import_common import JP
 
 
 # The packet digest includes every source, Russian value and metadata field,
@@ -68,4 +69,132 @@ def correct_reviewed_legacy_packet(old, *, page_id, raw_sha256, label):
     corrected = deepcopy(old)
     for entry_id in evidence['entryIds']:
         corrected['entries'][entry_id]['ru'] = 'Поддержка'
+    return corrected
+
+
+# Owner-approved game vocabulary, 2026-12-07. Use canonical singular names
+# for standalone labels; inflect according to context in prose.
+# Similar but distinct monster names (e.g. メガロマゴット, シャグラット) and
+# prefixed skill names are not automatically replaced.
+OWNER_GAME_TERMS = {
+    "マゴット": "Слизень",
+    "ブロウフライ": "Зелёная муха",
+    "ニッピーラット": "Зубастый тушканчик",
+    "ビットヴァイパー": "Голубая змея",
+    "レックスナチュラリス": "Природное восстановление",
+    "キャリオンクローラー": "Гигантский слизень",
+    "ドワーフ": "Дворф"
+}
+
+# Source term, old Russian span, approved inflected span. Each edit also
+# requires the exact full packet digest, page, raw capture, edition and node.
+OWNER_TERM_EDITS = {
+    "slug_obl": ("マゴット", "опарышами", "слизнями"),
+    "slug_pl": ("マゴット", "опарыши", "слизни"),
+    "fly_obl": ("ブロウフライ", "мясными мухами", "зелёными мухами"),
+    "fly_pl": ("ブロウフライ", "Мясные мухи", "Зелёные мухи"),
+    "slug_gloss": ("マゴット", "опарыши (マゴット)", "слизни"),
+    "fly_gloss": ("ブロウフライ", "мясные мухи (ブロウフライ)", "зелёные мухи"),
+    "slug_diary_acc": ("マゴット", "личинку", "слизня"),
+    "slug_diary_nom": ("マゴット", "Личинка изящно уклонилась", "Слизень изящно уклонился"),
+    "jerboa_nippy": ("ニッピーラット", "ниппи-крыс", "зубастых тушканчиков"),
+    "jerboa_agile": ("ニッピーラット", "проворных крыс", "зубастых тушканчиков"),
+    "jerboa_gloss": ("ニッピーラット", "шустрых крыс (ニッピーラット — перевод названия)", "зубастых тушканчиков"),
+    "snake_prep": ("ビットヴァイパー", "бит-вайперах", "голубых змеях"),
+    "snake_acc": ("ビットヴァイパー", "малых гадюк", "голубых змей"),
+    "snake_gloss": ("ビットヴァイパー", "бит-вайперы (ビットヴァイパー)", "голубые змеи"),
+    "snake_gloss2": ("ビットヴァイパー", "гадюки (ビットヴァイパー — предварительное название)", "голубые змеи"),
+    "snake_legacy": ("ビットヴァイパー", "ямкоголовые змеи", "голубые змеи"),
+    "nature_title": ("レックスナチュラリス", "Лекс натуралис", "Природное восстановление"),
+    "nature_case": ("レックスナチュラリス", "Природного восстановления", "Природное восстановление"),
+    "giant_slug": ("キャリオンクローラー", "каррион-кроулеров (キャリオンクローラー)", "гигантских слизней"),
+}
+
+OWNER_TERM_PINS = {
+    "40258bf0323bc4803c27231a": {
+        "raw": "0d4e1692f66576d39df826d711eec48f4686328ac8b6b566d9a88797b4a90c0e",
+        "packet": "f9304ad40787812d2935cecb1727b1882fa5ca66278b5abab5f380503cf45b2a",
+        "label": "editorial/batch-46445807009-portal-and-blog",
+        "edits": {11: ("slug_obl", "fly_obl"), 13: ("slug_pl",), 61: ("snake_prep",), 77: ("jerboa_nippy",)},
+    },
+    "c0c7cc24833817b0ee73c521": {
+        "raw": "0d4e1692f66576d39df826d711eec48f4686328ac8b6b566d9a88797b4a90c0e",
+        "packet": "f9304ad40787812d2935cecb1727b1882fa5ca66278b5abab5f380503cf45b2a",
+        "label": "editorial/batch-46445807009-portal-and-blog",
+        "edits": {11: ("slug_obl", "fly_obl"), 13: ("slug_pl",), 61: ("snake_prep",), 77: ("jerboa_nippy",)},
+    },
+    "24b5bdff79329afc5a9b0140": {
+        "raw": "c85911601f849347de8c770dbcc7e50ac586c31a7bd5539a17372cf2f9c30de9",
+        "packet": "df019eb378408ee645c385ca6cb9cfd0539517783fd804a639bd58c8ef89386c",
+        "label": "editorial/batch-46471243000-portal-and-blogs",
+        "edits": {11: ("slug_obl", "fly_obl"), 50: ("jerboa_agile",), 73: ("snake_acc",), 97: ("nature_title",)},
+    },
+    "e3a9080ff495d095f1d568c0": {
+        "raw": "76b6c871dccad4898683e92b56a71c2558d89d9032be8e649497d4dfc26ca4f3",
+        "packet": "d6eb3012797807ebddcbfd394118e0d9500bb167c883ccd40e7275b959b69651",
+        "label": "editorial/batch-46773773007-official-six",
+        "edits": {109: ("slug_diary_acc",), 110: ("slug_diary_nom",), 112: ("slug_diary_acc",), 115: ("slug_diary_acc",)},
+    },
+    "83639e7cf5a2a8fa9600cc07": {
+        "raw": "10d7d4fd4dce08d1f357fecc812315e0ea69bc885b65859de631f4b32786d140",
+        "packet": "0c852eba9dc92309a17819cc83c15f037cd1db64d6aa2641308f3ef9f2c42787",
+        "label": "editorial/batch-46879065221-official-four",
+        "edits": {116: ("nature_title",)},
+    },
+    "2de01e930d45aba21a478b7f": {
+        "raw": "aa94bb7a0deb098dc4f1546a46bcfdc7d7efbf2274674da9c5c95c481898a560",
+        "packet": "63b66fcfd2cbaabe813617e929710d5a18a971fe799228dca2fea0453f1a6f89",
+        "label": "editorial/batch-47574986151-complete-r45",
+        "edits": {12: ("slug_gloss", "fly_gloss"), 49: ("snake_gloss",), 68: ("giant_slug",)},
+    },
+    "74a58227cde91d18854fefe3": {
+        "raw": "87db3ed6bc218d134ba2bd0753f7ea5a5237adce6088ee0d24de11686a283782",
+        "packet": "3cfe462ecba37b3650d8e9b3e5d6c6dcd0f422ca9e9a2695fee1343a03414c57",
+        "label": "editorial/batch-local-641b156d832ff458bfed8568beb0c021b332f97cbf1ebda8246970114915e322-complete-r49",
+        "edits": {9: ("slug_pl",), 11: ("slug_pl",), 85: ("snake_gloss2",), 100: ("jerboa_gloss",)},
+    },
+    "1367565b727d41a64e47f457": {
+        "raw": "a4e3d1f8fa2c3d986179375e7210a454b1b3dbdd18afb4c510f7242383b6df44",
+        "packet": "f320b7bc1a555c08b583658c25b9e3d11dea0584512a44c8abcad41a78ab27dc",
+        "label": "legacy",
+        "edits": {12: ("slug_obl", "fly_obl"), 14: ("slug_pl",), 15: ("fly_pl",), 44: ("snake_legacy",), 70: ("jerboa_agile",)},
+    },
+    "fd50c509a045ae460115da93": {
+        "raw": "c85911601f849347de8c770dbcc7e50ac586c31a7bd5539a17372cf2f9c30de9",
+        "packet": "bc33705b2e44d6301784eef8ad53d1bd49cf674a0e4303f1bd621b30590a3e42",
+        "label": "legacy",
+        "edits": {11: ("slug_obl", "fly_obl"), 50: ("jerboa_agile",), 73: ("snake_acc",), 97: ("nature_case",)},
+    },
+}
+
+
+def correct_reviewed_owner_terms(old, *, page_id, raw_sha256, label):
+    """Apply reviewed corrections to a copy; never rewrite original archives.
+
+    Unexpected contents at a pinned edition fail closed. Unrelated editions
+    and raw captures are not changed. The caller still performs strict DOM
+    rebasing and application after this step.
+    """
+    evidence = OWNER_TERM_PINS.get(page_id)
+    if not evidence or raw_sha256 != evidence['raw'] or label != evidence['label']:
+        return old
+    if canonical_packet_sha256(old) != evidence['packet']:
+        raise ValueError('Owner terminology packet identity changed: ' + page_id)
+    corrected = deepcopy(old)
+    for i, edits in evidence['edits'].items():
+        entry = corrected['entries'][i]
+        if (type(entry.get('id')) is not int or
+                (entry.get('id'), entry.get('kind'), entry.get('attribute')) != (i, 'text', None)):
+            raise ValueError('Owner terminology node identity changed: ' + page_id)
+        ru = entry['ru']
+        for rule in edits:
+            source, before, after = OWNER_TERM_EDITS[rule]
+            if source not in entry['source'] or ru.count(before) != 1:
+                raise ValueError('Owner terminology source or text changed: ' + page_id)
+            ru = ru.replace(before, after, 1)
+        entry['ru'] = ru
+        # Japanese glosses are removed when the exact game name is known.
+        # Preserve any independently retained Japanese identifier in the node.
+        if not JP.search(ru):
+            entry.pop('retainJapanese', None)
     return corrected
