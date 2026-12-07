@@ -12,7 +12,7 @@ test('only explicit trailing article dates are accepted, not update or snapshot 
 });
 test('public news routes and retained category pagination',()=>{
  for(const q of ['','?code=NEWS,EVENT,UPDATE','?page=2','?code=BACKYARD&page=2','?page=1&code=NEWS'])assert.equal(officialNewsRoute(list(q)).kind,'list');
- for(const q of ['?code=SECRET','?code=NEWS&token=x','?code=NEWS,NEWS','?page=0','?page=1&page=2','?code=NEWS%2CEVENT','?code=NEWS#x'])assert.equal(officialNewsRoute(list(q)),null);
+ for(const q of ['?code=SECRET','?code=NEWS&token=x','?code=NEWS,NEWS','?page=0','?page=1&page=2','?code=NEWS%2CEVENT','?code=NEWS#x','?code=NEWS&','?&&','?code=NEWS&&page=2','?code=NEWS=EVENT'])assert.equal(officialNewsRoute(list(q)),null);
  assert.equal(officialPaginationNumber(list('?code=NEWS'),list('?page=2&code=NEWS')),'2');
  assert.equal(officialPaginationNumber(list('?code=NEWS'),list('?page=2&code=EVENT')),'');
  assert.equal(officialPaginationNumber(list('?code=NEWS'),list('?page=2&code=NEWS&token=secret')),'');

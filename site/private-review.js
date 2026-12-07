@@ -148,8 +148,11 @@ function officialNewsRoute(page){
   const detail=page.url.match(/^https?:\/\/pandorasaga\.com\/top\/information_detail\.action\?id=([1-9][0-9]{0,9})$/);
   if(detail)return {kind:'detail',id:detail[1]};
   if(!/^https?:\/\/pandorasaga\.com\/top\/information_past\.action(?:\?[A-Za-z0-9_,=&]+)?$/.test(page.url))return null;
-  const u=new URL(page.url),keys=new Set();
-  for(const [key,value] of u.searchParams){
+  const query=new URL(page.url).search.slice(1),keys=new Set();
+  for(const part of query?query.split('&'):[]){
+    const pair=part.match(/^([A-Za-z_]+)=([A-Za-z0-9_,]+)$/);
+    if(!pair)return null;
+    const [,key,value]=pair;
     if(keys.has(key))return null;keys.add(key);
     if(key==='code'){
       const codes=value.split(',');
@@ -201,8 +204,9 @@ function officialNewsNeighbors(timeline,page){
 function compareArchiveDates(a,b,newest=true){
   // Unknown news dates are kept visible but never treated as capture dates.
   const day=p=>officialNewsRoute(p)?.kind==='detail'?p.newsPublicationDate||'':String(p.capture||'').slice(0,8).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
-  const ad=day(a),bd=day(b);
+  const ad=day(a),bd=day(b),bothOther=officialNewsRoute(a)?.kind!=='detail'&&officialNewsRoute(b)?.kind!=='detail';
   return Number(!ad)-Number(!bd)||(newest?-1:1)*ad.localeCompare(bd)||
+    (bothOther?(newest?-1:1)*String(a.capture||'').localeCompare(String(b.capture||'')):0)||
     String(a.displayTitle||'').localeCompare(String(b.displayTitle||''),'ru')||String(a.path).localeCompare(String(b.path));
 }
 function officialSectionName(p){
