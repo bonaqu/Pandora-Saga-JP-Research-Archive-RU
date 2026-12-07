@@ -112,6 +112,30 @@ def parse(raw,charset=None):
 def css_refs(text):
     for m in CSS_URL.finditer(text):yield next(x for x in m.groups() if x is not None).strip()
     for m in CSS_IMPORT.finditer(text):yield m[3]
+
+NEWS_CODES=frozenset({'NEWS','MAINTENANCE','UPDATE','EVENT','CAMPAIGN','BACKYARD'})
+def official_news_route(url):
+    """Exact public news route only. Never accept account/session code values."""
+    if not isinstance(url,str) or len(url)>240:
+        return ''
+    if re.fullmatch(r'https?://pandorasaga\.com/top/information_detail\.action\?id=[1-9][0-9]{0,9}',url):
+        return 'detail'
+    if not re.fullmatch(r'https?://pandorasaga\.com/top/information_past\.action(?:\?[A-Z_a-z0-9,=&]+)?',url):
+        return ''
+    query=urlsplit(url).query
+    keys=set()
+    for part in query.split('&') if query else ():
+        key,sep,value=part.partition('=')
+        if not sep or key in keys:return ''
+        keys.add(key)
+        if key=='code':
+            codes=value.split(',')
+            if not set(codes)<=NEWS_CODES or len(set(codes))!=len(codes):return ''
+        elif key=='page':
+            if not re.fullmatch(r'[1-9][0-9]{0,5}',value):return ''
+        else:return ''
+    return 'list'
+
 def excluded(url):
     return not url or urlsplit(url).path.lower()=='/getloginimage' or bool(BLOCK.search(urlsplit(url).path)) or bool(re.search(r'(?:^|[&;])(?:admin|xml|google|overture|trackback|comment)(?:=|[&;]|$)',urlsplit(url).query,re.I))
 def links(soup,base):
