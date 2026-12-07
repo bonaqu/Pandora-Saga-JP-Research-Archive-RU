@@ -97,6 +97,17 @@ class OfficialLayoutBindingTests(unittest.TestCase):
                     self.assertEqual(bindings,[])
                     self.assertEqual(BeautifulSoup(text,'html.parser').link['href'],'../assets/'+key(cleaner.OFFICIAL_MAIN_HTTP)+'.css')
 
+    def test_latest_unused_http_captures_do_not_disable_the_exact_2010_target_chain(self):
+        raw,page,records,_,pins=self.fixture()
+        for url in list(records):
+            if url.startswith('http:') and records[url].get('format')=='css':
+                records[url].update(actual=url.replace('http:','https:'),timestamp='20191004200127',sha256='9'*64)
+        with patch.object(cleaner,'OFFICIAL_2010_HTML',{digest(raw):page['timestamp']}),patch.object(cleaner,'OFFICIAL_LAYOUT_CSS',pins):
+            bindings=[];text,_=cleaner.clean_html(raw,page,records,set(),stylesheet_bindings=bindings)
+        self.assertEqual(len(bindings),1)
+        self.assertEqual(BeautifulSoup(text,'html.parser').link['href'],'../assets/'+key(cleaner.OFFICIAL_MAIN_2010)+'.css')
+        self.assertTrue(all(row['url'].startswith('https:') for row in bindings[0]['dependencyCaptures']))
+
     def test_other_urls_and_other_resource_kinds_keep_existing_resolution(self):
         raw,page,records,_,pins=self.fixture()
         changed=raw.replace(b'</head>',b'<link rel="icon" href="/img/main.css"></head>').replace(

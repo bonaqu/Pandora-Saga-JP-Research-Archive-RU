@@ -101,3 +101,27 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(self.chosen_entry([sitemap,homepage])['id'],sitemap['id'])
         homepage['limited']=False;homepage['status']='no-compatible-edition'
         self.assertEqual(self.chosen_entry([sitemap,homepage])['id'],sitemap['id'])
+
+    def test_latest_usable_official_home_precedes_fewer_placeholders(self):
+        scope='pandorasaga.com/'
+        old=self.site_row('https://pandorasaga.com/index.action',scope)
+        old.update(officialRoute='https://pandorasaga.com/index.action',capture='20101127142237')
+        latest=self.site_row('http://pandorasaga.com/index.action',scope,placeholders=51)
+        latest.update(officialRoute='http://pandorasaga.com/index.action',capture='20200220004206')
+        for rows in ([old,latest],[latest,old]):
+            with self.subTest(order=[row['id'] for row in rows]):
+                chosen=self.chosen_entry(rows)
+                self.assertEqual(chosen['id'],latest['id'])
+                self.assertEqual(chosen['entry'],'главная страница')
+        latest['limited']=True
+        self.assertEqual(self.chosen_entry([old,latest])['id'],old['id'])
+        latest['limited']=False;latest['status']='no-compatible-edition'
+        self.assertEqual(self.chosen_entry([old,latest])['id'],old['id'])
+
+    def test_nonofficial_home_keeps_existing_placeholder_preference(self):
+        scope='example.blog.jp/'
+        old=self.site_row('https://example.blog.jp/',scope)
+        old['capture']='20101127142237'
+        latest=self.site_row('http://example.blog.jp/',scope,placeholders=12)
+        latest['capture']='20200220004206'
+        self.assertEqual(self.chosen_entry([old,latest])['id'],old['id'])

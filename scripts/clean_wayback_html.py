@@ -11,9 +11,10 @@ from official_popup import retained_popup_link,mark_popup_link
 CSP="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; frame-src 'none'"
 PLACEHOLDER='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><rect width="320" height="180" fill="#29251f"/><rect x="5" y="5" width="310" height="170" fill="none" stroke="#a78b57"/><path d="M142 67l18-14 18 14v25l-18 17-18-17z" fill="#806b47" stroke="#d4ba7d"/><text x="160" y="137" text-anchor="middle" fill="#e2c491" font-family="sans-serif" font-size="12">Изображение не сохранено</text></svg>'
 # Reviewed 2009–2011 portal templates. The HTTP main.css captured in 2013
-# has the same source bytes as its 2010 entry point, but resolves imports to
-# different top/sub captures. Bind only these exact old templates to the
-# already retained 2010 chain. This is not a general HTTP/HTTPS fallback.
+# originally had the same bytes as its 2010 entry point, but resolves imports
+# to different top/sub captures. Bind only these exact old templates to the
+# already retained 2010 chain. Newer HTTP captures must not invalidate that
+# independently pinned target chain. This is not a general scheme fallback.
 OFFICIAL_2010_HTML = {
     # Twelve exact early news captures from the final frozen r48 public pass.
     '7cacf0ab2ed456e047aed0df5ffaba1f3352fbd63261184d8f494c7ad2a85cc2':'20101127114100',
@@ -145,6 +146,11 @@ def reviewed_official_stylesheet(raw,rec,records,soup):
     if len(links)!=1:
         return None
     for url,(actual,capture,raw_sha) in OFFICIAL_LAYOUT_CSS.items():
+        # The HTTP version is not used by this binding. Requiring its old
+        # identity disabled 100 valid bindings when the latest portal's HTTP
+        # CSS was added, despite all selected 2010 HTTPS captures being intact.
+        if not url.startswith('https:'):
+            continue
         resource=records.get(url,{})
         if (resource.get('status')!='downloaded' or resource.get('format')!='css' or
             resource.get('requested')!=url or resource.get('actual')!=actual or
