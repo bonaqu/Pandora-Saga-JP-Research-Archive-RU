@@ -88,6 +88,50 @@ def additional_attribute_nodes(soup,entries):
             raise ValueError('Additional attribute source or occurrence count mismatch')
     return [(matches[identity][occurrence],identity[1],ru) for identity,ru,occurrence in ordered]
 
+def joined_label_nodes(soup, entries, groups):
+    """Only explicit, exact two-part skill names; never merge description cells."""
+    if not isinstance(groups, list):
+        raise ValueError('Invalid joined label groups')
+    if not groups:
+        return set()
+    ns = nodes(soup)
+    if len(ns) != len(entries):
+        raise ValueError('Joined label source node count changed')
+    seen = set(); continuations = set()
+    for group in groups:
+        if not isinstance(group, dict) or set(group) not in ({'ids','sources','ru'}, {'ids','sources','ru','container'}):
+            raise ValueError('Invalid joined label schema')
+        ids, sources, ru = (group[k] for k in ('ids','sources','ru'))
+        container = group.get('container','a')
+        if (not isinstance(ids,list) or len(ids)!=2 or any(type(i) is not int or not 0<=i<len(ns) for i in ids)
+                or ids[1]!=ids[0]+1 or seen.intersection(ids) or not isinstance(sources,list) or len(sources)!=2
+                or not isinstance(ru,str) or not ru.strip() or JP.search(ru) or container not in ('a','td.sk1')):
+            raise ValueError('Invalid joined label nodes')
+        first, second = [ns[i] for i in ids]
+        if any(n[0]!='text' or n[2] is not None for n in (first,second)) or [first[3],second[3]]!=sources:
+            raise ValueError('Joined label source identity changed')
+        parent=first[1].parent
+        if second[1].parent is not parent:
+            raise ValueError('Joined label crosses parent boundaries')
+        if container=='a':
+            if parent.name!='a' or parent.find_parent('td') is None:
+                raise ValueError('Joined label is not a table link')
+        elif parent.name!='td' or parent.attrs!={'class':['sk1']} or not parent.parent or parent.parent.name!='tr':
+            raise ValueError('Joined label is not an explicit skill-name cell')
+        content=list(parent.contents)
+        if len(content) not in (3,4) or content[0] is not first[1] or content[2] is not second[1] or getattr(content[1],'name',None)!='br' or content[1].attrs or content[1].contents:
+            raise ValueError('Joined label layout changed')
+        if len(content)==4:
+            marker=content[3]
+            if (container!='a' or getattr(marker,'name',None)!='span' or marker.attrs!={'class':['color_redb']} or len(marker.contents)!=1 or str(marker.contents[0])!='*'):
+                raise ValueError('Unexpected joined label suffix')
+        for i,source,expected in zip(ids,sources,(ru,'')):
+            e=entries[i]
+            if (e.get('id'),e.get('kind'),e.get('attribute'),e.get('source'),e.get('ru'))!=(i,'text',None,source,expected) or e.get('retainJapanese'):
+                raise ValueError('Joined label packet mismatch')
+        seen.update(ids); continuations.add(ids[1])
+    return continuations
+
 def rebase_packet(old,path,allow_double_cr=False):
     """Reuse reviewed text only if ordered sources differ solely in CRLF/LF.
     The returned packet binds to the new HTML hash; apply still verifies DOM.
@@ -102,11 +146,15 @@ def rebase_packet(old,path,allow_double_cr=False):
         raise ValueError('invalid prior packet')
     fresh=packet(path)
     if len(old['entries'])!=len(fresh['entries']):raise ValueError('node count changed')
+    groups=old.get('joinedLabels',[])
+    if not isinstance(groups,list) or any(not isinstance(g,dict) or not isinstance(g.get('ids'),list) or len(g['ids'])!=2 or any(type(i) is not int for i in g['ids']) for g in groups):
+        raise ValueError('Invalid joined label groups')
+    continuations={g['ids'][1] for g in groups}
     for i,(before,after) in enumerate(zip(old['entries'],fresh['entries'])):
         if (before['id'],before['kind'],before['attribute'],newline(before['source'])) != (after['id'],after['kind'],after['attribute'],newline(after['source'])):
             raise ValueError('source content or node identity changed '+str(i))
         ru=before.get('ru')
-        if not isinstance(ru,str) or not ru.strip() or JP.search(ru) and before.get('retainJapanese') is not True:
+        if not isinstance(ru,str) or (not ru.strip() and not (i in continuations and ru=='')) or JP.search(ru) and before.get('retainJapanese') is not True:
             raise ValueError('missing or unreviewed translation '+str(i))
         after['ru']=ru
         if before.get('retainJapanese') is True:after['retainJapanese']=True
@@ -118,6 +166,9 @@ def rebase_packet(old,path,allow_double_cr=False):
     if 'additionalAttributes' in old:
         additional_attribute_nodes(BeautifulSoup(path.read_bytes().decode('utf-8'),'html.parser'),old['additionalAttributes'])
         fresh['additionalAttributes']=[dict(entry) for entry in old['additionalAttributes']]
+    if 'joinedLabels' in old:
+        fresh['joinedLabels']=[dict(g) for g in groups]
+        joined_label_nodes(BeautifulSoup(path.read_bytes().decode('utf-8'),'html.parser'),fresh['entries'],fresh['joinedLabels'])
     return fresh
 
 def apply(path,pack,out):
@@ -127,10 +178,11 @@ def apply(path,pack,out):
     additional=additional_text_nodes(soup,pack.get('additionalText',[]))
     attributes=additional_attribute_nodes(soup,pack.get('additionalAttributes',[]))
     entries=pack['entries']
+    continuations=joined_label_nodes(soup,entries,pack.get('joinedLabels',[]))
     if len(ns)!=len(entries):raise ValueError('node count mismatch')
     for i,((k,t,a,v),e) in enumerate(zip(ns,entries)):
         ru=e.get('ru')
-        if (e['id'],e['kind'],e['attribute'],e['source'])!=(i,k,a,v) or not isinstance(ru,str) or not ru.strip():raise ValueError('missing or mismatched translation '+str(i))
+        if (e['id'],e['kind'],e['attribute'],e['source'])!=(i,k,a,v) or not isinstance(ru,str) or (not ru.strip() and not (i in continuations and ru=='')):raise ValueError('missing or mismatched translation '+str(i))
         # Japanese names deliberately retained require explicit reviewer flag.
         if JP.search(ru) and not e.get('retainJapanese'):raise ValueError('Japanese residue '+str(i))
         if k=='text':

@@ -89,6 +89,8 @@ def verified_packets(export, source_dir, cert, secret, stage):
                             p['additionalText']=[dict(entry) for entry in row['additionalText']]
                         if 'additionalAttributes' in row:
                             p['additionalAttributes']=[dict(entry) for entry in row['additionalAttributes']]
+                        if 'joinedLabels' in row:
+                            p['joinedLabels']=[dict(group) for group in row['joinedLabels']]
                         result[pid].append((p,meta['rawSha256'],folder))
                 report.append({'folder':folder,'pages':n,'nodes':rec['nodes']})
             if len(z.namelist())!=len(names) or set(z.namelist())!=names:
@@ -216,7 +218,8 @@ def choose(packets, source, raw_hash, double_cr=False, *, page_id=None):
     if not matches:return None,'no-compatible-edition'
     variants={(tuple((e['ru'],bool(e.get('retainJapanese'))) for e in x[0]['entries']),
                tuple(sorted((e['source'],e['occurrence'],e['ru']) for e in x[0].get('additionalText',[]))),
-               tuple(sorted((e['tag'],e['attribute'],e['source'],e['occurrence'],e['ru']) for e in x[0].get('additionalAttributes',[]))))
+               tuple(sorted((e['tag'],e['attribute'],e['source'],e['occurrence'],e['ru']) for e in x[0].get('additionalAttributes',[]))),
+               tuple(sorted(json.dumps(g,sort_keys=True,ensure_ascii=False) for g in x[0].get('joinedLabels',[]))))
               for x in matches}
     if len(variants)!=1:return None,'conflicting-compatible-editions'
     return min(matches,key=lambda x:(x[1],x[3],x[2])),'translated'
@@ -491,6 +494,9 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                                 row['additionalTextNodes']=len(pack['additionalText'])
                             if pack.get('additionalAttributes'):
                                 row['additionalAttributeNodes']=len(pack['additionalAttributes'])
+                            if pack.get('joinedLabels'):
+                                row['joinedLabelGroups']=len(pack['joinedLabels'])
+                                row['joinedLabelContinuationNodes']=sum(len(g['ids'])-1 for g in pack['joinedLabels'])
                             if pack.get('reviewedRecoveredHeadTitleNodes'):
                                 row['reviewedRecoveredHeadTitleNodes']=pack['reviewedRecoveredHeadTitleNodes']
                             if (records[p]['sha256']==PRUNED_CAPTURE[0] and row['sourceSha256']==PRUNED_CAPTURE[2] and label=='editorial/batch-46380381746-slmoon-launch'):
