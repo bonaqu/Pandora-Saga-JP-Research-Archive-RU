@@ -105,6 +105,9 @@ OWNER_TERM_EDITS = {
     "snake_gloss": ("ビットヴァイパー", "бит-вайперы (ビットヴァイパー)", "голубые змеи"),
     "snake_gloss2": ("ビットヴァイパー", "гадюки (ビットヴァイパー — предварительное название)", "голубые змеи"),
     "snake_legacy": ("ビットヴァイパー", "ямкоголовые змеи", "голубые змеи"),
+    # Only the following sentence in this exact legacy packet uses the ピット
+    # spelling for the same opponent. Do not add a global alias for that term.
+    "snake_legacy_genitive": ("ピットヴァイパー", "ямкоголовой змеи", "голубой змеи"),
     "nature_title": ("レックスナチュラリス", "Лекс натуралис", "Природное восстановление"),
     "nature_case": ("レックスナチュラリス", "Природного восстановления", "Природное восстановление"),
     "giant_slug": ("キャリオンクローラー", "каррион-кроулеров (キャリオンクローラー)", "гигантских слизней"),
@@ -157,7 +160,7 @@ OWNER_TERM_PINS = {
         "raw": "a4e3d1f8fa2c3d986179375e7210a454b1b3dbdd18afb4c510f7242383b6df44",
         "packet": "f320b7bc1a555c08b583658c25b9e3d11dea0584512a44c8abcad41a78ab27dc",
         "label": "legacy",
-        "edits": {12: ("slug_obl", "fly_obl"), 14: ("slug_pl",), 15: ("fly_pl",), 44: ("snake_legacy",), 70: ("jerboa_agile",)},
+        "edits": {12: ("slug_obl", "fly_obl"), 14: ("slug_pl",), 15: ("fly_pl",), 44: ("snake_legacy",), 45: ("snake_legacy_genitive",), 70: ("jerboa_agile",)},
     },
     "fd50c509a045ae460115da93": {
         "raw": "c85911601f849347de8c770dbcc7e50ac586c31a7bd5539a17372cf2f9c30de9",

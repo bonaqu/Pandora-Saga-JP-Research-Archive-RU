@@ -74,6 +74,19 @@ class OwnerTermsTests(unittest.TestCase):
                 with patch.dict(c.OWNER_TERM_PINS,self.binding(old=old),clear=True),self.assertRaises(ValueError):
                     c.correct_reviewed_owner_terms(old,page_id=self.pid,raw_sha256=self.raw,label=self.label)
 
+    def test_contextual_spelling_and_inflection_remain_source_bound(self):
+        old=copy.deepcopy(self.old)
+        old['entries'][1].update(source='ビットヴァイパー',ru='Тарантулы и ямкоголовые змеи')
+        old['entries'][2].update(source='ピットヴァイパー',ru='Но удар ямкоголовой змеи очень силён!')
+        pins=self.binding(old=old,edits={1:('snake_legacy',),2:('snake_legacy_genitive',)})
+        before=copy.deepcopy(old)
+        with patch.dict(c.OWNER_TERM_PINS,pins,clear=True):
+            result=c.correct_reviewed_owner_terms(old,page_id=self.pid,raw_sha256=self.raw,label=self.label)
+            self.assertEqual(result['entries'][1]['ru'],'Тарантулы и голубые змеи')
+            self.assertEqual(result['entries'][2]['ru'],'Но удар голубой змеи очень силён!')
+            self.assertEqual(old,before)
+            self.assertIs(c.correct_reviewed_owner_terms(old,page_id=self.pid,raw_sha256='0'*64,label=self.label),old)
+
     def test_owner_glossary_and_reviewed_pins(self):
         terms={}
         for name in ('glossary.csv','glossary-extra.csv'):
@@ -81,7 +94,11 @@ class OwnerTermsTests(unittest.TestCase):
         for jp,ru in c.OWNER_GAME_TERMS.items():
             self.assertEqual(terms[jp].casefold(),ru.casefold(),jp)
         self.assertEqual(len(c.OWNER_TERM_PINS),9)
-        self.assertEqual(sum(len(x['edits']) for x in c.OWNER_TERM_PINS.values()),33)
+        self.assertEqual(sum(len(x['edits']) for x in c.OWNER_TERM_PINS.values()),34)
+        pin=c.OWNER_TERM_PINS['1367565b727d41a64e47f457']
+        self.assertEqual(pin['edits'][44],('snake_legacy',))
+        self.assertEqual(pin['edits'][45],('snake_legacy_genitive',))
+        self.assertNotIn('ピットヴァイパー',c.OWNER_GAME_TERMS)
         for x in c.OWNER_TERM_PINS.values():
             self.assertRegex(x['raw'],r'^[a-f0-9]{64}$')
             self.assertRegex(x['packet'],r'^[a-f0-9]{64}$')
