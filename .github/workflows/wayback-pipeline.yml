@@ -9,6 +9,7 @@ on:
       - 'data/confirmed-import-captures.json'
       - 'data/official-visual-priorities.json'
       - 'data/official-navigation-priorities.json'
+      - 'data/official-news-link-targets.json'
       - 'scripts/seal_wayback.py'
       - 'data/cloud-recipient-cert.pem'
   workflow_dispatch:

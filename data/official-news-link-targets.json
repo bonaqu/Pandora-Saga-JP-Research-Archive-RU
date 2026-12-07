@@ -1,0 +1,1376 @@
+{
+  "version": 1,
+  "status": "source-linked-targets-not-confirmed-captures",
+  "reviewSha256": "83c26cc4efef0714a8d365572dbfc4906e944a86d7f2ded1cee1f6e3f8ba32ed",
+  "sourceAuditSha256": "dff8eb947c4e20aeab3bd4756c1525332db5a3b27a1ca82d0021ad4415033424",
+  "officialRawPagesChecked": 373,
+  "verifiedInputPackages": 78,
+  "knownNewsDetailEditions": 90,
+  "knownNewsIds": 88,
+  "knownNewsListPages": 10,
+  "missingDistinctRoutes": 281,
+  "missingExactUrls": 286,
+  "method": "Exact public news href targets from verified source records, excluding routes already retained under either HTTP or HTTPS. Source timestamp is a replay-search hint, not a confirmed target capture. No inferred IDs or page numbers. Each group records one latest referring source with its hash.",
+  "groups": [
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_past.action?page=2",
+        "capture": "20101127184834",
+        "rawSha256": "f36f0dfdf57e3d12e3768a626358f2cf3a32f8343b4b6a86ac5419280dc5640b"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?page=1",
+          "referenceCount": 4
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3524",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3531",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3539",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3545",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3547",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3549",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3550",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3552",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3554",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3555",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3556",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3557",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3565",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3568",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3569",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3572",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3574",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3576",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3578",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3589",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_past.action?page=6",
+        "capture": "20101127184639",
+        "rawSha256": "b13f53855538ac421baa68271aa7a16e4b99fa598114e2dc91656c88f7fdadda"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?page=10",
+          "referenceCount": 4
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3188",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3314",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3320",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3324",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3326",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3339",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3342",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3343",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3345",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3347",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3349",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3351",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3353",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3355",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3359",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3361",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3363",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3365",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3367",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3368",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_past.action?page=8",
+        "capture": "20101127184510",
+        "rawSha256": "863b2a9cdb7864682c6dde6006d060350f2bcbd6c165e628a4c33125f9cdcbac"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?page=11",
+          "referenceCount": 3
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?page=12",
+          "referenceCount": 2
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3223",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3227",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3229",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3231",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3233",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3235",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3237",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3239",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3241",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3243",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3245",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3247",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3249",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3252",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3253",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3260",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3266",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3267",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3270",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3271",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/index.action",
+        "capture": "20200220004206",
+        "rawSha256": "7216d91493dc28008bba259833f2bc9f6993db4e50ff83e29952cadbbd78f206"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?code=CAMPAIGN",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?code=EVENT",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?code=MAINTENANCE",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?code=NEWS",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?code=NEWS,EVENT,UPDATE,CAMPAIGN,MAINTENANCE",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?code=UPDATE",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_past.action?page=9",
+        "capture": "20101127184305",
+        "rawSha256": "314d60ae162fa9da04fb89cc1c702d9fe3b2c3a105693777e9be068f597e9b1c"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_past.action?page=13",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3167",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3183",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3184",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3185",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3190",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3193",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3194",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3196",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3197",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3198",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3202",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3205",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3206",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3209",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3211",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3213",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3217",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3219",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3221",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3224",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/sp/equipment/index.html",
+        "capture": "20200129073845",
+        "rawSha256": "5c9be470a4d8b24fdcb067cc25802d7b4ca9e76d04b1d89760c7250b2300ea6d"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10026",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10034",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10182",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10206",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10327",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10360",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6585",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7010",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7034",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7201",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7395",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7418",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7600",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7932",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8261",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8279",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8365",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8549",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8649",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8695",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8778",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8969",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8996",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=9136",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=9435",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=9514",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=9706",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=9840",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=9905",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=9942",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=9975",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_detail.action?id=10818",
+        "capture": "20200223082515",
+        "rawSha256": "cf4bb16c8de870ac0e026e054363d9b7944405fcfa04fbbda8d28d30d2c86e25"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10265",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10292",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10305",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10322",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10744",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10770",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10780",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10816",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10857",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10866",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10876",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10914",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10947",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=10991",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=11002",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=11039",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=11068",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=11083",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_detail.action?id=1075",
+        "capture": "20090926222430",
+        "rawSha256": "615ae7a7cacd5af52b39d477720d0260b08e6ea4fc5894e847f04c5357749c74"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=1076",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "https://pandorasaga.com/top/information_past.action?code=NEWS,MAINTENANCE,UPDATE,EVENT,CAMPAIGN,BACKYARD",
+        "capture": "20101127102131",
+        "rawSha256": "9d0682dcbb09e318cc346852d8419ec06beea4035994abb96605287de8c88849"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3179",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3582",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3591",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3593",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3595",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3596",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3601",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3602",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3603",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3606",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3609",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3611",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3613",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3616",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3621",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3622",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3625",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3645",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3651",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3658",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_past.action?page=7",
+        "capture": "20101127184430",
+        "rawSha256": "7d47699b50513e2ed06823dbdd4acb05694ff531747945e42ad03e17bdd84d6a"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3275",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3277",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3279",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3281",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3283",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3285",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3287",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3288",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3291",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3293",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3302",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3312",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3317",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3322",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3327",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3328",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3330",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3334",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3335",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3337",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_past.action?page=5",
+        "capture": "20101127184544",
+        "rawSha256": "14a626880f953226de3676a0c59c36894e5701e60a119986e04dde2dbeda02f1"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3370",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3372",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3374",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3378",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3379",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3380",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3383",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3387",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3388",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3391",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3393",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3395",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3397",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3402",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3407",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3409",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3411",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3414",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3417",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3421",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_past.action?page=4",
+        "capture": "20101127184718",
+        "rawSha256": "c6d9675633b73ac77b854e930e5d449417a89372f59e9e7952fcc96f81a053e4"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3412",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3419",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3428",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3431",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3432",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3442",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3444",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3446",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3448",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3450",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3452",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3457",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3459",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3461",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3462",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3464",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3467",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3468",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3470",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3473",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_past.action?page=3",
+        "capture": "20101127184759",
+        "rawSha256": "5b3d3a1dc5e174ce5d003b39f0a56686ae147b4cf18755328017061dde23002b"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3474",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3486",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3488",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3489",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3490",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3493",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3495",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3497",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3502",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3503",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3504",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3512",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3516",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3519",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3520",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3526",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3528",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3530",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3533",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=3536",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_detail.action?id=5993",
+        "capture": "20130507140243",
+        "rawSha256": "b3bc4c7708cbc7c3d940a88f9803989547306542f3c5bfd51b6fd35b88980c74"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=5827",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_detail.action?id=6673",
+        "capture": "20130507134645",
+        "rawSha256": "e06d8cbcb45a074dbff2c413fa99fc22ccdf78c598d4000e4a9b33f07ac90ae7"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6677",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_detail.action?id=6734",
+        "capture": "20130507141248",
+        "rawSha256": "1476e3c9304188d0ce7dbef6d6543f7cfb695ad72f882fc629412a4d0ab0641b"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6686",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_past.action?code=NEWS,MAINTENANCE,UPDATE,EVENT,CAMPAIGN,BACKYARD",
+        "capture": "20130507124938",
+        "rawSha256": "559949df395b5ff45fb6d30e033acece4434ae17e3cbcbea4839ebbe4145ee20"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6716",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6719",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6720",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6721",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6728",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6739",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6742",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6750",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6752",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6757",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/sp/effect/index.html",
+        "capture": "20200129073839",
+        "rawSha256": "efe8abe2b51b0aecce6030e71a2ff89eeaedb4ebe4afae89312fdd4924a513d7"
+      },
+      "targets": [
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=6907",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7064",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7269",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7446",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=7698",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8237",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8366",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8440",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8611",
+          "referenceCount": 1
+        },
+        {
+          "url": "http://pandorasaga.com/top/information_detail.action?id=8875",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "https://pandorasaga.com/top/information_detail.action?id=3650",
+        "capture": "20101127113914",
+        "rawSha256": "55ab97470bf857e63c8ba61bd0ddb92b2831be1d9cfcf0420bfa532da09b8458"
+      },
+      "targets": [
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=3488",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=3489",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=3549",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=3554",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=3576",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "https://pandorasaga.com/index.action",
+        "capture": "20101127142237",
+        "rawSha256": "5b7968fba30bec7b5af48898c7b63f93d43b01bcb75fcb7ab2b51662c34b5101"
+      },
+      "targets": [
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=3659",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_detail.action?id=6749",
+        "capture": "20130507130734",
+        "rawSha256": "a52469a0d90bf0eaa638b176b3d315829d6598678cff2c166ad181cf2783d8ec"
+      },
+      "targets": [
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=5570",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_detail.action?id=6115",
+        "capture": "20130523120757",
+        "rawSha256": "fc86c44291c7617cb372fdbd68bbcfbfb286aa39580a9af17a06a61ca499cad3"
+      },
+      "targets": [
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=6117",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/top/information_detail.action?id=6635",
+        "capture": "20130507123642",
+        "rawSha256": "3e5cdd472d9cea157bbf4fdee5bb319e9cea025c6d0d900ca4201705e9f75c65"
+      },
+      "targets": [
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=6639",
+          "referenceCount": 1
+        }
+      ]
+    },
+    {
+      "source": {
+        "url": "http://pandorasaga.com/sp/equipment_wiki/index.html",
+        "capture": "20200223154332",
+        "rawSha256": "3f9824732609be3824e2a89007ffef80f01ce4cac928f0e932a5ea2598822924"
+      },
+      "targets": [
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8670",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8672",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8673",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8674",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8675",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8676",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8677",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8712",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8713",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8714",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8737",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8740",
+          "referenceCount": 1
+        },
+        {
+          "url": "https://pandorasaga.com/top/information_detail.action?id=8806",
+          "referenceCount": 1
+        }
+      ]
+    }
+  ]
+}

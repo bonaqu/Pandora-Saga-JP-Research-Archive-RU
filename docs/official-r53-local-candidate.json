@@ -54,8 +54,13 @@
     "ciphertextBytes": 154632102,
     "ciphertextSha256": "adbd20013b74782cef4862ab759081308f5754eb17d595284b41b45df806b231",
     "readerPublicKeyGitBlobSha1": "7a30ceebabf95abc4c241cfb7dbacd8f37d59c63",
-    "existingPrivateKeyDecryptionTested": false,
-    "catalogBound": false
+    "existingPrivateKeyDecryptionTested": true,
+    "catalogBound": false,
+    "authenticatedDecryptionVerified": true,
+    "zipCrcVerified": true,
+    "zipMembersChecked": 3515,
+    "htmlSha256Verified": 463,
+    "decryptedZipSha256": "83c26cc4efef0714a8d365572dbfc4906e944a86d7f2ded1cee1f6e3f8ba32ed"
   },
   "checkpoint": {
     "filename": "Pandora-Saga-R53-Encrypted-Candidate-2026-12-07.zip",
