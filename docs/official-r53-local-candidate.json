@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "status": "verified-static-encrypted-candidate-not-published",
+  "sourceRecoveryPr": 169,
+  "sourceRecoveryMerge": "2f6f34f6cc334aa47ea5040664f54b007a015685",
+  "sourceRecoveryCI": 47888513782,
+  "reviewSha256": "83c26cc4efef0714a8d365572dbfc4906e944a86d7f2ded1cee1f6e3f8ba32ed",
+  "reviewBytes": 154632086,
+  "assemblySha256": "7c2039292f7cb96f41e5474d5525c46cbb798bb5bec687697b4373fe9e9c4a5d",
+  "pages": 463,
+  "officialPages": 373,
+  "translated": 463,
+  "sourceNodes": 59983,
+  "untranslatedNodes": 0,
+  "retainedNonofficialHtmlByteIdentical": 90,
+  "ownerTermPagesAllApprovedReplacementsPresent": 9,
+  "ownerTermNodesVerifiedBeforeAssembly": 33,
+  "ordinaryImageBundle": {
+    "reviewed": 117,
+    "used": 113,
+    "pages": 354,
+    "rewrittenReferences": 3840,
+    "sha256": "f78340dbde43b004920f20869c3476ae28260b3d749c5fb54a41eb9fad55adcf"
+  },
+  "localizedHeaderPages": 331,
+  "retainedStylePages": 179,
+  "retainedStyleCss": 19,
+  "retainedStyleLocalizedDependencies": 4,
+  "assetAudit": {
+    "status": "offline-asset-decode-only",
+    "assets": 2857,
+    "images": 2769,
+    "fonts": 7,
+    "css": 81,
+    "derivedAssets": 141,
+    "derivedImages": 116,
+    "derivedCss": 25
+  },
+  "navigation": {
+    "localHtmlLinks": 15892,
+    "missingLocalHtmlTargets": 0,
+    "missingFragments": 12,
+    "missingOfficialFragments": 0
+  },
+  "browser": {
+    "status": "offline-browser-blocked",
+    "reason": "ERR_BLOCKED_BY_ADMINISTRATOR",
+    "chromium": "144.0.7559.96",
+    "renderedPages": 0,
+    "expectedPages": 463
+  },
+  "seal": {
+    "verifiedParts": 295,
+    "ciphertextBytes": 154632102,
+    "ciphertextSha256": "adbd20013b74782cef4862ab759081308f5754eb17d595284b41b45df806b231",
+    "readerPublicKeyGitBlobSha1": "7a30ceebabf95abc4c241cfb7dbacd8f37d59c63",
+    "existingPrivateKeyDecryptionTested": false,
+    "catalogBound": false
+  },
+  "checkpoint": {
+    "filename": "Pandora-Saga-R53-Encrypted-Candidate-2026-12-07.zip",
+    "sha256": "63a7e4c217ee8ebba5a1f57b1aee2a3f3252b649ce3633902c0503ddf00799ce",
+    "bytes": 154736930,
+    "evidenceSummarySha256": "6cd902bd67f2796d0362da7d2a0704d27d37ce81c93dfb9b9776b71da626f6be"
+  },
+  "limits": [
+    "extended variant only",
+    "static results do not prove complete historical coverage",
+    "synthetic CI smoke is not candidate browser verification",
+    "no private key or plaintext in public repository",
+    "not published"
+  ]
+}
