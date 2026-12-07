@@ -58,6 +58,8 @@ def validate(manifest, cipher, run):
             raise ValueError('Invalid node count')
         if type(page.get('additionalTextNodes',0)) is not int or page.get('additionalTextNodes',0)<0:
             raise ValueError('Invalid additional text node count')
+        if type(page.get('additionalAttributeNodes',0)) is not int or page.get('additionalAttributeNodes',0)<0:
+            raise ValueError('Invalid additional attribute node count')
     return {'pages':len(pages),'nodes':sum(p['nodes'] for p in pages),'ciphertextSha256':digest(cipher),'ciphertextBytes':len(cipher)}
 
 def export(repo, ref, output):

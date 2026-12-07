@@ -516,6 +516,15 @@
       "sourceType": "github-actions"
     },
     {
+      "label": "Русская редакция r51: пакет local-0ab3144d61c2e6f833a33f8544187cf1ddc5c0acad75fa900a53b1ec9befdf69",
+      "report": "raw-wayback-dump/editorial/batch-local-0ab3144d61c2e6f833a33f8544187cf1ddc5c0acad75fa900a53b1ec9befdf69-official-latest30/manifest.json",
+      "html": 30,
+      "nodes": 1994,
+      "additionalTextNodes": 53,
+      "additionalAttributeNodes": 82,
+      "sourceType": "direct-archive-recovery"
+    },
+    {
       "label": "Прямая архивная редактура r48: официальные разделы и новости",
       "report": "raw-wayback-dump/editorial/batch-local-1bed7b2cffc2d08c869da5b082f015670df297d2c1b2230448a5c8a408855588-complete-r48/manifest.json",
       "html": 15,
@@ -623,5 +632,5 @@
       "sourceType": "direct-archive-recovery"
     }
   ],
-  "note": "Счётчики проверены по текущим зашифрованным редакторским пакетам и двум сборкам r50; прежние legacy-группы привязаны к опубликованным метаданным и проверке сохранения текста."
+  "note": "Счётчики сохранённых версий проверены по зашифрованным пакетам. Выбранные версии r51 учтены отдельно; прежние версии и legacy-группы остаются сохранёнными, даже когда более поздний источник заменяет отображаемую страницу."
 }

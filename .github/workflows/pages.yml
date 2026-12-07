@@ -67,6 +67,8 @@ jobs:
             scripts/seal_direct_source.py
             scripts/static_official_header.py
             scripts/localized_official_headers.py
+            scripts/official_2020_header.py
+            scripts/retained_official_styles.py
             scripts/static_official_media.py
             scripts/official_navigation.py
             scripts/official_gallery.py

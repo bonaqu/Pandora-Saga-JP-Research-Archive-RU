@@ -1,3 +1,15 @@
+## 2026-12-06 — r51: later official editions, Russian artwork and compatible historical styles
+
+- Publish 431 Russian HTML pages, including 341 official pages. Add 22 official routes and explicitly replace eight earlier editions with later verified sources; preserve the ordered text and attributes of the other 401 editions and retain all prior source/editorial packages.
+- Translate the 30-page source batch: 1,994 Japanese nodes, 53 additional English text nodes and 82 UI attributes. Distinguish eight retained ranking identifiers, retained page versions and currently selected editions.
+- Restore a separate Russian 900×300 late header on 21 official pages. Translate eight more image labels directly inside the artwork; preserve pixels outside reviewed text regions and all 98 earlier ordinary image entries.
+- Select the latest usable official portal homepage before comparing placeholder counts; verify the real index card, key unlock and reader home button against the February 2020 edition and bind the observations to the exact public shell.
+- Bind 179 verified earlier page templates to compatible retained official CSS without applying earlier styles to later pages. Verify original resources, explicit later CSS selections and exact reversal of presentation changes to all 431 control HTML files.
+- Repeat both source and Russian-review builds byte-for-byte; render every page directly and through the real viewer. Verify existing-key unlock, ciphertext Blob caching and native/viewer history on the 2010 and 2020 homepages.
+- Keep 372 official image-placeholder placements, unavailable routes and untranslated remaining artwork explicit. Continue official-site-only restoration; retain the earlier non-official corpus without new restoration work.
+
+See [R51](docs/release-r51.md) for precise source dates, validation, limitations and artifact hashes.
+
 ## 2026-12-06 — r50: localized official headers and native browser history
 - Replace lettering inside two authenticated historical header PNGs with reviewed Russian artwork, used on 283 official pages. Reproduce the results from retained source frames, generated lettering, exact text rectangles and a pinned compositor; preserve every original pixel outside those rectangles.
 - Remove visible HTML labels covering the localized image lettering while retaining accessible local menu controls. Keep the 409-page corpus, all original source bytes, editorial packets and 98 previously reviewed ordinary image localizations.

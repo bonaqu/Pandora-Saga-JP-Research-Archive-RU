@@ -1,63 +1,54 @@
 {
   "version": 2,
   "sourceRunId": "47618583976",
-  "assemblySha256": "f4b7373bb341faa7e38c7e0bf87f152154d9974ff38846baed7ca4f035f8c679",
+  "assemblySha256": "b0ec76e7927f23b171bba650740106ad66545e825900514872f78eda62fd6e0e",
   "method": "Distinct official HTML pages with an exact missing visual URL, directly or through restored local CSS dependencies. referenceCount retains the dependency union; priorityReferenceCount counts the per-page union of direct references, original static CSS selector matches and conservative unknown CSS fallbacks. Only simple class/id compounds and guaranteed html/body/* selectors can establish nonmatches. Structural, dynamic, conditional, unparsed, import/font and possible quirks-mode case-folding rules retain the fallback. Selector matches do not establish visibility or cascade. Cycles are visited once. Eligible pending/retry URLs only; dependency rows require five pages and only priorityReferenceCount >= 5 receives extra queue priority.",
-  "officialHtmlChecked": 319,
+  "officialHtmlChecked": 341,
   "rows": [
     {
       "url": "http://pandorasaga.com/img/sub/bg-breadcrumb.png",
-      "referenceCount": 288,
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
+      "cssDependentPages": 205,
       "selectorMatchedPages": 0,
-      "cssUncertainPages": 288,
-      "priorityReferenceCount": 288
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/main_left.jpg",
-      "referenceCount": 288,
-      "directPages": 0,
-      "cssDependentPages": 288,
-      "selectorMatchedPages": 99,
-      "cssUncertainPages": 184,
-      "priorityReferenceCount": 283
+      "cssUncertainPages": 205,
+      "priorityReferenceCount": 205
     },
     {
       "url": "http://pandorasaga.com/img/sub/sub_main_bottom.gif",
-      "referenceCount": 288,
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
-      "selectorMatchedPages": 282,
+      "cssDependentPages": 205,
+      "selectorMatchedPages": 204,
       "cssUncertainPages": 0,
-      "priorityReferenceCount": 282
-    },
-    {
-      "url": "http://pandorasaga.com/img/index/index_top_bg-old.jpg",
-      "referenceCount": 184,
-      "directPages": 0,
-      "cssDependentPages": 184,
-      "selectorMatchedPages": 184,
-      "cssUncertainPages": 0,
-      "priorityReferenceCount": 184
-    },
-    {
-      "url": "https://pandorasaga.com/img/other.css",
-      "referenceCount": 104,
-      "directPages": 104,
-      "cssDependentPages": 0,
-      "selectorMatchedPages": 0,
-      "cssUncertainPages": 0,
-      "priorityReferenceCount": 104
+      "priorityReferenceCount": 204
     },
     {
       "url": "http://pandorasaga.com/img/index/index_top_bg.jpg",
-      "referenceCount": 288,
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
-      "selectorMatchedPages": 103,
+      "cssDependentPages": 205,
+      "selectorMatchedPages": 203,
       "cssUncertainPages": 0,
-      "priorityReferenceCount": 103
+      "priorityReferenceCount": 203
+    },
+    {
+      "url": "http://pandorasaga.com/img/index/main_left.jpg",
+      "referenceCount": 205,
+      "directPages": 0,
+      "cssDependentPages": 205,
+      "selectorMatchedPages": 199,
+      "cssUncertainPages": 0,
+      "priorityReferenceCount": 199
+    },
+    {
+      "url": "https://pandorasaga.com/img/other.css",
+      "referenceCount": 105,
+      "directPages": 105,
+      "cssDependentPages": 0,
+      "selectorMatchedPages": 0,
+      "cssUncertainPages": 0,
+      "priorityReferenceCount": 105
     },
     {
       "url": "https://pandorasaga.com/img/index/index_guide.gif",
@@ -97,12 +88,12 @@
     },
     {
       "url": "https://pandorasaga.com/img/sub/go_next.jpg",
-      "referenceCount": 48,
-      "directPages": 48,
+      "referenceCount": 49,
+      "directPages": 49,
       "cssDependentPages": 0,
       "selectorMatchedPages": 0,
       "cssUncertainPages": 0,
-      "priorityReferenceCount": 48
+      "priorityReferenceCount": 49
     },
     {
       "url": "http://pandorasaga.com/img/info_image_img/1330.jpg",
@@ -115,12 +106,12 @@
     },
     {
       "url": "http://pandorasaga.com/img/beginner/beginner_icon.jpg",
-      "referenceCount": 288,
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
-      "selectorMatchedPages": 7,
+      "cssDependentPages": 205,
+      "selectorMatchedPages": 6,
       "cssUncertainPages": 0,
-      "priorityReferenceCount": 7
+      "priorityReferenceCount": 6
     },
     {
       "url": "https://pandorasaga.com/img/sub/ber_gamedata01_1.jpg",
@@ -141,64 +132,64 @@
       "priorityReferenceCount": 5
     },
     {
-      "url": "http://pandorasaga.com/img/index/index_info_top.gif",
-      "referenceCount": 288,
+      "url": "http://pandorasaga.com/img/beginner/q.jpg",
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
-      "selectorMatchedPages": 2,
+      "cssDependentPages": 205,
+      "selectorMatchedPages": 1,
       "cssUncertainPages": 0,
-      "priorityReferenceCount": 2
+      "priorityReferenceCount": 1
+    },
+    {
+      "url": "http://pandorasaga.com/img/index/index_info_top.gif",
+      "referenceCount": 205,
+      "directPages": 0,
+      "cssDependentPages": 205,
+      "selectorMatchedPages": 1,
+      "cssUncertainPages": 0,
+      "priorityReferenceCount": 1
     },
     {
       "url": "http://pandorasaga.com/img/index/right_top.png",
-      "referenceCount": 288,
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
-      "selectorMatchedPages": 2,
-      "cssUncertainPages": 0,
-      "priorityReferenceCount": 2
-    },
-    {
-      "url": "http://pandorasaga.com/img/beginner/q.jpg",
-      "referenceCount": 288,
-      "directPages": 0,
-      "cssDependentPages": 288,
+      "cssDependentPages": 205,
       "selectorMatchedPages": 1,
       "cssUncertainPages": 0,
       "priorityReferenceCount": 1
     },
     {
       "url": "http://pandorasaga.com/img/beginner/mainte.jpg",
-      "referenceCount": 288,
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
+      "cssDependentPages": 205,
       "selectorMatchedPages": 0,
       "cssUncertainPages": 0,
       "priorityReferenceCount": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/logined_top.jpg",
-      "referenceCount": 288,
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
+      "cssDependentPages": 205,
       "selectorMatchedPages": 0,
       "cssUncertainPages": 0,
       "priorityReferenceCount": 0
     },
     {
       "url": "http://pandorasaga.com/img/index/rss_info.gif",
-      "referenceCount": 288,
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
+      "cssDependentPages": 205,
       "selectorMatchedPages": 0,
       "cssUncertainPages": 0,
       "priorityReferenceCount": 0
     },
     {
       "url": "http://pandorasaga.com/img/sub/menu_under.gif",
-      "referenceCount": 288,
+      "referenceCount": 205,
       "directPages": 0,
-      "cssDependentPages": 288,
+      "cssDependentPages": 205,
       "selectorMatchedPages": 0,
       "cssUncertainPages": 0,
       "priorityReferenceCount": 0
