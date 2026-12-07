@@ -175,6 +175,48 @@ def reviewed_official_stylesheet(raw,rec,records,soup):
     }
 
 
+OFFICIAL_LATE_WARRIOR = {'pageRequested': 'http://pandorasaga.com/game_data/game_data_3_01.html', 'pageActual': 'https://pandorasaga.com/game_data/game_data_3_01.html', 'pageSha256': 'e23cca89f45c76f336f728c73e0d8758febd02b70c7a562b77d22d981622ac3c', 'pageCapture': '20190724072128'}
+OFFICIAL_LATE_DEPENDENCIES = [{'url': 'https://pandorasaga.com/css/style.css', 'actual': 'https://pandorasaga.com/css/style.css', 'timestamp': '20190906033824', 'sha256': 'e89acbe987185990b131a756de997fa5ce99d9879f6860473e9e24e45861adb8', 'format': 'css', 'path': 'assets/3cab65099c19265da1efe25a.css'}, {'url': 'http://pandorasaga.com/img/main.css', 'actual': 'http://pandorasaga.com/img/main.css', 'timestamp': '20191004200127', 'sha256': 'f87f59704df17685bde020eb925007a7725ac39681ce1e5092f658e702e622df', 'format': 'css', 'path': 'assets/e2de4444f48e54097fca87c7.css'}, {'url': 'http://pandorasaga.com/img/other.css', 'actual': 'http://pandorasaga.com/img/other.css', 'timestamp': '20191004200129', 'sha256': '8edc4bcf16c498bb6cb5ce399748ab5cad41a6bdd1d8d78126b4d5ef33d3caed', 'format': 'css', 'path': 'assets/1aab377e1b22402862cb0ff2.css'}, {'url': 'http://pandorasaga.com/img/top.css', 'actual': 'https://pandorasaga.com/img/top.css', 'timestamp': '20190724074531', 'sha256': 'e8ade1ef81016a86b90153ee8355d69ff5fede6d501fd0b30fac51499d949ce1', 'format': 'css', 'path': 'assets/eacec66367728fafbf79e371.css'}, {'url': 'http://pandorasaga.com/img/sub.css', 'actual': 'https://pandorasaga.com/img/sub.css', 'timestamp': '20190724071841', 'sha256': '5c2ce4b3787eca76c4c41dbf93230b10b1b73c6236bf929c261a9dfee4869a07', 'format': 'css', 'path': 'assets/e70ae60f9153042e5f851738.css'}, {'url': 'https://pandorasaga.com/img/game_data/3/job_warrior_top.png', 'actual': 'https://pandorasaga.com/img/game_data/3/job_warrior_top.png', 'timestamp': '20131029073707', 'sha256': 'd11d017231c786f3194aa673bd74ee6d360dc92322b9ab434fa5b21e3034f46e', 'format': 'image', 'path': 'assets/5ff260336236c11037a1ac72.png'}]
+OFFICIAL_LATE_DISPLACED = {'https://pandorasaga.com/img/main.css': {'requested': 'https://pandorasaga.com/img/main.css', 'actual': 'https://pandorasaga.com/img/main.css', 'timestamp': '20101127093447', 'sha256': '2eae14e3451ece63777e60918b7fa95b168a3376ce4ef77a8a531b8c434af476', 'clean': 'assets/afaedc16536a2752545f25f4.css'}, 'https://pandorasaga.com/img/other.css': {'requested': 'https://pandorasaga.com/img/other.css', 'actual': 'https://pandorasaga.com/img/other.css', 'timestamp': '20101127094009', 'sha256': '8edc4bcf16c498bb6cb5ce399748ab5cad41a6bdd1d8d78126b4d5ef33d3caed', 'clean': 'assets/57f4dd3e096a33f47e29fdfb.css'}}
+
+
+def reviewed_late_warrior_stylesheets(raw,rec,records,soup):
+    """One exact late Warrior capture; never globally alias an HTTP asset."""
+    pin=OFFICIAL_LATE_WARRIOR
+    if (rec.get('requested')!=pin['pageRequested'] or rec.get('actual')!=pin['pageActual']
+            or rec.get('timestamp')!=pin['pageCapture'] or rec.get('sha256')!=pin['pageSha256']
+            or digest(raw)!=pin['pageSha256'] or rec.get('status')!='downloaded' or rec.get('format')!='html'):
+        return []
+    if len(soup.select('#header'))!=1 or len(soup.select('.job_war'))!=1:
+        return []
+    links=[t for t in soup.find_all('link') if 'stylesheet' in [str(v).lower() for v in (t.get('rel') or [])]]
+    if [original(t.get('href',''),rec['actual']) for t in links]!=[
+            'https://pandorasaga.com/css/style.css','https://pandorasaga.com/img/main.css','https://pandorasaga.com/img/other.css']:
+        return []
+    for dep in OFFICIAL_LATE_DEPENDENCIES:
+        row=records.get(dep['url'],{})
+        if (row.get('requested')!=dep['url'] or row.get('actual')!=dep['actual'] or row.get('timestamp')!=dep['timestamp']
+                or row.get('sha256')!=dep['sha256'] or row.get('format')!=dep['format'] or row.get('clean')!=dep['path']
+                or row.get('status')!='downloaded' or row.get('parseError')):
+            return []
+    output=[]
+    for ordinal in (1,2):
+        original_url=original(links[ordinal]['href'],rec['actual']);selected='http:'+original_url[6:]
+        displaced=records.get(original_url)
+        if displaced is None:
+            if ordinal!=2:return []
+        elif (displaced.get('status')!='downloaded' or displaced.get('format')!='css' or displaced.get('parseError')
+                or any(displaced.get(k)!=v for k,v in OFFICIAL_LATE_DISPLACED[original_url].items())):
+            return []
+        r=records[selected]
+        binding={'binding':'reviewed-official-late-stylesheet','stylesheetOrdinal':ordinal,'originalUrl':original_url,
+                 'selectedUrl':selected,'path':r['clean'],**pin,'stylesheetActual':r['actual'],
+                 'stylesheetSha256':r['sha256'],'stylesheetCapture':r['timestamp'],
+                 'dependencyCaptures':[dict(x) for x in OFFICIAL_LATE_DEPENDENCIES]}
+        if displaced is not None:binding['displacedStylesheet']={k:displaced[k] for k in ('requested','actual','timestamp','sha256','clean')}
+        output.append(binding)
+    return output
+
 def relative(src,dest):
     # Anchor both virtual ZIP paths, independent of the process working directory.
     root='/archive/scope/clean/'
@@ -273,6 +315,7 @@ def clean_html(raw,rec,records,missing,shared=None,reused=None,shared_pages=None
         t.name='div';t.attrs={k:v for k,v in t.attrs.items() if k in ('id','class','style')}
     for t in soup.find_all(['input','button','select','textarea']):t['disabled']='disabled'
     reviewed_stylesheet=reviewed_official_stylesheet(raw,rec,records,soup)
+    reviewed_late={b['originalUrl']:b for b in reviewed_late_warrior_stylesheets(raw,rec,records,soup)}
     for t in list(soup.find_all(True)):
         if t.attrs is None or t.parent is None:continue
         gallery=retained_gallery_link(t,raw,rec,records)
@@ -296,6 +339,10 @@ def clean_html(raw,rec,records,missing,shared=None,reused=None,shared_pages=None
                 mark_popup_link(t,popup)
                 if popup_bindings is not None:popup_bindings.append(popup)
                 if popup.get('navigationFallback'):navigation_bindings.append(popup['navigationFallback'])
+            elif t.name=='link' and k=='href' and 'stylesheet' in t.get('rel',[]) and original(t[k],rec['actual']) in reviewed_late:
+                binding=reviewed_late[original(t[k],rec['actual'])]
+                dest=relative(rec['clean'],binding['path'])
+                if stylesheet_bindings is not None:stylesheet_bindings.append(binding)
             elif (reviewed_stylesheet and t.name=='link' and k=='href' and
                 'stylesheet' in t.get('rel',[]) and
                 original(t[k],rec['actual'])==reviewed_stylesheet['originalUrl']):

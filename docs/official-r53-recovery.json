@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "status": "source-and-style-recovery-verified-not-published",
+  "parser": {
+    "upstream": "https://github.com/python/cpython/blob/v3.12.12/Lib/html/parser.py",
+    "upstreamGitBlobSha1": "9b7556592ba47398647b5fcc8a0bcd0fdfa8f87a",
+    "previousLocalVersion": "3.13.5",
+    "beautifulSoup": "4.13.4",
+    "reproducedSourceHtml": 463,
+    "officialHtml": 373,
+    "selectedSourceRecords": 3327,
+    "previousAssemblyReportMatches": true,
+    "packetEditions": 436,
+    "packetBundles": 99,
+    "packetNodes": 57751,
+    "joinedLabelGroups": 95,
+    "news5026ExpectedAndReplayedSha256": "a40eaea8574a9a3f40dfdcc340ec62009c2960064db8e07bbc4631d65e81e24d"
+  },
+  "r53": {
+    "originalArchiveSha256": "2c624d7d18e9b2f8c8d01923fc76ca741dac18f4f23a9b38c1c8294dd687eaa5",
+    "originalArchiveBytes": 296162666,
+    "recoveredArchiveSha256": "7c2039292f7cb96f41e5474d5525c46cbb798bb5bec687697b4373fe9e9c4a5d",
+    "recoveredArchiveBytes": 296162647
+  },
+  "retainedStyles": {
+    "originalArchiveSha256": "9efffac995160366e09ba434eb296114a679a702f1df2d83afb0e7dad5f07ab6",
+    "originalArchiveBytes": 282391572,
+    "recoveredArchiveSha256": "491470794e6dcb5a60924efbc843e4ab05c84ee8a351f603ffdd16b2f0e44c24",
+    "recoveredArchiveBytes": 282391553,
+    "zipByteIdentityEstablished": false,
+    "originalPriorEvidenceSha256": "3463cd3e82b75989498a666282b7edc3050752fe1d1295176d34b90b9665bf11",
+    "sourceInputInventorySha256": "af5b8b4614dbe9f2da3abde8663c5b2fa69bc5c7c406dde82640948ea584bc0c",
+    "sourceInputCount": 75,
+    "officialScopeInventorySha256": "dc4f1e25c35b1fda20dddeecf97c6c235beaabc957239678c33885c4e418e182",
+    "officialScopeMembers": 6443,
+    "priorPageMetadataExact": 179,
+    "derivedCssByteHashesExactAfterOnlyNamespaceNormalization": 19,
+    "localizedDependencyAssetsExact": 4,
+    "distinctDependencyPathHashPairs": 101
+  },
+  "limitations": [
+    "Both recovered ZIP containers are 19 bytes smaller than original; no container byte-identity claim.",
+    "Style proof used prior 110-image bundle and normalized only derivative names derived from the recovered container hash. Final review with 117-image bundle requires separate verification.",
+    "This report is metadata only; no private source, translations, images or keys. No release publication claim."
+  ]
+}
