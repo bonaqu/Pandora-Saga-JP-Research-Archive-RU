@@ -74,5 +74,22 @@
     "synthetic CI smoke is not candidate browser verification",
     "no private key or plaintext in public repository",
     "not published"
-  ]
+  ],
+  "terminologyAudit": {
+    "status": "manual-review-required",
+    "officialTranslatedPagesChecked": 373,
+    "suspectOccurrences": 1,
+    "suspectPages": 1,
+    "rows": [
+      {
+        "pageId": "1367565b727d41a64e47f457",
+        "capture": "20101127133950",
+        "rule": "blue_snake",
+        "occurrences": 1
+      }
+    ],
+    "sourceBoundFixPrepared": true,
+    "requiresRebuildBeforePublication": true,
+    "limits": "Text and selected attributes only; not image text or all game vocabulary. Existing ciphertext remains authentic but contains this known terminology defect."
+  }
 }
