@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "asOf": "2026-12-07",
+  "status": "local-native-raster-supplement-and-assembly-bindings-verified-release-pending",
+  "ownerTerm": {
+    "jp": "ニッピーラット",
+    "ru": "Зубастый тушканчик",
+    "image": "beg_ss_14.jpg"
+  },
+  "newCompleted": [
+    "beg_ss_07.jpg",
+    "beg_ss_05.jpg",
+    "beg_ss_12.jpg",
+    "beginner_ha.jpg",
+    "beg_ss_02.jpg"
+  ],
+  "partial": {
+    "file": "beg_ss_09.jpg",
+    "reason": "Unreadable third chat line cropped by original image; retained, not counted as complete"
+  },
+  "verification": {
+    "priorImageCount": 110,
+    "priorMembersPreserved": 337,
+    "nativeImages": 7,
+    "totalPreparedOrdinaryImages": 117,
+    "sourceIdentities": 15,
+    "officialPageEditions": 7,
+    "rewrittenReferences": 33,
+    "htmlTextChanged": false,
+    "protectedPixels": 509448,
+    "outsideChangedPixels": 0,
+    "alphaChangedPixels": 0,
+    "replayedExactPngs": 7,
+    "localUnitTests": 4,
+    "sourceAssemblySha256": "5f0c299dcb5d0a03fe0328427a14796254ba9bebd15b57c8ab8e91eb7b1ad373",
+    "supplementSha256": "622f76f8ec564976322ecaa2eda57c08d435133966a39b3d9046016757f50697",
+    "supplementBytes": 2131248,
+    "mergedSha256": "f78340dbde43b004920f20869c3476ae28260b3d749c5fb54a41eb9fad55adcf",
+    "mergedBytes": 83385539,
+    "manifestSha256": "e372f208341ceb12de76de831865363d21eed8e25a82611930bb8cc875758a0c"
+  },
+  "checkpoint": {
+    "filename": "Pandora-Saga-Beginner-Native-Batch2-2026-12-07.zip",
+    "sha256": "b38f116ef581b5277a098379f8403ca86113d646c59ffe3ba4e000c54bbbacab",
+    "bytes": 3328097,
+    "storage": "private conversation attachment; native supplement, recipes, original-bound proof, partial candidate, repeatable merge; no keys"
+  },
+  "limitations": "Typography approximates original. Only verified text regions edited; not complete graphics coverage. R53 remains unpublished."
+}
