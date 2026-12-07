@@ -3,7 +3,7 @@
   "requestedMode": "official_portal",
   "activeScopePolicy": "official-site-first",
   "deferredQueueEntries": 3386,
-  "activeQueueEntries": 1814,
+  "activeQueueEntries": 1971,
   "latestOfficialChecks": 6,
   "latestOfficialCandidates": 5,
   "excludedRemoved": {
@@ -30,29 +30,29 @@
     "reason": "official-site-first"
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 9,
+  "visualPrioritized": 17,
   "fanVisualPrioritized": 0,
-  "navigationPrioritized": 1,
+  "navigationPrioritized": 32,
   "requests": 45,
-  "priorityReplayBeforeIndex": 4,
+  "priorityReplayBeforeIndex": 9,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 4959,
-  "queueAfter": 5200,
+  "queueBefore": 5224,
+  "queueAfter": 5357,
   "statusCounts": {
-    "retry": 1138,
-    "accepted": 409,
+    "retry": 1173,
+    "accepted": 413,
     "unresolved": 67,
     "rejected-topic": 17,
     "rejected-language": 10,
-    "pending": 3559
+    "pending": 3677
   },
   "acceptedThisRun": {
-    "image": 4,
-    "html": 5
+    "html": 3,
+    "css": 1
   },
-  "cleanPages": 5,
+  "cleanPages": 3,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
@@ -60,74 +60,39 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 5,
-      "files": 9,
+      "pages": 3,
+      "files": 4,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "https://pandorasaga.com/img/index/index_start_game.gif",
-      "format": "image",
-      "capture": "20130524132301",
-      "sha256": "6984e90db2cbdad741768a578cd0754a0b551e8d80ac8b72339fd54fb9e00a70",
-      "bytes": 7378
-    },
-    {
-      "url": "https://pandorasaga.com/img/index/index_tutorial.gif",
-      "format": "image",
-      "capture": "20130524115731",
-      "sha256": "763ee1256f8b952f22ce28e69bf82c93bdbae471b4ef59001642fe8d7dfd51f8",
-      "bytes": 13081
-    },
-    {
-      "url": "https://pandorasaga.com/img/gamedata/race_skill2.jpg",
-      "format": "image",
-      "capture": "20130512204120",
-      "sha256": "e02cd2c25169760f66ffa29a91849b0a160828c8293d94deed0059658e9d2adf",
-      "bytes": 3776
-    },
-    {
-      "url": "https://pandorasaga.com/img/index/index_guide.gif",
-      "format": "image",
-      "capture": "20130524072912",
-      "sha256": "3ac7ca763e829a781835916269e6087634f075c03cec918b37b6956ec56d40da",
-      "bytes": 13360
-    },
-    {
-      "url": "https://pandorasaga.com/beginner/beginner1_1.html",
+      "url": "http://pandorasaga.com/support/support_5_01.html",
       "format": "html",
-      "capture": "20200220213142",
-      "sha256": "4a68720f514c7f47a59d078647cc590623ad22ca8a6d6806349888c26770e0d0",
-      "bytes": 14595
+      "capture": "20200221043914",
+      "sha256": "30c1e76b39aa479e1c953c28c8e4f00e02e716d2c0ac2a7716dbf4431edb8fab",
+      "bytes": 43792
     },
     {
-      "url": "https://pandorasaga.com/beginner/beginner3_3.html",
+      "url": "http://pandorasaga.com/support/support_5_05.html",
       "format": "html",
-      "capture": "20130828093912",
-      "sha256": "217db7b934f114b610b1cf5fda0d7adf6317ec696caa851da7f0a924a2b2adf1",
-      "bytes": 11630
+      "capture": "20200221043713",
+      "sha256": "f3f73c6e84dbe9251a472f1d04f26cbfa0030badac56f87075c3252d998c5b0c",
+      "bytes": 13381
     },
     {
-      "url": "http://pandorasaga.com/beginner/beg_guide01.html",
-      "format": "html",
-      "capture": "20130624080219",
-      "sha256": "87db3ed6bc218d134ba2bd0753f7ea5a5237adce6088ee0d24de11686a283782",
-      "bytes": 27404
+      "url": "https://pandorasaga.com/img/other.css",
+      "format": "css",
+      "capture": "20131029031257",
+      "sha256": "8edc4bcf16c498bb6cb5ce399748ab5cad41a6bdd1d8d78126b4d5ef33d3caed",
+      "bytes": 338
     },
     {
-      "url": "http://pandorasaga.com/gamedata/gamedata3_1.html",
+      "url": "https://pandorasaga.com/beginner/beginner5_1.html",
       "format": "html",
-      "capture": "20130624073233",
-      "sha256": "043e3e1c933b280e9dff35b558d0f71a0356576ea0235416fd2222085dab0dd2",
-      "bytes": 43700
-    },
-    {
-      "url": "http://pandorasaga.com/gamedata/gamedata3_6.html",
-      "format": "html",
-      "capture": "20130624132446",
-      "sha256": "8b50b224bc81f81bc8c493bbc97e95c80d359f7e9d82ad729e56cb7ffc7bca2b",
-      "bytes": 37245
+      "capture": "20200219211054",
+      "sha256": "d19e157f4421f6ffcccb35b7a30878a49fcd2e15ec854601cf6fbdccd0d69a7e",
+      "bytes": 13496
     }
   ],
   "storage": "authenticated-encrypted-cms",
@@ -138,9 +103,9 @@
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "sealedRun": "47720456428",
+  "sealedRun": "47862163179",
   "sealedParts": 1,
-  "sealedBytes": 160801,
+  "sealedBytes": 60237,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "0276defaa41bdc442001f37f14650ab6c691fa28ee46e452c423b355803ea000"
+  "stateSha256": "91469973b20df8e3b2fc7a8ee2fddc1e3a48fac7d4069edc315b99972d26071a"
 }
