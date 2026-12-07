@@ -23,7 +23,7 @@ from dom_translation import packet, apply, rebase_packet, nodes
 from restore_editorial import restore
 from seal_wayback import PIN, fingerprint
 from import_common import key, css_refs, canonical_zip, raster_data_uri
-from reviewed_editorial_corrections import correct_reviewed_legacy_packet
+from reviewed_editorial_corrections import correct_reviewed_legacy_packet, correct_reviewed_owner_terms
 from export_editorial_overlays import SOURCE_ID, validate as validate_editorial
 from static_official_header import load_header_bundle, insert_header, header_variant
 from localized_official_headers import load_localized_headers, localized_header_asset, header_bytes
@@ -201,6 +201,7 @@ def choose(packets, source, raw_hash, double_cr=False, *, page_id=None):
     for old,bound,label in packets:
         if bound is not None and bound!=raw_hash:continue
         old=correct_reviewed_legacy_packet(old,page_id=page_id,raw_sha256=raw_hash,label=label)
+        old=correct_reviewed_owner_terms(old,page_id=page_id,raw_sha256=raw_hash,label=label)
         used_double=False
         try:
             try:current=rebase_packet(old,source)
