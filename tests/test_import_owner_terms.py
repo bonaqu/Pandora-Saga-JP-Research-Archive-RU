@@ -39,7 +39,7 @@ class OwnerTermsTests(unittest.TestCase):
                 match,status=choose([(self.old,bound,label)],self.src,self.raw,page_id=self.pid)
                 self.assertEqual(status,'translated')
                 fixed=match[0]
-                self.assertEqual(fixed['entries'][0]['ru'],'Сразись с слизнями и зелёными мухами.')
+                self.assertEqual(fixed['entries'][0]['ru'],'Сразись со слизнями и зелёными мухами.')
                 self.assertEqual(fixed['entries'][1]['ru'],'Тарантулы и голубые змеи')
                 self.assertEqual(fixed['entries'][2]['ru'],'Победи гигантских слизней.')
                 self.assertFalse(fixed['entries'][1].get('retainJapanese'))

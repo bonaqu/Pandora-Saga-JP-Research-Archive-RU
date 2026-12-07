@@ -89,7 +89,7 @@ OWNER_GAME_TERMS = {
 # Source term, old Russian span, approved inflected span. Each edit also
 # requires the exact full packet digest, page, raw capture, edition and node.
 OWNER_TERM_EDITS = {
-    "slug_obl": ("マゴット", "опарышами", "слизнями"),
+    "slug_obl": ("マゴット", "с опарышами", "со слизнями"),
     "slug_pl": ("マゴット", "опарыши", "слизни"),
     "fly_obl": ("ブロウフライ", "мясными мухами", "зелёными мухами"),
     "fly_pl": ("ブロウフライ", "Мясные мухи", "Зелёные мухи"),
