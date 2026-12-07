@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "asOf": "2026-12-07",
+  "status": "private-visual-review-passed-integration-pending",
+  "scope": "Seven retained HTTP/HTTPS editions of beg_guide01..04; direct local IMG references only",
+  "audit": {
+    "pages": 7,
+    "uniqueImages": 75,
+    "previouslyPreparedLocalizations": 10,
+    "unlocalizedJapaneseOcrCandidates": 47,
+    "unlocalizedOutsideOcrPass": 5,
+    "manualFirstGroup": 9,
+    "newlyPreparedImages": 2,
+    "manuallyConfirmedNoVisibleText": 1,
+    "manuallyConfirmedTextPending": 6,
+    "limitations": "Not a complete image inventory. CSS backgrounds, missing originals, header derivatives, and other sections excluded. OCR candidates are not confirmed text."
+  },
+  "checkpoint": {
+    "filename": "Pandora-Saga-Beginner-Continuation-2026-12-07.zip",
+    "sha256": "04a6ff44ab315908294f30862d10a90bc6ba7a88d0c31d7aacb04e8ca1d10545",
+    "bytes": 261896,
+    "manifestSha256": "98717b39a17e6d20e6d75166fd16eea9aa35f0a9f2f46e3378d1b07b074a00cc",
+    "auditSha256": "53d820b64d6559273bc0818306c48217457d9c63af4c54c91b853ae2b8602f94",
+    "storage": "private conversation attachment; not public GitHub plaintext"
+  },
+  "images": [
+    {
+      "sourceUrl": "https://pandorasaga.com/img/beginner/beg_ss_01.jpg",
+      "capture": "20101127134251",
+      "sourceSha256": "8fd8c54750e8e804a2fcfbc76e9b8af101ca8e0f6993b0a127d45f5321631732",
+      "size": [
+        479,
+        120
+      ],
+      "localizedFile": "beg_ss_01-ru.png",
+      "localizedSha256": "047ea6217092e0fdad4f209498ce976e61e20b9fe21be12c94df122a1f025a47",
+      "labels": [
+        "Слизень",
+        "Зелёная муха"
+      ],
+      "retainedPageEditions": 7,
+      "allowedPixels": 4202,
+      "changedPixels": 2279,
+      "outsidePixels": 53278,
+      "outsideChangedPixels": 0
+    },
+    {
+      "sourceUrl": "https://pandorasaga.com/img/beginner/beg_ss_14.jpg",
+      "capture": "20101127134022",
+      "sourceSha256": "226b5df599023258a8c04662b20a4f41a039ee99e4fb79eb2bafccf15bbdfb1d",
+      "size": [
+        479,
+        178
+      ],
+      "localizedFile": "beg_ss_14-ru.png",
+      "localizedSha256": "39d6f09b2ccddb2a118f30ef834f4dd422a9dbdb9042f2b8a158fb7c4e38c683",
+      "labels": [
+        "Шакал",
+        "Зубастый тушканчик"
+      ],
+      "retainedPageEditions": 4,
+      "allowedPixels": 5696,
+      "changedPixels": 3075,
+      "outsidePixels": 79566,
+      "outsideChangedPixels": 0
+    }
+  ],
+  "method": "Deterministic native raster text edit; local background reconstruction only in the approved text regions, approximate Cyrillic font, lossless PNG, no generative character redraw, no HTML text overlay",
+  "integration": "Pending. Not included in current published release."
+}
