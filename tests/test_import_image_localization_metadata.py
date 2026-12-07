@@ -14,7 +14,8 @@ def checker():
     path = ROOT / 'scripts/check.py'
     tree = ast.parse(path.read_text(encoding='utf-8'))
     functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)
-                 and node.name in ('check_derived_image_localization', 'check_derived_header_presentation')]
+                 and node.name in ('check_derived_image_localization', 'check_derived_header_presentation',
+                                   'check_derived_header_2020', 'check_retained_official_styles')]
     header = next(node for node in tree.body if isinstance(node, ast.If)
                   and isinstance(node.test, ast.Compare) and isinstance(node.test.left, ast.Constant)
                   and node.test.left.value == 'derivedPresentation')

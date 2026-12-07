@@ -50,6 +50,44 @@ def additional_text_nodes(soup,entries):
             raise ValueError('Additional text source or occurrence count mismatch')
     return [(matches[source][occurrence],source,ru) for source,ru,occurrence in ordered]
 
+def additional_attribute_nodes(soup,entries):
+    """Bind optional non-Japanese UI attributes without touching account data.
+
+    Every eligible occurrence of each exact (tag, attribute, source) identity
+    must be reviewed. Links, resource paths, element IDs and input values other
+    than button captions can never be selected through this extension.
+    """
+    if not isinstance(entries,list):raise ValueError('Invalid additional attribute list')
+    if not entries:return []
+    requested={};ordered=[]
+    for entry in entries:
+        if not isinstance(entry,dict) or set(entry)!={'tag','attribute','source','ru','occurrence'}:
+            raise ValueError('Invalid additional attribute entry')
+        tag,attribute,source,ru,occurrence=(entry[k] for k in ('tag','attribute','source','ru','occurrence'))
+        if (not isinstance(tag,str) or not re.fullmatch(r'[a-z][a-z0-9-]*',tag) or
+            attribute not in ATTRS and not (tag=='input' and attribute=='value') or
+            not isinstance(source,str) or not source.strip() or JP.search(source) or
+            not isinstance(ru,str) or not ru.strip() or JP.search(ru) or
+            type(occurrence) is not int or occurrence<0):
+            raise ValueError('Invalid additional attribute source or translation')
+        identity=(tag,attribute,source)
+        occurrences=requested.setdefault(identity,set())
+        if occurrence in occurrences:raise ValueError('Duplicate additional attribute occurrence')
+        occurrences.add(occurrence);ordered.append((identity,ru,occurrence))
+    matches={identity:[] for identity in requested}
+    for tag in soup.find_all(True):
+        if (tag.name in ('script','style') or tag.find_parent(['script','style']) or
+            tag.get('data-archive-credit')=='true' or tag.find_parent(attrs={'data-archive-credit':'true'})):continue
+        for identity in requested:
+            name,attribute,source=identity
+            if tag.name!=name or tag.get(attribute)!=source:continue
+            if attribute=='value' and tag.get('type','').lower() not in ('button','submit','reset'):continue
+            matches[identity].append(tag)
+    for identity,occurrences in requested.items():
+        if not matches[identity] or occurrences!=set(range(len(matches[identity]))):
+            raise ValueError('Additional attribute source or occurrence count mismatch')
+    return [(matches[identity][occurrence],identity[1],ru) for identity,ru,occurrence in ordered]
+
 def rebase_packet(old,path,allow_double_cr=False):
     """Reuse reviewed text only if ordered sources differ solely in CRLF/LF.
     The returned packet binds to the new HTML hash; apply still verifies DOM.
@@ -77,6 +115,9 @@ def rebase_packet(old,path,allow_double_cr=False):
         # additional labels require their exact source text on every rebase.
         additional_text_nodes(BeautifulSoup(path.read_bytes().decode('utf-8'),'html.parser'),old['additionalText'])
         fresh['additionalText']=[dict(entry) for entry in old['additionalText']]
+    if 'additionalAttributes' in old:
+        additional_attribute_nodes(BeautifulSoup(path.read_bytes().decode('utf-8'),'html.parser'),old['additionalAttributes'])
+        fresh['additionalAttributes']=[dict(entry) for entry in old['additionalAttributes']]
     return fresh
 
 def apply(path,pack,out):
@@ -84,6 +125,7 @@ def apply(path,pack,out):
     if pack['version']!=1 or pack['sha256']!=digest(raw):raise ValueError('source changed')
     soup=BeautifulSoup(raw.decode('utf-8'),'html.parser');before=structure(soup);ns=nodes(soup)
     additional=additional_text_nodes(soup,pack.get('additionalText',[]))
+    attributes=additional_attribute_nodes(soup,pack.get('additionalAttributes',[]))
     entries=pack['entries']
     if len(ns)!=len(entries):raise ValueError('node count mismatch')
     for i,((k,t,a,v),e) in enumerate(zip(ns,entries)):
@@ -98,6 +140,7 @@ def apply(path,pack,out):
     for t,v,ru in additional:
         left=v[:len(v)-len(v.lstrip())];right=v[len(v.rstrip()):]
         t.replace_with(NavigableString(left+ru.strip()+right))
+    for t,attribute,ru in attributes:t[attribute]=ru
     if soup.html:soup.html['lang']='ru'
     credit=soup.find(attrs={'data-archive-credit':'true'})
     if credit and credit.string:credit.string=str(credit.string).replace('локальный исходник, не перевод.','русская редакция; требуется проверка перед публикацией.')

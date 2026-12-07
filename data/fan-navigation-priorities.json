@@ -1,7 +1,7 @@
 {
   "version": 2,
   "sourceRunId": "47618583976",
-  "assemblySha256": "f4b7373bb341faa7e38c7e0bf87f152154d9974ff38846baed7ca4f035f8c679",
+  "assemblySha256": "b0ec76e7927f23b171bba650740106ad66545e825900514872f78eda62fd6e0e",
   "method": "Distinct non-official HTML pages with an exact missing internal page URL in the same scope. Existing public pending/retry page targets only; rows require at least two source pages. Separate coverageRows retain at most two non-root targets per scope with one captured HTML, preferring different routes before scheme-only alternatives. Coverage reference counts remain one; no cross-account URLs, private targets or new discoveries.",
   "nonOfficialHtmlChecked": 90,
   "nonOfficialScopesChecked": 49,

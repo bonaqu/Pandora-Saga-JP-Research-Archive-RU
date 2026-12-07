@@ -27,6 +27,8 @@ from reviewed_editorial_corrections import correct_reviewed_legacy_packet
 from export_editorial_overlays import SOURCE_ID, validate as validate_editorial
 from static_official_header import load_header_bundle, insert_header, header_variant
 from localized_official_headers import load_localized_headers, localized_header_asset, header_bytes
+import official_2020_header as header_2020
+import retained_official_styles as retained_styles
 from static_official_media import load_media_bundle, insert_media
 from localized_official_images import (load_image_bundle, prepare_image_derivatives, rewrite_official_images,
                                        advertising_asset)
@@ -85,6 +87,8 @@ def verified_packets(export, source_dir, cert, secret, stage):
                             if j in row.get('retainJapanese',[]):e['retainJapanese']=True
                         if 'additionalText' in row:
                             p['additionalText']=[dict(entry) for entry in row['additionalText']]
+                        if 'additionalAttributes' in row:
+                            p['additionalAttributes']=[dict(entry) for entry in row['additionalAttributes']]
                         result[pid].append((p,meta['rawSha256'],folder))
                 report.append({'folder':folder,'pages':n,'nodes':rec['nodes']})
             if len(z.namelist())!=len(names) or set(z.namelist())!=names:
@@ -211,7 +215,8 @@ def choose(packets, source, raw_hash, double_cr=False, *, page_id=None):
     if any(x[4] for x in matches):matches=[x for x in matches if x[4]]
     if not matches:return None,'no-compatible-edition'
     variants={(tuple((e['ru'],bool(e.get('retainJapanese'))) for e in x[0]['entries']),
-               tuple(sorted((e['source'],e['occurrence'],e['ru']) for e in x[0].get('additionalText',[]))))
+               tuple(sorted((e['source'],e['occurrence'],e['ru']) for e in x[0].get('additionalText',[]))),
+               tuple(sorted((e['tag'],e['attribute'],e['source'],e['occurrence'],e['ru']) for e in x[0].get('additionalAttributes',[]))))
               for x in matches}
     if len(variants)!=1:return None,'conflicting-compatible-editions'
     return min(matches,key=lambda x:(x[1],x[3],x[2])),'translated'
@@ -406,13 +411,14 @@ def verify_assembly_input(source_dir, inp):
         if any(prov['counts'].get(k,0)!=counts[k] for k in ('image','css')):
             raise ValueError('Local static count mismatch')
 
-def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=(),official_header=None,official_media=None,official_images=None,official_header_localization=None):
+def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=(),official_header=None,official_media=None,official_images=None,official_header_localization=None,official_header_2020=None,official_style_baseline=None):
     if output.exists():raise ValueError('Use a new private ZIP output')
     if any(not ID.fullmatch(x) for x in double_cr):raise ValueError('Invalid reviewed ID')
     header_bundle=load_header_bundle(official_header) if official_header else None
     if official_header_localization and not header_bundle:
         raise ValueError('Header localization requires its verified original header bundle')
     localized_headers=load_localized_headers(official_header_localization,header_bundle) if official_header_localization else None
+    latest_header=header_2020.load_bundle(official_header_2020) if official_header_2020 else None
     media_bundle=load_media_bundle(official_media) if official_media else None
     image_bundle=load_image_bundle(official_images) if official_images else None
     with TemporaryDirectory(prefix='private-review-') as td:
@@ -428,8 +434,9 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
             for inp in ar['inputs']:
                 verify_assembly_input(source_dir,inp)
             image_plan=prepare_image_derivatives(z,image_bundle) if image_bundle else None
+            style_plan=retained_styles.prepare(z,official_style_baseline,image_plan)
             pages_by_url={};page_captures={};page_actual_urls={};ambiguous_urls=set();assets_by_url={};ambiguous_assets=set()
-            if header_bundle or media_bundle:
+            if header_bundle or media_bundle or latest_header:
                 for manifest_name in sorted(z.namelist()):
                     if not SCOPE.fullmatch(manifest_name):continue
                     manifest=json.loads(member(z,manifest_name,MAX_RECORD))
@@ -482,6 +489,8 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                             row.update(nodes=len(pack['entries']),edition=label,changedSourceHash=changed,reviewedDoubleCr=used)
                             if pack.get('additionalText'):
                                 row['additionalTextNodes']=len(pack['additionalText'])
+                            if pack.get('additionalAttributes'):
+                                row['additionalAttributeNodes']=len(pack['additionalAttributes'])
                             if pack.get('reviewedRecoveredHeadTitleNodes'):
                                 row['reviewedRecoveredHeadTitleNodes']=pack['reviewedRecoveredHeadTitleNodes']
                             if (records[p]['sha256']==PRUNED_CAPTURE[0] and row['sourceSha256']==PRUNED_CAPTURE[2] and label=='editorial/batch-46380381746-slmoon-launch'):
@@ -489,7 +498,7 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                         fragment_data[row['path']]=fragment_info(data,row['path'])
                         if fragment_data[row['path']]!=fragment_info(src.read_bytes(),row['path']):
                             raise ValueError('Edition changed source fragment navigation')
-                        if header_bundle or media_bundle:
+                        if header_bundle or media_bundle or latest_header:
                             raw=member(z,n.rsplit('/',1)[0]+'/'+records[p]['raw'],MAX_RECORD)
                         if header_bundle:
                             variant=header_variant(raw,records[p],m.get('scope'))
@@ -498,6 +507,11 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                             if header_info:
                                 row['derivedHeader']=header_info;derived_assets[asset['path']]=asset
                                 derived_data[asset['path']]=header_bytes(asset,header_bundle,localized_headers)
+                        if latest_header:
+                            data,latest_info,latest_asset=header_2020.insert_header(data,raw,records[p],m.get('scope'),row['path'],pages_by_url,latest_header,page_captures,page_actual_urls)
+                            if latest_info:
+                                row['derivedHeader2020']=latest_info;derived_assets[latest_asset['path']]=latest_asset
+                                derived_data[latest_asset['path']]=header_2020.image_bytes(latest_header)
                         if media_bundle:
                             advertising=advertising_asset(prefix,image_bundle) if m.get('scope')=='pandorasaga.com/' else None
                             options={'advertising':advertising} if advertising else {}
@@ -508,6 +522,14 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                                 if placeholder!=advertising:raise ValueError('Unverified advertising placeholder insertion')
                                 derived_assets[placeholder['path']]=placeholder
                                 derived_data[placeholder['path']]=image_bundle['files'][image_bundle['advertising']['image']['file']]
+                        if style_plan:
+                            data,style_info=retained_styles.rewrite_page(data,m.get('scope'),row['path'],style_plan)
+                            if style_info:
+                                row['retainedOfficialStyles']=style_info
+                                for path in style_info['assetPaths']:
+                                    derived_assets[path]=style_plan['assets'][path];derived_data[path]=style_plan['data'][path]
+                                for path in style_info['localizedAssetPaths']:
+                                    derived_assets[path]=image_plan['assets'][path];derived_data[path]=image_plan['data'][path]
                         if image_plan:
                             data,image_info=rewrite_official_images(data,m.get('scope'),row['path'],image_plan)
                             if image_info:
@@ -568,6 +590,27 @@ def build(assembly,source_dir,export,cert,secret,output,legacy=None,double_cr=()
                         kind='localized-header-image' if headers and localized_count==len(headers) else
                              'mixed-static-and-localized-headers' if localized_count else 'static-rendered-frame')
                 report['navigation'].update(originalLocalHtmlLinks=len(links)-derived_links,derivedLocalHtmlLinks=derived_links)
+            if latest_header:
+                headers=[r['derivedHeader2020'] for r in rows if r.get('derivedHeader2020')]
+                derived_links=sum(h['localLinks'] for h in headers)
+                report['derivedAssets']=[derived_assets[path] for path in sorted(derived_assets)]
+                report['derivedHeader2020']={'kind':header_2020.KIND,'variant':'2020',
+                    'sourceBundleSha256':latest_header['source']['sha256'],'localizationBundleSha256':latest_header['sha256'],
+                    'reviewedLocalizedImages':1,'pages':len(headers),'localizedPages':len(headers),
+                    'addedRussianLabels':sum(h['addedRussianLabels'] for h in headers),
+                    'unavailableLinks':sum(h['unavailableLinks'] for h in headers),
+                    'accountActionsDisabled':sum(h['accountActionsDisabled'] for h in headers),
+                    'externalActionsDisabled':sum(h['externalActionsDisabled'] for h in headers)}
+                all_derived=report['navigation'].get('derivedLocalHtmlLinks',0)+derived_links
+                report['navigation'].update(originalLocalHtmlLinks=len(links)-all_derived,derivedLocalHtmlLinks=all_derived)
+            if style_plan:
+                styled=[r['retainedOfficialStyles'] for r in rows if r.get('retainedOfficialStyles')]
+                report['derivedAssets']=[derived_assets[path] for path in sorted(derived_assets)]
+                report['retainedOfficialStyles']={'baselineAssemblySha256':style_plan['baselineAssemblySha256'],
+                    'baselineVariant':style_plan['baselineVariant'],'pages':len(styled),
+                    'derivedCssAssets':sum(a['kind']==retained_styles.KIND for a in derived_assets.values()),
+                    'localizedDependencyAssets':len({p for r in styled for p in r['localizedAssetPaths']}),
+                    'sourceCapturesChanged':False,'htmlTextChanged':False}
             if media_bundle:
                 media=[r['derivedMedia'] for r in rows if r.get('derivedMedia')]
                 carousels=[m['carousel'] for m in media if m.get('carousel')]
@@ -611,8 +654,10 @@ def main():
     p.add_argument('--official-media',type=Path,help='Verified official background/carousel source data; historical scripts are never executed')
     p.add_argument('--official-images',type=Path,help='Verified text-only official image localizations and optional explicitly editorial advertising artwork')
     p.add_argument('--official-header-localization',type=Path,help='Verified Russian lettering inside pinned static header images')
+    p.add_argument('--official-header-2020',type=Path,help='Optional verified 900x300 final-era Russian header; legacy header bundles remain separate')
+    p.add_argument('--official-style-baseline',type=Path,help='Exact retained R50 assembly for unchanged legacy HTML stylesheet context')
     a=p.parse_args()
-    r=build(a.assembly,a.source_dir,a.export,a.cert,a.secret,a.output,a.legacy,a.reviewed_double_cr,a.official_header,a.official_media,a.official_images,a.official_header_localization)
+    r=build(a.assembly,a.source_dir,a.export,a.cert,a.secret,a.output,a.legacy,a.reviewed_double_cr,a.official_header,a.official_media,a.official_images,a.official_header_localization,a.official_header_2020,a.official_style_baseline)
     done=[x for x in r['pages'] if x['status']=='translated']
     print(json.dumps({'pages':len(r['pages']),'translated':len(done),'nodes':sum(x['nodes'] for x in done),'changedSourceHash':sum(x['changedSourceHash'] for x in done),'reviewedDoubleCr':sum(x['reviewedDoubleCr'] for x in done),'bundles':len(r['bundles'])}))
 if __name__=='__main__':main()

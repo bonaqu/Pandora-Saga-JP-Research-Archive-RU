@@ -93,6 +93,13 @@ def restore(source_zip, overlay_zip, manifest_path, output):
                 raise ValueError("Additional text node count mismatch")
             if "additionalText" in page:
                 pack["additionalText"] = additional
+            attributes = page.get("additionalAttributes", [])
+            count = expected.get("additionalAttributeNodes", 0)
+            if (not isinstance(attributes, list) or type(count) is not int or
+                count < 0 or count != len(attributes)):
+                raise ValueError("Additional attribute node count mismatch")
+            if "additionalAttributes" in page:
+                pack["additionalAttributes"] = attributes
             apply(src,pack,dest)
             rendered = dest.read_bytes()
             if sha(rendered) != expected["translatedSha256"]:

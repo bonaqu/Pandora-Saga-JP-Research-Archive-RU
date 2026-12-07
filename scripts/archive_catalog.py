@@ -178,7 +178,10 @@ def reader_site_groups(catalog):
                 preference=0 if path=='/index.action' else 1 if path=='/support/support6_1.html' else 3 if path=='/' else 2
             else:
                 preference=homes.get(x['id'],2)
-            return (x['status']!='translated',x['limited'],preference,x['placeholders'],-int(x['capture']),x['id'])
+            # Among usable official portal homes, the latest captured edition
+            # remains the baseline even when an older one has fewer placeholders.
+            quality=(-int(x['capture']),x['placeholders']) if scope=='pandorasaga.com/' and path=='/index.action' else (x['placeholders'],-int(x['capture']))
+            return (x['status']!='translated',x['limited'],preference,*quality,x['id'])
         first=min(rows,key=entry_rank)
         label=SITE_NAMES.get(scope,scope.rstrip('/'))
         group=len(ARCHIVE_GROUPS)-1 if first['limited'] else archive_group(scope)
