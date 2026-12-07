@@ -25,6 +25,8 @@ KIND = 'retained-official-template-css'
 BASELINES = {
     'f4b7373bb341faa7e38c7e0bf87f152154d9974ff38846baed7ca4f035f8c679': {'bytes': 279187410, 'variant': 'base'},
     '9efffac995160366e09ba434eb296114a679a702f1df2d83afb0e7dad5f07ab6': {'bytes': 282391572, 'variant': 'extended'},
+    # Recovered extended R50: independent source/dependency proof; not ZIP-byte-identical.
+    '491470794e6dcb5a60924efbc843e4ab05c84ee8a351f603ffdd16b2f0e44c24': {'bytes': 282391553, 'variant': 'extended'},
 }
 # Chromium comparison established lost body/header backgrounds for these four
 # retained early pages. Other early layouts do not acquire a guessed template.
