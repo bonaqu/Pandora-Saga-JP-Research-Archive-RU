@@ -33,6 +33,8 @@ FORMATS = {'PNG': ('.png',), 'GIF': ('.gif',), 'JPEG': ('.jpg', '.jpeg'), 'WEBP'
 MAX_PIXELS = 20_000_000
 STATUS = 'reviewed-official-image-localization'
 LOCALIZED_KIND = 'localized-image'
+IMAGEGEN_METHOD = 'imagegen-text-replacement-and-pixel-preservation'
+NATIVE_METHOD = 'native-raster-text-replacement-and-pixel-preservation'
 ADVERTISING_KIND = 'editorial-ad-placeholder'
 CSS_KIND = 'localized-official-css'
 
@@ -152,6 +154,8 @@ def compare_pixels(original, localized, width, height, rectangles):
 
 def _checked_pixels(original, localized, width, height, rectangles, generation):
     check = compare_pixels(original, localized, width, height, rectangles)
+    if generation.get('method') == NATIVE_METHOD and original[3::4] != localized[3::4]:
+        raise ValueError('Native raster edits must preserve all original alpha values')
     descriptor = generation.get('pixelPreservation')
     if descriptor and 'targetRectangle' in descriptor:
         target = descriptor['targetRectangle']
@@ -187,6 +191,32 @@ def _generation(generation, files, expected, method):
         _pixel_preservation(generation['pixelPreservation'], generation['image'])
         if 'targetRectangle' in generation['pixelPreservation'] and method != 'imagegen-text-replacement-and-pixel-preservation':
             raise ValueError('Generated crop target is only valid for a localized text mask')
+
+
+def _native_generation(item, files, expected):
+    """Accept only exact native-size, source-bound reviewed raster derivatives.
+
+    This is not an ImageGen generation. The private recipe documents the edit;
+    independent pixel checks still protect the original and the alpha channel.
+    """
+    generation = item['generation']
+    _keys(generation, ('image', 'prompt', 'method', 'promptStatus'))
+    if generation['method'] != NATIVE_METHOD or generation['promptStatus'] != 'native-recipe':
+        raise ValueError('Invalid native raster provenance')
+    _image(generation['image'], files, expected, 'generated')
+    if any(generation['image'][k] != item['localized'][k] for k in ('sha256', 'bytes', 'width', 'height', 'format')):
+        raise ValueError('Native prepared raster differs from localized image')
+    _keys(generation['prompt'], ('file', 'sha256', 'bytes'))
+    prompt = _file(generation['prompt'], files, expected, 'prompts')
+    if len(prompt) > 100_000:
+        raise ValueError('Native recipe is oversized')
+    recipe = json.loads(prompt.decode('utf-8'))
+    _keys(recipe, ('version', 'method', 'originalSha256', 'localizedSha256', 'rectangles', 'translations', 'renderer'))
+    if (type(recipe['version']) is not int or recipe['version'] != 1 or recipe['method'] != NATIVE_METHOD
+            or recipe['originalSha256'] != item['original']['sha256'] or recipe['localizedSha256'] != item['localized']['sha256']
+            or recipe['rectangles'] != item['allowedTextRectangles'] or recipe['translations'] != item['translations']
+            or not isinstance(recipe['renderer'], dict) or not recipe['renderer']):
+        raise ValueError('Native recipe does not bind the exact source, output and text regions')
 
 
 def _pixel_preservation(descriptor, image=None):
@@ -283,7 +313,10 @@ def validate_manifest(manifest, files):
             _number(translation['rectangle'], 0, len(rectangles) - 1)
         if {t['rectangle'] for t in translations} != set(range(len(rectangles))):
             raise ValueError('Allowed text rectangle has no reviewed translation')
-        _generation(item['generation'], files, expected, 'imagegen-text-replacement-and-pixel-preservation')
+        if item['generation'].get('method') == NATIVE_METHOD:
+            _native_generation(item, files, expected)
+        else:
+            _generation(item['generation'], files, expected, IMAGEGEN_METHOD)
         checks[identifier] = _checked_pixels(before, after, original['width'], original['height'], rectangles, item['generation'])
     ad = manifest['advertising']
     if ad is not None:
@@ -631,7 +664,8 @@ def rewrite_official_images(data, scope, page_path, plan):
 
 def _validate_generation_metadata(record, method):
     _keys(record, ('method', 'imageSha256', 'imageBytes', 'promptSha256', 'promptBytes', 'promptStatus'), ('pixelPreservation',))
-    if record['method'] != method or record['promptStatus'] not in ('exact-request', 'reconstructed-brief'):
+    statuses = ('native-recipe',) if method == NATIVE_METHOD else ('exact-request', 'reconstructed-brief')
+    if record['method'] != method or record['promptStatus'] not in statuses or method == NATIVE_METHOD and 'pixelPreservation' in record:
         raise ValueError('Invalid derived image generation provenance')
     for key in ('imageSha256', 'promptSha256'):
         if not isinstance(record[key], str) or not SHA.fullmatch(record[key]):
@@ -663,7 +697,12 @@ def validate_localized_derivative(record, data, originals):
     _number(record['translationsCount'], maximum=256)
     if not isinstance(record['translationsSha256'], str) or not SHA.fullmatch(record['translationsSha256']):
         raise ValueError('Invalid reviewed image translation hash')
-    _validate_generation_metadata(record['generation'], 'imagegen-text-replacement-and-pixel-preservation')
+    method = record['generation'].get('method')
+    if method not in (IMAGEGEN_METHOD, NATIVE_METHOD):
+        raise ValueError('Invalid localized image method')
+    _validate_generation_metadata(record['generation'], method)
+    if method == NATIVE_METHOD and (record['generation']['imageSha256'] != record['sha256'] or record['generation']['imageBytes'] != record['bytes']):
+        raise ValueError('Native prepared raster provenance differs from localized bytes')
     _keys(record['original'], ('sha256', 'bytes', 'width', 'height', 'format'))
     if (record['width'], record['height']) != (record['original']['width'], record['original']['height']):
         raise ValueError('Localized image changed original dimensions')

@@ -11,6 +11,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {execFileSync} = require('node:child_process');
+const {isDeepStrictEqual} = require('node:util');
+const NATIVE_METHOD = 'native-raster-text-replacement-and-pixel-preservation';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
 const integer = (n, low, high) => Number.isInteger(n) && n >= low && n <= high;
@@ -105,6 +107,35 @@ async function reproduce(bundleDirectory, outputDirectory, python) {
       throw Error('Invalid reviewed image identity');
     }
     identifiers.add(item.id);
+    if (!headers && item.generation.method === NATIVE_METHOD) {
+      const {width, height} = item.original, rectangles = item.allowedTextRectangles;
+      if (!integer(width, 1, 4096) || !integer(height, 1, 4096) || item.localized.width !== width ||
+          item.localized.height !== height || item.localized.format !== 'PNG' ||
+          !Array.isArray(rectangles) || !rectangles.length || rectangles.some(r => !Array.isArray(r) || r.length !== 4 ||
+            !integer(r[0], 0, width - 1) || !integer(r[1], 0, height - 1) ||
+            !integer(r[2], r[0] + 1, width) || !integer(r[3], r[1] + 1, height))) throw Error('Invalid native raster geometry');
+      if (item.generation.promptStatus !== 'native-recipe' || Object.hasOwn(item.generation, 'pixelPreservation')) throw Error('Invalid native raster provenance');
+      const originalFile = source(item.original), localizedFile = source(item.localized);
+      const preparedFile = source(item.generation.image), recipeFile = source(item.generation.prompt);
+      const nativeRecipe = JSON.parse(fs.readFileSync(recipeFile, 'utf8'));
+      if (nativeRecipe.version !== 1 || nativeRecipe.method !== NATIVE_METHOD ||
+          nativeRecipe.originalSha256 !== item.original.sha256 || nativeRecipe.localizedSha256 !== item.localized.sha256 ||
+          !isDeepStrictEqual(nativeRecipe.rectangles, rectangles) || !isDeepStrictEqual(nativeRecipe.translations, item.translations) ||
+          !nativeRecipe.renderer || typeof nativeRecipe.renderer !== 'object' || Array.isArray(nativeRecipe.renderer) || !Object.keys(nativeRecipe.renderer).length) throw Error('Invalid bound native recipe');
+      const png = fs.readFileSync(localizedFile);
+      if (!png.equals(fs.readFileSync(preparedFile))) throw Error('Native prepared image differs from localized PNG');
+      const decode = file => execFileSync(python, ['-c',
+        'import sys; from PIL import Image; im=Image.open(sys.argv[1]); assert im.size==(int(sys.argv[2]),int(sys.argv[3])) and getattr(im,"n_frames",1)==1; sys.stdout.buffer.write(im.convert("RGBA").tobytes())',
+        file, String(width), String(height)], {maxBuffer: 64 * 1024 * 1024});
+      const original = decode(originalFile), replacement = decode(preparedFile);
+      const {pixels, editedPixels} = compositeReviewedPixels(original, replacement, width, height, rectangles, 0, 'rgb');
+      if (!pixels.equals(replacement) || original.equals(replacement) || editedPixels >= width * height) throw Error('Native raster edit violated protected pixels or alpha');
+      const destination = path.join(out, item.id + '.png');
+      if (fs.existsSync(destination) && !fs.readFileSync(destination).equals(png)) throw Error('Output already contains different bytes: ' + item.id);
+      fs.writeFileSync(destination, png);
+      results.push({id:item.id, sha256:sha(png), bytes:png.length, editedPixels, protectedPixels:width*height-editedPixels});
+      continue;
+    }
     const recipe = item.generation.pixelPreservation;
     const rgb = recipe?.copyChannels === 'rgb' && recipe?.alpha === 'original';
     const rgba = recipe?.copyChannels === 'rgba' && recipe?.alpha === 'generated-inside-text-mask';
