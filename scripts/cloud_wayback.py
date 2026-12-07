@@ -237,6 +237,10 @@ def within(url,sc,kind='page'):
 def skip(url):
     if excluded(url) or excluded_source(url) or known_private(url):return True
     u=urlsplit(url)
+    # The historical news category code is a public filter, not an account code.
+    # Accept only this exact host/path and the reviewed category/page vocabulary.
+    if u.hostname=='pandorasaga.com' and u.path in ('/top/information_past.action','/top/information_detail.action'):
+        return not bool(official_news_route(url))
     if u.hostname=='wiki.livedoor.jp' and re.match(r'^/[^/]+/(?:e|hist|r)(?:/|$)',u.path):return True
     return bool(re.search(r'(?:^|[&])(?:token|access_token|auth|session|sessionid|sid|key|password|passwd|email|code)=',u.query,re.I) or re.search(r'(?:^|[?&])(?:cmd|plugin|action)=(?:edit|diff|upload|attach|login|search|new|backup|delete|rss|trackback)',u.query,re.I)
         or re.search(r'(?:^|/)(?:edit|login|admin|wp-admin|feed|rss|config/plugin)(?:/|$)',u.path,re.I))
@@ -778,6 +782,45 @@ def seed_late_official_links(state,doc):
 def official_late_link_document():
     return json.loads((ROOT/'data/official-late-link-targets.json').read_text(encoding='utf-8'))
 
+
+def reviewed_official_news_links(doc):
+    """Exact source-backed public news targets; never infer numeric IDs."""
+    if (doc.get('version')!=1 or doc.get('status')!='source-linked-targets-not-confirmed-captures'
+            or any(not re.fullmatch(r'[a-f0-9]{64}',doc.get(k,'')) for k in ('reviewSha256','sourceAuditSha256'))
+            or type(doc.get('officialRawPagesChecked')) is not int or doc['officialRawPagesChecked']<1):
+        raise ValueError('invalid official news link inventory')
+    rows=[];seen=set()
+    for group in doc['groups']:
+        if set(group)!={'source','targets'}:raise ValueError('invalid news source group')
+        source=group['source']
+        if set(source)!={'url','capture','rawSha256'}:raise ValueError('invalid news source evidence')
+        u=source['url'];stamp=source['capture']
+        if (not isinstance(u,str) or not re.fullmatch(r'https?://pandorasaga\.com/[A-Za-z0-9_./?=,&]+',u)
+                or original(u)!=u or skip(u) or not re.fullmatch(r'[a-f0-9]{64}',source['rawSha256'])
+                or not isinstance(stamp,str) or not re.fullmatch(r'(?:200[7-9]|201[0-9]|2020)\d{10}',stamp)):
+            raise ValueError('unsafe news source evidence')
+        datetime.strptime(stamp,'%Y%m%d%H%M%S')
+        for target in group['targets']:
+            if set(target)!={'url','referenceCount'}:raise ValueError('invalid news target record')
+            url=target['url'];n=target['referenceCount'];kind=official_news_route(url)
+            if (not kind or original(url)!=url or skip(url) or url in seen
+                    or type(n) is not int or not 1<=n<=doc['officialRawPagesChecked']):
+                raise ValueError('unsafe or duplicate news target')
+            seen.add(url);rows.append({'url':url,'stamp':stamp,'referenceCount':n,'newsKind':kind})
+    routes={urlsplit(row['url']).path+'?'+urlsplit(row['url']).query for row in rows}
+    if len(rows)!=doc['missingExactUrls'] or len(routes)!=doc['missingDistinctRoutes']:
+        raise ValueError('news source inventory count mismatch')
+    return rows
+
+def seed_official_news_links(state,doc):
+    # Existing accepted/retry records, cooldowns and fan queues are untouched.
+    return sum(queue_add(state,row['url'],row['stamp'],'page',OFFICIAL_SCOPE,
+                         'reviewed-official-news-link',6 if row['newsKind']=='list' else 9)
+               for row in reviewed_official_news_links(doc))
+
+def official_news_link_document():
+    return json.loads((ROOT/'data/official-news-link-targets.json').read_text(encoding='utf-8'))
+
 def seed_mode(state,mode,custom=None):
     rows={}
     for filename in ['sources.csv','sources-extra.csv']:
@@ -814,6 +857,7 @@ def seed_mode(state,mode,custom=None):
             h=urlsplit(row['url']).hostname or ''
             if h=='pandorasaga.com' or h.endswith('.pandorasaga.com'):add(rid,10)
         seed_late_official_links(state,official_late_link_document())
+        seed_official_news_links(state,official_news_link_document())
         # Ordinary asset targets: existing entries/retries, verified-JP scope,
         # capture limits, service cooldown and request budget remain in force.
         for url in sorted(REVIEWED_STATIC_RASTERS):

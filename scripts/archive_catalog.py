@@ -2,6 +2,7 @@
 import hashlib,json,re
 from collections import Counter,defaultdict
 from urllib.parse import urlsplit
+from import_common import official_news_route
 
 FIELDS={'id','title','scope','capture','status','limited','placeholders'}
 STATES={'translated','no-compatible-edition','conflicting-compatible-editions'}
@@ -11,6 +12,7 @@ SECTIONS={'gamedata':'Игровые данные','beginner':'Руководс�
 def official_route(url,scope='pandorasaga.com/',limited=False):
     if limited or scope!='pandorasaga.com/' or not isinstance(url,str) or len(url)>240:
         return ''
+    if official_news_route(url):return url
     if not re.fullmatch(r'https?://pandorasaga\.com/[A-Za-z0-9_./?=]*',url):
         return ''
     u=urlsplit(url)
