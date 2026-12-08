@@ -60,6 +60,39 @@ class LocalizedOfficialHeaderTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'outside allowed text rectangles'):
                     localized.create_localized_headers(changed, files, directory / 'outside.zip')
 
+
+                # Native headers use exactly the same bound recipe and strict
+                # all-alpha/outside-mask checks as the other raster derivatives.
+                edited.write_bytes(generated.read_bytes())
+                native = copy.deepcopy(manifest)
+                item = native['headers'][0]
+                recipe = {'version': 1, 'method': images.NATIVE_METHOD,
+                          'originalSha256': item['original']['sha256'],
+                          'localizedSha256': item['localized']['sha256'],
+                          'rectangles': item['allowedTextRectangles'],
+                          'translations': item['translations'],
+                          'renderer': {'tool': 'synthetic fixture'}}
+                prompt.write_bytes(images.json_bytes(recipe))
+                item['generation'].update(method=images.NATIVE_METHOD,
+                    promptStatus='native-recipe', prompt=spec(prompt, 'prompts/header.txt'))
+                native_bundle = localized.create_localized_headers(native, files, directory / 'native.zip')
+                self.assertEqual(native_bundle['pixelChecks']['2010']['outsideChangedPixels'], 0)
+                bad_recipe = copy.deepcopy(recipe);bad_recipe['originalSha256'] = '0' * 64
+                prompt.write_bytes(images.json_bytes(bad_recipe))
+                item['generation']['prompt'] = spec(prompt, 'prompts/header.txt')
+                with self.assertRaisesRegex(ValueError, 'recipe does not bind'):
+                    localized.create_localized_headers(native, files, directory / 'bad-recipe.zip')
+                prompt.write_bytes(images.json_bytes(recipe))
+                im.putpixel((10, 10), (200, 80, 90, 127));im.save(edited)
+                generated.write_bytes(edited.read_bytes())
+                item['localized'] = spec(edited, 'localized/header.png', True)
+                item['generation']['image'] = spec(generated, 'generated/header.png', True)
+                recipe['localizedSha256'] = item['localized']['sha256']
+                prompt.write_bytes(images.json_bytes(recipe))
+                item['generation']['prompt'] = spec(prompt, 'prompts/header.txt')
+                with self.assertRaisesRegex(ValueError, 'preserve all original alpha'):
+                    localized.create_localized_headers(native, files, directory / 'bad-alpha.zip')
+
     def test_localized_lettering_uses_accessible_transparent_hit_areas_without_visual_labels(self):
         raw = source_document(); clean = clean_document(raw)
         bundle = {'sha256': 'c' * 64, 'menus': {'2010': header.parse_menu(menu_fixture())}}

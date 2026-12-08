@@ -89,6 +89,9 @@ jobs:
             scripts/repair_official_section_typography.py
             scripts/compose_official_image_bundles.py
             scripts/repair_official_gold_typography.py
+            scripts/finalize_official_header_typography.py
+            docs/official-header-2010-2013-native-final.json
+            data/official-swf-inventory.json
             docs/official-image-gold9-native.json
             docs/official-image-composition-partial.json
             docs/official-image-style-repair-gold9.json

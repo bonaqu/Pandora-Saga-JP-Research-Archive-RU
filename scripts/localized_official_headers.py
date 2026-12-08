@@ -14,7 +14,8 @@ import static_official_header as header
 from assemble_wayback import MAX_RECORD, MAX_TOTAL, file_hash, member
 from import_common import canonical_zip
 from localized_official_images import (_keys, _file, _image, _generation,
-    _checked_pixels, _rectangles, json_bytes, sha, generation_metadata, SAFE_FILE)
+    _checked_pixels, _rectangles, json_bytes, sha, generation_metadata, SAFE_FILE,
+    NATIVE_METHOD, _native_generation)
 
 STATUS = 'reviewed-official-header-localization'
 KIND = 'localized-header-image'
@@ -81,7 +82,10 @@ def load_localized_headers(path, source_bundle=None):
                 raise ValueError('Invalid reviewed header translation')
         if {t['rectangle'] for t in translations} != set(range(len(rectangles))):
             raise ValueError('Header text rectangle lacks a reviewed translation')
-        _generation(item['generation'], files, expected, 'imagegen-text-replacement-and-pixel-preservation')
+        if item['generation'].get('method') == NATIVE_METHOD:
+            _native_generation(item, files, expected)
+        else:
+            _generation(item['generation'], files, expected, 'imagegen-text-replacement-and-pixel-preservation')
         checks[variant] = _checked_pixels(before, after, original['width'], original['height'], rectangles, item['generation'])
         entries[variant] = item
     if set(files) != expected:
