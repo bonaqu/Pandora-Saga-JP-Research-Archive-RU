@@ -67,57 +67,150 @@ def validate(manifest, cipher, run):
             raise ValueError('Invalid two-part label counts')
     return {'pages':len(pages),'nodes':sum(p['nodes'] for p in pages),'ciphertextSha256':digest(cipher),'ciphertextBytes':len(cipher)}
 
-def export(repo, ref, output):
+def _archive_row(folder, run, parts):
+    if set(parts) != {'manifest.json','editorial-packets.cms'}:
+        raise ValueError('Incomplete editorial bundle '+folder)
+    if not 0 < len(parts['manifest.json']) <= MAX_MANIFEST or not 0 < len(parts['editorial-packets.cms']) <= MAX_CIPHER:
+        raise ValueError('Editorial export size limit')
+    return {'folder':folder,'sourceRun':run,**validate(json.loads(parts['manifest.json']),parts['editorial-packets.cms'],run)}
+
+
+def _write(output, groups, metadata):
+    """Emit complete, verified pairs only. No overwrite or partial replacement."""
+    if output.exists():
+        raise ValueError('Use a new archive output')
+    if not groups:
+        raise ValueError('No encrypted editorial bundles in input')
+    payload={}; records=[]; total=0
+    for folder,(run,parts) in sorted(groups.items()):
+        records.append(_archive_row(folder,run,parts))
+        for name,raw in parts.items():
+            total+=len(raw)
+            if total>MAX_TOTAL:raise ValueError('Editorial export size limit')
+            payload['editorial/'+folder+'/'+name]=raw
+    index={'version':1,'status':'encrypted-editorial-only',**metadata,'bundles':records}
+    payload['index.json']=(json.dumps(index,ensure_ascii=False,indent=2)+'\n').encode()
+    if len(payload['index.json'])>MAX_MANIFEST:
+        raise ValueError('Editorial index size limit')
+    with ZipFile(output,'x',ZIP_STORED) as z:
+        for name,raw in sorted(payload.items()):
+            # Fixed ZIP metadata makes an unchanged export reproducible.
+            from zipfile import ZipInfo
+            info=ZipInfo(name,(1980,1,1,0,0,0))
+            info.create_system=3;info.external_attr=0o100600<<16;info.compress_type=ZIP_STORED
+            z.writestr(info,raw)
+    return index
+
+
+def _insert(groups, folder, run, parts):
+    """Identical copies collapse; a divergent immutable folder is an error."""
+    entry=(run,parts)
+    if folder in groups and groups[folder]!=entry:
+        raise ValueError('Conflicting editorial bundle '+folder)
+    groups[folder]=entry
+
+
+def export(repo, ref, output, additional_refs=()):
     if output.exists():
         raise ValueError('Use a new archive output')
     def git(*args):
         return subprocess.check_output(['git','-C',str(repo),*args])
-    commit=git('rev-parse','--verify',ref+'^{commit}').decode().strip()
-    if not re.fullmatch(r'[0-9a-f]{40}',commit):
-        raise ValueError('Unexpected commit ID')
-    entries=git('ls-tree','-r','-z','--full-tree',commit,'--','editorial').split(b'\0')
-    groups={}
-    for entry in entries:
-        if not entry:continue
-        header,path=entry.decode('utf-8').split('\t',1)
-        mode,kind,blob=header.split()
-        match=PATH.fullmatch(path)
-        if not match or mode!='100644' or kind!='blob' or not re.fullmatch(r'[0-9a-f]{40}',blob):
-            raise ValueError('Unexpected non-editorial or unsafe tree entry')
-        folder,run,filename=match.groups()
-        group=groups.setdefault(folder,{'run':run,'files':{}})
-        if filename in group['files']:raise ValueError('Duplicate editorial tree path')
-        group['files'][filename]=blob
-    if not groups:raise ValueError('No encrypted editorial bundles in tree')
-    total=0; payload={}; records=[]
-    for folder,g in sorted(groups.items()):
-        if set(g['files'])!={'manifest.json','editorial-packets.cms'}:
-            raise ValueError('Incomplete editorial bundle '+folder)
-        parts={}
-        for filename,blob in g['files'].items():
-            size=int(git('cat-file','-s',blob))
-            maximum=MAX_MANIFEST if filename=='manifest.json' else MAX_CIPHER
-            if size<1 or size>maximum or total+size>MAX_TOTAL:
-                raise ValueError('Editorial export size limit')
-            raw=git('cat-file','blob',blob)
-            if len(raw)!=size:raise ValueError('Git blob size changed')
-            total+=size;parts[filename]=raw
-        manifest=json.loads(parts['manifest.json'])
-        row=validate(manifest,parts['editorial-packets.cms'],g['run'])
-        records.append({'folder':folder,'sourceRun':g['run'],**row})
-        for name,raw in parts.items():payload['editorial/'+folder+'/'+name]=raw
-    index={'version':1,'status':'encrypted-editorial-only','checkpointCommit':commit,'bundles':records}
-    payload['index.json']=(json.dumps(index,ensure_ascii=False,indent=2)+'\n').encode()
-    with ZipFile(output,'x',ZIP_STORED) as z:
-        for name,raw in sorted(payload.items()):z.writestr(name,raw)
-    return index
+    groups={}; commits=[]; total=0
+    for candidate in (ref,*additional_refs):
+        commit=git('rev-parse','--verify',candidate+'^{commit}').decode().strip()
+        if not re.fullmatch(r'[0-9a-f]{40}',commit):
+            raise ValueError('Unexpected commit ID')
+        if commit in commits:continue
+        commits.append(commit)
+        entries=git('ls-tree','-r','-z','--full-tree',commit,'--','editorial').split(b'\0')
+        found={}
+        for entry in entries:
+            if not entry:continue
+            header,path=entry.decode('utf-8').split('\t',1)
+            mode,kind,blob=header.split()
+            match=PATH.fullmatch(path)
+            if not match or mode!='100644' or kind!='blob' or not re.fullmatch(r'[0-9a-f]{40}',blob):
+                raise ValueError('Unexpected non-editorial or unsafe tree entry')
+            folder,run,filename=match.groups()
+            group=found.setdefault(folder,{'run':run,'files':{}})
+            if filename in group['files']:raise ValueError('Duplicate editorial tree path')
+            group['files'][filename]=blob
+        for folder,g in sorted(found.items()):
+            # A half-pair on either tree cannot be repaired using another tree.
+            if set(g['files'])!={'manifest.json','editorial-packets.cms'}:
+                raise ValueError('Incomplete editorial bundle '+folder)
+            parts={}
+            for filename,blob in g['files'].items():
+                size=int(git('cat-file','-s',blob))
+                maximum=MAX_MANIFEST if filename=='manifest.json' else MAX_CIPHER
+                if size<1 or size>maximum or total+size>MAX_TOTAL:
+                    raise ValueError('Editorial export size limit')
+                raw=git('cat-file','blob',blob)
+                if len(raw)!=size:raise ValueError('Git blob size changed')
+                total+=size;parts[filename]=raw
+            _archive_row(folder,g['run'],parts)
+            _insert(groups,folder,g['run'],parts)
+    metadata={'checkpointCommit':commits[0]}
+    if len(commits)>1:metadata['additionalCommits']=commits[1:]
+    return _write(output,groups,metadata)
+
+
+def merge_exports(exports,output):
+    """Offline union of existing encrypted exports; never decrypt or publish."""
+    if output.exists():raise ValueError('Use a new archive output')
+    groups={}; sources=[]; total=0
+    for path in exports:
+        if path.stat().st_size>MAX_TOTAL+MAX_MANIFEST:
+            raise ValueError('Editorial input size limit')
+        sources.append(digest(path.read_bytes()))
+        with ZipFile(path) as z:
+            infos=z.infolist()
+            if len(infos)!=len({i.filename for i in infos}):
+                raise ValueError('Duplicate editorial export members')
+            if sum(i.file_size for i in infos)>MAX_TOTAL+MAX_MANIFEST:
+                raise ValueError('Editorial input size limit')
+            if 'index.json' not in z.namelist() or not 0<z.getinfo('index.json').file_size<=MAX_MANIFEST:
+                raise ValueError('Missing or oversized editorial index')
+            index=json.loads(z.read('index.json'))
+            if index.get('version')!=1 or index.get('status')!='encrypted-editorial-only' or not isinstance(index.get('bundles'),list):
+                raise ValueError('Invalid export index')
+            expected={'index.json'}
+            for row in index['bundles']:
+                folder=row['folder'];run=row['sourceRun']
+                prefix='editorial/'+folder+'/'
+                match=PATH.fullmatch(prefix+'manifest.json')
+                if not match or match[2]!=run:
+                    raise ValueError('Invalid overlay folder')
+                parts={}
+                for name,limit in (('manifest.json',MAX_MANIFEST),('editorial-packets.cms',MAX_CIPHER)):
+                    key=prefix+name
+                    if key in expected or key not in z.namelist():
+                        raise ValueError('Missing or duplicate overlay pair')
+                    expected.add(key)
+                    size=z.getinfo(key).file_size
+                    if not 0<size<=limit or total+size>MAX_TOTAL:
+                        raise ValueError('Editorial input size limit')
+                    raw=z.read(key)
+                    if len(raw)!=size:raise ValueError('Editorial member size changed')
+                    total+=size;parts[name]=raw
+                verified=_archive_row(folder,run,parts)
+                if any(row.get(k)!=v for k,v in verified.items()):
+                    raise ValueError('Overlay index counts or hashes differ')
+                _insert(groups,folder,run,parts)
+            if set(z.namelist())!=expected:raise ValueError('Unexpected export entries')
+    return _write(output,groups,{'inputExportSha256':sources})
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo',type=Path,default=Path('.'))
-    p.add_argument('--ref',required=True)
+    p.add_argument('--ref')
+    p.add_argument('--additional-ref',action='append',default=[])
+    p.add_argument('--merge-export',type=Path,action='append',default=[])
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
-    index=export(a.repo,a.ref,a.output)
+    if bool(a.ref)==bool(a.merge_export) or (a.merge_export and a.additional_ref):
+        p.error('Choose --ref (optional --additional-ref), or one or more --merge-export files')
+    index=merge_exports(a.merge_export,a.output) if a.merge_export else export(a.repo,a.ref,a.output,a.additional_ref)
     print('Encrypted bundles:',len(index['bundles']),'; pages:',sum(x['pages'] for x in index['bundles']))
 if __name__=='__main__':main()

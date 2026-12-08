@@ -138,7 +138,7 @@ jobs:
       - name: Export verified encrypted editorial overlays only
         run: |
           git fetch --depth=1 --no-tags origin refs/heads/raw-wayback-dump
-          python scripts/export_editorial_overlays.py --ref FETCH_HEAD --output "$RUNNER_TEMP/editorial-recovery.zip"
+          python scripts/export_editorial_overlays.py --ref FETCH_HEAD --additional-ref HEAD --output "$RUNNER_TEMP/editorial-recovery.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: encrypted-editorial-recovery

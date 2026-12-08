@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from export_editorial_overlays import export,validate,digest,PIN,OID
+from export_editorial_overlays import export,merge_exports,validate,digest,PIN,OID
 
 class TestEncryptedExport(unittest.TestCase):
     def fixture(self,root):
@@ -72,5 +72,84 @@ class TestEncryptedExport(unittest.TestCase):
                 with self.assertRaises(ValueError):validate({**manifest,**change},cipher,source)
             for invalid in ('local-'+('f'*63),'local-'+('F'*64),'../source','local-file.zip'):
                 with self.assertRaises(ValueError):validate({**manifest,'sourceRun':invalid},cipher,invalid)
+
+
+    def test_union_of_fixed_git_trees_and_repeatable_export(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);repo=p/'repo';repo.mkdir()
+            folder,manifest,cipher=self.fixture(repo);self.commit(repo)
+            first=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD']).decode().strip()
+            second=folder.with_name('batch-123-other');second.mkdir()
+            (second/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
+            (second/'editorial-packets.cms').write_bytes(cipher)
+            self.commit(repo)
+            a=p/'a.zip';b=p/'b.zip'
+            index=export(repo,first,a,['HEAD'])
+            self.assertEqual(len(index['bundles']),2)
+            self.assertEqual(index['checkpointCommit'],first)
+            self.assertEqual(len(index['additionalCommits']),1)
+            export(repo,first,b,['HEAD'])
+            self.assertEqual(a.read_bytes(),b.read_bytes())
+            # Removing half a pair must fail even if another ref has it.
+            (folder/'manifest.json').unlink();self.commit(repo)
+            with self.assertRaisesRegex(ValueError,'Incomplete'):
+                export(repo,first,p/'half.zip',['HEAD'])
+            self.assertFalse((p/'half.zip').exists())
+
+    def test_conflicting_folder_across_refs_fails_closed(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);repo=p/'repo';repo.mkdir()
+            folder,manifest,cipher=self.fixture(repo);self.commit(repo)
+            first=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD']).decode().strip()
+            manifest['pages'][0]['translatedSha256']='f'*64
+            (folder/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
+            self.commit(repo)
+            with self.assertRaisesRegex(ValueError,'Conflicting'):
+                export(repo,first,p/'conflict.zip',['HEAD'])
+            self.assertFalse((p/'conflict.zip').exists())
+
+    def test_offline_export_union_checks_index_and_inventory(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);repo=p/'repo';repo.mkdir()
+            folder,manifest,cipher=self.fixture(repo);self.commit(repo)
+            a=p/'first.zip';export(repo,'HEAD',a)
+            second=folder.with_name('batch-123-other');folder.rename(second);self.commit(repo)
+            b=p/'second.zip';export(repo,'HEAD',b)
+            out=p/'union.zip'
+            index=merge_exports([a,b,a],out)
+            self.assertEqual(len(index['bundles']),2)
+            self.assertEqual(len(index['inputExportSha256']),3)
+            with ZipFile(out) as z:
+                self.assertEqual(len(z.namelist()),5)
+                for name in z.namelist():
+                    if name.endswith('.cms'):self.assertEqual(z.read(name),cipher)
+            for variant in ('wrong-index','extra','duplicate-folder','wrong-hash'):
+                bad=p/(variant+'.zip')
+                with ZipFile(a) as z,ZipFile(bad,'w') as dst:
+                    for name in z.namelist():
+                        raw=z.read(name)
+                        if name=='index.json':
+                            doc=json.loads(raw)
+                            if variant=='wrong-index':doc['bundles'][0]['pages']+=1
+                            if variant=='duplicate-folder':doc['bundles']*=2
+                            if variant=='wrong-hash':doc['bundles'][0]['ciphertextSha256']='0'*64
+                            raw=json.dumps(doc).encode()
+                        dst.writestr(name,raw)
+                    if variant=='extra':dst.writestr('unrelated.txt','not part of export')
+                with self.subTest(variant=variant),self.assertRaises(ValueError):
+                    merge_exports([a,bad],p/('out-'+variant+'.zip'))
+                self.assertFalse((p/('out-'+variant+'.zip')).exists())
+
+    def test_offline_union_refuses_conflicting_verified_manifest(self):
+        with TemporaryDirectory() as td:
+            p=Path(td);repo=p/'repo';repo.mkdir()
+            folder,manifest,cipher=self.fixture(repo);self.commit(repo)
+            a=p/'first.zip';export(repo,'HEAD',a)
+            manifest['pages'][0]['translatedSha256']='f'*64
+            (folder/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8');self.commit(repo)
+            b=p/'second.zip';export(repo,'HEAD',b)
+            with self.assertRaisesRegex(ValueError,'Conflicting'):
+                merge_exports([a,b],p/'conflict.zip')
+            self.assertFalse((p/'conflict.zip').exists())
 
 if __name__=='__main__':unittest.main()
