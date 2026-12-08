@@ -21,6 +21,15 @@
       "capture": "20130501121447",
       "bytes": 19776,
       "sha256": "282cebab117afed24c7212bd1f76504acb154157ce4d276cdd201065a522164e"
+    },
+    {
+      "url": "https://pandorasaga.com/flash/menu.swf",
+      "capture": "20191004200032",
+      "bytes": 94732,
+      "sha256": "0df26f11830717ca7a31eec00111b482095165239d430706c3ee3429b205acc2",
+      "sourcePackageSha256": "e6126dabf663e67618ebbda42195642f84c492f2713dcbe782a93821e4456c5c",
+      "requestedReplay": "https://web.archive.org/web/20200220004206id_/http://pandorasaga.com/flash/menu.swf",
+      "actualReplay": "https://web.archive.org/web/20191004200032id_/https://pandorasaga.com/flash/menu.swf"
     }
   ],
   "referenceUrls": [
@@ -65,5 +74,9 @@
       "note": "Public guide describes selection, animation, and results; no actual game SWF embedded in this snapshot."
     }
   ],
-  "notes": "All three retained CWS bodies verified by SHA-256, full decompression and declared length, no ActionScript execution. Reference URLs include literal resolutions of relative strings, are not confirmed CDX captures; no game SWF was located. No executable files are published. Local archive contains 3 SWFs and original menus/XML with per-reference source evidence. External CDX requests unavailable; retain existing official index retryAfter and rate limits."
+  "notes": "Four unique CWS bodies verified by SHA-256, full decompression and declared length, no ActionScript execution. Fourth recovered from the pinned nested 2020 header source package, not a new network capture. Reference URLs include literal resolutions of relative strings, are not confirmed CDX captures; no game SWF located. No executable files are published. Private collection v2 contains 4 SWFs, original menus/XML, and per-reference evidence. Existing official index retryAfter and rate limits unchanged.",
+  "privateCollectionV2": {
+    "bytes": 797665,
+    "sha256": "ead7a21d58841c43e063911eef7b2c9aabe6c6009c5753590db985b1e55555d8"
+  }
 }
