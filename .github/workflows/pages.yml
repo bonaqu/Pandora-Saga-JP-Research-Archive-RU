@@ -88,6 +88,8 @@ jobs:
             scripts/merge_official_image_style_repairs.py
             scripts/repair_official_section_typography.py
             scripts/compose_official_image_bundles.py
+            scripts/repair_official_gold_typography.py
+            docs/official-image-gold9-native.json
             docs/official-image-composition-partial.json
             docs/official-image-style-repair-gold9.json
             docs/official-image-section40.json

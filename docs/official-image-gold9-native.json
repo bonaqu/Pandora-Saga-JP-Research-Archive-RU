@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "status": "new-native-reconstruction-not-published",
+  "baseSha256": "65a58e7b6366d916949790eb268c15bcef4e581bcf5a4058c11700d3fe9054b3",
+  "originalLostGold9Recovered": false,
+  "images": 117,
+  "newGoldImages": 9,
+  "unchangedImages": 108,
+  "protectedFiles": 405,
+  "protectedPixels": 63315,
+  "outsideChangedPixels": 0,
+  "outsideAlphaChangedPixels": 0,
+  "pngMapSha256": "6ad945a72495323cb5646f92ff7f3953f8ce97ad6ff9d244deb5206db2848219",
+  "pngs": {
+    "effect-butterfly-title": "ce11d7d3af17dfac56354eb496d5b1b4dfc0ed8e127621ddc3aaf57afe0937d8",
+    "effect-dark-title": "cd7a05f43e72bf3e138e7386461e8ef9aaba1ac162685a6ad2c2590b3314e9ce",
+    "effect-fire-title": "af332292917b0652229c1d8d2810314bfd57d2d34363b3772de3f36a7284c11f",
+    "effect-horn-title": "18eaf591fc1cf6c31da65b1fbca833776e0fcd620020c9a5ab5cd2abebbadd5e",
+    "effect-ice-title": "0624131346c730f48ce87cd7edb85b4734fac692ac577d9d4660733974a9a8a1",
+    "effect-light-title": "33e4cbb73b995f953c9018d747101f8c218b4602a1c1b61759f49057128c8eca",
+    "effect-poison-title": "bcad8109a954273f7777c64dbd5c22f7bbd2cf5aa549a472d730d22d3583aec7",
+    "effect-rainbow-title": "830cf377ba0f09074f1ed40659b1a62029e9e8d9665c1fce4bfab096ac38c20c",
+    "effect-thunder-title": "3fb1a3b0181f5550ece2a52b20b16f8bbb6c2dcc096650df5eabf19107af6b12"
+  },
+  "pixelChecks": {
+    "effect-butterfly-title": {
+      "maskedPixels": 5838,
+      "outsidePixels": 7035,
+      "changedTextPixels": 3863,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0
+    },
+    "effect-dark-title": {
+      "maskedPixels": 5838,
+      "outsidePixels": 7035,
+      "changedTextPixels": 3586,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0
+    },
+    "effect-fire-title": {
+      "maskedPixels": 5838,
+      "outsidePixels": 7035,
+      "changedTextPixels": 3683,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0
+    },
+    "effect-horn-title": {
+      "maskedPixels": 5838,
+      "outsidePixels": 7035,
+      "changedTextPixels": 3369,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0
+    },
+    "effect-ice-title": {
+      "maskedPixels": 5838,
+      "outsidePixels": 7035,
+      "changedTextPixels": 3432,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0
+    },
+    "effect-light-title": {
+      "maskedPixels": 5838,
+      "outsidePixels": 7035,
+      "changedTextPixels": 3535,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0
+    },
+    "effect-poison-title": {
+      "maskedPixels": 5838,
+      "outsidePixels": 7035,
+      "changedTextPixels": 3363,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0
+    },
+    "effect-rainbow-title": {
+      "maskedPixels": 5838,
+      "outsidePixels": 7035,
+      "changedTextPixels": 3758,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0
+    },
+    "effect-thunder-title": {
+      "maskedPixels": 5838,
+      "outsidePixels": 7035,
+      "changedTextPixels": 3911,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0
+    }
+  },
+  "manifestSha256": "d453cd2143217f7b4e204ee46585d2cc61505101f72c0398d1b42785627993e4",
+  "members": 442,
+  "fontSha256": "079777b5ab23650c1c018cb2924e63d58c846787d91a387c4cc1127c93a6c240",
+  "versions": {
+    "Pillow": "12.3.0",
+    "numpy": "2.3.5",
+    "OpenCV": "4.13.0",
+    "FreeType": "2.14.3"
+  },
+  "outputSha256": "33726d2a2149073bb9209ab88b9f327f6d011653a212e892245f410ce132a2a6",
+  "outputBytes": 73384544,
+  "replayedPngs": 9,
+  "zipCrcPassed": true,
+  "scriptSha256": "388b12720470c9baa80088d252506ddd6290f244ed59a29a7881f9b2b0c69203",
+  "scriptGitBlob": "00729055dfced7191aae5ba954cdf492a27e4672"
+}
