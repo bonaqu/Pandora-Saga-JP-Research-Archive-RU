@@ -48,6 +48,7 @@ module.exports=async function readerOfficialNews(browser,base){
   await page.locator('#reader-page-list button[data-page]').filter({hasText:'Неизвестная'}).click();await show(4);
   assert((await date.textContent()).includes('не подтверждена'));
   assert(await older.isDisabled());assert(await newer.isDisabled());
+  await page.locator('#reader-filters').evaluate(e=>e.open=true);
   await page.locator('#reader-clear-filters').click();
   await page.locator('#reader-page-list button[data-page]').filter({hasText:'Список новостей'}).click();await show(5);
   assert((await date.textContent()).includes('Сохранено новостей: 4'));

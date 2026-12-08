@@ -48,12 +48,14 @@ jobs:
             echo "WAYBACK_STATUS_DIR=$RUNNER_TEMP/wayback-pages-status" >> "$GITHUB_ENV"
           fi
       - run: python scripts/build.py
-      - run: python scripts/check.py
       - run: node --check reader-extension/background.js && node --check reader-extension/reader.js && node --check reader-extension/auto-bridge.js && node --check reader-extension/site-bridge.js && node --check site/reader-links.js && node --test tests/*.test.cjs
       - name: Browser smoke tests (system Chrome)
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.51.1
           READER_VISUAL_DIR="$RUNNER_TEMP/reader-visual" CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)" node tests/browser-smoke.cjs
+      # Run synthetic regression checks before the strict, unchanged real-release binding gate.
+      # A synthetic pass cannot authorize a different published shell.
+      - run: python scripts/check.py
       - name: Retain UI screenshots (synthetic reader fixture, public catalog)
         uses: actions/upload-artifact@v4
         with:
