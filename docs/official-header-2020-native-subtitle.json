@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "validated-private-header-bundle-not-published",
+  "priorProtectedPixels": 265658,
+  "priorOutsideChangedPixels": 0,
+  "priorChangedPixels": 4274,
+  "newGlyphOpaquePixels": 958,
+  "restoredSourceTextMaskPixels": 858,
+  "glyphBounds": [
+    388,
+    229,
+    507,
+    243
+  ],
+  "palette": [
+    217,
+    215,
+    217
+  ],
+  "maskedPixels": 61709,
+  "outsidePixels": 208291,
+  "changedTextPixels": 57306,
+  "outsideChangedPixels": 0,
+  "outsideAlphaChangedPixels": 0,
+  "allAlphaMatchesOriginal": true,
+  "localizedSha256": "3ded2891a75ffaa3f555ab7ad98377c4d6ec2f97c113f6b674d820c527002c0d",
+  "localizedBytes": 212439,
+  "baseSha256": "e098a8e63a736e1dd2a6a0c935208ba815b9ef2c746b4c969f31502dae1af35b",
+  "sourceBundleSha256": "e6126dabf663e67618ebbda42195642f84c492f2713dcbe782a93821e4456c5c",
+  "dependencies": {
+    "Pillow": "12.3.0",
+    "numpy": "2.3.5",
+    "OpenCV": "4.13.0"
+  },
+  "outputSha256": "a8ba14afff69d2b404faabc139d9463560fbd4ed6bb2eaf744d26e54eb5a8a13",
+  "outputBytes": 1105014,
+  "repeatedCanonicalZipByteIdentical": true,
+  "scriptGitBlob": "bdf3dfd090113c65ad72b2e9e8b15e1f924a1641",
+  "scriptSha256": "93a3e0cb8692e1ec6d8af3405aa1aece9cc4ee038e3fb3a3d9db56608d61ca78",
+  "limitations": "Only the subtitle was corrected using the retained previously generated unoccluded glyph crop. Other lettering and its old RGB/background remain unchanged. No real full reader audit."
+}

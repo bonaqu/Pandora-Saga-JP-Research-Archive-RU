@@ -19,7 +19,8 @@ from assemble_wayback import MAX_RECORD, MAX_TOTAL, file_hash, member
 from import_common import canonical_zip, parse
 from official_navigation import official_address, official_scheme_counterpart, mark_navigation_fallback
 from localized_official_images import (_keys, _file, _image, _generation,
-    _checked_pixels, decode_rgba, json_bytes, sha, generation_metadata, SAFE_FILE)
+    _checked_pixels, decode_rgba, json_bytes, sha, generation_metadata, SAFE_FILE,
+    NATIVE_METHOD, _native_generation)
 
 SCOPE = 'pandorasaga.com/'
 VARIANT = '2020'
@@ -204,10 +205,13 @@ def load_bundle(path):
             raise ValueError('2020 header group translation has another source')
         if index >= 6 and translation['source'] != LOGO_LETTERING[index - 6]:
             raise ValueError('2020 header logo translation has another source')
-    _generation(item['generation'], files, expected, 'imagegen-text-replacement-and-pixel-preservation')
-    recipe = item['generation'].get('pixelPreservation', {})
-    if recipe.get('copyChannels') != 'rgb' or recipe.get('alpha') != 'original' or 'textRegions' not in recipe:
-        raise ValueError('2020 header requires reviewed crop mapping and unchanged original alpha')
+    if item['generation'].get('method') == NATIVE_METHOD:
+        _native_generation(item, files, expected)
+    else:
+        _generation(item['generation'], files, expected, 'imagegen-text-replacement-and-pixel-preservation')
+        recipe = item['generation'].get('pixelPreservation', {})
+        if recipe.get('copyChannels') != 'rgb' or recipe.get('alpha') != 'original' or 'textRegions' not in recipe:
+            raise ValueError('2020 header requires reviewed crop mapping and unchanged original alpha')
     check = _checked_pixels(before, after, 900, 300, TEXT_RECTANGLES, item['generation'])
     if set(files) != expected:
         raise ValueError('Unexpected 2020 header localization members')

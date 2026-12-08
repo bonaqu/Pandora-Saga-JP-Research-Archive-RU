@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "status": "source-assembly-only-not-translated",
+  "mode": "extended",
+  "inputs": 78,
+  "cleanedHtml": 463,
+  "formats": {
+    "html": 463,
+    "image": 2769,
+    "css": 81,
+    "script": 5,
+    "font": 7,
+    "svg-inert": 2
+  },
+  "rawBytesChecked": 162772259,
+  "sha256": "89803ee1726210ff9ad4a52e37cc222645807ddcb6ac5c78181eb496b464c4bc",
+  "bytes": 296161303,
+  "parser": "4.13.4",
+  "crcVerified": true,
+  "sourceRecovery": "All 78 exact source package SHA-256 verified; two batch archives restored under their pinned canonical filenames. Final canonicalization resumed from the completed staging ZIP after the tool timeout. No new sources, editorial decryption, header integration or browser rendering claimed."
+}

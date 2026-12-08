@@ -163,6 +163,50 @@ class Official2020HeaderTests(unittest.TestCase):
                 with self.assertRaises(ValueError, msg=kind):
                     header.create_bundle(changed, changed_files, directory / (kind + '.zip'))
 
+    def test_native_header_preserves_exact_source_masks_and_all_alpha(self):
+        from localized_official_images import NATIVE_METHOD
+        with fixture_bundle() as (directory, _, _, manifest, files, *_):
+            item = manifest['header']
+            recipe = {'version': 1, 'method': NATIVE_METHOD,
+                      'originalSha256': item['original']['sha256'],
+                      'localizedSha256': item['localized']['sha256'],
+                      'rectangles': item['allowedTextRectangles'],
+                      'translations': item['translations'],
+                      'renderer': {'tool': 'synthetic native subtitle'}}
+            prompt = files['prompts/header.txt']
+            def bind():
+                prompt.write_bytes(header.json_bytes(recipe))
+                item['generation'] = {'method': NATIVE_METHOD, 'promptStatus': 'native-recipe',
+                    'image': {**item['localized'], 'file': 'generated/header.png'},
+                    'prompt': {'file': 'prompts/header.txt', 'sha256': header.sha(prompt.read_bytes()),
+                               'bytes': prompt.stat().st_size}}
+            bind()
+            good = header.create_bundle(manifest, files, directory / 'native.zip')
+            self.assertEqual(good['pixelCheck']['outsideChangedPixels'], 0)
+            recipe['originalSha256'] = '0' * 64
+            bind()
+            with self.assertRaisesRegex(ValueError, 'recipe does not bind'):
+                header.create_bundle(manifest, files, directory / 'wrong-recipe.zip')
+            recipe['originalSha256'] = item['original']['sha256']
+            image = Image.open(files['localized/header.png']).convert('RGBA')
+            left, top, _, _ = header.TEXT_RECTANGLES[-1]
+            image.putpixel((left + 3, top + 3), (190, 80, 40, 0))
+            image.save(files['localized/header.png'])
+            data = files['localized/header.png'].read_bytes()
+            item['localized'].update(sha256=header.sha(data), bytes=len(data))
+            recipe['localizedSha256'] = item['localized']['sha256']
+            bind()
+            with self.assertRaisesRegex(ValueError, 'preserve all original alpha'):
+                header.create_bundle(manifest, files, directory / 'wrong-alpha.zip')
+
+    def test_subtitle_preparer_rejects_unpinned_prior_bundle(self):
+        import repair_official_2020_subtitle as subtitle
+        with TemporaryDirectory() as td:
+            p = Path(td) / 'not-the-reviewed.zip'
+            p.write_bytes(b'wrong input')
+            with self.assertRaisesRegex(ValueError, 'pinned input'):
+                subtitle.prepare(p)
+
     def test_insertion_exposes_only_retained_public_destinations_and_never_account_actions(self):
         with fixture_bundle() as (_, _, bundle, *_):
             raw = source_document(); clean = clean_document(raw)
