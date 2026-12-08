@@ -27,6 +27,9 @@ BASELINES = {
     '9efffac995160366e09ba434eb296114a679a702f1df2d83afb0e7dad5f07ab6': {'bytes': 282391572, 'variant': 'extended'},
     # Recovered extended R50: independent source/dependency proof; not ZIP-byte-identical.
     '491470794e6dcb5a60924efbc843e4ab05c84ee8a351f603ffdd16b2f0e44c24': {'bytes': 282391553, 'variant': 'extended'},
+    # 08.12 offline replay: all 6443 official scope members match the previous
+    # inventory digest; all 19 original CSS hashes and 101 dependency pairs verified.
+    '7e4c72b47d68ae6a42a85f2756ec30b2d1b5ba9adc637a1d9df2d3a1f8ab3f4f': {'bytes': 282391552, 'variant': 'extended'},
 }
 # Chromium comparison established lost body/header backgrounds for these four
 # retained early pages. Other early layouts do not acquire a guessed template.
