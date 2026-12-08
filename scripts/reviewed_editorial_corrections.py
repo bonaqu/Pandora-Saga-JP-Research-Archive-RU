@@ -105,6 +105,9 @@ OWNER_TERM_EDITS = {
     "snake_gloss": ("ビットヴァイパー", "бит-вайперы (ビットヴァイパー)", "голубые змеи"),
     "snake_gloss2": ("ビットヴァイパー", "гадюки (ビットヴァイパー — предварительное название)", "голубые змеи"),
     "snake_legacy": ("ビットヴァイパー", "ямкоголовые змеи", "голубые змеи"),
+    "remake_accuracy": ("命中", "меткость", "точность"),
+    "remake_ice_genitive": ("冷気", "холода", "льда"),
+    "remake_ice_dative": ("冷気", "холоду", "льду"),
     # Only the following sentence in this exact legacy packet uses the ピット
     # spelling for the same opponent. Do not add a global alias for that term.
     "snake_legacy_genitive": ("ピットヴァイパー", "ямкоголовой змеи", "голубой змеи"),
@@ -114,6 +117,24 @@ OWNER_TERM_EDITS = {
 }
 
 OWNER_TERM_PINS = {
+    "6af7d94fca0728ee4408e841": {
+        "raw": "efe8abe2b51b0aecce6030e71a2ff89eeaedb4ebe4afae89312fdd4924a513d7",
+        "packet": "cad1e04b2b9278fb0c4998536e0cec8282654ceeeebd3ca9ffc0b569eace5c12",
+        "label": "editorial/batch-local-0ab3144d61c2e6f833a33f8544187cf1ddc5c0acad75fa900a53b1ec9befdf69-official-latest30",
+        "edits": {3: ("remake_accuracy",), 143: ("remake_accuracy",)},
+    },
+    "7a3d6d99a62480490c1215ea": {
+        "raw": "89d73d997974ac6c8d177d9024b9267124d09aeae16526f3a6eaaf4fd131e49c",
+        "packet": "00dfc5e028f625dfa7a2777717a9c75692d6d4d01d8e7e98d9b3a3cadff2f909",
+        "label": "editorial/batch-local-3765eafd101412a2d3e7cfa354e3de722f6178fe63ffb965e28a29aad6a9cefa-official-batch2",
+        "edits": {52: ("remake_ice_genitive",)},
+    },
+    "c2b4b882323cd50153405be9": {
+        "raw": "3f551f53e5f6be9311f6e9df47052169eea9bc8d4536a04e493a85c96fa13e22",
+        "packet": "052ead374ca92352b75c994bf11bc89a5263a62d739fc4a92259eb297f3d8055",
+        "label": "editorial/batch-local-3765eafd101412a2d3e7cfa354e3de722f6178fe63ffb965e28a29aad6a9cefa-official-batch2",
+        "edits": {155: ("remake_ice_dative",), 157: ("remake_ice_dative",), 158: ("remake_ice_genitive",), 222: ("remake_ice_dative",)},
+    },
     "40258bf0323bc4803c27231a": {
         "raw": "0d4e1692f66576d39df826d711eec48f4686328ac8b6b566d9a88797b4a90c0e",
         "packet": "f9304ad40787812d2935cecb1727b1882fa5ca66278b5abab5f380503cf45b2a",

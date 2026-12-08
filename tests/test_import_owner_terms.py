@@ -93,8 +93,8 @@ class OwnerTermsTests(unittest.TestCase):
             with (ROOT/'data'/name).open(encoding='utf-8-sig',newline='') as f:terms.update({r['jp']:r['ru'] for r in csv.DictReader(f)})
         for jp,ru in c.OWNER_GAME_TERMS.items():
             self.assertEqual(terms[jp].casefold(),ru.casefold(),jp)
-        self.assertEqual(len(c.OWNER_TERM_PINS),9)
-        self.assertEqual(sum(len(x['edits']) for x in c.OWNER_TERM_PINS.values()),34)
+        self.assertEqual(len(c.OWNER_TERM_PINS),12)
+        self.assertEqual(sum(len(x['edits']) for x in c.OWNER_TERM_PINS.values()),41)
         pin=c.OWNER_TERM_PINS['1367565b727d41a64e47f457']
         self.assertEqual(pin['edits'][44],('snake_legacy',))
         self.assertEqual(pin['edits'][45],('snake_legacy_genitive',))

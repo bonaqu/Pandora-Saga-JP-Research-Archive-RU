@@ -23,6 +23,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from assemble_wayback import MAX_RECORD, MAX_TOTAL, file_hash, member
 from import_common import CSS_IMPORT, CSS_URL, canonical_zip
 from static_official_media import SOURCES, parse_carousel
+from official_image_terms import validate_image_terms
 
 SCOPE = 'pandorasaga.com/'
 PREFIX = re.compile(r'raw_import/pandorasaga\.com--[0-9a-f]{8}/clean/')
@@ -313,6 +314,7 @@ def validate_manifest(manifest, files):
             _number(translation['rectangle'], 0, len(rectangles) - 1)
         if {t['rectangle'] for t in translations} != set(range(len(rectangles))):
             raise ValueError('Allowed text rectangle has no reviewed translation')
+        validate_image_terms(item)
         if item['generation'].get('method') == NATIVE_METHOD:
             _native_generation(item, files, expected)
         else:
