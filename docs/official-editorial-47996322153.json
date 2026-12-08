@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "authenticated-editorial-packet-verified-not-assembled",
+  "sourceRun": "47996322153",
+  "sourceCommit": "0f76db016e57921dd86a22a2d2a1b9011005e3c4",
+  "sourceZipSha256": "aea3feacee36f72c5fa16d1dc42d4af3863acea2a1791de9a968901b75da2c6c",
+  "sourceCiphertextSha256": "e9ae935784e2ccdbdf9c66e8a8640fb102ec129c47ba35285a217497d4db1206",
+  "editorialFolder": "editorial/batch-47996322153-official-nation-guide",
+  "editorialGitBlob": "ac90ec8e06e192d63d64adc66117230ab39c2e52",
+  "editorialCiphertextSha256": "b48abddd148667b40c0ea58d4db93b1e83f2c28e4d32951bc6d10ddf029cfb32",
+  "editorialCiphertextBytes": 2289,
+  "pages": [
+    {
+      "id": "6c0c83d9455cbb81f94a248b",
+      "sourceRun": "47996322153",
+      "rawSha256": "073cfcba3626117c59c58d7492137e7eb263797967b528e12216eb259f431212",
+      "cleanSha256": "bab83742e56701c2c16bdc54f8285868c56575ab917720911c3fdfc597284042",
+      "nodes": 55,
+      "retainedJapaneseNameNodes": 0,
+      "additionalTextNodes": 0,
+      "additionalAttributeNodes": 3,
+      "translatedSha256": "3b9995acd5d13b11b860785848aa87bb9a55c1b5690577878ea006a53b51ac33",
+      "publication": "private-editorial-prepared",
+      "structureVerified": true,
+      "url": "https://pandorasaga.com/beginner/beginner5_7.html",
+      "capture": "20200223082540",
+      "priorCapture": "20101127231612",
+      "change": "newer-edition",
+      "title": "Вступление в государство",
+      "remainingJapaneseTextNodes": 0,
+      "linksAndResourcesPreserved": true,
+      "authenticatedRestoreMatched": true
+    }
+  ],
+  "newRoutes": 0,
+  "newerEditions": 1,
+  "imagesLocalized": 0,
+  "browserAudit": false,
+  "integratedIntoReaderRelease": false,
+  "namingNote": "Existing verified historical translations use Священное королевство Фельштайн, Союз северных кланов Варик, Империя Латуга, Мальдия. These are archival translation-memory matches, not independently confirmed Russian game-client names. Historical rules preserved."
+}
