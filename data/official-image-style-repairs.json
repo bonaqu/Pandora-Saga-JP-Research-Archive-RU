@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "status": "nine-local-repairs-byte-replayed",
+  "bundleSha256": "0b1e96b38fa3f8165730fcacd29cf01cbce8c90a0789e23dc11d881b9549cdad",
+  "bundleBytes": 1236229,
+  "manifestSha256": "9d4bd66612ee3319c7f14f180ea703bd974983a685359a5604b93db704e4ea22",
+  "generationSha256": "c17504c9e84f5b392af4e16740d7879b5465f66ca1c70952d55f43e1b4e24f78",
+  "generationFile": "a_clean_flat_graphic_image_resembling_a_game_ui_t.png",
+  "generationId": "e9b9c9dc-e0aa-4aa2-86c5-69cfc4adcabf",
+  "generationPromptSha256": "38638f09c9136271d9ba7d3ff35f50e7fc7a10e8cb7471557b4ed2466028694c",
+  "compositor": "sharp 0.34.1; lanczos3; RGB patch; original alpha",
+  "images": [
+    {
+      "id": "effect-ice-title",
+      "originalSha256": "9edb74a0a6a6d8b212a9992d998591977c43e0bcae861373960620c43f11ccfc",
+      "oldLocalizedSha256": "e1edaaedd5d0045679e693d27de453333d67d26d0a85e1d6641ea54aa6b3be3f",
+      "localizedSha256": "9587aa77a6eda99d36687a9ee7b1be3cd7a510532c8de33b776b61d2f79c4a0a",
+      "rectangles": [
+        [
+          2,
+          0,
+          280,
+          21
+        ]
+      ],
+      "generationCrop": [
+        36,
+        24,
+        1112,
+        84
+      ],
+      "url": "http://pandorasaga.com/sp/efect/img/title_01.jpg",
+      "capture": "20101127180537",
+      "text": "Серия оружия «Лёд»"
+    },
+    {
+      "id": "effect-fire-title",
+      "originalSha256": "491f056454238657a7d49731de1a95261b8d2358ab509820c6777b57a92b914c",
+      "oldLocalizedSha256": "16ddfdb2e7f444d7e3aa33c9fc6d2ec8bced12c3d4a690846ee7ac50389977ad",
+      "localizedSha256": "d22fd218359cb4df6e86bbe8daf0d4d1d3b9f7d3a5b94cc0ba7773a6b3e3d1cd",
+      "rectangles": [
+        [
+          2,
+          0,
+          280,
+          21
+        ]
+      ],
+      "generationCrop": [
+        36,
+        138,
+        1112,
+        84
+      ],
+      "url": "http://pandorasaga.com/sp/efect/img/title_02.jpg",
+      "capture": "20101127181032",
+      "text": "Серия оружия «Огонь»"
+    },
+    {
+      "id": "effect-dark-title",
+      "originalSha256": "09607976c5a76e80807a73b266d6f338637d672ded31762d7c96c697a50e80e0",
+      "oldLocalizedSha256": "f5b0d07e600ae97b075e8f255063d151fd591527f08c59d1e4a862f72978e831",
+      "localizedSha256": "536ce9d4f3d521d46e45225afbaa95ec8d15f224e6fcbec25b7f093c2f235d5d",
+      "rectangles": [
+        [
+          2,
+          0,
+          280,
+          21
+        ]
+      ],
+      "generationCrop": [
+        36,
+        249,
+        1112,
+        84
+      ],
+      "url": "http://pandorasaga.com/sp/efect/img/title_03.jpg",
+      "capture": "20101127181103",
+      "text": "Серия оружия «Тьма»"
+    },
+    {
+      "id": "effect-thunder-title",
+      "originalSha256": "a8faebca9311fabf8f742c7663a6c7deb93059e55dbcdf5214c3bbeb1408ab48",
+      "oldLocalizedSha256": "ac9dc0e548a841d3422c5df05cfedf8885a011305b1802745e1ea7928fd432da",
+      "localizedSha256": "6f6d7565887d1e0a5c4265813ee3dc7bc4fd4e75b368fd4dc54265a43417079f",
+      "rectangles": [
+        [
+          2,
+          0,
+          280,
+          21
+        ]
+      ],
+      "generationCrop": [
+        36,
+        354,
+        1112,
+        84
+      ],
+      "url": "http://pandorasaga.com/sp/efect/img/title_04.jpg",
+      "capture": "20101127181304",
+      "text": "Серия оружия «Молния»"
+    },
+    {
+      "id": "effect-poison-title",
+      "originalSha256": "512e3e93f1b860df2f5a143b20d800f49481fe2e86ae84bec7a2d1e6fe988320",
+      "oldLocalizedSha256": "fba8929400dbd33ffd161e46fa49f12703e8aa7e647e358213a5633a48662286",
+      "localizedSha256": "e3aca3965c182db549358b0f85ea74efaba5cf7a11af1cb8579238c1277863e9",
+      "rectangles": [
+        [
+          2,
+          0,
+          280,
+          21
+        ]
+      ],
+      "generationCrop": [
+        36,
+        460,
+        1112,
+        84
+      ],
+      "url": "http://pandorasaga.com/sp/efect/img/title_05.jpg",
+      "capture": "20101127180817",
+      "text": "Серия оружия «Яд»"
+    },
+    {
+      "id": "effect-light-title",
+      "originalSha256": "2b56f5c87ba514c2e0fccbb6692a32fd5ee11ce51eff93cd5cc3a6d88466efa4",
+      "oldLocalizedSha256": "3c16c0f3c0397b2524a7964a61ea4006dbc5f8c0c11473ce545fa898472c8586",
+      "localizedSha256": "7fc2937f19f63db4ad39885bc0f5b8445f5c8ad21c72fc2b6f41a8196fc14550",
+      "rectangles": [
+        [
+          2,
+          0,
+          280,
+          21
+        ]
+      ],
+      "generationCrop": [
+        36,
+        565,
+        1112,
+        84
+      ],
+      "url": "http://pandorasaga.com/sp/efect/img/title_06.jpg",
+      "capture": "20101127180732",
+      "text": "Серия оружия «Свет»"
+    },
+    {
+      "id": "effect-rainbow-title",
+      "originalSha256": "5da46fbe9d9dc5043b22973493dae73c378e4afa5a86aff4f55f438fa0e52309",
+      "oldLocalizedSha256": "c3aa1c1425f8aab307885bffb2c08a3c9850f86841d807310d3dcc12f1d28f92",
+      "localizedSha256": "349495da6fee62cecb5685f79a8e69bb82d9a8240729b378927a3ec6c64a8fc1",
+      "rectangles": [
+        [
+          2,
+          0,
+          280,
+          21
+        ]
+      ],
+      "generationCrop": [
+        36,
+        669,
+        1112,
+        84
+      ],
+      "url": "http://pandorasaga.com/sp/efect/img/title_07.jpg",
+      "capture": "20101127181408",
+      "text": "Серия оружия «Радуга»"
+    },
+    {
+      "id": "effect-butterfly-title",
+      "originalSha256": "8494c3b91edd3fea396d2f8dea13e008693fcae9c8817a96dc6d20b05138bafa",
+      "oldLocalizedSha256": "95d137d20aacdc0086e672e0e97e36fdf8ca1fe5edf0211c50fd6b5a2b6d40d6",
+      "localizedSha256": "706bd7773976952e785712874703f97f6fd8125d1e4fd282aab8f62b6e9361a0",
+      "rectangles": [
+        [
+          2,
+          0,
+          280,
+          21
+        ]
+      ],
+      "generationCrop": [
+        36,
+        771,
+        1112,
+        84
+      ],
+      "url": "http://pandorasaga.com/sp/efect/img/title_08.jpg",
+      "capture": "20101127180910",
+      "text": "Серия оружия «Бабочка»"
+    },
+    {
+      "id": "effect-horn-title",
+      "originalSha256": "2d7807425981ac3446346f3ec6e6cacc59a3e69e45d07a62ecf17b36a591bbf4",
+      "oldLocalizedSha256": "61e85fa0719c5e4271384c20015c612ccc47716eb21fecd89d3de03ce461b797",
+      "localizedSha256": "f02b9bfa064e0c720b282a19a28e855be3e35dad1dc234a04892aa08e85aba0d",
+      "rectangles": [
+        [
+          2,
+          0,
+          280,
+          21
+        ]
+      ],
+      "generationCrop": [
+        36,
+        879,
+        1112,
+        84
+      ],
+      "url": "http://pandorasaga.com/sp/efect/img/title_09.jpg",
+      "capture": "20101127181154",
+      "text": "Серия оружия «Рог»"
+    }
+  ],
+  "validation": {
+    "images": 9,
+    "originalDimensions": [
+      613,
+      21
+    ],
+    "byteIdenticalReplay": 9,
+    "protectedPixels": 63315,
+    "outsideChangedPixels": 0,
+    "alphaChangedPixels": 0,
+    "mergeDryRun": {
+      "baseSha256": "4b0c9624277b2c00d61f454bad34ccd01a287a538b24ae71a899aac73bbf1ece",
+      "status": "merged-manifest-and-members-validated-no-output-zip",
+      "images": 110,
+      "replacedImages": 9,
+      "unchangedImages": 101,
+      "protectedFiles": 317,
+      "mergedManifestSha256": "0c0dde8a1b72d9593128c533ce2741ecfcba43ac86e88092ebfd91ac93bfb7f0"
+    }
+  },
+  "checkpoint": {
+    "filename": "Pandora-Saga-Style-Repair-2026-12-08.zip",
+    "bytes": 1580861,
+    "sha256": "e0e78cf559129b1ec77f0bfc57487bcefc8a04b0eeab4503aee4f1fec8c9c54d",
+    "storage": "private local continuation checkpoint, not GitHub or Pages payload"
+  },
+  "styleReview": "Manually compared original, R51 and new PNG at small size; gold gradient, variable stroke thickness, dark shadow. Cyrillic serif is an approximation, not identical historical font. All nine Russian lines legible. No live or browser review.",
+  "publication": false
+}
