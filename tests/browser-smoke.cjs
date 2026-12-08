@@ -449,6 +449,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await require('./reader-browser-history.cjs')(browser,base);
  await require('./reader-interactions.cjs')(browser,base);
  await require('./reader-pagination.cjs')(browser,base);
+ await require('./reader-official-news-browser.cjs')(browser,base);
  await require('./reader-origin-address.cjs')(browser,base);
  await require('./reader-official-tab-fit.cjs')(browser,base);
  await require('./reader-official-typography.cjs')(browser,base);

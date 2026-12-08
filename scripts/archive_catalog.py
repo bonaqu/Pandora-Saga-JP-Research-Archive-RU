@@ -2,6 +2,7 @@
 import hashlib,json,re
 from collections import Counter,defaultdict
 from urllib.parse import urlsplit
+from import_common import official_news_route
 
 FIELDS={'id','title','scope','capture','status','limited','placeholders'}
 STATES={'translated','no-compatible-edition','conflicting-compatible-editions'}
@@ -11,15 +12,16 @@ SECTIONS={'gamedata':'Игровые данные','beginner':'Руководс�
 def official_route(url,scope='pandorasaga.com/',limited=False):
     if limited or scope!='pandorasaga.com/' or not isinstance(url,str) or len(url)>240:
         return ''
+    if official_news_route(url):return url
     if not re.fullmatch(r'https?://pandorasaga\.com/[A-Za-z0-9_./?=]*',url):
         return ''
     u=urlsplit(url)
     p=u.path
-    if p=='/top/information_detail.action':
-        if not re.fullmatch(r'id=[0-9]{1,10}',u.query):return ''
+    if p in ('/top/information_detail.action','/top/information_past.action'):
+        return ''  # strict public news allowlist above
     elif p in ('/community/fansite_list.action','/community/screen_shot_list.action'):
         if u.query and not re.fullmatch(r'page=[0-9]{1,10}',u.query):return ''
-    elif u.query or not (p in ('/','/index.action','/buy_point.action') or (re.fullmatch(r'/(?:beginner|gamedata|game_data|community|support|shop|mypage)/[A-Za-z0-9_]+\.html',p) or re.fullmatch(r'/sp/(?:event|effect|equipment|equipment_wiki)/index\.html',p) or re.fullmatch(r'/lp_2013_08/(?:war|race|job|equip)\.html',p))):
+    elif u.query or not (p in ('/','/index.action','/buy_point.action') or (re.fullmatch(r'/(?:beginner|start_guide|gamedata|game_data|community|support|shop|mypage)/[A-Za-z0-9_]+\.html',p) or re.fullmatch(r'/sp/(?:event|effect|equipment|equipment_wiki)/index\.html',p) or re.fullmatch(r'/lp_2013_08/(?:war|race|job|equip)\.html',p))):
         return ''
     return url
 
@@ -29,6 +31,7 @@ def section_of(route):
     if path in ('/','/index.action'):return 'home'
     if path=='/buy_point.action':return 'shop'
     if path.startswith('/sp/event/'):return 'events'
+    if path.startswith('/start_guide/'):return 'beginner'
     if path.startswith(('/game_data/','/sp/effect/','/sp/equipment/','/sp/equipment_wiki/','/lp_2013_08/')):return 'gamedata'
     return path.split('/')[1]
 

@@ -109,7 +109,7 @@ function pageLabel(p,heading=''){
   const clean=x=>typeof x==='string'?x.replace(/\s+/g,' ').trim().slice(0,240):'';
   return clean(p.title)||clean(heading)||clean(p.url)||clean(p.path)||'Без названия';
 }
-const SECTION_ORDER=['Главная и прочее','Игровые данные','Руководство новичка','Сообщество','Новости','Магазин','Поддержка','Личный кабинет','Официальный портал'];
+const SECTION_ORDER=['Главная и прочее','Игровые данные','Руководство новичка','Сообщество','Новости','События','Магазин','Поддержка','Личный кабинет','Официальный портал'];
 function groupedPages(rows,keyOf){
  const groups=new Map();
  for(const p of rows){const key=keyOf(p);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
@@ -139,13 +139,93 @@ function officialPageTitle(title,crumb,news,url){
   if(label)return label+(route?' · '+route:'');
   return clean(title);
 }
-// Only the two retained official list pagers use this narrow image-label
+
+// News dates come from the trailing date in the archived article heading.
+// Capture timestamps and numeric article IDs never substitute publication dates.
+const NEWS_CODES=new Set(['NEWS','MAINTENANCE','UPDATE','EVENT','CAMPAIGN','BACKYARD']);
+function officialNewsRoute(page){
+  if(page?.scope!=='pandorasaga.com/'||typeof page.url!=='string'||page.url.length>240)return null;
+  const detail=page.url.match(/^https?:\/\/pandorasaga\.com\/top\/information_detail\.action\?id=([1-9][0-9]{0,9})$/);
+  if(detail)return {kind:'detail',id:detail[1]};
+  if(!/^https?:\/\/pandorasaga\.com\/top\/information_past\.action(?:\?[A-Za-z0-9_,=&]+)?$/.test(page.url))return null;
+  const query=new URL(page.url).search.slice(1),keys=new Set();
+  for(const part of query?query.split('&'):[]){
+    const pair=part.match(/^([A-Za-z_]+)=([A-Za-z0-9_,]+)$/);
+    if(!pair)return null;
+    const [,key,value]=pair;
+    if(keys.has(key))return null;keys.add(key);
+    if(key==='code'){
+      const codes=value.split(',');
+      if(codes.some(x=>!NEWS_CODES.has(x))||new Set(codes).size!==codes.length)return null;
+    }else if(key==='page'){
+      if(!/^[1-9][0-9]{0,5}$/.test(value))return null;
+    }else return null;
+  }
+  return {kind:'list'};
+}
+function officialNewsDate(heading,capture){
+  if(typeof heading!=='string'||typeof capture!=='string'||!/^\d{14}$/.test(capture))return '';
+  const text=heading.trim();
+  const iso=text.match(/\[(\d{2}|\d{4})-(\d{2})-(\d{2})\]$/);
+  const ru=text.match(/\[(\d{2})\.(\d{2})\.(\d{4})\]$/);
+  if(!iso&&!ru)return '';
+  const y=iso?(iso[1].length===2?2000+Number(iso[1]):Number(iso[1])):Number(ru[3]);
+  const m=Number(iso?iso[2]:ru[2]),d=Number(iso?iso[3]:ru[1]);
+  if(y<2007||y>Number(capture.slice(0,4))||m<1||m>12||d<1||d>31)return '';
+  const t=new Date(Date.UTC(y,m-1,d));
+  if(t.getUTCFullYear()!==y||t.getUTCMonth()!==m-1||t.getUTCDate()!==d)return '';
+  const result=String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  return result.replace(/-/g,'')<=capture.slice(0,8)?result:'';
+}
+function officialNewsTimeline(pages){
+  const byId=new Map(),ordered=[];
+  for(const p of pages){
+    const route=officialNewsRoute(p);
+    if(route?.kind!=='detail')continue;
+    if(!byId.has(route.id))byId.set(route.id,[]);
+    byId.get(route.id).push(p);
+  }
+  for(const [id,editions] of byId){
+    editions.sort((a,b)=>Number(a.status!=='translated')-Number(b.status!=='translated')||
+      Number(!!a.sourceLimit)-Number(!!b.sourceLimit)||
+      String(b.capture||'').localeCompare(String(a.capture||''))||String(a.path).localeCompare(String(b.path)));
+    const dates=new Set(editions.map(p=>p.newsPublicationDate).filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)));
+    // A conflicting date is visible in the edition list, but is not guessed.
+    if(dates.size===1&&editions.every(p=>p.newsPublicationDate=== [...dates][0]))ordered.push({id,date:[...dates][0],page:editions[0]});
+  }
+  ordered.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id,'en',{numeric:true}));
+  return {byId,ordered};
+}
+function officialNewsNeighbors(timeline,page){
+  const id=officialNewsRoute(page)?.id,index=timeline.ordered.findIndex(x=>x.id===id);
+  if(index<0)return null;
+  return {current:timeline.ordered[index],older:timeline.ordered[index-1]||null,newer:timeline.ordered[index+1]||null,index:index+1,total:timeline.ordered.length};
+}
+function compareArchiveDates(a,b,newest=true){
+  // Unknown news dates are kept visible but never treated as capture dates.
+  const day=p=>officialNewsRoute(p)?.kind==='detail'?p.newsPublicationDate||'':String(p.capture||'').slice(0,8).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
+  const ad=day(a),bd=day(b),bothOther=officialNewsRoute(a)?.kind!=='detail'&&officialNewsRoute(b)?.kind!=='detail';
+  return Number(!ad)-Number(!bd)||(newest?-1:1)*ad.localeCompare(bd)||
+    (bothOther?(newest?-1:1)*String(a.capture||'').localeCompare(String(b.capture||'')):0)||
+    String(a.displayTitle||'').localeCompare(String(b.displayTitle||''),'ru')||String(a.path).localeCompare(String(b.path));
+}
+function officialSectionName(p){
+  if(p?.scope!=='pandorasaga.com/')return '';
+  try{
+    const path=new URL(p.url).pathname;
+    if(path.startsWith('/sp/event/'))return 'События';
+    if(['/game_data/','/sp/effect/','/sp/equipment/','/sp/equipment_wiki/','/lp_2013_08/'].some(prefix=>path.startsWith(prefix)))return 'Игровые данные';
+    return ({gamedata:'Игровые данные',beginner:'Руководство новичка',start_guide:'Руководство новичка',community:'Сообщество',support:'Поддержка',shop:'Магазин',mypage:'Личный кабинет',top:'Новости'})[path.split('/')[1]]||'Главная и прочее';
+  }catch{return 'Официальный портал';}
+}
+
+// Retained official list pagers use this narrow image-label
 // repair. A number comes from a surviving local target, never from cell order.
 function officialPaginationUrl(page){
   if(page?.scope!=='pandorasaga.com/'||typeof page.url!=='string')return null;
   let url;try{url=new URL(page.url);}catch{return null;}
   if(!['http:','https:'].includes(url.protocol)||url.hostname!=='pandorasaga.com'||url.port||url.username||url.password||
-     !['/community/fansite_list.action','/community/screen_shot_list.action'].includes(url.pathname))return null;
+     !(['/community/fansite_list.action','/community/screen_shot_list.action'].includes(url.pathname)||officialNewsRoute(page)?.kind==='list'))return null;
   const numbers=url.searchParams.getAll('page');
   if(numbers.length>1||numbers.length===1&&(!/^[1-9]\d*$/.test(numbers[0])||!Number.isSafeInteger(Number(numbers[0]))))return null;
   return url;
@@ -296,7 +376,7 @@ function officialAstiaHome(pages){
    p.url==='http://pandorasaga.com/index.action'&&p.capture==='20130501093209'&&
    p.path?.endsWith('/e6a4cbbdffa35cd4be622dbb.html'))||null;
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={readZip,openReview,resolveLocal,rewriteCss,validRasterDataUri,localImage,localSrcset,crc32,sha256,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,siteNavigationTarget,visualState,navigationHistory,officialPageTitle,officialPaginationNumber,orderedGroups,safeReaderState,queryTerms,excerpt,findOffsets,archiveDoctype,officialNavigationNote,officialAstiaPresentation,officialAstiaHome};
+if(typeof module!=='undefined'&&module.exports)module.exports={readZip,openReview,resolveLocal,rewriteCss,validRasterDataUri,localImage,localSrcset,crc32,sha256,pageLabel,visiblePages,archiveVersion,normalizeSearch,pageBookmark,bookmarkTarget,siteNavigationTarget,visualState,navigationHistory,officialPageTitle,officialPaginationNumber,officialNewsRoute,officialNewsDate,officialNewsTimeline,officialNewsNeighbors,compareArchiveDates,officialSectionName,orderedGroups,safeReaderState,queryTerms,excerpt,findOffsets,archiveDoctype,officialNavigationNote,officialAstiaPresentation,officialAstiaHome};
 if(typeof document==='undefined')return;
 const el=id=>document.getElementById(id);if(!el('private-review-file'))return;
 const file=el('private-review-file'),search=el('private-review-search'),scope=el('private-review-scope'),select=el('private-review-page'),status=el('private-review-status'),details=el('private-review-details'),controls=el('private-review-controls');
@@ -723,10 +803,7 @@ function refreshPageTools(doc){
  }
  outline.hidden=!outlineTargets.length;
 }
-function sectionName(p){
- if(p.scope!=='pandorasaga.com/')return scopeName(p.scope);
- try{const u=new URL(p.url);return ({gamedata:'Игровые данные',beginner:'Руководство новичка',community:'Сообщество',support:'Поддержка',shop:'Магазин',mypage:'Личный кабинет',top:'Новости'})[u.pathname.split('/')[1]]||'Главная и прочее';}catch{return 'Официальный портал';}
-}
+function sectionName(p){return officialSectionName(p)||scopeName(p.scope);}
 function setReaderOpen(on){workspace.hidden=!on;document.body.classList.toggle('reader-open',on);if(!on){settings.open=true;settingsSummary.textContent='Подключение и настройки архива';}}
 function revealActivePage(){const active=pageList.querySelector('[aria-current="page"]');if(!active||!pageList.clientHeight)return;const a=active.getBoundingClientRect(),list=pageList.getBoundingClientRect();if(a.top<list.top)pageList.scrollTop+=a.top-list.top-8;else if(a.bottom>list.bottom)pageList.scrollTop+=a.bottom-list.bottom+8;}
 function highlightPage(path){
@@ -734,12 +811,58 @@ function highlightPage(path){
   if(btn.dataset.page===path){btn.setAttribute('aria-current','page');const group=btn.closest('details');if(group)group.open=true;}else btn.removeAttribute('aria-current');
  }
 }
+
+const newsNav=el('reader-news-nav'),newsOlder=el('reader-news-older'),newsNewer=el('reader-news-newer'),newsAll=el('reader-news-all'),newsDate=el('reader-news-date'),newsEditions=el('reader-news-editions');
+function updateNewsNavigation(p){
+  if(!newsNav||!newsOlder||!newsNewer||!newsAll||!newsDate||!newsEditions)return;
+  const route=officialNewsRoute(p),timeline=review?.newsTimeline;
+  newsNav.hidden=!route||!timeline;
+  newsEditions.replaceChildren();newsEditions.hidden=true;
+  const adjacent=route?.kind==='detail'&&timeline?officialNewsNeighbors(timeline,p):null;
+  newsOlder.hidden=route?.kind!=='detail';newsNewer.hidden=newsOlder.hidden;
+  for(const [button,target] of [[newsOlder,adjacent?.older],[newsNewer,adjacent?.newer]]){
+    button.disabled=!target;
+    button.title=target?target.date.split('-').reverse().join('.')+' · '+target.page.displayTitle:'Нет сохранённой соседней новости';
+  }
+  newsAll.disabled=!timeline?.byId.size;
+  if(!route||!timeline){newsDate.textContent='';return;}
+  if(route.kind==='list'){newsDate.textContent='Сохранено новостей: '+timeline.byId.size;return;}
+  newsDate.textContent=adjacent?'Опубликовано '+adjacent.current.date.split('-').reverse().join('.')+' · '+adjacent.index+' из '+adjacent.total+' датированных новостей':'Дата публикации не подтверждена однозначно';
+  const editions=timeline.byId.get(route.id)||[];
+  if(editions.length>1){
+    newsEditions.hidden=false;
+    for(const edition of editions){
+      const c=String(edition.capture||'');
+      const date=/^\d{14}$/.test(c)?c.slice(6,8)+'.'+c.slice(4,6)+'.'+c.slice(0,4):'Без даты снимка';
+      newsEditions.add(new Option(date+' · '+(edition.url.startsWith('https:')?'HTTPS':'HTTP'),edition.path));
+    }
+    newsEditions.value=p.path;
+  }
+}
+function moveNews(direction){
+  const timeline=review?.newsTimeline,p=review?.pages.get(current);
+  const neighbor=timeline&&officialNewsNeighbors(timeline,p);
+  const target=direction<0?neighbor?.older:neighbor?.newer;
+  if(target)navigate(target.page.path);
+}
+newsOlder?.addEventListener('click',()=>moveNews(-1));
+newsNewer?.addEventListener('click',()=>moveNews(1));
+newsEditions?.addEventListener('change',()=>{
+  const p=review?.pages.get(current),to=review?.pages.get(newsEditions.value);
+  if(p&&to&&officialNewsRoute(p)?.id&&officialNewsRoute(p).id===officialNewsRoute(to)?.id)navigate(to.path);
+});
+newsAll?.addEventListener('click',()=>{
+  if(!review?.newsTimeline?.byId.size)return;
+  scope.value='pandorasaga.com/';resetFilters();search.value='/top/information_detail.action';sortPages.value='newest';
+  setFocus(false);setSidebar(true);renderList(current);revealActivePage();
+});
+
 const collapsedGroups=new Set();
 function pageGroups(rows){
  const groups=orderedGroups(rows,p=>scope.value?sectionName(p):scopeName(p.scope),scope.value?SECTION_ORDER:['Официальный сайт Pandora Saga']);
- for(const [,pages] of groups){
+ for(const [name,pages] of groups){
   if(sortPages.value==='title')pages.sort((a,b)=>a.displayTitle.localeCompare(b.displayTitle,'ru'));
-  else if(sortPages.value==='newest'||sortPages.value==='oldest')pages.sort((a,b)=>(sortPages.value==='newest'?-1:1)*String(a.capture||'').localeCompare(String(b.capture||''))||a.displayTitle.localeCompare(b.displayTitle,'ru'));
+  else if(sortPages.value==='newest'||sortPages.value==='oldest'||name==='Новости')pages.sort((a,b)=>compareArchiveDates(a,b,sortPages.value!=='oldest'));
  }
  return groups;
 }
@@ -750,7 +873,7 @@ function drawPageList(rows,preferred){
   for(const p of pages){
    const button=document.createElement('button');button.type='button';button.className='reader-page-item';button.dataset.page=p.path;
    const title=document.createElement('span');title.textContent=p.displayTitle;button.append(title);
-   const meta=document.createElement('small');meta.textContent=(p.status==='translated'?'RU':'JP · нет перевода')+(p.sourceLimit?' · ограниченный снимок':'')+(visualState(p)==='missing'?' · неполное оформление':'')+(prefs.favorites.includes(pageId(p.path))?' · ★':'');button.append(meta);
+   const meta=document.createElement('small');meta.textContent=(p.newsPublicationDate?'Опубликовано '+p.newsPublicationDate.split('-').reverse().join('.')+' · ':'')+(p.status==='translated'?'RU':'JP · нет перевода')+(p.sourceLimit?' · ограниченный снимок':'')+(visualState(p)==='missing'?' · неполное оформление':'')+(prefs.favorites.includes(pageId(p.path))?' · ★':'');button.append(meta);
    if(search.value.trim()&&bodySearch.checked){const snippet=excerpt(searchText(p),search.value);if(snippet){const line=document.createElement('span');line.className='reader-search-snippet';line.textContent=snippet;button.append(line);}}
    button.addEventListener('click',()=>{show(p.path);if(narrow.matches){setSidebar(false);sidebarToggle.focus();}});group.append(button);
   }
@@ -978,6 +1101,10 @@ function archiveTitle(p,archive=review){
   const t=document.createElement('template');t.innerHTML=decoder.decode(archive.entries.get(p.path));
   if(official){
     const news=t.content.querySelector('.topics_title')?.textContent||'',crumb=t.content.querySelector('.page_pankuzu')?.textContent||'';
+    if(officialNewsRoute(p)?.kind==='detail'){
+      const headings=t.content.querySelectorAll('.topics_title td.text');
+      p.newsPublicationDate=headings.length===1?officialNewsDate(headings[0].textContent,p.capture):'';
+    }
     const title=officialPageTitle(p.title,crumb,news,p.url);
     if(title)return title;
   }
@@ -1022,7 +1149,7 @@ function setFrameDocument(html){
  const previous=frame;frame=previous.cloneNode(false);frame.onload=previous.onload;frame.srcdoc=html;previous.replaceWith(frame);
 }
 function show(path,fragment='',record=true,position=null){
-  if(!review?.pages.has(path))return;renderError='';let visited=false;if(record){captureScroll();visited=history.visit(path,fragment);}loadedDocument=null;const p=review.pages.get(path);current=path;siteVisits.set(p.scope,{path,fragment,...(position?{position:{...position}}:{})});select.value=path;syncNav();highlightPage(path);revealActivePage();pageTitle.textContent=p.displayTitle;pageTitle.title=scopeName(p.scope);updateSourceAddress(p);updateBreadcrumb(p);copyLink.disabled=false;findToggle.disabled=false;emptyView.hidden=true;notice.textContent='';pageInfo.textContent='';resetPageTools();details.textContent=detailText(p);savePosition();bookmark.href=pageBookmark(path);if(!opening)syncPageAddress(path,visited);bookmark.hidden=false;bookmarkStatus.textContent='';
+  if(!review?.pages.has(path))return;renderError='';let visited=false;if(record){captureScroll();visited=history.visit(path,fragment);}loadedDocument=null;const p=review.pages.get(path);current=path;siteVisits.set(p.scope,{path,fragment,...(position?{position:{...position}}:{})});select.value=path;syncNav();highlightPage(path);revealActivePage();pageTitle.textContent=p.displayTitle;pageTitle.title=scopeName(p.scope);updateSourceAddress(p);updateBreadcrumb(p);updateNewsNavigation(p);copyLink.disabled=false;findToggle.disabled=false;emptyView.hidden=true;notice.textContent='';pageInfo.textContent='';resetPageTools();details.textContent=detailText(p);savePosition();bookmark.href=pageBookmark(path);if(!opening)syncPageAddress(path,visited);bookmark.hidden=false;bookmarkStatus.textContent='';
   const token=++viewGeneration;frame.onload=()=>{if(token!==viewGeneration)return;const doc=frame.contentDocument;if(!doc)return;loadedDocument=doc;restoreLocalInteractions(doc,p);applyViewOptions(doc);doc.fonts.ready.then(()=>{if(token===viewGeneration&&doc===frame.contentDocument)applyViewOptions(doc);});let resizeTimer;doc.defaultView.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(token===viewGeneration&&doc===frame.contentDocument){applyViewOptions(doc);}},120);});refreshPageTools(doc);updateLayoutStatus(doc);scanFind();doc.addEventListener('keydown',handleFindKey);const available=doc.querySelectorAll('[data-review-path]').length,unavailable=doc.querySelectorAll('[data-reader-unavailable]').length;pageInfo.textContent=available+' локальных переходов · '+unavailable+' без сохранённого перехода';const jump=part=>{details.textContent=detailText(p)+(scrollFragment(doc,part)?'':' · Якорь отсутствует в сохранённой странице');};doc.addEventListener('click',e=>{const dead=e.target.closest?.('[data-reader-unavailable]');if(dead){e.preventDefault();notice.textContent='Эта ссылка не ведёт к сохранённой странице. Попробуйте найти нужный раздел в списке слева.';return;}const image=e.target.closest?.('a[data-review-image],area[data-review-image]');if(image){e.preventDefault();const item=galleryItems.find(item=>item.src===image.getAttribute('data-review-image'));if(item)openImage(item);return;}const a=e.target.closest?.('a[data-review-path],area[data-review-path]');if(!a)return;notice.textContent='';e.preventDefault();const dest=a.getAttribute('data-review-path'),part=a.getAttribute('data-review-fragment');if(dest===current){captureScroll();const visited=history.visit(dest,part);syncPageAddress(dest,visited);syncNav();jump(part);}else navigate(dest,part);});jump(fragment);if(position){const sc=doc.scrollingElement||doc.documentElement;sc.scrollLeft=position.x;sc.scrollTop=position.y;} };
   try{setFrameDocument(renderHtml(decoder.decode(review.entries.get(path)),path));frame.hidden=false;}catch(e){renderError=e?.message||'ошибка HTML';frame.onload=null;setFrameDocument('');frame.hidden=true;details.textContent=detailText(p)+' · Не удалось отобразить эту страницу: '+renderError+'. Выберите другую страницу.';}
 }
@@ -1039,13 +1166,13 @@ function searchText(p){
   while((node=walker.nextNode()))parts.push(node.nodeValue);
   const value=parts.join(' ').normalize('NFC').replace(/\s+/gu,' ').trim();textIndex.set(p.path,value);return value;
 }
-function renderList(preferred=current,render=true){if(!review)return false;allSites.disabled=!review;const matching=visiblePages(review.pages.values(),search.value,scope.value,language.value,bodySearch.checked?searchText:null,visualFilter.value).filter(p=>!favoritesOnly.checked||prefs.favorites.includes(pageId(p.path)));const rows=pageGroups(matching).flatMap(g=>g[1]);select.replaceChildren();for(const p of rows){const o=document.createElement('option');o.value=p.path;o.textContent=(p.status==='translated'?'RU · ':'JP · ')+p.displayTitle;select.append(o);}const found=rows.some(p=>p.path===preferred);if(found)select.value=preferred;else if(rows.length)select.value=rows[0].path;status.textContent=`${review.pages.size} HTML · ${[...review.pages.values()].filter(p=>p.status==='translated').length} русских редакций · найдено ${rows.length}`;syncNav();drawPageList(rows,select.value);if(!rows.length){captureScroll();updateSourceAddress(null);updateBreadcrumb(null);resetPageTools();favorite.disabled=true;copyLink.disabled=true;findToggle.disabled=true;frame.hidden=true;emptyView.hidden=false;pageTitle.textContent='Нет подходящих страниц';bookmark.hidden=true;bookmark.removeAttribute('href');details.textContent='Нет страниц по фильтру';}else if(render&&(current!==select.value||frame.hidden))show(select.value);return found;}
+function renderList(preferred=current,render=true){if(!review)return false;allSites.disabled=!review;const matching=visiblePages(review.pages.values(),search.value,scope.value,language.value,bodySearch.checked?searchText:null,visualFilter.value).filter(p=>!favoritesOnly.checked||prefs.favorites.includes(pageId(p.path)));const rows=pageGroups(matching).flatMap(g=>g[1]);select.replaceChildren();for(const p of rows){const o=document.createElement('option');o.value=p.path;o.textContent=(p.status==='translated'?'RU · ':'JP · ')+p.displayTitle;select.append(o);}const found=rows.some(p=>p.path===preferred);if(found)select.value=preferred;else if(rows.length)select.value=rows[0].path;status.textContent=`${review.pages.size} HTML · ${[...review.pages.values()].filter(p=>p.status==='translated').length} русских редакций · найдено ${rows.length}`;syncNav();drawPageList(rows,select.value);if(!rows.length){captureScroll();updateSourceAddress(null);updateBreadcrumb(null);updateNewsNavigation(null);resetPageTools();favorite.disabled=true;copyLink.disabled=true;findToggle.disabled=true;frame.hidden=true;emptyView.hidden=false;pageTitle.textContent='Нет подходящих страниц';bookmark.hidden=true;bookmark.removeAttribute('href');details.textContent='Нет страниц по фильтру';}else if(render&&(current!==select.value||frame.hidden))show(select.value);return found;}
 function navigate(path,fragment='',record=true,position=null){if(!renderList(path,false)){scope.value=review.pages.get(path)?.scope||'';search.value='';language.value='';visualFilter.value='';favoritesOnly.checked=false;renderList(path,false);}show(path,fragment,record,position);}
 function moveHistory(delta){captureScroll();if(browserReady){if(delta===-1&&browserIndex>0||delta===1&&browserIndex<browserMax)window.history.go(delta);return;}const entry=history.move(delta);if(entry)navigate(entry.path,entry.fragment,false,entry.position);}
 function openBookmark(){const hash=location.hash,site=hash.startsWith('#site=');if(!site&&!hash.startsWith('#page=')){bookmarkStatus.textContent='';return false;}if(!/^#(?:page|site)=[a-f0-9]{24}$/.test(hash)){bookmarkStatus.textContent='Некорректная ссылка на архивную страницу.';return false;}if(!review){bookmarkStatus.textContent=cloudKey?'Выбрана страница. Открываю личный архив из GitHub…':site?'Выбран сайт. Подключите личный ключ один раз: нужная русская страница откроется автоматически.':'Выбрана архивная страница. Подключите личный ключ или откройте ZIP в резервном режиме.';return false;}const path=bookmarkTarget(review.pages,hash);if(!path){bookmarkStatus.textContent='Страница из ссылки отсутствует в этом архиве или ссылка неоднозначна. Откройте актуальную сборку.';return false;}if(site)openSiteStart(review.pages.get(path).scope);else{scope.value=review.pages.get(path).scope;resetFilters();navigate(path);}bookmarkStatus.textContent=site?(cloudMode?'Сайт открыт из GitHub и расшифрован на устройстве.':'Сайт открыт из локального архива.'):'Открыта страница из закладки.';return true;}
 function syncStorage(){const busy=opening||storageBusy;save.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;restoreSaved.disabled=busy||!storageAvailable||!hasStored;forget.disabled=busy||!storageAvailable||!hasStored;autoSave.disabled=busy||!storageAvailable||!reviewBlob||cloudMode;save.textContent=hasStored?'Обновить сохранённую копию':'Сохранить на устройстве (для открытия из меню)';}
 function setFocus(on){document.body.classList.toggle('archive-focus',on);focus.setAttribute('aria-pressed',String(on));focus.querySelector('.reader-desktop-label').textContent=on?'Вернуть навигацию':'Только страница';focus.setAttribute('aria-label',on?'Вернуть навигацию':'Только страница');focus.title=focus.getAttribute('aria-label');focus.querySelector('path').setAttribute('d',on?'M2 6h4V2 M10 2v4h4 M6 14v-4H2 M10 14v-4h4':'M6 2H2v4 M10 2h4v4 M2 10v4h4 M14 10v4h-4');sidebarToggle.setAttribute('aria-expanded',String(!on&&sidebarShown));}
-function resetView(){updateSourceAddress(null);resetPageTools();displayMenu.open=false;metadataMenu.open=false;findPanel.hidden=true;findInput.value='';findToggle.setAttribute('aria-expanded','false');opening=false;reviewHash='';cloudMode=false;renderError='';++cloudEpoch;setFocus(false);updateStatus.textContent='';history.clear();browserVisits.clear();browserReady=false;siteVisits.clear();dismissedBanners.clear();siteSwitch.replaceChildren(new Option('Выберите сайт',''));syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;loadedDocument=null;setFrameDocument('');frame.hidden=true;controls.hidden=true;setReaderOpen(false);pageList.replaceChildren();details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
+function resetView(){updateSourceAddress(null);updateNewsNavigation(null);resetPageTools();displayMenu.open=false;metadataMenu.open=false;findPanel.hidden=true;findInput.value='';findToggle.setAttribute('aria-expanded','false');opening=false;reviewHash='';cloudMode=false;renderError='';++cloudEpoch;setFocus(false);updateStatus.textContent='';history.clear();browserVisits.clear();browserReady=false;siteVisits.clear();dismissedBanners.clear();siteSwitch.replaceChildren(new Option('Выберите сайт',''));syncNav();textIndex.clear();versionStatus.textContent='';bookmark.hidden=true;bookmark.removeAttribute('href');bookmarkStatus.textContent='';++generation;++viewGeneration;review=null;reviewBlob=null;reviewName='';current=null;frame.onload=null;loadedDocument=null;setFrameDocument('');frame.hidden=true;controls.hidden=true;setReaderOpen(false);pageList.replaceChildren();details.textContent='';clearBlobs();syncStorage();status.textContent='Выберите ZIP приватного обзора';openBookmark();}
 async function saveCurrent(){
   if(!reviewBlob)return false;const blob=reviewBlob,name=reviewName,automatic=autoSave.checked;
   await archiveCache('put',{version:1,blob,name,automatic});hasStored=true;
@@ -1060,6 +1187,7 @@ async function openBlob(blob,name,fromCache=false,fromCloud=false){
     if(review&&hash===reviewHash){cloudMode=fromCloud;updateStatus.textContent='Этот ZIP уже открыт.';return true;}
     const opened=await openReview(bytes);
     for(const p of opened.pages.values())p.displayTitle=archiveTitle(p,opened);
+    opened.newsTimeline=officialNewsTimeline(opened.pages.values());
     if(token!==generation)return false;
     captureScroll();const old=current,oldEntry=history.current(),previousScope=scope.value,previousSearch=search.value,previousLanguage=language.value,previousVisual=visualFilter.value,previousBody=bodySearch.checked,hadReview=!!review;
     const match=archiveVersion(hash,versionStatus.dataset.baseline,versionStatus.dataset.extended);

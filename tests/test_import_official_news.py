@@ -2,6 +2,7 @@ import copy,json,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from import_common import official_news_route
+from archive_catalog import official_route,section_of
 import cloud_wayback as cloud
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,7 +13,8 @@ class OfficialNewsTests(unittest.TestCase):
             with self.subTest(suffix=suffix):
                 url=PREFIX+suffix
                 self.assertEqual(official_news_route(url),'list');self.assertFalse(cloud.skip(url))
-
+                self.assertEqual(official_route(url),url);self.assertEqual(section_of(url),'top')
+                self.assertEqual(official_route(url,limited=True),'')
         url=PREFIX+'information_detail.action?id=11145'
         self.assertEqual(official_news_route(url),'detail');self.assertFalse(cloud.skip(url))
         for suffix in ('information_past.action?code=SECRET','information_past.action?code=NEWS&token=x','information_past.action?code=NEWS,NEWS','information_past.action?code=NEWS&page=0','information_past.action?page=1&page=2','information_past.action?code=NEWS%2CEVENT','information_past.action?code=NEWS#x','information_past.action?foo=abc','information_detail.action?id=1&code=NEWS','information_detail.action?id=0','information_detail.action?id=1&id=2','information_past.action?code=NEWS&','information_past.action?&&','information_past.action?code=NEWS&&page=2','information_past.action?code=NEWS=EVENT'):
@@ -20,10 +22,12 @@ class OfficialNewsTests(unittest.TestCase):
                 url=PREFIX+suffix
                 self.assertEqual(official_news_route(url),'')
                 self.assertTrue(cloud.skip(url))
-
+                self.assertEqual(official_route(url),'')
         self.assertTrue(cloud.skip('https://example.com/top/information_past.action?code=NEWS'))
         self.assertTrue(cloud.skip('https://pandorasaga.com/account?code=NEWS'))
         self.assertEqual(official_news_route('https://pandorasaga.com.evil.example/top/information_past.action?code=NEWS'),'')
+        start='http://pandorasaga.com/start_guide/start_guide_2_01.html'
+        self.assertEqual(official_route(start),start);self.assertEqual(section_of(start),'beginner')
     def test_verified_inventory_and_preservation(self):
         doc=cloud.official_news_link_document();rows=cloud.reviewed_official_news_links(doc)
         self.assertEqual(len(rows),286);self.assertEqual(sum(r['newsKind']=='list' for r in rows),11)
