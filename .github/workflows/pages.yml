@@ -86,6 +86,8 @@ jobs:
             scripts/localized_official_images.py
             scripts/official_image_terms.py
             scripts/merge_official_image_style_repairs.py
+            scripts/repair_official_section_typography.py
+            docs/official-image-section40.json
             scripts/audit_official_terminology.py
             scripts/reproduce_official_image_edits.cjs
             scripts/audit_private_assets.py
