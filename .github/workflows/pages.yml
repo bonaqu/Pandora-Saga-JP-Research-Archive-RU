@@ -84,6 +84,9 @@ jobs:
             scripts/official_gallery.py
             scripts/official_popup.py
             scripts/localized_official_images.py
+            scripts/official_image_terms.py
+            scripts/merge_official_image_style_repairs.py
+            scripts/audit_official_terminology.py
             scripts/reproduce_official_image_edits.cjs
             scripts/audit_private_assets.py
             scripts/audit_private_browser.py
