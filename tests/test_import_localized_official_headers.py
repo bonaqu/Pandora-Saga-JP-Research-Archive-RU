@@ -83,6 +83,7 @@ class LocalizedOfficialHeaderTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'recipe does not bind'):
                     localized.create_localized_headers(native, files, directory / 'bad-recipe.zip')
                 prompt.write_bytes(images.json_bytes(recipe))
+                im = Image.open(edited).convert('RGBA')
                 im.putpixel((10, 10), (200, 80, 90, 127));im.save(edited)
                 generated.write_bytes(edited.read_bytes())
                 item['localized'] = spec(edited, 'localized/header.png', True)
