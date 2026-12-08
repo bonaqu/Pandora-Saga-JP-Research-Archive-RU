@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "status": "validated-private-header-bundle-not-published",
+  "outputSha256": "450b3340a663013b39720d1592ceee533d4c5c39f27efe7723d88c43bddab1bb",
+  "outputBytes": 4504031,
+  "baseSha256": "a8ba20649b5478b5cbd8b9ad2bfa07d9807221c43886c6b43eee1ee6992ce458",
+  "trialSha256": "b5f5c20eb02e5eb69e9c95c3dfd85b52ad9ca53aa3291d0841a17a532c656f4b",
+  "sourceHeaderBundleSha256": "b1a0ac1769c20fb763b58c1a51aeef86b5d590ecc7e0d0a643126566b7d387d4",
+  "sourceBitmapSha256": "ee5e19fe094265c7586f681720f4bd30523f1b8beddbca19571d45022b0fe161",
+  "verifiedStaticBitmapTags": {
+    "2010": 17,
+    "2013": 2
+  },
+  "pillow": "12.3.0",
+  "scriptSha256": "0e9fb2c4f5cf45a6f17d787da603b43d51734b79833077584f915112e54fb200",
+  "scriptGitBlob": "5d1f65d9ddebfcf9f57e33349ca5178834610d9c",
+  "repeatedCanonicalZipByteIdentical": true,
+  "actualDerivativeAssetsValidated": 2,
+  "variants": {
+    "2010": {
+      "maskedPixels": 46950,
+      "outsidePixels": 313450,
+      "changedTextPixels": 37160,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0,
+      "restoredAlphaPixels": 0,
+      "allAlphaMatchesOriginal": true,
+      "localizedSha256": "838e6808d0540dbbfdfcfd675c5ad2efba9c08f6aadaaa44133c32de35220085",
+      "localizedBytes": 680152
+    },
+    "2013": {
+      "maskedPixels": 50445,
+      "outsidePixels": 309955,
+      "changedTextPixels": 41648,
+      "outsideChangedPixels": 0,
+      "outsideAlphaChangedPixels": 0,
+      "restoredAlphaPixels": 30766,
+      "allAlphaMatchesOriginal": true,
+      "localizedSha256": "e114300c4718e8d09c716861f944173f8d8607918cfa2111bbdd36ef045ca7dd",
+      "localizedBytes": 207612
+    }
+  },
+  "limitations": "New logo native paths and previous approved menu/download RGB retained; not a new original Flash rendition. Exact all-alpha preservation, visual inspection of comparison; real browser archive audit and R53 publication not performed."
+}

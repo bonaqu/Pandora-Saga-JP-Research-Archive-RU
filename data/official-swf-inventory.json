@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "status": "local-source-swf-inventory-not-exhaustive",
+  "archivesScanned": 125,
+  "rawRecordsInspectedIncludingDuplicates": 3307,
+  "confirmed": [
+    {
+      "url": "http://pandorasaga.com/header.swf",
+      "capture": "20101127091624",
+      "bytes": 445657,
+      "sha256": "9534c26404bc1b3de1bd9d8cb99eba56cf8a7859cd008f92f81b8c664a913c2c"
+    },
+    {
+      "url": "http://pandorasaga.com/header.swf",
+      "capture": "20130501113921",
+      "bytes": 207897,
+      "sha256": "04a3b133619503305ccb4b1dd17712fbc357ba36ef4f04bfa412882ebae43550"
+    },
+    {
+      "url": "http://pandorasaga.com/banner/banner.swf",
+      "capture": "20130501121447",
+      "bytes": 19776,
+      "sha256": "282cebab117afed24c7212bd1f76504acb154157ce4d276cdd201065a522164e"
+    }
+  ],
+  "referenceUrls": [
+    "http://pandorasaga.com/FLVPlayer_Progressive.swf",
+    "http://pandorasaga.com/Scripts/expressInstall.swf",
+    "http://pandorasaga.com/banner/banner.swf",
+    "http://pandorasaga.com/beginner/Scripts/expressInstall.swf",
+    "http://pandorasaga.com/beginner/img/champain.swf",
+    "http://pandorasaga.com/community/Scripts/expressInstall.swf",
+    "http://pandorasaga.com/community/img/champain.swf",
+    "http://pandorasaga.com/flash/menu.swf",
+    "http://pandorasaga.com/game_data/Scripts/expressInstall.swf",
+    "http://pandorasaga.com/header.swf",
+    "http://pandorasaga.com/img/champain.swf",
+    "http://pandorasaga.com/shop/img/champain.swf",
+    "http://pandorasaga.com/support/Scripts/expressInstall.swf",
+    "http://pandorasaga.com/support/img/champain.swf",
+    "http://pandorasaga.com/top.swf",
+    "http://pandorasaga.com/top/Scripts/expressInstall.swf",
+    "http://pandorasaga.com/top/img/champain.swf",
+    "https://pandorasaga.com/Scripts/expressInstall.swf",
+    "https://pandorasaga.com/flash/menu.swf",
+    "https://pandorasaga.com/game_data/Scripts/expressInstall.swf",
+    "https://pandorasaga.com/header.swf",
+    "https://pandorasaga.com/shop/img/champain.swf",
+    "https://pandorasaga.com/top/Scripts/expressInstall.swf",
+    "https://pandorasaga.com/top/img/champain.swf"
+  ],
+  "miniGames": [
+    {
+      "title": "ラウボがちゃ",
+      "sourceUrl": "https://pandorasaga.com/shop/shop3_1.html",
+      "capture": "20101127121253",
+      "status": "public-instructions-only-no-game-swf",
+      "note": "Public guide specifies Member Login and Pandora Points; no attempt to access login or account routes."
+    },
+    {
+      "title": "精錬の工房",
+      "sourceUrl": "http://pandorasaga.com/shop/shop3_2.html",
+      "capture": "20130507123350",
+      "status": "public-instructions-only-no-game-swf",
+      "note": "Public guide describes selection, animation, and results; no actual game SWF embedded in this snapshot."
+    }
+  ],
+  "notes": "All three retained CWS bodies verified by SHA-256, full decompression and declared length, no ActionScript execution. Reference URLs include literal resolutions of relative strings, are not confirmed CDX captures; no game SWF was located. No executable files are published. Local archive contains 3 SWFs and original menus/XML with per-reference source evidence. External CDX requests unavailable; retain existing official index retryAfter and rate limits."
+}

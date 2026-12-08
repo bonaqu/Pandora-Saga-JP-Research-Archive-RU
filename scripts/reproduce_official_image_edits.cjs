@@ -107,7 +107,7 @@ async function reproduce(bundleDirectory, outputDirectory, python) {
       throw Error('Invalid reviewed image identity');
     }
     identifiers.add(item.id);
-    if (!headers && item.generation.method === NATIVE_METHOD) {
+    if (item.generation.method === NATIVE_METHOD) {
       const {width, height} = item.original, rectangles = item.allowedTextRectangles;
       if (!integer(width, 1, 4096) || !integer(height, 1, 4096) || item.localized.width !== width ||
           item.localized.height !== height || item.localized.format !== 'PNG' ||
