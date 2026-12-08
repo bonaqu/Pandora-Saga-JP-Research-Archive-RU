@@ -87,6 +87,9 @@ jobs:
             scripts/official_image_terms.py
             scripts/merge_official_image_style_repairs.py
             scripts/repair_official_section_typography.py
+            scripts/compose_official_image_bundles.py
+            docs/official-image-composition-partial.json
+            docs/official-image-style-repair-gold9.json
             docs/official-image-section40.json
             scripts/audit_official_terminology.py
             scripts/reproduce_official_image_edits.cjs
