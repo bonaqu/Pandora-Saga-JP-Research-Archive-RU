@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "runId": "49410340026",
+  "algorithm": "CMS AuthEnvelopedData AES-256-GCM; RSA-3072 OAEP SHA-256",
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "ciphertextSha256": "37b1a8acbf22d3d246a1e674b0a8aecd0d9197add7181ec5110ef2069d9eb2ee",
+  "ciphertextBytes": 345612,
+  "zipSha256": "1009e28c69fb00cf96d008c68feef2810b043ce31b85d6255be8564aae868394",
+  "parts": [
+    {
+      "file": "package.cms.part0000",
+      "bytes": 345612,
+      "sha256": "37b1a8acbf22d3d246a1e674b0a8aecd0d9197add7181ec5110ef2069d9eb2ee"
+    }
+  ]
+}
