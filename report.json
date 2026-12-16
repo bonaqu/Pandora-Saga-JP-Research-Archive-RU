@@ -3,7 +3,7 @@
   "requestedMode": "official_portal",
   "activeScopePolicy": "official-site-first",
   "deferredQueueEntries": 3386,
-  "activeQueueEntries": 5964,
+  "activeQueueEntries": 6088,
   "latestOfficialChecks": 6,
   "latestOfficialCandidates": 4,
   "excludedRemoved": {
@@ -32,27 +32,27 @@
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 79,
   "fanVisualPrioritized": 0,
-  "navigationPrioritized": 91,
+  "navigationPrioritized": 90,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 9294,
-  "queueAfter": 9350,
+  "queueBefore": 9350,
+  "queueAfter": 9474,
   "statusCounts": {
-    "retry": 1574,
-    "accepted": 557,
-    "unresolved": 67,
+    "retry": 1601,
+    "accepted": 563,
+    "unresolved": 68,
     "rejected-topic": 17,
     "rejected-language": 15,
-    "pending": 7120
+    "pending": 7210
   },
   "acceptedThisRun": {
-    "html": 3,
-    "image": 1
+    "html": 5,
+    "css": 1
   },
-  "cleanPages": 3,
+  "cleanPages": 5,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
@@ -60,39 +60,53 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 3,
-      "files": 4,
+      "pages": 5,
+      "files": 6,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/top/information_detail.action?id=3179",
+      "url": "http://pandorasaga.com/game_data/game_data_1_04_03.html",
       "format": "html",
-      "capture": "20110602174226",
-      "sha256": "b12ebcdd6b0c7ba7ea2e544b701767a2084c1b3be703626a3cf9204068d29e83",
-      "bytes": 12947
+      "capture": "20140803200058",
+      "sha256": "be20d700f779276c59d6de901c4312a0b6af1003bd0c1226bfcc2eb15ca91397",
+      "bytes": 17969
     },
     {
-      "url": "http://pandorasaga.com/top/information_detail.action?id=3167",
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3209",
       "format": "html",
-      "capture": "20101128063951",
-      "sha256": "649553b672025a71340fb4717c445cb4d52615d25bf6fa79279ecb2535b5928c",
-      "bytes": 13914
+      "capture": "20101128070804",
+      "sha256": "a0a3f6236a829d1e4db48282af6760f352b8d051be2b974642532d909da059eb",
+      "bytes": 65840
     },
     {
-      "url": "https://pandorasaga.com/gamedata/gamedata1_5.html",
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3211",
       "format": "html",
-      "capture": "20130711221913",
-      "sha256": "0e023917f278c2f44e5a979d5b979d0529fe66742d0831666138ffba50b5dbbf",
-      "bytes": 12911
+      "capture": "20101128064703",
+      "sha256": "c40332886e982e3e533826555ee93bff34116aabde20dc2a8909753909405472",
+      "bytes": 7940
     },
     {
-      "url": "https://pandorasaga.com/img/gamedata/race_skill2.jpg",
-      "format": "image",
-      "capture": "20160513092302",
-      "sha256": "e02cd2c25169760f66ffa29a91849b0a160828c8293d94deed0059658e9d2adf",
-      "bytes": 3776
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3217",
+      "format": "html",
+      "capture": "20101128064642",
+      "sha256": "55e531c7f45c853632c3f5f559ca06e3767f34335cfa745ce7a52e6be38c0650",
+      "bytes": 13006
+    },
+    {
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3219",
+      "format": "html",
+      "capture": "20101128064622",
+      "sha256": "39bcdfda09993ae93e1f4f1f291d3b427cb9ddabfae0c25bab997b8f23a2cd55",
+      "bytes": 8975
+    },
+    {
+      "url": "http://pandorasaga.com/img/other.css",
+      "format": "css",
+      "capture": "20191004200129",
+      "sha256": "8edc4bcf16c498bb6cb5ce399748ab5cad41a6bdd1d8d78126b4d5ef33d3caed",
+      "bytes": 338
     }
   ],
   "storage": "authenticated-encrypted-cms",
@@ -103,9 +117,9 @@
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "sealedRun": "49549397362",
+  "sealedRun": "49690074692",
   "sealedParts": 1,
-  "sealedBytes": 42095,
+  "sealedBytes": 62496,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "f7d0496a8a20e6dae557b5993ac98170f7e783f91d21d634328eb95399be5e84"
+  "stateSha256": "385c7f32951b1f20899d8beb074ff5a96f1438514f1502c8493397f79878f736"
 }
