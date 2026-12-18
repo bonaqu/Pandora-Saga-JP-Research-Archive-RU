@@ -3,9 +3,9 @@
   "requestedMode": "official_portal",
   "activeScopePolicy": "official-site-first",
   "deferredQueueEntries": 3386,
-  "activeQueueEntries": 6333,
-  "latestOfficialChecks": 0,
-  "latestOfficialCandidates": 0,
+  "activeQueueEntries": 6416,
+  "latestOfficialChecks": 6,
+  "latestOfficialCandidates": 1,
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -33,35 +33,107 @@
   "visualPrioritized": 77,
   "fanVisualPrioritized": 0,
   "navigationPrioritized": 80,
-  "requests": 1,
-  "priorityReplayBeforeIndex": 0,
-  "availabilityChecks": 0,
+  "requests": 45,
+  "priorityReplayBeforeIndex": 9,
+  "availabilityChecks": 1,
   "availabilityHits": 0,
-  "stop": "HTTP 503; stopped, retry later; Retry-After=not specified",
+  "stop": "request budget reached",
   "queueBefore": 9719,
-  "queueAfter": 9719,
+  "queueAfter": 9802,
   "statusCounts": {
     "retry": 1692,
-    "accepted": 589,
+    "accepted": 597,
     "unresolved": 68,
     "rejected-topic": 17,
     "rejected-language": 15,
-    "pending": 7338
+    "pending": 7413
   },
-  "acceptedThisRun": {},
-  "cleanPages": 0,
+  "acceptedThisRun": {
+    "html": 7,
+    "css": 1
+  },
+  "cleanPages": 7,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
-  "cleanup": [],
-  "captures": [],
-  "storage": "private-retention-requested",
+  "cleanup": [
+    {
+      "site": "pandorasaga.com--3a38b18f",
+      "status": "cleaned",
+      "pages": 7,
+      "files": 8,
+      "generation": "clean"
+    }
+  ],
+  "captures": [
+    {
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3271",
+      "format": "html",
+      "capture": "20100922113413",
+      "sha256": "fac18c7fd3cff27f80c71882a469bba1b7398ed45995f3e19cfd11b35a75c619",
+      "bytes": 36636
+    },
+    {
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3252",
+      "format": "html",
+      "capture": "20100922113408",
+      "sha256": "669c95cbe9900cdd3de17f64c3ee43dd38a3b88ec83ad46d95b12a40d29a2499",
+      "bytes": 14272
+    },
+    {
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3249",
+      "format": "html",
+      "capture": "20100922113403",
+      "sha256": "890a71c7f0912efdd4a500d52c906afe59d88132cdac2bcdfe87231a685b6b04",
+      "bytes": 13040
+    },
+    {
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3275",
+      "format": "html",
+      "capture": "20100922112617",
+      "sha256": "ea63f70e4617ecbc930f756122fb7da7cb7607732d3c3b42cf66cd86751e3bc0",
+      "bytes": 11486
+    },
+    {
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3245",
+      "format": "html",
+      "capture": "20100922110834",
+      "sha256": "b43ac383dc7a2b3eedb80e0f4fcbe603fcb8e31a46fb487d463e669f5e444f7a",
+      "bytes": 23114
+    },
+    {
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3270",
+      "format": "html",
+      "capture": "20100922110814",
+      "sha256": "4d876cd7dad3ef34fc4c8463ff106ffaaf03bf95487efe26101cf4dedcb18da5",
+      "bytes": 36738
+    },
+    {
+      "url": "http://pandorasaga.com/img/main.css",
+      "format": "css",
+      "capture": "20191004200127",
+      "sha256": "f87f59704df17685bde020eb925007a7725ac39681ce1e5092f658e702e622df",
+      "bytes": 97
+    },
+    {
+      "url": "http://pandorasaga.com/top/information_detail.action?id=3281",
+      "format": "html",
+      "capture": "20100922110828",
+      "sha256": "bdbc082340ec81e5dbae1cf955313f1390b6c33c20ab5338b8ccec74662c8e07",
+      "bytes": 8004
+    }
+  ],
+  "storage": "authenticated-encrypted-cms",
   "serviceRetryAfter": 1797596260.1661954,
   "serviceStopCode": 503,
-  "serviceCooldownActive": true,
+  "serviceCooldownActive": false,
   "fanNavigationPrioritized": 0,
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "stateSha256": "2cf4e4f1f672c5e4c73b8a6240bfdca24f5e290d0a9d08b496788a6898f6705f"
+  "sealedRun": "50388978247",
+  "sealedParts": 1,
+  "sealedBytes": 87921,
+  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
+  "stateSha256": "d120be4522b350e5ffd6db3928bc841ac0852f98be3adf5b821ba8e26b4fe8b1"
 }
