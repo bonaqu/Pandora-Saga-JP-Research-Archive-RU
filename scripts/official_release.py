@@ -79,6 +79,28 @@ def scripts(cloud,reader):
                 """return data;}));
     chunk.forEach(([name],i)=>entries.set(name,decoded[i]));
   }""")
+    reader=once(reader,'async function readZip(input){','async function readZip(input,progress){')
+    reader=once(reader,'async function openReview(input){','async function openReview(input,progress){')
+    reader=once(reader,'const entries=await readZip(input),raw=', 'const entries=await readZip(input,progress),raw=')
+    reader=once(reader,'chunk.forEach(([name],i)=>entries.set(name,decoded[i]));',
+                """chunk.forEach(([name],i)=>entries.set(name,decoded[i]));
+    if(progress&&(entries.size%96===0||entries.size===jobs.length))progress(entries.size,jobs.length);""")
+    reader=once(reader,'const opened=await openReview(bytes);',
+                """const opened=await openReview(bytes,(count,total)=>{
+      if(token!==generation)return;
+      const label='Проверяю файлы портала · '+count+' / '+total;
+      updateStatus.textContent=label;
+      if(fromCloud)cloudStatus.textContent=label;
+    });""")
+    reader=once(reader,'current=path;siteVisits.set(',
+                """current=path;
+  const years=el('portal-years');
+  years.hidden=reviewHash!==versionStatus.dataset.baseline;
+  for(const a of years.querySelectorAll('a')){
+    if(a.hash===pageBookmark(path))a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  siteVisits.set(""")
     reader=once(reader,"'pandora-private-review-v1'","'pandora-official-review-v1'")
     reader=once(reader,"'pandora-reader-preferences-v1'","'pandora-official-preferences-v1'")
     reader=once(reader,"'private-review.js?'","'portal-reader.js?'")
@@ -94,6 +116,9 @@ def scripts(cloud,reader):
                 """controls.hidden=false;setReaderOpen(true);
     if(!hadReview&&hash===versionStatus.dataset.baseline){
       if(!location.hash)window.history.replaceState(null,'','#site="""+ENTRY+"""');
+      settingsSummary.textContent='Настройки портала · R54';
+      zoom.value='fit';
+      settings.open=false;
       setFocus(true);
     }""")
     return cloud,reader
@@ -111,6 +136,27 @@ def reader_html(template,cloud,reader):
         raise ValueError('Missing reader status')
     template=template.replace('Архив японских сайтов Pandora Saga','Pandora Saga · Официальный портал на русском · R54')
     template=once(template,'<h2>Открыть архив</h2>','<h2>Открыть портал R54</h2>')
+    # In page-only mode keep one compact toolbar. Esc or the focus button
+    # restores the full archive controls without reloading any content.
+    style="""<style>
+#portal-years:not([hidden]){display:flex;align-items:center;gap:3px}
+#portal-years a{font:600 14px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#e8d2a5;text-decoration:none;padding:7px 10px;border:1px solid #554b3c;border-radius:6px;background:#282722}
+#portal-years a:is(:hover,:focus-visible){color:#fff7d3;background:#503b21;border-color:#deb56a}
+#portal-years a[aria-current]{background:#e5c28a;color:#271c0c;border-color:#f6dfa9}
+body.reader-open.archive-focus>header,body.reader-open.archive-focus .reader-site-strip,body.reader-open.archive-focus #reader-site-origin{display:none}
+body.reader-open.archive-focus:has(.reader-settings:not([open]))>main{padding:0;gap:0;max-width:none;width:100%}
+body.reader-open.archive-focus .reader-view,body.reader-open.archive-focus .reader-toolbar{border-radius:0}
+body.reader-open.archive-focus #private-review-bookmark-status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body.reader-open.archive-focus .reader-toolbar{padding:5px 9px}
+@media(max-width:1050px){
+ #portal-years{order:3;flex:1 0 100%;justify-content:center}
+ #portal-years a{padding:4px 13px;font-size:13px}
+}
+</style>"""
+    template=once(template,'<body>',style+'<body>')
+    years=f'<div id="portal-years" role="group" aria-label="Главные страницы по годам" hidden><a href="#page={EARLY}">2010</a><a href="#page={MAY}">2013</a><a href="#page={ENTRY}">2020</a></div>'
+    actions='<div class="reader-actions">'
+    template=once(template,actions,years+actions)
     return once(template,'<a href="archive-catalog.html">Полный указатель страниц</a>','<a href="index.html">Выбор года и другие сайты</a>')
 
 def render(out):
@@ -139,6 +185,8 @@ def check(out):
         assert (out/name).read_bytes()==value.encode('utf-8'),name
     shell=(out/'portal.html').read_text(encoding='utf-8')
     assert 'sandbox="allow-same-origin"' in shell and 'allow-scripts' not in shell
+    for entry in (EARLY,MAY,ENTRY):
+        assert shell.count('href="#page='+entry+'"')==1
     print('Official portal shell, classic entry and encrypted release checked:',m['pages'],m['zipSha256'])
 
 def verify_live(fetch,query):
