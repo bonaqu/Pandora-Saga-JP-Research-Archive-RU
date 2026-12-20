@@ -32,26 +32,26 @@
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 77,
   "fanVisualPrioritized": 0,
-  "navigationPrioritized": 77,
+  "navigationPrioritized": 76,
   "requests": 45,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 3,
+  "availabilityChecks": 5,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 9846,
+  "queueBefore": 9897,
   "queueAfter": 9897,
   "statusCounts": {
-    "retry": 1701,
-    "accepted": 605,
+    "retry": 1708,
+    "accepted": 606,
     "unresolved": 68,
     "rejected-topic": 17,
     "rejected-language": 15,
-    "pending": 7491
+    "pending": 7483
   },
   "acceptedThisRun": {
-    "html": 3
+    "html": 1
   },
-  "cleanPages": 3,
+  "cleanPages": 1,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
@@ -59,32 +59,18 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 3,
-      "files": 3,
+      "pages": 1,
+      "files": 1,
       "generation": "clean"
     }
   ],
   "captures": [
-    {
-      "url": "http://pandorasaga.com/top/information_detail.action?id=3291",
-      "format": "html",
-      "capture": "20100922110125",
-      "sha256": "1de2680eb1cedec9fc2c26c55cdb91a9d39f82117456d0e989ff0824b99f6283",
-      "bytes": 9329
-    },
     {
       "url": "http://pandorasaga.com/game_data/game_data_1_04_06.html",
       "format": "html",
       "capture": "20140805000719",
       "sha256": "18bd4016d85f33523ec3f29aad22d856f2f5dd7f4b2967e7047567b4435e1405",
       "bytes": 28481
-    },
-    {
-      "url": "http://pandorasaga.com/top/information_detail.action?id=8649",
-      "format": "html",
-      "capture": "20191230141556",
-      "sha256": "e563c70c5c25853da0475fae2e7c9ede4577fb602b076623e9452d3f27f18b38",
-      "bytes": 26322
     }
   ],
   "storage": "authenticated-encrypted-cms",
@@ -95,9 +81,9 @@
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "sealedRun": "50615375640",
+  "sealedRun": "50676647362",
   "sealedParts": 1,
-  "sealedBytes": 48688,
+  "sealedBytes": 22202,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "353ad6eae1c60afda3e80f3987001e3cfd20b8142d013fb62cba36878765cec6"
+  "stateSha256": "414ed6c86c99a2ce2be59f98d82caf69f75e0885eb1aa482a91f97ba976ffff1"
 }
