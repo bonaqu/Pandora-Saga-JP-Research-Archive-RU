@@ -8,6 +8,7 @@ import re
 from pathlib import PurePosixPath
 
 BASE_FILES = frozenset(('index.html','library.html','private-review.html',
+                        'classic.html','portal.html','portal-cloud.js','portal-reader.js','official-release/manifest.json',
                         'private-review.js','reader-cloud.js','reader-release/manifest.json','style.css','nav.js','localization-index.json',
                         'archive-catalog.html','archive-catalog.json','archive-catalog.js','archive-news.html','archive-news-oldest.html'))
 ASSETS = frozenset(('.css','.png','.jpg','.jpeg','.gif','.webp','.avif',

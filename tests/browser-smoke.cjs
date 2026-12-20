@@ -27,6 +27,15 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.locator('#reader-directory-search').fill('market2');assert.equal(await directory.locator('.reader-directory-item:visible').count(),1);
  await page.locator('#reader-directory-search').fill('');assert.equal(await directory.locator('.reader-directory-item:visible').count(),new Set(catalog.pages.map(p=>p.scope)).size);
  await page.locator('#reader-directory-pages').click();assert.equal(await directory.locator('.reader-directory-page:visible').count(),catalog.pages.length);await page.locator('#reader-directory-search').fill('market2');assert.equal(await directory.locator('.reader-directory-page:visible').count(),catalog.pages.filter(p=>p.scope==='market2.info/').length);await page.locator('#reader-directory-search').fill('');await page.locator('#reader-directory-sites').click();
+ const portalCTA=page.locator('#portal-r54 a.read-primary');
+ const portalHref=await portalCTA.getAttribute('href');
+ assert.equal(portalHref,'portal.html#site=e6a4cbbdffa35cd4be622dbb');
+ await portalCTA.click(); await page.waitForURL('**/portal.html#site=*');
+ await page.waitForFunction(()=>document.getElementById('private-review-bookmark-status')?.textContent.includes('Подключите личный ключ один раз'));
+ assert.equal(await page.locator('#private-review-frame').getAttribute('sandbox'),'allow-same-origin');
+ assert.equal(await page.locator('#reader-cloud-key').isEnabled(),true);
+ assert.equal(await page.locator('#private-review-version').getAttribute('data-baseline'),JSON.parse(await fs.readFile(path.join(root,'official-release/manifest.json'),'utf8')).zipSha256);
+ await page.goto(base+'/index.html');
  const archiveMenu=page.locator('#site-chooser');await archiveMenu.locator('summary').click();
  const menuSearch=page.locator('#site-chooser-search');await menuSearch.fill('market2');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),1);await menuSearch.fill('нет-такого-архива-xyz');assert.equal(await archiveMenu.locator('.site-menu-entry:visible').count(),0);await menuSearch.fill('');
  const officialEntry=archiveMenu.locator('a').filter({hasText:'Официальный сайт Pandora Saga'});assert.equal(await officialEntry.count(),1);
