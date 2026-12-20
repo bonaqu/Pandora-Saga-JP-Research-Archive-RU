@@ -34,6 +34,10 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.waitForFunction(()=>document.getElementById('private-review-bookmark-status')?.textContent.includes('Подключите личный ключ один раз'));
  assert.equal(await page.locator('#private-review-frame').getAttribute('sandbox'),'allow-same-origin');
  assert.equal(await page.locator('#reader-cloud-key').isEnabled(),true);
+ const yearLinks=page.locator('#portal-years a');
+ assert.deepEqual(await yearLinks.allTextContents(),['2010','2013','2020']);
+ assert.equal(await page.locator('#portal-years').isHidden(),true);
+ assert.equal(await yearLinks.last().getAttribute('href'),portalHref.replace('portal.html#site=','#page='));
  assert.equal(await page.locator('#private-review-version').getAttribute('data-baseline'),JSON.parse(await fs.readFile(path.join(root,'official-release/manifest.json'),'utf8')).zipSha256);
  await page.goto(base+'/index.html');
  const archiveMenu=page.locator('#site-chooser');await archiveMenu.locator('summary').click();
