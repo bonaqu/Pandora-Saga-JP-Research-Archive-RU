@@ -58,6 +58,8 @@ for attempt in range(6):
         query='?commit='+expected
         assert get_bytes('reader-cloud.js'+query)==(root/'site'/'reader-cloud.js').read_bytes()
         assert get_bytes('reader-release/manifest.json'+query)==(root/'data'/'reader-release'/'manifest.json').read_bytes()
+        from official_release import verify_live as verify_official_live
+        verify_official_live(get_bytes,query)
         cipher_hash=hashlib.sha256()
         for part in encrypted['parts']:
             raw=get_bytes('reader-release/'+part['file']+query,compressed=True)

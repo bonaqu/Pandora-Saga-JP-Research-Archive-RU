@@ -254,7 +254,16 @@ def check_latest_official_entry(assembly,catalog,output):
     audit=assembly['encryptedReaderAudit']
     entry=audit['defaultOfficialEntry']
     assert entry['version']==1 and entry['status']=='verified-latest-usable-official-home-entry'
-    assert entry['entryDocumentSha256']==hashlib.sha256((output/'index.html').read_bytes()).hexdigest()
+    # R51 evidence is for the original document. Verify it verbatim, then
+    # require the current entry and its twin to be the exact portal transform.
+    original=output/'classic.html'
+    if original.is_file():
+        from official_release import landing
+        merged=landing(original.read_text(encoding='utf-8')).encode('utf-8')
+        assert (output/'index.html').read_bytes()==(output/'library.html').read_bytes()==merged
+    else:
+        original=output/'index.html'
+    assert entry['entryDocumentSha256']==hashlib.sha256(original.read_bytes()).hexdigest()
     catalog_sha=hashlib.sha256((output/'archive-catalog.json').read_bytes()).hexdigest()
     assert entry['catalogSha256']==audit['catalogSha256']==catalog_sha
     required_shell={'private-review.html','private-review.js','reader-cloud.js','nav.js','style.css','archive-catalog.json'}
@@ -274,6 +283,8 @@ def check_latest_official_entry(assembly,catalog,output):
     assert len(configured)==1 and configured[0]['id']==selected['id']
     assert 'private-review.html#site='+selected['id'] in (output/'index.html').read_text(encoding='utf-8')
 check_latest_official_entry(json.loads((Path(__file__).resolve().parents[1]/'data'/'assembly-progress.json').read_text(encoding='utf-8')),catalog,root)
+from official_release import check as check_portal_release
+check_portal_release(root)
 print('Game-first reader navigation and separate context counter checked')
 
 # The portal preview is never counted as a complete localized edition.

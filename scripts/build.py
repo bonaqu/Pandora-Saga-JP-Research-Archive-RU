@@ -254,6 +254,8 @@ def main():
     for f in ('style.css','search.js','nav.js','media.js','reader-links.js'): shutil.copyfile(ROOT/'site'/f,OUT/f)
     assert len(list((OUT/'pages').glob('*.html')))==len(rows)+1
     import os
+    from official_release import build as build_portal_release
+    build_portal_release(OUT)
     from publication_manifest import build_manifest,digest
     commit=os.environ.get('GITHUB_SHA','local-build')
     publication=build_manifest(lambda p:(OUT/p).read_bytes(),commit)
