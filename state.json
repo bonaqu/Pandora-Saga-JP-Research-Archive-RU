@@ -64792,7 +64792,7 @@
       "sha256": "28ee18e655d3d142f1ca5accf424a3fc8cc2876b6dc3a97863758b898752ad38",
       "retained": true,
       "period": "historical",
-      "retainedRun": "49931533756"
+      "retainedRun": "51180868173"
     },
     "c0b63183c09f5a84d520a86f": {
       "url": "http://pandorasaga.com/shop/shop_3_01.html",
@@ -67788,12 +67788,12 @@
       "provenance": "internal:06b4e22090f42a814ee5e53a",
       "priority": 15,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": false,
       "captureVariant": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1797715095.6285427,
+      "networkFailures": 3,
+      "retryAfter": 1798322575.9686449,
       "navigationReferenceCount": 2
     },
     "178bdceab21410ef118a3adf": {
@@ -78132,12 +78132,12 @@
       "provenance": "internal:05e2142d9cb644346390ab21",
       "priority": 8,
       "status": "retry",
-      "attempts": 3,
+      "attempts": 4,
       "externalAsset": false,
       "captureVariant": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 3,
-      "retryAfter": 1797973922.3029702,
+      "networkFailures": 4,
+      "retryAfter": 1798581715.174905,
       "visualReferenceCount": 105
     },
     "9e432bb4b652f99e9f362f73": {
@@ -78924,12 +78924,12 @@
       "provenance": "internal:5997c8cbd92be6f1463d83bf",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "captureVariant": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 1,
-      "retryAfter": 1797194709.715901,
+      "networkFailures": 2,
+      "retryAfter": 1798149800.3984735,
       "visualReferenceCount": 49
     },
     "e1c5588707e300f2ecf7e0ec": {
@@ -95343,14 +95343,18 @@
       "kind": "page",
       "provenance": "internal:b71190f4c663e2372018e86a",
       "priority": 15,
-      "status": "retry",
-      "attempts": 2,
+      "status": "accepted",
+      "attempts": 3,
       "externalAsset": false,
       "captureVariant": true,
-      "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1797801097.9873798,
-      "navigationReferenceCount": 2
+      "actual": "http://pandorasaga.com/game_data/game_data_1_04_10.html",
+      "capture": "20140805011008",
+      "format": "html",
+      "bytes": 16366,
+      "sha256": "28ee18e655d3d142f1ca5accf424a3fc8cc2876b6dc3a97863758b898752ad38",
+      "retained": true,
+      "period": "historical",
+      "retainedRun": "51180868173"
     },
     "405d7c8032fa3d9f633c4138": {
       "url": "http://pandorasaga.com/img/game_data/1/04_clan_manager.png",
@@ -95862,12 +95866,12 @@
       "provenance": "internal:690e8f4edec4cc1be449fbef",
       "priority": 15,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": false,
       "captureVariant": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1797715083.412673,
+      "networkFailures": 3,
+      "retryAfter": 1798322527.42627,
       "navigationReferenceCount": 2
     },
     "01eed33e881352a7a3184c7a": {
@@ -95914,12 +95918,12 @@
       "provenance": "internal:690e8f4edec4cc1be449fbef",
       "priority": 15,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": false,
       "captureVariant": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1797801110.1519742,
+      "networkFailures": 3,
+      "retryAfter": 1798322502.9200695,
       "navigationReferenceCount": 2
     },
     "72019e3e47991fe456d05eed": {
@@ -98376,7 +98380,7 @@
       "sha256": "28ee18e655d3d142f1ca5accf424a3fc8cc2876b6dc3a97863758b898752ad38",
       "retained": true,
       "period": "historical",
-      "retainedRun": "49931533756"
+      "retainedRun": "51180868173"
     },
     "00ed4bec4f0680de4dac2555": {
       "url": "http://pandorasaga.com/img/other.css",
@@ -99638,12 +99642,12 @@
       "provenance": "internal:a2ab8a94fbe939a07129672c",
       "priority": 15,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": false,
       "captureVariant": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1797801146.6631315,
+      "networkFailures": 3,
+      "retryAfter": 1798322588.184066,
       "navigationReferenceCount": 2
     },
     "69ebb2598654013abe3f798f": {
@@ -100653,12 +100657,12 @@
       "provenance": "internal:e1c49bc10bd7c7bf1544f50c",
       "priority": 15,
       "status": "retry",
-      "attempts": 2,
+      "attempts": 3,
       "externalAsset": false,
       "captureVariant": true,
       "reason": "<urlopen error timed out>",
-      "networkFailures": 2,
-      "retryAfter": 1797801134.4462993,
+      "networkFailures": 3,
+      "retryAfter": 1798322539.668895,
       "navigationReferenceCount": 2
     },
     "0c7aaf7b97f80bca8cd0f2cb": {
@@ -123370,12 +123374,12 @@
       "provenance": "internal:c52b8c9f76a79c3120f6d62d",
       "priority": 8,
       "status": "retry",
-      "attempts": 1,
+      "attempts": 2,
       "externalAsset": false,
       "captureVariant": true,
-      "reason": "The read operation timed out",
-      "networkFailures": 1,
-      "retryAfter": 1797944611.7461312,
+      "reason": "<urlopen error timed out>",
+      "networkFailures": 2,
+      "retryAfter": 1798149763.7550461,
       "visualReferenceCount": 103
     },
     "52f4617c8937c4596cbf2c50": {
@@ -126645,7 +126649,7 @@
     "attempted": 0,
     "succeeded": 0
   },
-  "serviceRetryAfter": 1797715284.036425,
+  "serviceRetryAfter": 1797980600.5239642,
   "serviceStopCode": 503,
   "mmofanAuditVersion": 1,
   "slmoonAuditVersion": 1,
