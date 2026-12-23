@@ -3,8 +3,8 @@
   "requestedMode": "official_portal",
   "activeScopePolicy": "official-site-first",
   "deferredQueueEntries": 3386,
-  "activeQueueEntries": 6740,
-  "latestOfficialChecks": 1,
+  "activeQueueEntries": 6772,
+  "latestOfficialChecks": 3,
   "latestOfficialCandidates": 0,
   "excludedRemoved": {
     "queue": 0,
@@ -33,25 +33,25 @@
   "visualPrioritized": 80,
   "fanVisualPrioritized": 0,
   "navigationPrioritized": 66,
-  "requests": 10,
+  "requests": 12,
   "priorityReplayBeforeIndex": 9,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "Availability HTTP 503; stopped safely",
   "queueBefore": 10126,
-  "queueAfter": 10126,
+  "queueAfter": 10158,
   "statusCounts": {
-    "retry": 1709,
-    "accepted": 635,
+    "retry": 1707,
+    "accepted": 637,
     "unresolved": 68,
     "rejected-topic": 17,
     "rejected-language": 15,
-    "pending": 7682
+    "pending": 7714
   },
   "acceptedThisRun": {
-    "html": 1
+    "html": 2
   },
-  "cleanPages": 1,
+  "cleanPages": 2,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
@@ -59,31 +59,38 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 1,
-      "files": 1,
+      "pages": 2,
+      "files": 2,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/game_data/game_data_1_04_10.html",
+      "url": "http://pandorasaga.com/game_data/game_data_1_04_09.html",
       "format": "html",
-      "capture": "20140805011008",
-      "sha256": "28ee18e655d3d142f1ca5accf424a3fc8cc2876b6dc3a97863758b898752ad38",
-      "bytes": 16366
+      "capture": "20140805002459",
+      "sha256": "11bdc39ddb00c31ede3032afb2104caef2a26c552e22159d08a21bc2cf8e6c93",
+      "bytes": 22376
+    },
+    {
+      "url": "http://pandorasaga.com/beginner/beginner1_2.html",
+      "format": "html",
+      "capture": "20200221174102",
+      "sha256": "c0e70362cbfa3ef573ee725514a4a53b4142cd9258fc2d3af2b44b7f50f3dab4",
+      "bytes": 9575
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "serviceRetryAfter": 1797980600.5239642,
+  "serviceRetryAfter": 1798032023.732478,
   "serviceStopCode": 503,
   "serviceCooldownActive": true,
   "fanNavigationPrioritized": 0,
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "sealedRun": "51180868173",
+  "sealedRun": "51330176127",
   "sealedParts": 1,
-  "sealedBytes": 14760,
+  "sealedBytes": 24233,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "e00722c96ce8c976214634b57add05fe0a8b812d5a1aae5ddc9b19fa093cbb1b"
+  "stateSha256": "aa7f485406f4d2586a429d9c109872cfd5ffdf228b4cb9ccc40a30770b4f7c45"
 }
