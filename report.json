@@ -32,26 +32,26 @@
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 80,
   "fanVisualPrioritized": 0,
-  "navigationPrioritized": 64,
-  "requests": 45,
+  "navigationPrioritized": 63,
+  "requests": 28,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 5,
+  "availabilityChecks": 1,
   "availabilityHits": 0,
-  "stop": "request budget reached",
+  "stop": "HTTP 503; stopped, retry later; Retry-After=not specified",
   "queueBefore": 10158,
   "queueAfter": 10158,
   "statusCounts": {
-    "retry": 1715,
-    "accepted": 639,
+    "retry": 1717,
+    "accepted": 640,
     "unresolved": 68,
     "rejected-topic": 17,
     "rejected-language": 15,
-    "pending": 7704
+    "pending": 7701
   },
   "acceptedThisRun": {
-    "html": 2
+    "html": 1
   },
-  "cleanPages": 2,
+  "cleanPages": 1,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
@@ -59,38 +59,31 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 2,
-      "files": 2,
+      "pages": 1,
+      "files": 1,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/support/support_5_05.html",
+      "url": "http://pandorasaga.com/game_data/game_data_1_03_01.html",
       "format": "html",
-      "capture": "20200221043713",
-      "sha256": "f3f73c6e84dbe9251a472f1d04f26cbfa0030badac56f87075c3252d998c5b0c",
-      "bytes": 13381
-    },
-    {
-      "url": "http://pandorasaga.com/support/support_5_01.html",
-      "format": "html",
-      "capture": "20200221043914",
-      "sha256": "30c1e76b39aa479e1c953c28c8e4f00e02e716d2c0ac2a7716dbf4431edb8fab",
-      "bytes": 43792
+      "capture": "20200112164358",
+      "sha256": "a99c06ebbed2d57b50eee74a7fa21402bc699817315efffd05250c38fb1ecb08",
+      "bytes": 10446
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "serviceRetryAfter": 1798032023.732478,
+  "serviceRetryAfter": 1798119126.5108728,
   "serviceStopCode": 503,
-  "serviceCooldownActive": false,
+  "serviceCooldownActive": true,
   "fanNavigationPrioritized": 0,
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "sealedRun": "51447522536",
+  "sealedRun": "51584667570",
   "sealedParts": 1,
-  "sealedBytes": 48809,
+  "sealedBytes": 10136,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "4be219300e5b857d99a2d6143ef41f07f57de26f0e40d6529af6eef3abb2ee79"
+  "stateSha256": "46fe6975c2d0a6d90881b315c01bab8b05adbb88ca77725d40ffb99cc6741ccc"
 }
