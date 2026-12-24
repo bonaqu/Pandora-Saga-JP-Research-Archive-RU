@@ -32,21 +32,21 @@
   "recoveredNetworkRetries": 0,
   "visualPrioritized": 80,
   "fanVisualPrioritized": 0,
-  "navigationPrioritized": 63,
-  "requests": 28,
+  "navigationPrioritized": 62,
+  "requests": 19,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 1,
+  "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "HTTP 503; stopped, retry later; Retry-After=not specified",
   "queueBefore": 10158,
   "queueAfter": 10158,
   "statusCounts": {
     "retry": 1717,
-    "accepted": 640,
+    "accepted": 641,
     "unresolved": 68,
     "rejected-topic": 17,
     "rejected-language": 15,
-    "pending": 7701
+    "pending": 7700
   },
   "acceptedThisRun": {
     "html": 1
@@ -66,24 +66,24 @@
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/game_data/game_data_1_03_01.html",
+      "url": "http://pandorasaga.com/game_data/game_data_1_04_05.html",
       "format": "html",
-      "capture": "20200112164358",
-      "sha256": "a99c06ebbed2d57b50eee74a7fa21402bc699817315efffd05250c38fb1ecb08",
-      "bytes": 10446
+      "capture": "20140805001047",
+      "sha256": "a5d6a296b1db8e41aa6ac95757b286c5043c19babde66db4fec00a39ad429806",
+      "bytes": 19163
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "serviceRetryAfter": 1798119126.5108728,
+  "serviceRetryAfter": 1798153479.9455235,
   "serviceStopCode": 503,
   "serviceCooldownActive": true,
   "fanNavigationPrioritized": 0,
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "sealedRun": "51584667570",
+  "sealedRun": "51674433125",
   "sealedParts": 1,
-  "sealedBytes": 10136,
+  "sealedBytes": 14894,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "46fe6975c2d0a6d90881b315c01bab8b05adbb88ca77725d40ffb99cc6741ccc"
+  "stateSha256": "5a42e033c40512b569b1abf086d05e36a29478532b7bb61190a19093b9718909"
 }
