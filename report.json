@@ -4,7 +4,7 @@
   "activeScopePolicy": "official-site-first",
   "deferredQueueEntries": 3386,
   "activeQueueEntries": 6772,
-  "latestOfficialChecks": 6,
+  "latestOfficialChecks": 0,
   "latestOfficialCandidates": 0,
   "excludedRemoved": {
     "queue": 0,
@@ -33,8 +33,8 @@
   "visualPrioritized": 80,
   "fanVisualPrioritized": 0,
   "navigationPrioritized": 62,
-  "requests": 19,
-  "priorityReplayBeforeIndex": 9,
+  "requests": 1,
+  "priorityReplayBeforeIndex": 1,
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "HTTP 503; stopped, retry later; Retry-After=not specified",
@@ -48,42 +48,20 @@
     "rejected-language": 15,
     "pending": 7700
   },
-  "acceptedThisRun": {
-    "html": 1
-  },
-  "cleanPages": 1,
+  "acceptedThisRun": {},
+  "cleanPages": 0,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
-  "cleanup": [
-    {
-      "site": "pandorasaga.com--3a38b18f",
-      "status": "cleaned",
-      "pages": 1,
-      "files": 1,
-      "generation": "clean"
-    }
-  ],
-  "captures": [
-    {
-      "url": "http://pandorasaga.com/game_data/game_data_1_04_05.html",
-      "format": "html",
-      "capture": "20140805001047",
-      "sha256": "a5d6a296b1db8e41aa6ac95757b286c5043c19babde66db4fec00a39ad429806",
-      "bytes": 19163
-    }
-  ],
-  "storage": "authenticated-encrypted-cms",
-  "serviceRetryAfter": 1798153479.9455235,
+  "cleanup": [],
+  "captures": [],
+  "storage": "private-retention-requested",
+  "serviceRetryAfter": 1798204375.2267005,
   "serviceStopCode": 503,
   "serviceCooldownActive": true,
   "fanNavigationPrioritized": 0,
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "sealedRun": "51674433125",
-  "sealedParts": 1,
-  "sealedBytes": 14894,
-  "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "5a42e033c40512b569b1abf086d05e36a29478532b7bb61190a19093b9718909"
+  "stateSha256": "4ff12629bae310fe084632ca0fb8b0b3e933fc26afdf1bb244e5e9c83de3a301"
 }
