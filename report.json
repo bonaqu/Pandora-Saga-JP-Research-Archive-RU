@@ -3,9 +3,9 @@
   "requestedMode": "official_portal",
   "activeScopePolicy": "official-site-first",
   "deferredQueueEntries": 3386,
-  "activeQueueEntries": 6857,
-  "latestOfficialChecks": 6,
-  "latestOfficialCandidates": 0,
+  "activeQueueEntries": 6858,
+  "latestOfficialChecks": 3,
+  "latestOfficialCandidates": 1,
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -30,29 +30,28 @@
     "reason": "official-site-first"
   },
   "recoveredNetworkRetries": 0,
-  "visualPrioritized": 80,
+  "visualPrioritized": 75,
   "fanVisualPrioritized": 0,
   "navigationPrioritized": 60,
-  "requests": 45,
+  "requests": 12,
   "priorityReplayBeforeIndex": 9,
-  "availabilityChecks": 1,
+  "availabilityChecks": 0,
   "availabilityHits": 0,
-  "stop": "HTTP 503; stopped, retry later; Retry-After=not specified",
-  "queueBefore": 10158,
-  "queueAfter": 10243,
+  "stop": "Availability HTTP 503; stopped safely",
+  "queueBefore": 10243,
+  "queueAfter": 10244,
   "statusCounts": {
-    "retry": 1721,
-    "accepted": 646,
+    "retry": 1716,
+    "accepted": 651,
     "unresolved": 68,
     "rejected-topic": 17,
     "rejected-language": 15,
-    "pending": 7776
+    "pending": 7777
   },
   "acceptedThisRun": {
-    "html": 3,
-    "css": 2
+    "image": 5
   },
-  "cleanPages": 3,
+  "cleanPages": 0,
   "verifiedScopes": 50,
   "cdxComplete": 19,
   "cdxChecked": 173,
@@ -60,59 +59,59 @@
     {
       "site": "pandorasaga.com--3a38b18f",
       "status": "cleaned",
-      "pages": 3,
+      "pages": 0,
       "files": 5,
       "generation": "clean"
     }
   ],
   "captures": [
     {
-      "url": "http://pandorasaga.com/game_data/game_data_1_04_05.html",
-      "format": "html",
-      "capture": "20140805001047",
-      "sha256": "a5d6a296b1db8e41aa6ac95757b286c5043c19babde66db4fec00a39ad429806",
-      "bytes": 19163
+      "url": "https://pandorasaga.com/img/gamedata/race_skill2.jpg",
+      "format": "image",
+      "capture": "20160513092302",
+      "sha256": "e02cd2c25169760f66ffa29a91849b0a160828c8293d94deed0059658e9d2adf",
+      "bytes": 3776
     },
     {
-      "url": "http://pandorasaga.com/beginner/beginner2_3.html",
-      "format": "html",
-      "capture": "20200220001402",
-      "sha256": "7992e126f0db016ecb5b0d5b132621e3675ee23f1a6183c35d2bbb57eac95598",
-      "bytes": 12835
+      "url": "http://pandorasaga.com/img/info_image_img/1330.jpg",
+      "format": "image",
+      "capture": "20170820125934",
+      "sha256": "6f258291a6228f8b693dcbf0e1ad60cf107ce4bbf7a136b31945f41d5c06e6a5",
+      "bytes": 8192
     },
     {
-      "url": "http://pandorasaga.com/top/information_detail.action?id=9136",
-      "format": "html",
-      "capture": "20191230141818",
-      "sha256": "826ee60ec8126463766a8067735ff4c3ca2cd3967c6f84cf9b33e9f5c606ee91",
-      "bytes": 28188
+      "url": "https://pandorasaga.com/img/sub/ber_gamedata01_1.jpg",
+      "format": "image",
+      "capture": "20130524112700",
+      "sha256": "9df09d0e9c356ca1e3c05e16db0f1e90a0dd3f5bb3412e3c36ac51f1c398e36e",
+      "bytes": 5867
     },
     {
-      "url": "http://pandorasaga.com/img/other.css",
-      "format": "css",
-      "capture": "20191004200129",
-      "sha256": "8edc4bcf16c498bb6cb5ce399748ab5cad41a6bdd1d8d78126b4d5ef33d3caed",
-      "bytes": 338
+      "url": "http://pandorasaga.com/img/info_image_img/1331.png",
+      "format": "image",
+      "capture": "20160401093844",
+      "sha256": "22e461f0f33d158568d2cfa3f13de38544c33a3718120163eee5979d02b2f142",
+      "bytes": 46080
     },
     {
-      "url": "http://pandorasaga.com/img/tab_menu.css",
-      "format": "css",
-      "capture": "20190115161538",
-      "sha256": "6c785f0f040a4f3639741c83a6352d1e4a47014c034d35866db437a772a77e3a",
-      "bytes": 1258
+      "url": "https://pandorasaga.com/img/index/index_tutorial.gif",
+      "format": "image",
+      "capture": "20130524115731",
+      "sha256": "763ee1256f8b952f22ce28e69bf82c93bdbae471b4ef59001642fe8d7dfd51f8",
+      "bytes": 13081
     }
   ],
   "storage": "authenticated-encrypted-cms",
-  "serviceRetryAfter": 1798240046.4746647,
+  "serviceRetryAfter": 1798288925.9674504,
   "serviceStopCode": 503,
   "serviceCooldownActive": true,
   "fanNavigationPrioritized": 0,
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "sealedRun": "51853993296",
+  "sealedRun": "51942429035",
   "sealedParts": 1,
-  "sealedBytes": 42943,
+  "sealedBytes": 154726,
   "recipientSha256": "9e0c9bc6f5650a63f8ba0b9510d1e0181f44a94b72e809d683a6add608575ca5",
-  "stateSha256": "141dedf6cb9c3767248944f2d6a69eeab15319719895437931e578325c2b3f16"
+  "stateSha256": "eeb10e968180ffc10197199cd225b151e962944fc4721328dd13b29f1a401c25"
 }
