@@ -3,9 +3,9 @@
   "requestedMode": "official_portal",
   "activeScopePolicy": "official-site-first",
   "deferredQueueEntries": 3386,
-  "activeQueueEntries": 7477,
+  "activeQueueEntries": 7481,
   "latestOfficialChecks": 6,
-  "latestOfficialCandidates": 5,
+  "latestOfficialCandidates": 4,
   "excludedRemoved": {
     "queue": 0,
     "indexes": 0
@@ -38,15 +38,15 @@
   "availabilityChecks": 0,
   "availabilityHits": 0,
   "stop": "request budget reached",
-  "queueBefore": 10858,
-  "queueAfter": 10863,
+  "queueBefore": 10863,
+  "queueAfter": 10867,
   "statusCounts": {
-    "retry": 1792,
+    "retry": 1825,
     "accepted": 697,
     "unresolved": 69,
     "rejected-topic": 17,
     "rejected-language": 17,
-    "pending": 8271
+    "pending": 8242
   },
   "acceptedThisRun": {},
   "cleanPages": 0,
@@ -63,5 +63,5 @@
   "fanNavigationCoveragePrioritized": 0,
   "fanNavigationCoverageAttempts": 0,
   "fanNavigationCoverageAttemptedScopes": 0,
-  "stateSha256": "1d542c4ef35dd2f18ec2d5801275c60119680a4494e14b34cf99ca3fa5ad9f97"
+  "stateSha256": "4df6e173ca0210a86146bcfc5f056f6b4f325dd17b5490783e60408a8cc74f27"
 }
